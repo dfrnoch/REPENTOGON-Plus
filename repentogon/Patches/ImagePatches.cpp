@@ -28,6 +28,11 @@
  *  invalidating the last batch.
 */
 
+// 1.9.7.20: DISABLED, unported: KAGE's image batching was rewritten after 1.9.7.12 (new KAGE::Graphics::RenderBatch
+// class with a vtable, batches tracked in a global pool/tree + a per-image batch list; see the batch getter @ 0xa2d250).
+// ImageBase::begin_quad_batch / get_batch, the per-image _lastTransparentRenderBatch invalidation and the
+// _reusableTransparentRenderBatches pop_back that these two patches fix no longer exist in that form.
+#if 0
 static void patch_invalidate_last_transparent_render_batch()
 {
     ASMPatch patch;
@@ -111,9 +116,10 @@ static void patch_try_find_reusable_transparent_batch()
         .RestoreRegisters(savedRegisters)
         .AddConditionalRelativeJump(ASMPatcher::CondJumps::JE, (void*)jmpFailureTarget)
         .AddRelativeJump((void*)jmpSuccessTarget);
-    
+
     sASMPatcher.PatchAt((void*)addr, &patch);
 }
+#endif // 1.9.7.20: DISABLED (see above)
 
 #pragma endregion
 
@@ -226,6 +232,7 @@ HOOK_METHOD(KAGE_ReferenceCount_ImageBase, DecrementReference, () -> bool) {
 
 void ImagePatches::ApplyPatches()
 {
-    patch_invalidate_last_transparent_render_batch();
-    patch_try_find_reusable_transparent_batch();
+    // 1.9.7.20: DISABLED, unported (image batching rewritten, see above)
+    // patch_invalidate_last_transparent_render_batch();
+    // patch_try_find_reusable_transparent_batch();
 }

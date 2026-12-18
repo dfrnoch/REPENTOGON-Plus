@@ -11,7 +11,7 @@ void ASMPatchSpawnSelectedBaby() {
 	void* addr = scanner.GetAddress();
 
 	ASMPatch patch;
-	patch.MoveFromMemory(ASMPatch::Registers::EBP, -0x34, ASMPatch::Registers::ECX)
+	patch.MoveFromMemory(ASMPatch::Registers::EBP, -0x38, ASMPatch::Registers::ECX)  // 1.9.7.20: PlayerManager* local moved [ebp-0x34] -> [ebp-0x38] (1.9.7.12: -0x34)
 		.Push(ASMPatch::Registers::EBX, 0x8) //death awaits
 		.AddRelativeJump((char*)addr + 0x5);
 	sASMPatcher.PatchAt(addr, &patch);
@@ -22,7 +22,7 @@ bool __stdcall ShouldHideModdedCharacterInCoopWheel(EntityConfig_Player* conf) {
 	return conf->_hidden || (conf->_achievement > 0 && !g_Manager->GetPersistentGameData()->Unlocked(conf->_achievement)) || !IsCharacterUnlockedRgon(conf->_id) || IsCharacterHiddenByAchievementRgon(conf->_id);
 }
 void ASMPatchCoopWheelRespectModdedAchievements() {
-	SigScan scanner("80b8????????0075??8b47??895d");
+	SigScan scanner("80b8????????0075??8b4d??895d"); // 1.9.7.12: 80b8????????0075??8b47??895d
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 

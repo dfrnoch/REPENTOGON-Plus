@@ -144,7 +144,7 @@ static void vf_sharp_plug_bleeding_hearts()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_control_active_item_SharpPlugTaintedMagdaleneCheck);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::control_active_item Sharp Plug Tainted Magdalene check at %p\n", addr);
 
-	// cmp dword ptr [edi + 0x13bc], PLAYER_MAGDALENE_B ; jnz addCharge
+	// cmp dword ptr [edi + 0x13bc], PLAYER_MAGDALENE_B ; jnz addCharge (1.9.7.20: [ebx + 0x13c4], same layout)
 	char* addCharge = addr + 0x9 + *(int8_t*)(addr + 0x8);
 
 	ASMPatch patch;
@@ -197,12 +197,13 @@ static void vf_punching_bag_block_shots()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityFamiliar_ai_punchingbag_EntityCollisionClass);
 	ZHL::Log("[REPENTOGON] Patching Entity_Familiar::ai_punchingbag entity collision class at %p\n", addr);
 
+	// 1.9.7.20: the site is now `mov dword ptr [edi + 0x188], 4 ; jnz skipFree`. The movss store and the
+	// `cmp byte ptr [ebp - 0x48], 0` both happen before it, so only the cmp has to be redone after our call.
 	ASMPatch patch;
-	patch.AddBytes(ByteBuffer().AddAny(addr + 0xA, 0x8)) // movss dword ptr [edi + 0x36c], xmm0
-		.AddInternalCall(asm_punching_bag_collision_class)
+	patch.AddInternalCall(asm_punching_bag_collision_class)
 		.AddBytes("\x89\x87").AddBytes(ByteBuffer().AddAny(addr + 0x2, 0x4)) // mov dword ptr [edi + 0x188], eax
 		.AddBytes("\x80\x7D\xB8").AddZeroes(1) // cmp byte ptr [ebp - 0x48], 0
-		.AddRelativeJump(addr + 0x12); // jnz skipFree
+		.AddRelativeJump(addr + 0xA); // jnz skipFree
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -232,19 +233,21 @@ static void vf_meat_cleaver_angel_key_piece()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::Room_TriggerBossDeath_AngelKeyPieceSameTypeCheck);
 	ZHL::Log("[REPENTOGON] Patching Room::TriggerBossDeath angel key piece check at %p\n", addr);
 
-	char* award = addr + 0xE + *(int8_t*)(addr + 0xD);
-	char* noAward = addr + 0x27 + *(int32_t*)(addr + 0x23);
+	// 1.9.7.20: mov ecx, dword ptr [edx + 0x7318] ; xor esi, esi ; mov eax, dword ptr [ecx] ; cmp eax, ecx ; je award
+	// (a 3 byte nop was added before the loop) ... test esi, esi ; jnz noAward. The boss is now in ebx.
+	char* award = addr + 0xD + *(int8_t*)(addr + 0xC);
+	char* noAward = addr + 0x2A + *(int32_t*)(addr + 0x26);
 
 	ASMPatch patch;
 	patch.AddBytes("\x52") // push edx // room
-		.AddBytes("\x56") // push esi // boss
+		.AddBytes("\x53") // push ebx // boss
 		.AddInternalCall(asm_angel_key_piece_check)
 		.AddBytes("\x5A") // pop edx
 		.AddBytes("\x83\xF8\x01") // cmp eax, ANGEL_KEY_PIECE_AWARD
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JE, award)
 		.AddBytes("\x83\xF8\x02") // cmp eax, ANGEL_KEY_PIECE_NO_AWARD
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JE, noAward)
-		.AddBytes(ByteBuffer().AddAny(addr, 0x8)) // mov ecx, dword ptr [edx + 0x7300] ; xor edi, edi
+		.AddBytes(ByteBuffer().AddAny(addr, 0x8)) // mov ecx, dword ptr [edx + 0x7318] ; xor esi, esi
 		.AddRelativeJump(addr + 0x8); // mov eax, dword ptr [ecx]
 	sASMPatcher.PatchAt(addr, &patch);
 
@@ -259,8 +262,8 @@ static void vf_meat_cleaver_angel_key_piece()
 		.AddBytes("\x84\xC0") // test al, al
 		.AddBytes("\x5A\x59\x58") // pop edx ; pop ecx ; pop eax
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, noPickups)
-		.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // mov edi, dword ptr [eax + 0x1264]
-		.AddRelativeJump(addr + 0x6); // test edi, edi
+		.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // 1.9.7.20: mov esi, dword ptr [ecx + 0x1264]
+		.AddRelativeJump(addr + 0x6); // test esi, esi
 	sASMPatcher.PatchAt(addr, &floorPatch);
 }
 
@@ -361,10 +364,11 @@ static void vf_delirious_boss_rework()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_UseActiveItem_DeliriousUse);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::UseActiveItem Delirious at %p\n", addr);
 
-	char* caseEnd = addr + 0x34 + *(int32_t*)(addr + 0x30);
+	// 1.9.7.20: `lea eax, [eax + table]` is now 6 bytes, so the trailing `jmp caseEnd` moved 1 byte forward.
+	char* caseEnd = addr + 0x35 + *(int32_t*)(addr + 0x31);
 
 	ASMPatch patch;
-	patch.AddBytes(ByteBuffer().AddAny(addr + 0x19, 0x6)) // push dword ptr [ebp - 0x5f4] // Book of Virtues wisp flag
+	patch.AddBytes(ByteBuffer().AddAny(addr + 0x19, 0x6)) // push dword ptr [ebp - 0x600] // Book of Virtues wisp flag
 		.AddBytes("\x56") // push esi // player
 		.AddInternalCall(asm_delirious_use)
 		.AddBytes("\x84\xC0") // test al, al
@@ -464,15 +468,16 @@ static void vf_mars_dash_rework()
 	addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_update_effects_MarsDashBlink);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::update_effects Mars dash blink at %p\n", addr);
 
-	char* addBlink = addr + 0x8 + *(int8_t*)(addr + 0x7);
+	// 1.9.7.20: the item id is no longer in esi: cmp dword ptr [ebp - 0x9f0], COLLECTIBLE_MARS (10 bytes) ; jnz addBlink
+	char* addBlink = addr + 0xC + *(int8_t*)(addr + 0xB);
 
 	ASMPatch blinkPatch;
 	blinkPatch.AddInternalCall(asm_mars_dash_rework)
 		.AddBytes("\x84\xC0") // test al, al
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, addBlink)
-		.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // cmp esi, COLLECTIBLE_MARS
+		.AddBytes(ByteBuffer().AddAny(addr, 0xA)) // cmp dword ptr [ebp - 0x9f0], COLLECTIBLE_MARS
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, addBlink)
-		.AddRelativeJump(addr + 0x8); // cmp byte ptr [edi + 0x1e7c], 0
+		.AddRelativeJump(addr + 0xC); // cmp byte ptr [edi + 0x1e98], 0
 	sASMPatcher.PatchAt(addr, &blinkPatch);
 
 	addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_handle_collision_MarsEnemyImpact);
@@ -484,7 +489,7 @@ static void vf_mars_dash_rework()
 	enemyPatch.AddInternalCall(asm_mars_dash_rework)
 		.AddBytes("\x84\xC0") // test al, al
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, noEnemyImpact)
-		.AddBytes(ByteBuffer().AddAny(addr, 0xB)) // push COLLECTIBLE_MARS ; lea ecx, [esi + 0x1500]
+		.AddBytes(ByteBuffer().AddAny(addr, 0xB)) // push COLLECTIBLE_MARS ; lea ecx, [edi + 0x1508] (1.9.7.20)
 		.AddRelativeJump(addr + 0xB); // call HasCollectibleEffect
 	sASMPatcher.PatchAt(addr, &enemyPatch);
 
@@ -542,7 +547,7 @@ static void vf_jar_of_wisps_rework()
 	varDataPatch.Push(ASMPatch::Registers::EAX)
 		.Push(ASMPatch::Registers::ECX)
 		.Push(ASMPatch::Registers::EDX)
-		.AddBytes("\x8D\x8C\x30").AddBytes(ByteBuffer().AddAny(addr + 0x3, 0x4)) // lea ecx, [eax + esi + 0x1590] // varData
+		.AddBytes("\x8D\x8C").AddBytes(ByteBuffer().AddAny(addr + 0x2, 0x5)) // 1.9.7.20: lea ecx, [eax + edi + 0x159c] // varData (SIB + disp copied from the cmp)
 		.Push(ASMPatch::Registers::ECX) // varData
 		.AddInternalCall(asm_jar_of_wisps_initial_var_data)
 		.Pop(ASMPatch::Registers::EDX)
@@ -554,13 +559,21 @@ static void vf_jar_of_wisps_rework()
 	addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_UseActiveItem_JarOfWispsWispItem);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::UseActiveItem Jar of Wisps wisp item at %p\n", addr);
 
+	// 1.9.7.20: the player is now in edi, and the item found by the vanilla roll is stored by
+	// `mov esi, eax ; mov dword ptr [ebp - 0x5dc], eax` at +0xA9 (was `mov dword ptr [ebp - 0x5d0], eax` at +0xAA).
+	char* itemFound = addr + 0xA9;
+	if ((unsigned char)itemFound[0] != 0x8B || (unsigned char)itemFound[1] != 0xF0 || (unsigned char)itemFound[2] != 0x89 || (unsigned char)itemFound[3] != 0x85) {
+		ZHL::Log("[REPENTOGON] Jar of Wisps wisp item: unexpected bytes at %p, skipping patch\n", itemFound);
+		return;
+	}
+
 	ASMPatch wispPatch;
-	wispPatch.Push(ASMPatch::Registers::EAX) // player + 0x1760
-		.Push(ASMPatch::Registers::ESI) // player
+	wispPatch.Push(ASMPatch::Registers::EAX) // player + 0x1770
+		.Push(ASMPatch::Registers::EDI) // player
 		.AddInternalCall(asm_jar_of_wisps_wisp_item)
 		.AddBytes("\x85\xC0") // test eax, eax
-		.Pop(ASMPatch::Registers::ECX) // player + 0x1760
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, addr + 0xAA)
+		.Pop(ASMPatch::Registers::ECX) // player + 0x1770
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, itemFound)
 		.AddBytes("\x8B\xC1") // mov eax, ecx
 		.AddBytes(ByteBuffer().AddAny(addr, 0x7)) // push COLLECTIBLE_JAR_OF_WISPS ; mov ecx, eax
 		.AddRelativeJump(addr + 0x7); // call GetCollectibleRNG
@@ -852,13 +865,14 @@ static void vf_lil_portal_rework()
 	char* indexAddr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_control_shooting_DoubleTapLaunchIndex);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::control_shooting double tap launch index at %p\n", indexAddr);
 
-	ByteBuffer storeIndex = ByteBuffer().AddAny(indexAddr, 0x6); // mov [ebp - x], eax
+	// 1.9.7.20: the loop index now lives in esi (mov dword ptr [ebp - 0x298], esi) instead of eax.
+	ByteBuffer storeIndex = ByteBuffer().AddAny(indexAddr, 0x6); // mov [ebp - x], esi
 
 	ASMPatch indexPatch;
 	indexPatch.AddBytes(storeIndex)
 		.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, indexAddr + 0x6)
-		.AddBytes("\xB8\x01").AddZeroes(3) // mov eax, 1
+		.AddBytes("\xBE\x01").AddZeroes(3) // mov esi, 1
 		.AddBytes(storeIndex)
 		.AddRelativeJump(indexAddr + 0x6);
 	sASMPatcher.PatchAt(indexAddr, &indexPatch);
@@ -882,7 +896,7 @@ static void vf_star_of_bethlehem_hallowed_ground_boost()
 		.Push(ASMPatch::Registers::ECX)
 		.AddInternalCall(asm_star_of_bethlehem_player_in_aura)
 		.Pop(ASMPatch::Registers::ECX)
-		.AddBytes(ByteBuffer().AddAny(addr, 0xb)) // mov esi, dword ptr [ecx + 0x1d7c] ; mov edx, 4
+		.AddBytes(ByteBuffer().AddAny(addr, 0xb)) // mov esi, dword ptr [ecx + 0x1d90] (1.9.7.20) ; mov edx, 4
 		.AddRelativeJump(addr + 0xb); // lea eax, [esi + 2]
 	sASMPatcher.PatchAt(addr, &patch);
 }
@@ -947,6 +961,15 @@ static void vf_enemy_spawn_indicators()
 		char* soundAddr = (char*)sASMDefinitionHolder->GetDefinition(site.definition);
 		ZHL::Log("[REPENTOGON] Patching %s spawn sound at %p\n", site.name, soundAddr);
 
+		// 1.9.7.20: in Room::SpawnGreedModeWave the sound store is now followed by
+		// `inc dword ptr [ecx + 0x18374] ; lea ecx, [ebp + x] ; call Manager::ProcessFartSoundsSeed`, so to skip
+		// the fart check we replay the inc (6 bytes at +0x7) and resume after the call (+0x15).
+		if (site.skipFartCheck && !((unsigned char)soundAddr[0x7] == 0xFF && (unsigned char)soundAddr[0x8] == 0x81
+			&& (unsigned char)soundAddr[0xD] == 0x8D && (unsigned char)soundAddr[0x10] == 0xE8)) {
+			ZHL::Log("[REPENTOGON] %s spawn sound: unexpected bytes at %p, skipping patch\n", site.name, soundAddr);
+			continue;
+		}
+
 		char oldSound[] = { '\xC7', '\x45', soundAddr[2], '\x09', '\x01', '\x00', '\x00' }; // mov dword ptr [ebp + x], 265
 		ASMPatch::SavedRegisters soundRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 		ASMPatch soundPatch;
@@ -956,8 +979,14 @@ static void vf_enemy_spawn_indicators()
 			.AddBytes("\x84\xC0") // test al, al
 			.RestoreRegisters(soundRegisters)
 			.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, soundAddr + 0x7) // call Manager::ProcessFartSoundsSeed
-			.AddBytes(ByteBuffer().AddAny(oldSound, sizeof(oldSound)))
-			.AddRelativeJump(soundAddr + (site.skipFartCheck ? 0xc : 0x7));
+			.AddBytes(ByteBuffer().AddAny(oldSound, sizeof(oldSound)));
+		if (site.skipFartCheck) {
+			soundPatch.AddBytes(ByteBuffer().AddAny(soundAddr + 0x7, 0x6)) // inc dword ptr [ecx + 0x18374]
+				.AddRelativeJump(soundAddr + 0x15); // sub esp, 8
+		}
+		else {
+			soundPatch.AddRelativeJump(soundAddr + 0x7);
+		}
 		sASMPatcher.PatchAt(soundAddr, &soundPatch);
 	}
 }
@@ -975,12 +1004,14 @@ static bool __stdcall asm_slot_player_has_golden_pickup(Entity_Player* player, b
 // In 1.7.9b both only took regular keys/bombs and always rolled their prize, so when off the golden checks read false.
 static void vf_golden_key_bomb_beggar_payment()
 {
-	struct GoldenCheckSite { const char* definition; const char* name; bool bomb; };
+	// 1.9.7.20: the prize checks now read the player from esi (the payment checks still use ebx).
+	// 1.9.7.20 also added cosmetic golden checks for sprite layer visibility, those are left unpatched.
+	struct GoldenCheckSite { const char* definition; const char* name; bool bomb; ASMPatch::Registers player; };
 	const GoldenCheckSite sites[] = {
-		{ &AsmDefinitions::EntitySlot_HandleCollision_KeyMasterGoldenKeyPay, "Key Master payment", false },
-		{ &AsmDefinitions::EntitySlot_HandleCollision_BombBumGoldenBombPay, "Bomb Bum payment", true },
-		{ &AsmDefinitions::EntitySlot_HandleCollision_KeyMasterGoldenKeyPrize, "Key Master prize", false },
-		{ &AsmDefinitions::EntitySlot_HandleCollision_BombBumGoldenBombPrize, "Bomb Bum prize", true },
+		{ &AsmDefinitions::EntitySlot_HandleCollision_KeyMasterGoldenKeyPay, "Key Master payment", false, ASMPatch::Registers::EBX },
+		{ &AsmDefinitions::EntitySlot_HandleCollision_BombBumGoldenBombPay, "Bomb Bum payment", true, ASMPatch::Registers::EBX },
+		{ &AsmDefinitions::EntitySlot_HandleCollision_KeyMasterGoldenKeyPrize, "Key Master prize", false, ASMPatch::Registers::ESI },
+		{ &AsmDefinitions::EntitySlot_HandleCollision_BombBumGoldenBombPrize, "Bomb Bum prize", true, ASMPatch::Registers::ESI },
 	};
 	for (const GoldenCheckSite& site : sites) {
 		char* addr = (char*)sASMDefinitionHolder->GetDefinition(site.definition);
@@ -1005,7 +1036,7 @@ static void vf_golden_key_bomb_beggar_payment()
 		ASMPatch patch;
 		patch.PreserveRegisters(savedRegisters)
 			.Push((int32_t)site.bomb)
-			.Push(ASMPatch::Registers::EBX) // player
+			.Push(site.player) // player
 			.AddInternalCall(asm_slot_player_has_golden_pickup)
 			.AddBytes("\x84\xC0") // test al, al
 			.RestoreRegisters(savedRegisters)
@@ -1015,26 +1046,28 @@ static void vf_golden_key_bomb_beggar_payment()
 	}
 }
 
-static int __stdcall asm_ludovico_shot_speed_count(int count)
-{
-	return repentogonOptions.vfLudovicoShotSpeed ? count : 0;
-}
-
 // 1.9.7.11 adds 0.2 shot speed per copy of The Ludovico Technique.
 static void vf_ludovico_shot_speed()
 {
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_EvaluateItems_LudovicoShotSpeed);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::EvaluateItems Ludovico shot speed at %p\n", addr);
 
+	// 1.9.7.20: xmm2 (0.2f) is loaded before the site and the flags of `cmp byte ptr [edi + 0x202c], 0` are
+	// consumed by a jnz after it, so no C call here (it could clobber both). eax = vfLudovicoShotSpeed ? count : 0
+	ByteBuffer optionAddress;
+	bool* option = &repentogonOptions.vfLudovicoShotSpeed;
+	optionAddress.AddAny(&option, sizeof(option));
+
 	ASMPatch patch;
-	patch.Push(ASMPatch::Registers::ECX)
-		.Push(ASMPatch::Registers::EDX)
-		.Push(ASMPatch::Registers::EAX) // Ludovico count
-		.AddInternalCall(asm_ludovico_shot_speed_count)
-		.Pop(ASMPatch::Registers::EDX)
+	patch.AddBytes("\x9C") // pushfd
+		.Push(ASMPatch::Registers::ECX)
+		.AddBytes("\x0F\xB6\x0D").AddBytes(optionAddress) // movzx ecx, byte ptr [option]
+		.AddBytes("\xF7\xD9") // neg ecx
+		.AddBytes("\x23\xC1") // and eax, ecx // Ludovico count
 		.Pop(ASMPatch::Registers::ECX)
+		.AddBytes("\x9D") // popfd
 		.AddBytes(ByteBuffer().AddAny(addr, 0x7)) // movd xmm3, eax ; cvtdq2ps xmm3, xmm3
-		.AddRelativeJump(addr + 0x7); // movss xmm2, dword ptr [0.2]
+		.AddRelativeJump(addr + 0x7); // mulss xmm3, xmm2
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -1049,8 +1082,9 @@ static void vf_clicker_removal_roll()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_UseActiveItem_ClickerRemovalRoll);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::UseActiveItem Clicker removal roll at %p\n", addr);
 
-	// push 2 ; push COLLECTIBLE_CLICKER ; lea ecx, [edi + 0x1760] ; call GetCollectibleRNG ; mov ecx, eax ;
+	// 1.9.7.20: push COLLECTIBLE_CLICKER ; lea ecx, [edi + 0x1770] ; call GetCollectibleRNG ; push 2 ; mov ecx, eax ;
 	// call RandomInt ; test eax, eax ; jnz skipRemoval ; add esi, -1 // removal
+	// (`push 2` now comes after GetCollectibleRNG, so the copied prologue is 0xB bytes instead of 0xD)
 	char* removal = addr + 0x21;
 
 	ASMPatch patch;
@@ -1061,8 +1095,8 @@ static void vf_clicker_removal_roll()
 		.Pop(ASMPatch::Registers::ECX)
 		.AddBytes("\x84\xC0") // test al, al
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, removal)
-		.AddBytes(ByteBuffer().AddAny(addr, 0xD)) // push 2 ; push COLLECTIBLE_CLICKER ; lea ecx, [edi + 0x1760]
-		.AddRelativeJump(addr + 0xD); // call GetCollectibleRNG
+		.AddBytes(ByteBuffer().AddAny(addr, 0xB)) // push COLLECTIBLE_CLICKER ; lea ecx, [edi + 0x1770]
+		.AddRelativeJump(addr + 0xB); // call GetCollectibleRNG
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -1082,10 +1116,10 @@ static void vf_lazarus_revive_anemic()
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EBX) // player
+		.Push(ASMPatch::Registers::EDI) // player
 		.AddInternalCall(asm_lazarus_revive_anemic)
 		.RestoreRegisters(savedRegisters)
-		.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // mov ecx, dword ptr [eax + 0x2a24c]
+		.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // 1.9.7.20: lea ecx, [edi + 0x1508] (TemporaryEffects, before AddNullEffect(0x31))
 		.AddRelativeJump(addr + 0x6);
 	sASMPatcher.PatchAt(addr, &patch);
 }
@@ -1096,17 +1130,22 @@ static void vf_card_reading_shop_portal()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::Room_Init_CardReadingShopPortal);
 	ZHL::Log("[REPENTOGON] Patching Room::Init Card Reading shop portal at %p\n", addr);
 
-	char* skip = addr + 0xE + *(int8_t*)(addr + 0xD);
+	// 1.9.7.20: the `mov dword ptr [ebp - x], 2` store before the shop check is gone. The site is now
+	// test al, 4 ; jz skip ; mov dword ptr [ebp + edx * 4 - 0x268], 3 (11 bytes) ; inc edx
+	// The jmp overwrites the start of the mov, so it is replayed in the patch and we resume at inc edx.
+	char* skip = addr + 0x4 + *(int8_t*)(addr + 0x3);
 
 	ByteBuffer optionAddress;
 	bool* option = &repentogonOptions.vfCardReadingShopPortal;
 	optionAddress.AddAny(&option, sizeof(option));
 
 	ASMPatch patch;
-	patch.AddBytes(ByteBuffer().AddAny(addr, 0xA)) // mov dword ptr [ebp - x], 2
-		.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, addr + 0xA) // test al, 0x4
-		.AddRelativeJump(skip);
+	patch.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, skip)
+		.AddBytes(ByteBuffer().AddAny(addr, 0x2)) // test al, 4
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, skip)
+		.AddBytes(ByteBuffer().AddAny(addr + 0x4, 0xB)) // mov dword ptr [ebp + edx * 4 - 0x268], 3
+		.AddRelativeJump(addr + 0xF); // inc edx
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -1164,6 +1203,7 @@ static void vf_berkano_abyss_locusts()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_UseCard_BerkanoLocusts);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::UseCard Berkano locusts at %p\n", addr);
 
+	// 1.9.7.20: +0x3A is now an inlined copy of the card tail: mov ecx, [g_Game] ; call ; push esi ; push 4 ; push 0x1a (esi = 0)
 	char* caseEnd = addr + 0x3A; // push esi; push 4; push 0x1a (shared card tail, esi = 0)
 
 	ByteBuffer optionAddress;
@@ -1219,12 +1259,15 @@ static void vf_tammys_head_quick_use()
 	bool* option = &repentogonOptions.vfTammysHeadQuickUse;
 	optionAddress.AddAny(&option, sizeof(option));
 
+	// 1.9.7.20: the item is no longer loaded into esi. The shared tail now starts with
+	// push dword ptr [ebp - 0x5e4] (item) ; mov esi, dword ptr [ebx + 0x18] ; mov ecx, eax (player) ; call GetCollectibleRNG
+	// and the "play pickup animation" flag check moved to +0x41 (cmp byte ptr [ebp - 0x5c9], 0).
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
-	patch.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // mov esi, [ebp - x] (item)
-		.AddBytes("\x83\xFE\x26") // cmp esi, COLLECTIBLE_TAMMYS_HEAD
+	patch.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // push dword ptr [ebp - 0x5e4] (item)
+		.AddBytes("\x83\xBD").AddBytes(ByteBuffer().AddAny(addr + 0x2, 0x4)).AddBytes("\x26") // cmp dword ptr [ebp - 0x5e4], COLLECTIBLE_TAMMYS_HEAD
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, addr + 0x6)
-		.AddBytes(ByteBuffer().AddAny(addr + 0x3A, 0x7)) // cmp byte ptr [ebp - x], 0 
+		.AddBytes(ByteBuffer().AddAny(addr + 0x41, 0x7)) // cmp byte ptr [ebp - 0x5c9], 0
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JE, addr + 0x6)
 		.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, addr + 0x6)
@@ -1232,7 +1275,7 @@ static void vf_tammys_head_quick_use()
 		.Push(ASMPatch::Registers::EAX) // player
 		.AddInternalCall(asm_tammys_head_pickup_animation)
 		.RestoreRegisters(savedRegisters)
-		.AddRelativeJump(addr + 0x6); // lea ecx, [ebp - x]
+		.AddRelativeJump(addr + 0x6); // mov esi, dword ptr [ebx + 0x18]
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -1249,7 +1292,7 @@ static void vf_lemon_mishap_puddle()
 	ASMPatch scalePatch;
 	scalePatch.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, addr + 0xA) // jmp (case end)
-		.AddBytes(ByteBuffer().AddAny(addr, 0xA)) // mov dword ptr [esi + x], 1.3f
+		.AddBytes(ByteBuffer().AddAny(addr, 0xA)) // mov dword ptr [edi + 0x478], 1.3f (1.9.7.20: was esi)
 		.AddRelativeJump(addr + 0xA);
 	sASMPatcher.PatchAt(addr, &scalePatch);
 
@@ -1299,12 +1342,13 @@ static void vf_milk_rework()
 
 	ASMPatch::SavedRegisters hitRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch hitPatch;
+	// 1.9.7.20: the familiar is now in edi and the [ebp + 0x10] spill is gone: mov eax, [edi + 0x2c] ; cmp eax, 0x32
 	hitPatch.PreserveRegisters(hitRegisters)
-		.Push(ASMPatch::Registers::EBX) // familiar
+		.Push(ASMPatch::Registers::EDI) // familiar
 		.AddInternalCall(asm_milk_player_hit)
 		.RestoreRegisters(hitRegisters)
-		.AddBytes(ByteBuffer().AddAny(addr, 0xC)) // mov eax, [ebx + x]; mov ecx, [ebp + x]; mov [ebp - x], ecx; cmp eax, 0x32
-		.AddRelativeJump(addr + 0xC);
+		.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // mov eax, [edi + 0x2c]; cmp eax, 0x32
+		.AddRelativeJump(addr + 0x6);
 	sASMPatcher.PatchAt(addr, &hitPatch);
 
 	addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityFamiliar_TriggerNewRoom_MilkRefill);
@@ -1430,6 +1474,15 @@ static void vf_portable_slot_slot_machine_reward()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntitySlot_Update_PortableSlotPrizeRoll);
 	ZHL::Log("[REPENTOGON] Patching Entity_Slot::Update Portable Slot prize roll at %p\n", addr);
 
+	// 1.9.7.20: RandomInt is inlined (call RNG::Next ; div), which moved the `cmp eax, 10` and the
+	// `cmp dword ptr [edi + 0x414], 7` that ends the prize roll.
+	char* cmpTen = addr + 0x5 + *(int8_t*)(addr + 0x4); // cmp eax, 10
+	char* prizeDone = addr + 0x86; // cmp dword ptr [edi + 0x414], 7
+	if ((unsigned char)prizeDone[0] != 0x83 || (unsigned char)prizeDone[1] != 0xBF || (unsigned char)prizeDone[6] != 0x07) {
+		ZHL::Log("[REPENTOGON] Portable Slot prize roll: unexpected bytes at %p, skipping patch\n", prizeDone);
+		return;
+	}
+
 	ByteBuffer optionAddress;
 	bool* option = &repentogonOptions.vfPortableSlotSlotMachineReward;
 	optionAddress.AddAny(&option, sizeof(option));
@@ -1439,13 +1492,13 @@ static void vf_portable_slot_slot_machine_reward()
 	patch.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddBytes("\x74\x0E") // jz +14
 		.AddBytes(ByteBuffer().AddAny(addr, 0x3)) // cmp eax, 9
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, addr + 0x1D)
-		.AddRelativeJump(addr + 0x5)
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, cmpTen)
+		.AddRelativeJump(addr + 0x5) // call RNG::Next (ecx = slot RNG)
 		.PreserveRegisters(savedRegisters)
 		.Push(ASMPatch::Registers::EDI) // slot
 		.AddInternalCall(asm_slot_machine_prize_roll)
 		.RestoreRegisters(savedRegisters)
-		.AddRelativeJump(addr + 0x61); // cmp dword ptr [edi + 0x414], 7
+		.AddRelativeJump(prizeDone); // cmp dword ptr [edi + 0x414], 7
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -1459,12 +1512,13 @@ static void vf_epiphora_smooth_tears()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_ControlFire_EpiphoraIncrement);
 	ZHL::Log("[REPENTOGON] Patching Epiphora charge increment at %p\n", addr);
 
-	char* increment = addr + 0xD; // or [edi + 0x1568], 2; inc eax; mov [edi + 0x1890], eax; EvaluateItems
-	char* atCap = increment + *(int8_t*)(addr + 0xC);
-	char* noEvaluate = addr + 0x22; // movss xmm6, dword ptr [ebp - 0x15c]
+	// 1.9.7.20: the jge is now rel32 and the block ends with `jmp atCap` (no xmm reload after EvaluateItems).
+	char* increment = addr + 0x11; // or [edi + 0x1574], 2; inc eax; mov ecx, edi; mov [edi + 0x18a4], eax; EvaluateItems
+	char* atCap = increment + *(int32_t*)(addr + 0xD);
+	char* noEvaluate = atCap;
 
 	ASMPatch incrementPatch;
-	incrementPatch.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // mov eax, dword ptr [edi + 0x1890]
+	incrementPatch.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // mov eax, dword ptr [edi + 0x18a4]
 		.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddBytes("\x74\x10") // jz +16
 		.AddBytes(ByteBuffer().AddAny(addr + 0x6, 0x5)) // cmp eax, 180
@@ -1481,7 +1535,7 @@ static void vf_epiphora_smooth_tears()
 		.Pop(ASMPatch::Registers::EAX)
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, increment)
 		.AddBytes("\x40") // inc eax
-		.AddBytes(ByteBuffer().AddAny(addr + 0x17, 0x6)) // mov dword ptr [edi + 0x1890], eax
+		.AddBytes(ByteBuffer().AddAny(addr + 0x1B, 0x6)) // mov dword ptr [edi + 0x18a4], eax
 		.AddRelativeJump(noEvaluate);
 	sASMPatcher.PatchAt(addr, &incrementPatch);
 
@@ -1533,7 +1587,7 @@ static void vf_gods_flesh_rework()
 		{ &AsmDefinitions::EntityNPC_ai_maggot_leech_ShrinkDeathCheck3, "Maggot/Leech death 3" },
 		{ &AsmDefinitions::EntityNPC_ai_bony_skinny_ShrinkDeathCheck, "Black Bony death" },
 		{ &AsmDefinitions::EntityNPC_ai_fistuloid_ShrinkDeathCheck, "Fistuloid death" },
-		{ &AsmDefinitions::EntityNPC_ai_mulligan_ShrinkDeathCheck, "Mulligan death" },
+		// 1.9.7.20: Mulligan's HasEntityFlags call is inlined now (and eax, 0x1000000), moved to inlineChecks
 	};
 
 	struct InlineShrinkSite {
@@ -1560,6 +1614,7 @@ static void vf_gods_flesh_rework()
 		{ &AsmDefinitions::EntityNPC_ai_black_maw_ShrinkDeathCheck, "Black Maw death" },
 		{ &AsmDefinitions::EntityNPC_ai_maw_ShrinkDeathCheck, "Maw death" },
 		{ &AsmDefinitions::EntityNPC_ai_mr_mine_ShrinkDeathCheck, "Mr. Mine death" },
+		{ &AsmDefinitions::EntityNPC_ai_mulligan_ShrinkDeathCheck, "Mulligan death" }, // 1.9.7.20: was a HasEntityFlags call
 	};
 
 	const ShrinkSite instantShrinks[] = {
@@ -1680,7 +1735,7 @@ static void vf_it_hurts_blood_creep()
 	ASMPatch paramsPatch;
 	paramsPatch.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, paramsSkip)
-		.AddBytes(ByteBuffer().AddAny(paramsAddr, 0x7)) // cmp byte ptr [esi + effects._disabled], 0
+		.AddBytes(ByteBuffer().AddAny(paramsAddr, 0x7)) // cmp byte ptr [esi + effects._disabled], 0 (1.9.7.20: [edx + ...], copied as-is)
 		.AddRelativeJump(paramsAddr + 0x7);
 	sASMPatcher.PatchAt(paramsAddr, &paramsPatch);
 
@@ -1737,8 +1792,10 @@ static void vf_linger_bean_cloud_rework()
 	char* growthAddr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityEffect_Update_LingerBeanCloudGrowth);
 	ZHL::Log("[REPENTOGON] Patching Entity_Effect::Update Linger Bean cloud growth at %p\n", growthAddr);
 
-	char* damageMultiplierStore = growthAddr + 0x83; // movss dword ptr [ebp - damageMultiplier], xmm0
-	char* damageAddr = growthAddr + 0xD8;
+	// 1.9.7.20: the two Lerp calls now take their operands in xmm registers, so the block got longer.
+	// 1.9.7.12: damageMultiplierStore = +0x83, damageAddr = +0xD8
+	char* damageMultiplierStore = growthAddr + 0x87; // movss dword ptr [ebp - damageMultiplier], xmm0
+	char* damageAddr = growthAddr + 0xEC; // mov ecx, dword ptr [ebp - effect] (after the sprite scale update)
 
 	ASMPatch growthPatch;
 	growthPatch.AddBytes(ByteBuffer().AddAny(growthAddr, 0x8)) // movss xmm0, dword ptr [0.58f]
@@ -1754,7 +1811,7 @@ static void vf_linger_bean_cloud_rework()
 	ASMPatch durationPatch;
 	durationPatch.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddBytes("\x74\x0F") // jz +15
-		.AddBytes(ByteBuffer().AddAny(durationAddr, 0xA)) // cmp dword ptr [eax + _state], 300
+		.AddBytes(ByteBuffer().AddAny(durationAddr, 0xA)) // cmp dword ptr [eax + _state], 300 (1.9.7.20: [edx + _state], copied as-is)
 		.AddRelativeJump(durationAddr + 0xA)
 		.AddBytes(ByteBuffer().AddAny(durationAddr, 0x6)).AddBytes("\xC3\x01").AddZeroes(2) // cmp dword ptr [eax + _state], 451
 		.AddRelativeJump(durationAddr + 0xA);
@@ -1792,7 +1849,7 @@ static void vf_dataminer_glitched_reroll()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_UseActiveItem_DataminerGlitchedReroll);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::UseActiveItem Dataminer glitched reroll at %p\n", addr);
 
-	char* dataminerTail = addr + 0x152;
+	char* dataminerTail = addr + 0x176; // 1.9.7.20: after the glitched-reroll block (entity list dtor); 1.9.7.12: +0x152
 	ASMPatch patch;
 	patch.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, dataminerTail)
@@ -1811,12 +1868,19 @@ static void vf_mark_pact_evil_items()
 	char* addr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_EvaluateItems_MarkPactEvilItems);
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::EvaluateItems The Mark/The Pact evil items at %p\n", addr);
 
-	char* afterMarkPact = addr + 0x1A;
+	// 1.9.7.20: the count is now "mov ecx, [ebp - player]; add esi, eax; push 0; push id; call" per item, so the
+	// site is "add esi, eax (previous item); push 0; push 0x50". When disabled, accumulate the previous item and
+	// resume at the "mov ecx, [ebp - player]; add esi, eax" that precedes the trinket check with eax = 0.
+	// 1.9.7.12: site "push 0; push 0x50; mov ecx, edi", skip to addr + 0x1A.
+	char* afterMarkPact = addr + 0x1C;
 	ASMPatch patch;
-	patch.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, afterMarkPact)
-		.AddBytes(ByteBuffer().AddAny(addr, 0x6)) // push 0; push 0x50; mov ecx, edi
-		.AddRelativeJump(addr + 0x6);
+	patch.AddBytes(ByteBuffer().AddAny(addr, 0x2)) // add esi, eax
+		.AddBytes("\x80\x3D").AddBytes(optionAddress).AddZeroes(1) // cmp byte ptr [option], 0
+		.AddBytes("\x74\x09") // jz +9
+		.AddBytes(ByteBuffer().AddAny(addr + 0x2, 0x4)) // push 0; push 0x50
+		.AddRelativeJump(addr + 0x6) // call (The Pact count)
+		.AddBytes("\x33\xC0") // xor eax, eax
+		.AddRelativeJump(afterMarkPact);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -1840,10 +1904,10 @@ static void vf_new_sound_effects()
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_MomsBottleOfPillsSound, "Mom's Bottle of Pills", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_GlowingHourglassActivateSound, "Glowing Hourglass activate", 0x5, 0x18, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_BoxOfFriendsSound, "Box of Friends", 0x5, 0, 0x10, 0 },
-		{ &AsmDefinitions::EntityPlayer_UseActiveItem_BrownNuggetSound, "Brown Nugget", 0x5, 0, 0x10, 0 },
+		{ &AsmDefinitions::EntityPlayer_UseActiveItem_BrownNuggetSound, "Brown Nugget", 0x5, 0xA, 0x10, 0 }, // 1.9.7.20: calls Play inline (1.9.7.12: 0x5, 0, 0x10, 0 via shared tail)
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_ConverterSound, "Converter", 0x5, 0, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_GlowingHourglassFizzleSound, "Glowing Hourglass fizzle", 0x5, 0, 0x10, 0 },
-		{ &AsmDefinitions::EntityEffect_Init_MegaBeanSound, "Mega Bean", 0x5, 0xA, 0x10, 0 },
+		{ &AsmDefinitions::EntityEffect_Init_MegaBeanSound, "Mega Bean", 0x5, 0, 0x10, 0 }, // 1.9.7.20: now jumps to a shared Play tail (1.9.7.12: 0x5, 0xA, 0x10, 0)
 		{ &AsmDefinitions::EntityEffect_Update_DoctorsRemoteWarningSound, "Doctor's Remote warning", 0x5, 0x18, 0x10, 0 },
 		{ &AsmDefinitions::EntityEffect_Update_GlitterBombSound, "Glitter Bombs explosion", 0x5, 0x18, 0x10, 0 },
 		{ &AsmDefinitions::EntityEffect_Update_BoomerangLoopSound, "Boomerang loop", 0x5, 0x18, 0x10, 0 },
@@ -1859,16 +1923,16 @@ static void vf_new_sound_effects()
 		{ &AsmDefinitions::EntityPlayer_BoomerangThrowSound, "Boomerang throw", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityTear_EraserHitSound, "Eraser hit", 0x5, 0xA, 0x14, 0, 237 },
 		{ &AsmDefinitions::EntityEffect_Init_BoomerangLoopSound, "Boomerang loop start", 0xA, 0x3E, 0, 0 },
-		{ &AsmDefinitions::EntityFamiliar_ai_chubby_BigChubbyAttackSound, "Big Chubby attack", 0x7, 0x38, 0, 0 },
-		{ &AsmDefinitions::EntityFamiliar_ai_chubby_LittleChubbyAttackSound, "Little Chubby attack", 0x7, 0x38, 0, 0 },
-		{ &AsmDefinitions::EntityFamiliar_Init_BumboSound, "Bumbo level 1", 0xA, 0x3E, 0, 0 },
+		{ &AsmDefinitions::EntityFamiliar_ai_chubby_BigChubbyAttackSound, "Big Chubby attack", 0x7, 0x3B, 0, 0 }, // 1.9.7.20: push 2 -> push 0x1C2 (1.9.7.12: 0x38)
+		{ &AsmDefinitions::EntityFamiliar_ai_chubby_LittleChubbyAttackSound, "Little Chubby attack", 0x7, 0x3B, 0, 0 }, // 1.9.7.20: push 2 -> push 0x1C2 (1.9.7.12: 0x38)
+		{ &AsmDefinitions::EntityFamiliar_Init_BumboSound, "Bumbo level 1", 0xA, 0xF4, 0, 0 }, // 1.9.7.20: jmp to a shared Play block at +0xB4, resume after its call (1.9.7.12: 0x3E)
 		{ &AsmDefinitions::EntityFamiliar_ai_bumbo_LevelUpSound2, "Bumbo level 2", 0x7, 0x38, 0, 0 },
 		{ &AsmDefinitions::EntityFamiliar_ai_bumbo_LevelUpSound3, "Bumbo level 3", 0x7, 0x38, 0, 0 },
 		{ &AsmDefinitions::EntityFamiliar_ai_bumbo_LevelUpSound4, "Bumbo level 4", 0xA, 0x3B, 0, 0 },
-		{ &AsmDefinitions::EntityFamiliar_ai_cube_baby_KickSound, "Cube Baby kick", 0x8, 0x3C, 0, 0 },
-		{ &AsmDefinitions::EntityFamiliar_CubeBabyKickSound, "Cube Baby kick 2", 0x7, 0x38, 0, 0 },
+		{ &AsmDefinitions::EntityFamiliar_ai_cube_baby_KickSound, "Cube Baby kick", 0x8, 0x3C, 0, 0 }, // 1.9.7.20: site is now the movss to +0x364 (stores swapped), same lengths
+		{ &AsmDefinitions::EntityFamiliar_CubeBabyKickSound, "Cube Baby kick 2", 0xA, 0x3E, 0, 0 }, // 1.9.7.20: c785 disp32 store (1.9.7.12: 0x7, 0x38)
 		{ &AsmDefinitions::EntityFamiliar_ai_bumfriend_DarkBumPayoutSound, "Dark Bum payout", 0x7, 0x38, 0, 0 },
-		{ &AsmDefinitions::EntityFamiliar_LilHaunt_ChaseSound, "Lil Haunt chase", 0x8, 0x3A, 0, 0 },
+		{ &AsmDefinitions::EntityFamiliar_LilHaunt_ChaseSound, "Lil Haunt chase", 0x8, 0x3D, 0, 0 }, // 1.9.7.20: push 2 -> push 0x1C2 (1.9.7.12: 0x3A)
 		{ &AsmDefinitions::EntityTear_Init_LittleHornSound, "Little Horn tear", 0x8, 0x3A, 0, 0 },
 		{ &AsmDefinitions::EntityProjectile_HandleCollision_InfamyDeflectSound, "Infamy deflect", 0x8, 0x3A, 0, 0 },
 		{ &AsmDefinitions::EntityPlayer_ThrowHeldEntity_IBSPoopThrowSound, "IBS poop throw", 0x8, 0x3A, 0, 0 },
@@ -1880,7 +1944,7 @@ static void vf_new_sound_effects()
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_MovingBoxUnpackSound, "Moving Box unpack", 0x5, 0, 0x10, 0, 249 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_PandorasBoxSound, "Pandora's Box", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_PauseSound, "Pause", 0x5, 0xA, 0x10, 0 },
-		{ &AsmDefinitions::EntityPlayer_UseActiveItem_PlanCSound, "Plan C", 0x5, 0x14, 0x10, 0xA },
+		{ &AsmDefinitions::EntityPlayer_UseActiveItem_PlanCSound, "Plan C", 0x5, 0xA, 0x10, 0 }, // 1.9.7.20: the Plan C timer store moved before the sound (1.9.7.12: 0x5, 0x14, 0x10, 0xA)
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_PortableSlotCoinSound, "Portable Slot coin", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_PortableSlotPrizeSound1, "Portable Slot prize 1", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_PortableSlotPrizeSound2, "Portable Slot prize 2", 0x5, 0x18, 0x10, 0 },
@@ -1892,14 +1956,14 @@ static void vf_new_sound_effects()
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_SmelterSound, "Smelter", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_TelekinesisSound, "Telekinesis", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_UseActiveItem_UndefinedSound, "Undefined", 0x5, 0xA, 0x10, 0 },
-		{ &AsmDefinitions::EntityPlayer_ControlActiveItem_SharpPlugSound, "Sharp Plug", 0x5, 0xD, 0x10, 0x3 },
-		{ &AsmDefinitions::EntityPlayer_ButterDropUsedItemSound, "Butter drop used item", 0x5, 0xD, 0x10, 0x3 },
+		{ &AsmDefinitions::EntityPlayer_ControlActiveItem_SharpPlugSound, "Sharp Plug", 0x5, 0xA, 0x10, 0 }, // 1.9.7.20: movaps xmm2 moved before the push (1.9.7.12: 0x5, 0xD, 0x10, 0x3)
+		{ &AsmDefinitions::EntityPlayer_ButterDropUsedItemSound, "Butter drop used item", 0x5, 0xA, 0x10, 0 }, // 1.9.7.20: movaps xmm2 moved before the push (1.9.7.12: 0x5, 0xD, 0x10, 0x3)
 		{ &AsmDefinitions::EntityPlayer_TakeDamage_ButterDropItemSound, "Butter drop item on damage", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityPlayer_DropTrinket_ButterSound, "Butter drop", 0x8, 0x3E, 0, 0 },
 		{ &AsmDefinitions::EntityPlayer_DropTrinket_TickBurnSound, "The Tick burn", 0x8, 0x3E, 0, 0 },
 		{ &AsmDefinitions::EntityPickup_PlayDropSound_ButterSound, "Butter land", 0x7, 0, 0, 0, 249 },
 		{ &AsmDefinitions::EntityTear_Update_RubberCementSound, "Rubber Cement bounce", 0x5, 0xA, 0x10, 0 },
-		{ &AsmDefinitions::EntityFamiliar_SlippedRibDeflectSound, "Slipped Rib deflect", 0x5, 0xD, 0x10, 0x3 },
+		{ &AsmDefinitions::EntityFamiliar_SlippedRibDeflectSound, "Slipped Rib deflect", 0x5, 0xA, 0x10, 0 }, // 1.9.7.20: movaps xmm2 moved before the push (1.9.7.12: 0x5, 0xD, 0x10, 0x3)
 		{ &AsmDefinitions::WeaponMonstrosLung_Fire_ChargeSound, "Monstro's Lung charge", 0x8, 0x3A, 0, 0 },
 		{ &AsmDefinitions::WeaponMonstrosLung_Fire_BarfSound, "Monstro's Lung barf", 0x8, 0x3A, 0, 0 },
 		{ &AsmDefinitions::EntityBomb_Update_SafetyScissorsSound, "Safety Scissors", 0x5, 0xA, 0x10, 0 },
@@ -1910,13 +1974,13 @@ static void vf_new_sound_effects()
 		{ &AsmDefinitions::EntityNPC_BigHorn_BigHoleCloseSound, "Big Horn big hole close", 0xA, 0x3E, 0, 0 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_BigHoleCrackSound, "Big Horn big hole crack", 0xA, 0x3E, 0, 0 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_BigHoleOpenSound, "Big Horn big hole open", 0xA, 0x3E, 0, 0 },
-		{ &AsmDefinitions::EntityNPC_BigHorn_BigHoleShakeSound, "Big Horn big hole shake", 0xA, 0xCBF, 0, 0 },
+		{ &AsmDefinitions::EntityNPC_BigHorn_BigHoleShakeSound, "Big Horn big hole shake", 0xA, 0xD82, 0, 0 }, // 1.9.7.20: jumps to the dizzy shake Play call, resume after it (1.9.7.12: 0xCBF)
 		{ &AsmDefinitions::EntityNPC_BigHorn_PrepSpitSound, "Big Horn prep spit", 0xA, 0x3E, 0, 0 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_SpitSound, "Big Horn spit", 0x5, 0, 0x14, 0, 15 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_HurtReactSound, "Big Horn hurt react", 0xA, 0x3E, 0, 0 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_DizzyShakeSound, "Big Horn dizzy shake", 0xA, 0, 0, 0, 14 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_DeathSound, "Big Horn death", 0xA, 0x3E, 0, 0 },
-		{ &AsmDefinitions::EntityNPC_BigHorn_HandAppearSound1, "Big Horn hand appear 1", 0xA, 0x3E, 0, 0 },
+		{ &AsmDefinitions::EntityNPC_BigHorn_HandAppearSound1, "Big Horn hand appear 1", 0x5, 0xA, 0x10, 0 }, // 1.9.7.20: now push id + SFXManager::Play (1.9.7.12: 0xA, 0x3E, 0, 0)
 		{ &AsmDefinitions::EntityNPC_BigHorn_HandAppearSound2, "Big Horn hand appear 2", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_HandAppearSound3, "Big Horn hand appear 3", 0x5, 0xA, 0x10, 0 },
 		{ &AsmDefinitions::EntityNPC_BigHorn_HandHideSound, "Big Horn hand hide", 0x5, 0xA, 0x10, 0 },

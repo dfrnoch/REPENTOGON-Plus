@@ -33,6 +33,10 @@ bool __stdcall ShouldRefreshHistoryHudImage(int id, bool isTrinket) {
 	return false;
 }
 void ASMPatchHistoryHudRecomputeRefresh() {
+	// 1.9.7.20: obsolete, vanilla fixed in 1.9.7.13 (HistoryHUD::Recompute @0x843bd0 now remaps ERROR (0x4b) / MODELING CLAY (0xa6)
+	// before building the image cache key, so the cache no longer returns a stale image).
+	return;
+#if 0
 	void* sigAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::HistoryHudRecomputeGfx_RefreshCheck);
 	void* patchAddr = (char*)sigAddr + 0x6;
 	void* jumpAddr = (char*)patchAddr + *(int*)((char*)sigAddr + 0x2);
@@ -51,6 +55,7 @@ void ASMPatchHistoryHudRecomputeRefresh() {
 		.AddBytes(ByteBuffer().AddAny((char*)patchAddr, 0x6))
 		.AddRelativeJump((char*)patchAddr + 0x6);
 	sASMPatcher.PatchAt(patchAddr, &patch);
+#endif
 }
 
 // Allows the correct image to be rendered on the HistoryHUD for smelted Modeling Clay or Error trinkets.
@@ -87,6 +92,10 @@ ItemConfig_Item* __stdcall HistoryHudRecomputeTrampoline(Entity_Player* player, 
 void ASMPatchHistoryHudRecompute() {
 	ASMPatchHistoryHudRecomputeRefresh();
 
+	// 1.9.7.20: obsolete, vanilla fixed in 1.9.7.13 (HistoryHUD::Recompute @0x843bd0 selects the Modeling Clay collectible
+	// (player+0x1fb8) / the ERROR trinket effect itself, see 0x843d09 / 0x843d68).
+	return;
+#if 0
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::HistoryHudRecomputeGfx);
 	void* jumpAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::HistoryHudRecomputeGfx_Jump);
 
@@ -103,6 +112,7 @@ void ASMPatchHistoryHudRecompute() {
 		.RestoreRegisters(savedRegisters)
 		.AddRelativeJump(jumpAddr);
 	sASMPatcher.PatchAt(addr, &patch);
+#endif
 }
 
 // MC_POST_HISTORYHUD_RECOMPUTE (1029)
@@ -231,7 +241,40 @@ bool __stdcall RenderHistoryItemTrampoline(HistoryHUD_Item* hudItem, SourceQuad*
 	}
 	return collectiblesToHide.find(id) != collectiblesToHide.end();
 }
+// 1.9.7.20: HistoryHUD::Render (@0x843570) was rewritten and now does the Modeling Clay colorize, ERROR color and
+// Monkey Paw crop offset itself (vanilla fix from 1.9.7.13, see 0x843a2e / 0x8438ac). Only the HideCollectibles /
+// HideTrinkets handling of MC_PRE_HISTORYHUD_RENDER is still needed.
+bool __stdcall RenderHistoryItemHideTrampoline(HistoryHUD_Item* hudItem) {
+	const int id = hudItem->_historyItem._itemID & TRINKET_ID_MASK;
+	if (hudItem->_historyItem._isTrinket) {
+		return trinketsToHide.find(id) != trinketsToHide.end();
+	}
+	return collectiblesToHide.find(id) != collectiblesToHide.end();
+}
 void ASMPatchRenderHistoryItem() {
+	// 1.9.7.20: PreRenderHistoryItem now points at "mov eax,[esi]; mov dword ptr [esp+0x2a0],0" (0x8437d7) at the top of
+	// the per-item loop body, after the "item out of bounds -> break" check. ESI = HistoryHUD_Item*.
+	// PostRenderHistoryItem (0x843b5d) is the loop continuation (index++ / next item), same as before.
+	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::PreRenderHistoryItem);
+	void* postAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::PostRenderHistoryItem);
+
+	printf("[REPENTOGON] Patching HistoryHUD:Render @ %p\n", addr);
+
+	ASMPatch::SavedRegisters savedRegisters((ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::XMM_REGISTERS) & ~ASMPatch::SavedRegisters::EAX, true);
+	ASMPatch patch;
+	patch.PreserveRegisters(savedRegisters)
+		.Push(ASMPatch::Registers::ESI)  // HistoryHUD_Item*
+		.AddInternalCall(RenderHistoryItemHideTrampoline)
+		.RestoreRegisters(savedRegisters)
+		.AddBytes("\x84\xC0")  // TEST AL, AL
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, postAddr)  // Jump for true (skip render)
+		.AddBytes(ByteBuffer().AddAny((char*)addr, 0xD))  // Restore overwritten bytes (mov eax,[esi]; mov [esp+0x2a0],0)
+		.AddRelativeJump((char*)addr + 0xD);  // Jump for false (continue with render)
+	sASMPatcher.PatchAt(addr, &patch);
+}
+
+#if 0  // 1.9.7.12 version (needed the PreRenderHistoryItemStackOffsets / PreRenderHistoryItemColorModOffset defs)
+void ASMPatchRenderHistoryItem_1_9_7_12() {
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::PreRenderHistoryItem);
 	void* postAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::PostRenderHistoryItem);
 	void* stackOffsetsAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::PreRenderHistoryItemStackOffsets);
@@ -261,3 +304,4 @@ void ASMPatchRenderHistoryItem() {
 		.AddRelativeJump((char*)addr + 0x5);  // Jump for false (continue with render)
 	sASMPatcher.PatchAt(addr, &patch);
 }
+#endif

@@ -184,7 +184,7 @@ std::string GetUserPath()
 static void FixLuaDump()
 {
 	// Signature to start of Lua write minidump function ("catch_exception" in ghidra)
-	SigScan scanner("558bec83e4f881eca4020000");
+	SigScan scanner("558bec83e4f881ecac030000"); // 1.9.7.12: 558bec83e4f881eca4020000 (1.9.7.20: frame grew to 0x3ac, function @0x9460c0)
 	if (!scanner.Scan()) {
 		fprintf(stderr, "Unable to find Lua write minidump function\n");
 		exit(-2);

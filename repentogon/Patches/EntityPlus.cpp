@@ -207,7 +207,7 @@ void __stdcall CheckRecalculateSamples(Entity_Laser* laser) {
 		laserPlus->recalculateSamplesNextUpdate = false;
 	}
 }
-void PatchRecalculateLaserSamples(const char* sig, const int numOverriddenBytes) {
+void PatchRecalculateLaserSamples(const char* sig, const int numOverriddenBytes, const ASMPatch::Registers laserReg = ASMPatch::Registers::EDI) {
 	SigScan scanner(sig);
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
@@ -217,7 +217,7 @@ void PatchRecalculateLaserSamples(const char* sig, const int numOverriddenBytes)
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EDI) // Entity_Laser*
+		.Push(laserReg) // Entity_Laser*
 		.AddInternalCall(CheckRecalculateSamples)
 		.RestoreRegisters(savedRegisters)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, numOverriddenBytes))  // Restore the bytes we overwrote
@@ -314,7 +314,8 @@ static void Patch_InitTear_PlaySound()
 
 void ASMPatchesForEntityPlus() {
 	PatchRecalculateLaserSamples("f30f108f????????0f2e8f", 8);  // update_laser
-	PatchRecalculateLaserSamples("8b97????????8d8f????????52", 6);  // update_circle_laser
+	// 1.9.7.20: update_circle_laser now keeps the laser in ESI (mov edx,[esi+0x3bc]; lea ecx,[esi+0x33c]; movss xmm2,...; lea edi,[esi+0x464])
+	PatchRecalculateLaserSamples("8b96????????8d8e????????f30f1055??8dbe", 6, ASMPatch::Registers::ESI);  // update_circle_laser // 1.9.7.12: 8b97????????8d8f????????52
 	PatchPlayerForceCamo(); // update_effects
 	Patch_InitTear_PlaySound();
 }

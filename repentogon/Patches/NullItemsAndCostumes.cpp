@@ -122,6 +122,14 @@ void ASMPatchTieModdedCostumesToModdedNullItems() {
 
 	printf("[REPENTOGON] Patching parse_costumes_xml to tie modded costumes to modded null items at %p\n", addr);
 
+	// 1.9.7.20: the skip target is the target of the `je rel8` right before addr (the "null item already exists" path).
+	// It was hardcoded as addr + 0x5E for 1.9.7.12; in 1.9.7.20 it is addr + 0x6C (operator new result is now null-checked).
+	if (*(uint8_t*)((char*)addr - 2) != 0x74) {
+		ZHL::Log("[ERROR] parse_costumes_xml: expected `je rel8` before %p, not patching!\n", addr);
+		return;
+	}
+	void* skipAddr = (char*)addr + *(int8_t*)((char*)addr - 1);
+
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
@@ -130,7 +138,7 @@ void ASMPatchTieModdedCostumesToModdedNullItems() {
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
 		// If the function returned true, we assigned the costume to a null item, so we'll jump further and skip the code that would normally generate a new one.
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0x5E)
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, skipAddr)
 		// If the function returned false, we didn't find a null item to attach the costume to, so go ahead with the original code to generate a new one.
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6)) // Restore the overridden commands
 		.AddRelativeJump((char*)addr + 0x6);
@@ -187,6 +195,18 @@ HOOK_METHOD(Entity_Player, AddCostume, (ItemConfig_Item* item, bool itemStateOnl
 }
 
 void ASMPatchAddCostumeNullptrs() {
+	// 1.9.7.20: The bail-out target used to be hardcoded (addr + 0x569 / addr + 0x519), which in 1.9.7.12 pointed past the
+	// end of AddCostume into the middle of the next function (the real return label was addr + 0x4E1 / + 0x491 there).
+	// Instead, use AddCostume's own early-return label: the target of `test edi, edi; je rel32` (null Item*) near its start,
+	// which restores the SEH frame, pops the saved registers and returns (`ret 8`).
+	SigScan bailScanner("85ff0f84????????80bb????????000f85????????833f01");
+	if (!bailScanner.Scan()) {
+		ZHL::Log("[ERROR] Unable to find AddCostume's early return to patch AddCostume nullptr crashes!\n");
+		return;
+	}
+	char* bailJe = (char*)bailScanner.GetAddress() + 2;  // je rel32
+	void* bailAddr = bailJe + 6 + *(int32_t*)(bailJe + 2);
+
 	// Patch #1
 	SigScan scanner("c1f80283f82d");
 	scanner.Scan();
@@ -200,7 +220,7 @@ void ASMPatchAddCostumeNullptrs() {
 
 	ASMPatch patch;
 	patch.AddConditionalRelativeJump(ASMPatcher::CondJumps::JG, (char*)addr + 0x6)
-		.AddRelativeJump((char*)addr + 0x569);
+		.AddRelativeJump(bailAddr);  // 1.9.7.12: (char*)addr + 0x569
 
 	sASMPatcher.PatchAt(addr, &patch);
 
@@ -218,7 +238,7 @@ void ASMPatchAddCostumeNullptrs() {
 
 	ASMPatch patch2;
 	patch2.AddConditionalRelativeJump(ASMPatcher::CondJumps::JG, (char*)addr + 0x6)
-		.AddRelativeJump((char*)addr + 0x519);
+		.AddRelativeJump(bailAddr);  // 1.9.7.12: (char*)addr + 0x519
 
 	sASMPatcher.PatchAt(addr, &patch2);
 }

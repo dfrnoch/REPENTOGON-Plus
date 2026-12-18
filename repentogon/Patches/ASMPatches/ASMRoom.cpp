@@ -54,7 +54,8 @@ RoomConfig_Room* __stdcall OverrideGetRandomRoom(RoomConfig* config, unsigned in
 }
 
 void PatchBossWaveDifficulty() {
-	const char* signature = "e8????????8bf08975??85f60f85"; // call GetRandomRoom
+	// 1.9.7.20: result now stored to [ebp-0x44]; ECX = RoomConfig* (loaded from [ebp-0x44]) at the call, same 12 stack args
+	const char* signature = "e8????????8945??85c075??3945"; // call GetRandomRoom // 1.9.7.12: e8????????8bf08975??85f60f85
 	SigScan scanner(signature);
 	if (!scanner.Scan()) {
 		ZHL::Log("[ERROR] Unable to find signature to patch boss wave difficulty\n");
@@ -113,8 +114,12 @@ bool __stdcall MegaSatanCallbackTrampoline() {
 }
 
 void ASMPatchMegaSatanEnding() {
-	SigScan scanner("80bd????????000f84????????807d??000f84????????a1????????8d8d"); //CHECK-ME
-	scanner.Scan();
+	// 1.9.7.20: first cmp is now the 4-byte disp8 form (cmp byte [ebp-0x74],0); offsets re-derived below
+	SigScan scanner("807d??000f84????????807d??000f84????????a1????????8d8d"); // 1.9.7.12: 80bd????????000f84????????807d??000f84????????a1????????8d8d
+	if (!scanner.Scan()) {
+		ZHL::Log("[ERROR] Unable to find signature for MC_PRE_MEGA_SATAN_ENDING patch\n");
+		return;
+	}
 	void* addr = scanner.GetAddress();
 
 	SigScan randomIntScanner("558bec568bf18b16");
@@ -129,10 +134,10 @@ void ASMPatchMegaSatanEnding() {
 		.AddInternalCall(MegaSatanCallbackTrampoline)
 		.AddBytes("\x84\xC0")  // test al, al
 		.RestoreRegisters(reg)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x17)  // Callback returned true, suppress the ending.
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x7))  // Callback did not return true. Restore a boolean check that was overidden.
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, (char*)addr + 0x9F)  // Overidden jump to potentially trigger the ending.
-		.AddRelativeJump((char*)addr + 0xD);  // Continue as normal.
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x14)  // Callback returned true, suppress the ending. // 1.9.7.12: +0x17
+		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x4))  // Callback did not return true. Restore a boolean check that was overidden. // 1.9.7.12: 0x7 bytes
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, (char*)addr + 0x9C)  // Overidden jump to potentially trigger the ending. // 1.9.7.12: +0x9F
+		.AddRelativeJump((char*)addr + 0xA);  // Continue as normal. // 1.9.7.12: +0xD
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -225,6 +230,10 @@ void PatchRoomClearDelay() {
 
 // this changes the function to check Game->_timeCounter instead of Game->_frameCount in parity with TrySpawnBossRushDoor
 void ASMPatchTrySpawnBlueWombDoor() {
+	// 1.9.7.20: obsolete, vanilla now compares Game+0x2650c (_timeCounter, same field TrySpawnBossRushDoor uses; _frameCount is 0x26508)
+	// against the Blue Womb par time. Applying +4 here would read the Boss Rush par time (0x26510) instead.
+	return;
+#if 0
 	SigScan scanner("8b87????????3b87????????7e");
 	scanner.Scan();
 	void* addr = (char*)scanner.GetAddress() + 2;
@@ -234,4 +243,5 @@ void ASMPatchTrySpawnBlueWombDoor() {
 	ASMPatch patch;
 	patch.AddBytes(ByteBuffer().AddAny((char*)&desired, 4));
 	sASMPatcher.FlatPatch(addr, &patch);
+#endif
 }

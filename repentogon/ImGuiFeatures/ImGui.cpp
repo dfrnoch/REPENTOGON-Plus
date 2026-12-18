@@ -740,20 +740,26 @@ HOOK_GLOBAL(OpenGL::wglSwapBuffers, (HDC hdc)->bool, __stdcall) {
 * Manager::Render calls SwapBuffers three times- this call was the one that seemed to actually fire for me, but this might need more testing.
 * We push HWND to the stack twice. The first push will be taken as an argument for ImGui, and the second for SwapBuffers.
 */
+// 1.9.7.20: Manager::Render no longer calls gdi32!SwapBuffers itself; presenting goes through the embedded GLFW
+// (swapBuffersWGL: optional DwmFlush loop, then SwapBuffers(window->context.wgl.dc)). That is now the only
+// SwapBuffers call in the binary, so we hook it there: "push dword ptr [edi+0x264]" (HDC); "call [SwapBuffers]".
 void HookImGui() {
-	SigScan scanner("ffb0????????ffd75f");
-	scanner.Scan();
-	void* addr = scanner.GetAddress();
+	SigScan scanner("ff15????????83ee0175f5ffb7????????ff15????????5f5e"); // 1.9.7.12: ffb0????????ffd75f
+	if (!scanner.Scan()) {
+		ZHL::Log("[ERROR] Unable to find signature to inject Dear ImGui\n");
+		return;
+	}
+	void* addr = (char*)scanner.GetAddress() + 0xB; // push dword ptr [edi+0x264]
 	ZHL::Log("[REPENTOGON] Injecting Dear ImGui at %p\n", addr);
 	void* imguiAddr = &RunImGui;
 	ASMPatch::SavedRegisters registers(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(registers)
-		.AddBytes("\xFF\xB0\x34\x02").AddZeroes(2) // push dword ptr ds:[eax+234]
+		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6)) // push dword ptr ds:[edi+264] // 1.9.7.12: push dword ptr ds:[eax+234]
 		.AddInternalCall(imguiAddr)
 		.RestoreRegisters(registers)
-		.AddBytes("\xFF\xB0\x34\x02").AddZeroes(2) // push dword ptr ds:[eax+234]
-		.AddRelativeJump((char*)addr + 0x5);
+		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6)) // push dword ptr ds:[edi+264]
+		.AddRelativeJump((char*)addr + 0x6); // 1.9.7.12: +0x5 (relied on PatchAt nop padding)
 
 	sASMPatcher.PatchAt(addr, &patch);
 }

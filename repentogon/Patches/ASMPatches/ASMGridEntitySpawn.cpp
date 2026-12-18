@@ -49,7 +49,7 @@ void ASMPatchInlinedSpawnGridEntity(void* addr, GridEntityType type, std::option
 	patch.AddInternalCall(SpawnGridEntityTrampoline);
 	if (jumpCondOffset.has_value())
 	{
-		patch.AddBytes("\x85\xc0");  // cmp eax, eax
+		patch.AddBytes("\x84\xc0");  // test al, al (1.9.7.20: was test eax,eax; the trampoline returns bool, so only AL is defined)
 	}
 	patch.RestoreRegisters(savedRegisters);
 	if (jumpCondOffset.has_value())
@@ -141,20 +141,24 @@ void ASMPatchRoomSpawnEntity() {
 
 	logger.Log("Patching Room::spawn_entity at %p\n", addr);
 
+	// 1.9.7.20: frame slots moved and variant/vardata moved (variant EDI, vardata [ebp-0x5c], room now ESI).
+	// The "return false" target is read from the je rel32 at +0x9 instead of the hardcoded addr - 0xf70 (.20: addr - 0x10f8).
+	char* returnFalseAddr = (char*)addr + 0xf + *(int32_t*)((char*)addr + 0xb);
+
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS - ASMPatch::SavedRegisters::Registers::ECX, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EBP, -0x44) // teleporter state
+		.Push(ASMPatch::Registers::EBP, -0x2c) // teleporter state (1.9.7.12: -0x44)
 		.Push(ASMPatch::Registers::EBP, -0xa) // entry subtype
 		.Push(ASMPatch::Registers::EDX) // idx
-		.Push(ASMPatch::Registers::EBP, -0x40) // seed
-		.Push(ASMPatch::Registers::EDI) // vardata
-		.Push(ASMPatch::Registers::ESI) // variant
+		.Push(ASMPatch::Registers::EBP, -0x44) // seed (1.9.7.12: -0x40)
+		.Push(ASMPatch::Registers::EBP, -0x5c) // vardata (1.9.7.12: EDI)
+		.Push(ASMPatch::Registers::EDI) // variant (1.9.7.12: ESI)
 		.Push(ASMPatch::Registers::ECX) // type
 		.AddInternalCall(RoomSpawnTrampoline)
 		.AddBytes("\x85\xC0") // test eax,eax (does GridEntity exist)
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, (char*)addr - 0xf70) // jump to misc + return false
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, returnFalseAddr) // jump to misc + return false
 		.AddRelativeJump((char*)addr + 0x3a); // jump to misc + return true
 	sASMPatcher.PatchAt(addr, &patch);
 }

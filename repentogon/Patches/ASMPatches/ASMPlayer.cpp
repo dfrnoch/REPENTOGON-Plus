@@ -149,10 +149,15 @@ void ASMPatchPlayerDeathSoundSoulOfLazarus() {
 	ASMPatch patch;
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::Player_SoulOfLazarusDeathSoundOverride);
 
-	patch.Push(ASMPatch::Registers::EBX) // EntityPlayer*
+	// 1.9.7.20: the sound id is no longer pushed (`push 0xd9`); like the Astral Projection site it is now
+	// `mov dword ptr [esp+0x3c], 0xd9` (8 bytes, ECX = &[esp+0x3c]) and the player is in EDI (was EBX).
+	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::ALL & ~ASMPatch::SavedRegisters::Registers::EAX, true);
+	patch.PreserveRegisters(savedRegisters)
+		.Push(ASMPatch::Registers::EDI) // EntityPlayer*
 		.AddInternalCall(GetPlayerDeathSound)
-		.Push(ASMPatch::Registers::EAX)
-		.AddRelativeJump((char*)addr + 0x5); // Jump to next instruction (play sound)
+		.RestoreRegisters(savedRegisters)
+		.MoveToMemory(ASMPatch::Registers::EAX, 0, ASMPatch::Registers::ECX)
+		.AddRelativeJump((char*)addr + 0x8);
 
 	sASMPatcher.PatchAt(addr, &patch);
 }
@@ -223,20 +228,23 @@ bool __stdcall ShouldAddBloodyTears(Entity_Player* player) {
 }
 void ASMPatchGetTearParamsAddBloodyTears() {
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::GetTearHitParams_BloodyTears);
-	const int bloodyJumpOffset = *(int*)((char*)addr + 0xB) + 0xF;
+	// 1.9.7.20: the player type is now read from a stack spill (`mov eax,[esp+0x18]`, 4 bytes instead of
+	// `mov eax,[esi+0x13bc]`, 6 bytes), so the first je is at +0x7 (disp at +0x9) and the 4 player type
+	// checks end at +0x28 (was +0x2A). The player is no longer in ESI but spilled at [esp+0x14].
+	const int bloodyJumpOffset = *(int*)((char*)addr + 0x9) + 0xD;  // 1.9.7.12: *(int*)(addr + 0xB) + 0xF
 
 	ZHL::Log("[REPENTOGON] Patching GetTearHitParams for adding bloody tears at %p\n", addr);
 
 	ASMPatch patch;
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
-	patch//.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6))  // Restore instructions that we overwrote
+	patch.AddBytes("\x8B\x44\x24\x14")  // mov eax, dword ptr [esp+0x14] (Entity_Player*; EAX is overwritten on both exits)
 		.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::ESI)  // Entity_Player*
+		.Push(ASMPatch::Registers::EAX)  // Entity_Player*
 		.AddInternalCall(ShouldAddBloodyTears)
 		.AddBytes("\x84\xC0")  // test al, al
 		.RestoreRegisters(savedRegisters)
 		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + bloodyJumpOffset)
-		.AddRelativeJump((char*)addr + 0x2A);
+		.AddRelativeJump((char*)addr + 0x28);  // 1.9.7.12: +0x2A
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -253,11 +261,14 @@ void ASMPatchGetTearParamsDisableBloodyTears() {
 
 	ASMPatch patch;
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS & ~ASMPatch::SavedRegisters::Registers::EAX, true);
-	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::ESI)  // Entity_Player*
+	// 1.9.7.20: overwritten sequence is now `mov ecx,[esp+0x14]; push 0; push 0x45; call HasCollectible` (0xD bytes);
+	// the player is spilled at [esp+0x14] instead of being in ESI. Re-emit the mov so ECX = Entity_Player*.
+	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x4))  // mov ecx, dword ptr [esp+0x14]
+		.PreserveRegisters(savedRegisters)
+		.Push(ASMPatch::Registers::ECX)  // Entity_Player*
 		.AddInternalCall(ShouldDisableBloodyTears)
 		.RestoreRegisters(savedRegisters)
-		.AddRelativeJump((char*)addr + 0xB);
+		.AddRelativeJump((char*)addr + 0xD);  // 1.9.7.12: +0xB
 	sASMPatcher.PatchAt(addr, &patch);
 }
 

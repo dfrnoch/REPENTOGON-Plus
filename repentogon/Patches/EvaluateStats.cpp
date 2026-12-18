@@ -132,16 +132,18 @@ void PatchFlatTears() {
 
 	printf("[REPENTOGON] Patching EvaluateItems for flat tears & tear multipliers at %p\n", patchAddr);
 
+	// 1.9.7.20: ESI no longer holds the player here; the code at patchAddr is now
+	// `mov ecx, [ebp-0x458]` (player, 6 bytes) before `push 0; push 0xF5`. Re-emit it first and use ECX.
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::Registers::XMM_REGISTERS, true);
 	ASMPatch patch;
-	patch.PreserveRegisters(savedRegisters)
+	patch.AddBytes(ByteBuffer().AddAny((char*)patchAddr, 0x6))  // mov ecx, [ebp-0x458] (player)
+		.PreserveRegisters(savedRegisters)
 		.AddBytes("\x8D\x9D").AddBytes(ByteBuffer().AddAny((char*)ebpOffsetAddr, 0x4))  // lea ebx, [ebp+?]
 		.Push(ASMPatch::Registers::EBX)  // float* tears
-		.Push(ASMPatch::Registers::ESI)  // Entity_Player*
+		.Push(ASMPatch::Registers::ECX)  // Entity_Player*
 		.AddInternalCall(FlatTearsHook)
 		.RestoreRegisters(savedRegisters)
-		.AddBytes(ByteBuffer().AddAny((char*)patchAddr, 0x7))
-		.AddRelativeJump((char*)patchAddr + 0x7);
+		.AddRelativeJump((char*)patchAddr + 0x6);
 	sASMPatcher.PatchAt(patchAddr, &patch);
 }
 
@@ -160,7 +162,7 @@ void PatchDamageUp() {
 	ASMPatch patch;
 	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6))  // mov ECX,dword ptr [EBP+?] (player)
 		.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EDI)  // float* damage
+		.Push(ASMPatch::Registers::ESI)  // float* damage (1.9.7.20: was EDI in 1.9.7.12; ESI/EDI roles swapped)
 		.Push(ASMPatch::Registers::ECX)  // Entity_Player*
 		.AddInternalCall(DamageUpHook)
 		.RestoreRegisters(savedRegisters)
@@ -276,6 +278,8 @@ void PatchShotSpeedUp() {
 	printf("[REPENTOGON] Patching EvaluateItems for shot speed at %p\n", addr);
 
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::Registers::XMM_REGISTERS, true);
+	// 1.9.7.20: the site is now `movss [edi+0x1468], xmm0` (8 bytes, shotspeed store) right before the
+	// My Reflection HasCollectible call; ECX = EDI = player (set by `mov ecx, edi` above). Same hook point.
 	ASMPatch patch;
 	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x8))  // Restore overridden bytes
 		.PreserveRegisters(savedRegisters)

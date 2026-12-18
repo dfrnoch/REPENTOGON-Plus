@@ -274,26 +274,31 @@ void PostCollectPocketItemPatch(const char* sig) {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
-	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x5))  // Restore the overridden bytes first.
+	// 1.9.7.20: the "collected" flag is now `mov cl, 1; mov byte ptr [ebp-0xA5], cl` (2+6 bytes) instead of
+	// `mov al, 1; mov byte ptr [ebp-0x7D], al` (2+3 bytes), so 8 bytes are relocated instead of 5.
+	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x8))  // Restore the overridden bytes first.
 		.PreserveRegisters(savedRegisters)
 		.Push(ASMPatch::Registers::EDI)  // Entity_Player*
-		.AddBytes("\xFF\xB5\x48\xFF\xFF\xFF")  // push dword ptr [EBP - 0xB8] (Entity_Pickup*)
+		.AddBytes("\xFF\xB5\x54\xFF\xFF\xFF")  // push dword ptr [EBP - 0xAC] (Entity_Pickup*)  // 1.9.7.12: [EBP - 0xB8] "\xFF\xB5\x48\xFF\xFF\xFF"
 		.AddInternalCall(RunPostCollectPocketItemCallback)
 		.RestoreRegisters(savedRegisters)
-		.AddRelativeJump((char*)addr + 0x5);
+		.AddRelativeJump((char*)addr + 0x8);  // 1.9.7.12: + 0x5
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
 void PatchCollectPocketItem() {
-	SigScan signature("81bd????????18fcffff");
+	// 1.9.7.20: the "collected" flag is now tested in CL (loaded from [ebp-0xA5] by the instruction right before
+	// the cmp). Exit to that load (`mov cl, byte ptr [ebp-0xA5]`) instead of the cmp, so the flag test sees the real
+	// (still false) collected flag rather than whatever register byte the patch leaves behind.
+	SigScan signature("8a8d????????81bd????????18fcffff");  // 1.9.7.12: 81bd????????18fcffff
 	signature.Scan();
 	void* exitAddr = signature.GetAddress();
 
 	PreCollectPocketItemPatch("e8????????68????????ff76??8bcfe8????????8b0d", exitAddr);  // Card
-	PreCollectPocketItemPatch("e8????????68????????ff76??8bcfe8????????b001", exitAddr);  // Pill
+	PreCollectPocketItemPatch("e8????????68????????ff76??8bcfe8????????b101", exitAddr);  // Pill  // 1.9.7.12: e8????????68????????ff76??8bcfe8????????b001
 
-	PostCollectPocketItemPatch("b0018845??e9????????6a0051");  // Card
-	PostCollectPocketItemPatch("b0018845??e9????????8b46");  // Pill
+	PostCollectPocketItemPatch("b101888d????????e9????????6a0051");  // Card  // 1.9.7.12: b0018845??e9????????6a0051
+	PostCollectPocketItemPatch("b101888d????????e9????????8b46");  // Pill  // 1.9.7.12: b0018845??e9????????8b46
 }
 
 // ----------------------------------------------------------------------------------------------------
@@ -375,7 +380,9 @@ void __stdcall TriggerCollectibleRemovedCatchSpawnedPickup(Entity_Pickup* pickup
 }
 
 void FirstPatchTriggerCollectibleRemoved() {
-	SigScan signature("8b5424??8b4424??83fa03");
+	// 1.9.7.20: the slot counter moved from [esp+0x18] (loaded into EDX) to [esp+0x14] (loaded into EAX), and the
+	// site is now `mov eax, [esp+0x14]; cmp eax, 3` (4+3 bytes) followed by a short jae.
+	SigScan signature("8b4424??83f80373??b903000000");  // 1.9.7.12: 8b5424??8b4424??83fa03
 	signature.Scan();
 	void* addr = signature.GetAddress();
 
@@ -384,15 +391,16 @@ void FirstPatchTriggerCollectibleRemoved() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
+	// EDX is overwritten by the patch, but it is dead here in 1.9.7.20 (reloaded from [esp+0x10] before use).
 	patch.CopyRegister(ASMPatch::Registers::EDX, ASMPatch::Registers::ESP)
 		.PreserveRegisters(savedRegisters)
-		.AddBytes("\xFF\x72\x18")  // push dword ptr [EDX + 0x18] (slot)
+		.AddBytes("\xFF\x72\x14")  // push dword ptr [EDX + 0x14] (slot)  // 1.9.7.12: [EDX + 0x18]
 		.Push(ASMPatch::Registers::EBX)  // Entity_Player*
 		.Push(ASMPatch::Registers::EAX)  // Entity_Pickup*
 		.AddInternalCall(TriggerCollectibleRemovedCatchSpawnedPickup)
 		.RestoreRegisters(savedRegisters)
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x8))  // Restore the overridden bytes
-		.AddRelativeJump((char*)addr + 0x8);
+		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x7))  // Restore the overridden bytes (mov eax,[esp+0x14]; cmp eax,3)  // 1.9.7.12: 0x8
+		.AddRelativeJump((char*)addr + 0x7);  // 1.9.7.12: + 0x8
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -412,7 +420,7 @@ void __stdcall TriggerCollectibleRemovedTrampoline(Entity_Player* player) {
 }
 
 void SecondPatchTriggerCollectibleRemoved() {
-	SigScan signature("c783????????00000000c783????????01000000897424");
+	SigScan signature("c783????????00000000c783????????0100000089542410");  // 1.9.7.12: c783????????00000000c783????????01000000897424
 	signature.Scan();
 	void* addr = signature.GetAddress();
 
@@ -447,13 +455,15 @@ void PatchControlPocketItem(const char* sig, const uint32_t pocketItemType) {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
+	// 1.9.7.20: control_pocket_item swapped registers: Entity_Player* is now in EDI and the card/pill ID in ESI
+	// (1.9.7.12: player in ESI, ID in EDI).
 	patch.Pop(ASMPatch::Registers::ECX)  // Pop the original inputs to TriggerEchoChamber
 		.Pop(ASMPatch::Registers::ECX)
-		.CopyRegister(ASMPatch::Registers::ECX, ASMPatch::Registers::ESI)  // Copy the Entity_Player* back to ECX
+		.CopyRegister(ASMPatch::Registers::ECX, ASMPatch::Registers::EDI)  // Copy the Entity_Player* back to ECX  // 1.9.7.12: ESI
 		.PreserveRegisters(savedRegisters)
 		.Push((int)pocketItemType)  // PocketItemType
-		.Push(ASMPatch::Registers::EDI)  // ID
-		.Push(ASMPatch::Registers::ESI)  // Entity_Player*
+		.Push(ASMPatch::Registers::ESI)  // ID  // 1.9.7.12: EDI
+		.Push(ASMPatch::Registers::EDI)  // Entity_Player*  // 1.9.7.12: ESI
 		.AddInternalCall(ControlCardTrampoline)
 		.RestoreRegisters(savedRegisters)
 		.AddRelativeJump((char*)addr + 0x5);
@@ -503,8 +513,8 @@ void ASMPatchesForAddRemovePocketItemCallbacks() {
 	FirstPatchTriggerCollectibleRemoved();
 	SecondPatchTriggerCollectibleRemoved();
 
-	PatchControlPocketItem("e8????????6a04578bce", 1);  // Card
-	PatchControlPocketItem("e8????????6a0057ff75", 0);  // Pill
+	PatchControlPocketItem("e8????????6a04568bcf", 1);  // Card  // 1.9.7.12: e8????????6a04578bce
+	PatchControlPocketItem("e8????????6a0056ff75", 0);  // Pill  // 1.9.7.12: e8????????6a0057ff75
 
 	PatchConsumeSoulOfLazarus();
 }

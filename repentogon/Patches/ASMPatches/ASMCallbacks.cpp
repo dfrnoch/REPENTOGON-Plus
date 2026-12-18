@@ -158,7 +158,7 @@ void PatchPreSampleLaserCollision() {
 		.AddInternalCall(RunPreLaserCollisionCallback) // Run PRE_LASER_COLLISION callback
 		.AddBytes("\x84\xC0") // TEST AL, AL
 		.RestoreRegisters(reg)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr - 0x30)  // Ignore collision
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr - 0x39)  // Ignore collision (1.9.7.20: the loop-continue block right after "ja site" is now 0x39 before the site; was 0x30)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6))  // Restore the bytes we overwrote
 		.AddRelativeJump((char*)addr + 0x6);  // Allow collision
 	sASMPatcher.PatchAt(addr, &patch);
@@ -179,7 +179,7 @@ void PatchPreLaserCollision() {
 		.AddInternalCall(RunPreLaserCollisionCallback) // Run PRE_LASER_COLLISION callback
 		.AddBytes("\x84\xC0") // TEST AL, AL
 		.RestoreRegisters(reg)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x494) // Ignore collision
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x460) // Ignore collision (1.9.7.20: "mov edi,[ebp-0x74]" before the loop increment is now at +0x460; was +0x494)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x8))  // Restore the bytes we overwrote
 		.AddRelativeJump((char*)addr + 0x8); // Allow collision
 	sASMPatcher.PatchAt(addr, &patch);
@@ -225,9 +225,13 @@ void PatchLaserDoDamageExtraSourcePushEbx(char* asmDef, int overriddenBytes) {
 		.AddRelativeJump((char*)addr + overriddenBytes);
 	sASMPatcher.PatchAt(addr, &patch);
 }
+// 1.9.7.20: Entity_Laser::DoDamage now funnels all three TakeDamage calls into one shared `mov ecx,edi; call esi`
+// (LaserDoDamageExit def points at it, the function epilogue follows at +0x4). The damaged entity is in EDI.
+// Only used for the main (non-player, non-familiar) call, whose extra source (laser) was pushed by the
+// LaserDoDamagePushEbxA patch because EBX gets overwritten with the DamageFlags before the call.
 void PatchLaserDoDamageExtraSource(char* asmDef, int bytesToCopy) {
 	void* addr = sASMDefinitionHolder->GetDefinition(asmDef);
-	void* exitAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::LaserDoDamageExit);
+	void* exitAddr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::LaserDoDamageExit) + 0x4;  // 1.9.7.20: def now starts at `mov ecx,edi; call esi`
 
 	printf("[REPENTOGON] Patching Entity::TakeDamage call in Entity_Laser::DoDamage at %p\n", addr);
 
@@ -236,37 +240,37 @@ void PatchLaserDoDamageExtraSource(char* asmDef, int bytesToCopy) {
 	patch.Pop(ASMPatch::Registers::EAX)
 		.PreserveRegisters(savedRegisters)
 		.Push(ASMPatch::Registers::EAX)
-		.AddBytes(ByteBuffer().AddAny((char*)addr, bytesToCopy))
-		.Push(ASMPatch::Registers::ECX)
+		.AddBytes(ByteBuffer().AddAny((char*)addr, bytesToCopy))  // 1.9.7.20: starts with `lea eax,[ebp-?]` (source ref), copied after we consumed EAX
+		.Push(ASMPatch::Registers::EDI)  // 1.9.7.20: damaged entity (was ECX via a copied `mov ecx,edi`)
 		.AddInternalCall(TakeDamageWithExtraSource)
 		.RestoreRegisters(savedRegisters)
 		.AddRelativeJump(exitAddr);
 	sASMPatcher.PatchAt(addr, &patch);
 }
-void PatchTakeDamageWithExtraSource(char* desc, char* asmDef, ASMPatch::Registers extraSourceRegister, char* offsetAsmDef, int bytesToCopy, int addJump) {
-	void* addr = sASMDefinitionHolder->GetDefinition(asmDef);
-
-	int offset = 0;
-	if (offsetAsmDef) {
-		offset = *(int*)((char*)sASMDefinitionHolder->GetDefinition(offsetAsmDef) + 0x2);
-	}
-
+// 1.9.7.20: generalized. `addr` = first instruction of the TakeDamage arg setup (all 5 arg pushes are in the copied
+// bytes), extra source is a register or dword [reg+offset] (hasOffset), the damaged entity is pushed from
+// entityRegister after the copied bytes, and execution resumes at resumeAddr (instruction after the vanilla call).
+void PatchTakeDamageWithExtraSource(const char* desc, void* addr, ASMPatch::Registers extraSourceRegister, bool hasOffset, int offset, int bytesToCopy, ASMPatch::Registers entityRegister, void* resumeAddr) {
 	printf("[REPENTOGON] Patching Entity::TakeDamage call for ExtraSource (%s) at %p\n", desc, addr);
 
 	ASMPatch::SavedRegisters savedRegisters((ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::Registers::XMM_REGISTERS) & ~ASMPatch::SavedRegisters::Registers::EAX, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters);
-	if (offsetAsmDef) {
+	if (hasOffset) {
 		patch.Push(extraSourceRegister, offset);
 	} else {
 		patch.Push(extraSourceRegister);
 	}
 	patch.AddBytes(ByteBuffer().AddAny((char*)addr, bytesToCopy))
-		.Push(ASMPatch::Registers::ECX)
+		.Push(entityRegister)
 		.AddInternalCall(TakeDamageWithExtraSource)
 		.RestoreRegisters(savedRegisters)
-		.AddRelativeJump((char*)addr + bytesToCopy + addJump);
+		.AddRelativeJump(resumeAddr);
 	sASMPatcher.PatchAt(addr, &patch);
+}
+// Sites where the copied bytes end with `mov ecx,<entity>` and the vanilla call directly follows them.
+void PatchTakeDamageWithExtraSource(const char* desc, void* addr, ASMPatch::Registers extraSourceRegister, bool hasOffset, int offset, int bytesToCopy, int callLength) {
+	PatchTakeDamageWithExtraSource(desc, addr, extraSourceRegister, hasOffset, offset, bytesToCopy, ASMPatch::Registers::ECX, (char*)addr + bytesToCopy + callLength);
 }
 
 /* * MC_ENTITY_TAKE_DMG REIMPLEMENTATION * *
@@ -383,6 +387,12 @@ void InjectPreDamageCallback(void* addr, bool isPlayer) {
 	const int isRedHeartDamageOffset = *(int*)((char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::TakeDmg_PlayerRedHeartDamagedOffset) + 2);
 	const int playerCopiedLowerFlagsOffset = *(int*)((char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::TakeDmg_PlayerLowerFlagsOffset) + 2);
 
+	// 1.9.7.20: EntityPlayer::TakeDamage now has an aligned stack frame ("push ebx; mov ebx,esp; ... mov ebp,esp"):
+	// its arguments are addressed through EBX ([ebx+0x8..0x18], same displacements as before) while its locals stay on EBP.
+	// Entity::TakeDamage still addresses its arguments through EBP. EBX can therefore no longer be used as the scratch
+	// register here: EDX is used instead (preserved/restored by savedRegisters, like EBX was).
+	const ASMPatch::Registers argBase = isPlayer ? ASMPatch::Registers::EBX : ASMPatch::Registers::EBP;
+
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS & ~ASMPatch::SavedRegisters::Registers::EAX, true);
 	ASMPatch patch;
 	patch.AddBytes("\x58\x58\x58\x58\x58")  // Pop EAX x5 to remove the overridden function's inputs from the stack.
@@ -392,25 +402,25 @@ void InjectPreDamageCallback(void* addr, bool isPlayer) {
 		patch.AddBytes("\xB0\x01");  // mov al, 0x1
 	}
 	patch.Push(ASMPatch::Registers::EAX)  // Push a boolean to identify if this is EntityPlayer:TakeDamage
-		.AddBytes("\x8D\x9D").AddBytes(ByteBuffer().AddAny((char*)&countdownOffset, 0x4)).Push(ASMPatch::Registers::EBX)  // lea ebx [ebp+?] ; push ebx
-		.Push(ASMPatch::Registers::EBP, sourceOffset)
-		.AddBytes("\x8D\x9D").AddBytes(ByteBuffer().AddAny((char*)&lowerFlagsOffset, 0x4)).Push(ASMPatch::Registers::EBX);
+		.LoadEffectiveAddress(argBase, countdownOffset, ASMPatch::Registers::EDX).Push(ASMPatch::Registers::EDX)  // lea edx [argBase+?] ; push edx
+		.Push(argBase, sourceOffset)
+		.LoadEffectiveAddress(argBase, lowerFlagsOffset, ASMPatch::Registers::EDX).Push(ASMPatch::Registers::EDX);
 	if (isPlayer) {
-		patch.AddBytes("\x8D\x9D").AddBytes(ByteBuffer().AddAny((char*)&damageHeartsOffset, 0x4)).Push(ASMPatch::Registers::EBX);
+		patch.LoadEffectiveAddress(ASMPatch::Registers::EBP, damageHeartsOffset, ASMPatch::Registers::EDX).Push(ASMPatch::Registers::EDX);  // local: lea edx [ebp-?]
 	} else {
 		patch.Push(0x0);
 	}
-	patch.AddBytes("\x8D\x9D").AddBytes(ByteBuffer().AddAny((char*)&damageOffset, 0x4)).Push(ASMPatch::Registers::EBX)
+	patch.LoadEffectiveAddress(argBase, damageOffset, ASMPatch::Registers::EDX).Push(ASMPatch::Registers::EDX)
 		.Push(ASMPatch::Registers::EDI)  // Push Entity pointer
 		.AddInternalCall(ProcessPreDamageCallback);  // Run the new MC_ENTITY_TAKE_DMG callback
 	if (isPlayer) {
 		// For the player, also copy the (potentially modified) lower DamageFlags to [EBP+?]
-		patch.AddBytes("\x8B\x9D").AddBytes(ByteBuffer().AddAny((char*)&lowerFlagsOffset, 0x4))  // mov ebx,dword ptr [EBP+?]
-			.AddBytes("\x89\x9D").AddBytes(ByteBuffer().AddAny((char*)&playerCopiedLowerFlagsOffset, 0x4))  // mov dword ptr [EBP+?],ebx
+		patch.AddBytes("\x8B\x93").AddBytes(ByteBuffer().AddAny((char*)&lowerFlagsOffset, 0x4))  // mov edx,dword ptr [EBX+?] (1.9.7.20: player args are EBX-based)
+			.AddBytes("\x89\x95").AddBytes(ByteBuffer().AddAny((char*)&playerCopiedLowerFlagsOffset, 0x4))  // mov dword ptr [EBP+?],edx
 			// Update a boolean that was previously populated based on whether the DamageFlags contained DAMAGE_RED_HEARTS or DAMAGE_NO_PENALTIES.
 			// Affects whether LevelStateFlag.STATE_REDHEART_DAMAGED is set, potentially among other things.
 			.AddBytes("\xC6\x85").AddBytes(ByteBuffer().AddAny((char*)&isRedHeartDamageOffset, 0x4)).AddBytes("\x01")
-			.AddBytes("\x81\xE3\x20").AddZeroes(2).AddBytes("\x10")  // and ebx,0x10000020 (DAMAGE_RED_HEARTS | DAMAGE_NO_PENALTIES)
+			.AddBytes("\x81\xE2\x20").AddZeroes(2).AddBytes("\x10")  // and edx,0x10000020 (DAMAGE_RED_HEARTS | DAMAGE_NO_PENALTIES)
 			.AddBytes("\x74\x07")  // JZ (set to 0 if neither flag is present)
 			.AddBytes("\xC6\x85").AddBytes(ByteBuffer().AddAny((char*)&isRedHeartDamageOffset, 0x4)).AddZeroes(1);
 	}
@@ -489,12 +499,14 @@ void InjectPostDamageCallback(void* addr, bool isPlayer) {
 	if (isPlayer) {
 		patch.AddBytes("\xB0\x01");  // Move al, 0x1
 	}
+	// 1.9.7.20: EntityPlayer::TakeDamage addresses its arguments through EBX (aligned stack frame), Entity::TakeDamage through EBP.
+	const ASMPatch::Registers argBase = isPlayer ? ASMPatch::Registers::EBX : ASMPatch::Registers::EBP;
 	patch.Push(ASMPatch::Registers::EAX)  // Push a boolean to identify if this is EntityPlayer:TakeDamage
-		.Push(ASMPatch::Registers::EBP, countdownOffset)
-		.Push(ASMPatch::Registers::EBP, sourceOffset)
-		.Push(ASMPatch::Registers::EBP, upperFlagsOffset)
-		.Push(ASMPatch::Registers::EBP, lowerFlagsOffset)
-		.Push(ASMPatch::Registers::EBP, damageOffset)
+		.Push(argBase, countdownOffset)
+		.Push(argBase, sourceOffset)
+		.Push(argBase, upperFlagsOffset)
+		.Push(argBase, lowerFlagsOffset)
+		.Push(argBase, damageOffset)
 		.Push(ASMPatch::Registers::EDI)  // Push Entity pointer
 		.AddInternalCall(ProcessPostDamageCallback)  // Run the MC_POST_(ENTITY_)TAKE_DMG callback
 		.RestoreRegisters(savedRegisters);
@@ -518,16 +530,35 @@ void PatchEntityTakeDamageCallbacks() {
 	InjectPostDamageCallback(sASMDefinitionHolder->GetDefinition(&AsmDefinitions::TakeDmg_PostPlayerCallback), true);
 
 	// Patches over TakeDamage calls to allow providing an ExtraSource.
-	PatchLaserDoDamageExtraSourcePushEbx(&AsmDefinitions::LaserDoDamagePushEbxA, 0x7);
-	PatchLaserDoDamageExtraSourcePushEbx(&AsmDefinitions::LaserDoDamagePushEbxB, 0x8);
-	PatchLaserDoDamageExtraSource(&AsmDefinitions::LaserDoDamageA, 0x14);
-	PatchLaserDoDamageExtraSource(&AsmDefinitions::LaserDoDamageB, 0xF);
-	PatchTakeDamageWithExtraSource("Entity_Laser::do_damage, player", &AsmDefinitions::LaserDoDamagePlayer, ASMPatch::Registers::EBX, nullptr, 0x11, 0x3);
-	PatchTakeDamageWithExtraSource("Entity_Knife::update_bone_swing", &AsmDefinitions::UpdateBoneSwingDamage, ASMPatch::Registers::ESI, nullptr, 0x1A, 0x2);
-	PatchTakeDamageWithExtraSource("Entity_Knife::update_bone_swing, fireplace", &AsmDefinitions::UpdateBoneSwingDamageFireplace, ASMPatch::Registers::ESI, nullptr, 0x11, 0x3);
-	PatchTakeDamageWithExtraSource("Entity_Familiar::ai_umbilical_baby", &AsmDefinitions::GelloDamage, ASMPatch::Registers::EBP, &AsmDefinitions::GelloDamageEbpOffset, 0x1A, 0x2);
-	PatchTakeDamageWithExtraSource("Entity_Familiar::ai_umbilical_baby, fireplace", &AsmDefinitions::GelloDamageFireplace, ASMPatch::Registers::EBP, &AsmDefinitions::GelloDamageEbpOffset, 0x11, 0x3);
-	PatchTakeDamageWithExtraSource("Entity_Effect::Update, Brimstone Ball", &AsmDefinitions::BrimstoneBallDamage, ASMPatch::Registers::EBP, &AsmDefinitions::BrimstoneBallDamageEbpOffset, 0x36, 0x2);
+	// 1.9.7.20: Entity_Laser::DoDamage. The three TakeDamage calls now share one `mov ecx,edi; call esi` (entity in EDI).
+	// - Main call: EBX (laser) is overwritten by the DamageFlags before the call, so it is still pushed early by the
+	//   PushEbxA patch (straight-line block every path to the main call goes through) and popped by the call patch.
+	// - Player / familiar calls: EBX is still the laser there, so it is pushed directly. The old PushEbxB patch is gone:
+	//   in 1.9.7.12 its block can fall through into the PushEbxA block (familiar not matching the conditions), which
+	//   pushed EBX twice and left a stray dword before the `pop edi/esi/ebx` epilogue.
+	{
+		char* laserExit = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::LaserDoDamageExit) + 0x4;  // after `mov ecx,edi; call esi`
+		PatchLaserDoDamageExtraSourcePushEbx(&AsmDefinitions::LaserDoDamagePushEbxA, 0x7);  // movups xmm0,[ebx+0x428]
+		PatchLaserDoDamageExtraSource(&AsmDefinitions::LaserDoDamageB, 0x10);  // lea eax,[ebp-0x5c] .. movss [esp],xmm0
+		PatchTakeDamageWithExtraSource("Entity_Laser::do_damage, familiar", sASMDefinitionHolder->GetDefinition(&AsmDefinitions::LaserDoDamageA), ASMPatch::Registers::EBX, false, 0, 0x15, ASMPatch::Registers::EDI, laserExit);
+		PatchTakeDamageWithExtraSource("Entity_Laser::do_damage, player", sASMDefinitionHolder->GetDefinition(&AsmDefinitions::LaserDoDamagePlayer), ASMPatch::Registers::EBX, false, 0, 0x12, ASMPatch::Registers::EDI, laserExit);
+	}
+	// 1.9.7.20: Entity_Knife::update_bone_swing. The knife (this) is no longer in ESI (ESI now holds the TakeDamage
+	// vfunc, `call esi`); it lives in [ebp-0x7c]. The defs start at `mov eax,[ebp-?]; push [eax+0x3bc]` (disp8 at +2)
+	// and the arg pushes start at +0x19 / +0xE.
+	{
+		char* boneDef = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::UpdateBoneSwingDamage);
+		PatchTakeDamageWithExtraSource("Entity_Knife::update_bone_swing", boneDef + 0x19, ASMPatch::Registers::EBP, true, *(int8_t*)(boneDef + 0x2), 0x17, 0x2);
+		char* boneFireDef = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::UpdateBoneSwingDamageFireplace);
+		PatchTakeDamageWithExtraSource("Entity_Knife::update_bone_swing, fireplace", boneFireDef + 0xE, ASMPatch::Registers::EBP, true, *(int8_t*)(boneFireDef + 0x2), 0x14, 0x2);
+	}
+	{
+		const int gelloOffset = *(int*)((char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::GelloDamageEbpOffset) + 0x2);  // [ebp-0xd0] in 1.9.7.20
+		PatchTakeDamageWithExtraSource("Entity_Familiar::ai_umbilical_baby", sASMDefinitionHolder->GetDefinition(&AsmDefinitions::GelloDamage), ASMPatch::Registers::EBP, true, gelloOffset, 0x1D, 0x2);  // 1.9.7.20: starts at lea eax,[ebp-?]; call esi
+		PatchTakeDamageWithExtraSource("Entity_Familiar::ai_umbilical_baby, fireplace", sASMDefinitionHolder->GetDefinition(&AsmDefinitions::GelloDamageFireplace), ASMPatch::Registers::EBP, true, gelloOffset, 0x17, 0x2);  // call esi
+		const int brimstoneOffset = *(int*)((char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::BrimstoneBallDamageEbpOffset) + 0x2);  // [ebp-0xf4c] in 1.9.7.20
+		PatchTakeDamageWithExtraSource("Entity_Effect::Update, Brimstone Ball", sASMDefinitionHolder->GetDefinition(&AsmDefinitions::BrimstoneBallDamage), ASMPatch::Registers::EBP, true, brimstoneOffset, 0x2B, 0x6);  // call dword ptr [ebp-0x3f54]
+	}
 }
 
 // ---------- End of MC_(POST_)ENTITY_TAKE_DMG related patches --------------------------------------------------
@@ -597,12 +628,15 @@ void __stdcall ProcessPostPlayerUseBombCallback(Entity_Player* player, Entity_Bo
 }
 
 void ASMPatchPostPlayerUseBomb() {
-	SigScan scanner("8b4424??40894424??3b4424??0f8c????????5f");
+	SigScan scanner("8b4424??8db7????????40894424??3b4424??0f8c????????5f"); // 1.9.7.12: 8b4424??40894424??3b4424??0f8c????????5f
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
 	printf("[REPENTOGON] Patching Entity_Player::control_bombs (post) at %p\n", addr);
 
+	// 1.9.7.20: the compiler hoisted a `lea esi, [edi + 0x33c]` between `mov eax, [esp + ?]` and `inc eax`,
+	// so we now overwrite/restore mov eax (4 bytes) + lea esi (6 bytes) = 10 bytes (was mov eax + inc eax = 5).
+	constexpr size_t RESTORED_BYTES = 0xA;
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
@@ -610,8 +644,8 @@ void ASMPatchPostPlayerUseBomb() {
 		.Push(ASMPatch::Registers::EDI)  // Push the PLAYER
 		.AddInternalCall(ProcessPostPlayerUseBombCallback)  // Run MC_POST_PLAYER_USE_BOMB
 		.RestoreRegisters(savedRegisters)
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x5))  // Restore the 5 bytes we overwrote
-		.AddRelativeJump((char*)addr + 0x5);
+		.AddBytes(ByteBuffer().AddAny((char*)addr, RESTORED_BYTES))  // Restore the bytes we overwrote
+		.AddRelativeJump((char*)addr + RESTORED_BYTES);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -662,11 +696,14 @@ void ASMPatchPreMMorphActiveCallback() {
 
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::TriggerActiveItemUsed at %p\n", addr);
 
+	// 1.9.7.20: the player is now in EDI (was EBX). The patch point is right after the new
+	// GetTrinketMultiplier('M) call; EAX (the multiplier) is preserved by the saved registers.
+	// jumpAddr is the `push 0; push 0x7a` block that follows the (new) multiplier bonus reroll.
 	ASMPatch::SavedRegisters registers(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS & ~ASMPatch::SavedRegisters::Registers::ESI, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(registers)
 		.Push(ASMPatch::Registers::ESI) // push the item id
-		.Push(ASMPatch::Registers::EBX) // push the player
+		.Push(ASMPatch::Registers::EDI) // push the player (1.9.7.12: EBX)
 		.AddInternalCall(RunPreMMorphActiveCallback) // run MC_PRE_M_MORPH_ACTIVE
 		.CopyRegister(ASMPatch::Registers::ESI, ASMPatch::Registers::EAX)
 		.AddBytes("\x85\xF6") // test esi, esi
@@ -716,21 +753,23 @@ void __stdcall TrySplitTrampoline(Entity_NPC* npc, bool result) {
 }
 
 void ASMPatchTrySplit() {
-	SigScan scanner("f30f100d????????0f2f8f");
+	// 1.9.7.20: the old pattern's first match is now in an unrelated function (0x4d4053); extended to be unique.
+	SigScan scanner("f30f100d????????0f2f8f????????0f87????????84c9"); // 1.9.7.12: f30f100d????????0f2f8f
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 	ZHL::Log("[REPENTOGON] Patching Entity_NPC::TrySplit at %p\n", addr);
 	void* ptr = &resSplit;
 	const int numOverriddenBytes = 8;
+	// 1.9.7.20: the "split" result is now held in CL (was AL); EAX now holds the entity type.
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS + ASMPatch::SavedRegisters::Registers::XMM0 + ASMPatch::SavedRegisters::Registers::XMM1, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters);
-	patch.AddBytes("\x0f\xb6\xc0") // MOVZX EAX,AL
+	patch.AddBytes("\x0f\xb6\xc1") // MOVZX EAX,CL (1.9.7.12: MOVZX EAX,AL)
 		.Push(ASMPatch::Registers::EAX)  // Push current result
 		.Push(ASMPatch::Registers::EDI)  // Push NPC
 		.AddInternalCall(TrySplitTrampoline)
 		.RestoreRegisters(savedRegisters)
-		.AddBytes("\xA0").AddBytes(ByteBuffer().AddAny((char*)&ptr, 4)) // mov al, byte ptr ds:[XXXXXXXX]
+		.AddBytes("\x8A\x0D").AddBytes(ByteBuffer().AddAny((char*)&ptr, 4)) // mov cl, byte ptr ds:[XXXXXXXX] (1.9.7.12: mov al)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, numOverriddenBytes))  // Restore the commands we overwrote
 		.AddRelativeJump((char*)addr + numOverriddenBytes);
 	sASMPatcher.PatchAt(addr, &patch);
@@ -785,7 +824,8 @@ void ASMPatchPostNightmareSceneCallback() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS, true);
 	ASMPatch patch;
 
-	SigScan scanner_transition("f30f108f????????0f57d20f2fca0f86");
+	// 1.9.7.20: the loaded register changed (movss xmm0 instead of xmm1, comiss xmm0,xmm2); same 8-byte instruction pair.
+	SigScan scanner_transition("f30f1087????????0f57d20f2fc20f86????????f605"); // 1.9.7.12: f30f108f????????0f57d20f2fca0f86
 	scanner_transition.Scan();
 	void* addr = scanner_transition.GetAddress();
 	ZHL::Log("[REPENTOGON] Patching NightmareScene::Render at %p\n", addr);
@@ -830,7 +870,7 @@ void ASMPatchPrePickupVoided() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
-	SigScan scanner("E8????????8BCF46E8????????3BF072??8BBD????????33");
+	SigScan scanner("e8????????8bcf46e8????????3bf072??8bbd????????8b"); // 1.9.7.12: E8????????8BCF46E8????????3BF072??8BBD????????33
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -922,7 +962,7 @@ void ASMPatchPrePickupVoidedAbyss() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
-	SigScan scanner("50e8????????508bcee8????????8bd0");
+	SigScan scanner("50e8????????8b8d????????8bf0e8????????568bd08bcfe8"); // 1.9.7.12: 50e8????????508bcee8????????8bd0
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -934,7 +974,7 @@ void ASMPatchPrePickupVoidedAbyss() {
 		.AddInternalCall(RunPrePickupVoidedAbyss)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, (char*)addr + 0xA6) // jump for false
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, (char*)addr + 0xB2) // jump for false (1.9.7.20: loop continue moved, was +0xA6)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x1)) // restore push eax
 		.AddInternalCall(((char*)addr + 0x6) + *(ptrdiff_t*)((char*)addr + 0x2)) // restore the function call
 		.AddRelativeJump((char*)addr + 0x6);
@@ -1017,7 +1057,7 @@ void ASMPatchPostChampionRegenCallback() {
 	// There's actually two of them because Clickety Clacks have some special handling for being dark red champions, but we can patch both the same.
 	const std::vector<std::string> signatures = {
 		"e8????????eb??8bcfe8????????d80d",  // NPCAI_Pathfinder::Reset() call for most entities
-		"e8????????e9????????68????????8d8f"  // NPCAI_Pathfinder::Reset() call for clickety clacks specifically
+		"e8????????e9????????68????????8d8f34030000e8????????8d8f14040000"  // NPCAI_Pathfinder::Reset() call for clickety clacks specifically // 1.9.7.12: e8????????e9????????68????????8d8f (1.9.7.20: old sig's first match was an unrelated site at 0x5d706c)
 	};
 
 	for (const std::string& sig : signatures) {
@@ -1131,7 +1171,7 @@ HOOK_METHOD(PlayerHUD, RenderTrinket, (uint32_t slot, Vector* pos, float unused,
 	}
 }
 
-// Fetches the cached CropOffset for this PlayerHUDTrinket and puts it in xmm1/xmm2
+// Fetches the cached CropOffset for this PlayerHUDTrinket and puts it in xmm1/xmm4
 void __stdcall GetPlayerHUDTrinketCropOffset(PlayerHUDTrinket* hudTrinket, Entity_Player* player) {
 	short playerHudIndex = 0;
 	int slot = 0;
@@ -1153,9 +1193,10 @@ void __stdcall GetPlayerHUDTrinketCropOffset(PlayerHUDTrinket* hudTrinket, Entit
 	float x = cropOffset.x;
 	float y = cropOffset.y;
 
+	// 1.9.7.20: PlayerHUD::RenderTrinket now keeps CropOffset.y in xmm4 (xmm2 holds a live input), was xmm2 in 1.9.7.12
 	__asm {
 		movd xmm1, x
-		movd xmm2, y
+		movd xmm4, y
 	}
 }
 
@@ -1169,10 +1210,11 @@ void ASMPatchTrinketRender() {
 	ZHL::Log("[REPENTOGON] Patching PlayerHUD::RenderTrinket at %p\n", addr);
 
 	ASMPatch patch;
-	ASMPatch::SavedRegisters savedRegisters((ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::XMM_REGISTERS) & ~(ASMPatch::SavedRegisters::XMM1 | ASMPatch::SavedRegisters::XMM2), true);
+	// 1.9.7.20: crop offset is xmm1/xmm4 (was xmm1/xmm2); PlayerHUDTrinket* is in ESI (was EDX)
+	ASMPatch::SavedRegisters savedRegisters((ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::XMM_REGISTERS) & ~(ASMPatch::SavedRegisters::XMM1 | ASMPatch::SavedRegisters::XMM4), true);
 	patch.PreserveRegisters(savedRegisters)
 		.Push(ASMPatch::Registers::EBP, 0x10)  // Entity_Player*
-		.Push(ASMPatch::Registers::EDX)  // PlayerHUDTrinket*
+		.Push(ASMPatch::Registers::ESI)  // PlayerHUDTrinket*
 		.AddInternalCall(GetPlayerHUDTrinketCropOffset)
 		.RestoreRegisters(savedRegisters)
 		.AddRelativeJump((char*)addr + 0x1F);
@@ -1216,13 +1258,14 @@ void ASMPatchPickupUpdatePickupGhosts() {
         .Pop(ASMPatch::Registers::EAX)
         .Pop(ASMPatch::Registers::EAX)  // Pop everything that was pushed onto the stack intended for the overwritten call to FirstCollectibleOwner.
         .PreserveRegisters(savedRegisters)
-        .Push(ASMPatch::Registers::ESI) // pickup
+        .Push(ASMPatch::Registers::EDI) // pickup // 1.9.7.20: pickup is in EDI (was ESI)
         .AddInternalCall(RunPickupUpdatePickupGhostsCallback)
         .AddBytes("\x84\xC0") // test al, al
         .RestoreRegisters(savedRegisters)
         .AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0x42) // jump for true
         //.AddBytes(ByteBuffer().AddAny((char*)addr, 0x5))
-        .AddRelativeJump((char*)addr + 0xCC);
+        // 1.9.7.20: false target taken from the vanilla "je" at +0x7 (was hardcoded +0xCC; now +0xED)
+        .AddRelativeJump((char*)addr + 0xD + *(int32_t*)((char*)addr + 0x9));
     sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -1367,7 +1410,7 @@ void __stdcall RunTearDeathCallback(Entity_Tear* tear) {
 }
 
 void ASMPatchTearDeath() {
-	SigScan signature("8b40??ffd0e9????????68????????8bd68d8d");
+	SigScan signature("8b40??ffd0e9????????8db7????????68????????8bd68d8d");  // 1.9.7.12: 8b40??ffd0e9????????68????????8bd68d8d (1.9.7.20: a lea esi,[edi+0x428] now precedes the push)
 	signature.Scan();
 	void* addr = signature.GetAddress();
 
@@ -1408,35 +1451,47 @@ bool __stdcall RunPrePlayerGiveBirthCallback(Entity_Player* player, const uint32
 	return false;
 }
 
-void PreBirthPatch(void* addr, const bool isCambion) {
-	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
+// 1.9.7.20: the birth code changed shape (a conception SFX is now played before the familiar flag is set,
+// and the immaculate flag lives in EBX). We now patch at the start of the "flag not yet owned" block
+// (the target of the vanilla je) and re-emit the single absolute-addressed instruction we overwrite.
+// 1.9.7.12 used: patch on "or [edi+0x1568],0x200", copy 0xA bytes, cancel target +0x19, flag in EAX.
+void PreBirthPatch(void* addr, const bool isCambion, ASMPatch::Registers flagRegister, const int copiedBytes, const int cancelOffset) {
+	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::Registers::XMM_REGISTERS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
 		.Push(isCambion)
-		.Push(ASMPatch::Registers::EAX)  // ConceptionFamiliarFlag
+		.Push(flagRegister)  // ConceptionFamiliarFlag
 		.Push(ASMPatch::Registers::EDI)  // Entity_Player*
 		.AddInternalCall(RunPrePlayerGiveBirthCallback)
 		.AddBytes("\x84\xC0") // TEST AL, AL
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x19)  // Jump for true, negate birth
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0xA))  // Restore the 10 bytes we overwrote.
-		.AddRelativeJump((char*)addr + 0xA);
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + cancelOffset)  // Jump for true, negate birth (skips the SFX too)
+		.AddBytes(ByteBuffer().AddAny((char*)addr, copiedBytes))  // Restore the instruction we overwrote.
+		.AddRelativeJump((char*)addr + copiedBytes);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
 void ASMPatchPrePlayerGiveBirth() {
 
-	SigScan cambionSig("818f????????000200000bc2");
-	cambionSig.Scan();
-	void* cambionAddr = cambionSig.GetAddress();
-	ZHL::Log("[REPENTOGON] Patching Entity_Player::TakeDamage at %p for MC_PRE_PLAYER_GIVE_BIRTH_CAMBION\n", cambionAddr);
-	PreBirthPatch(cambionAddr, true);  // Cambion
+	// Entity_Player::TakeDamage, Cambion Conception. Site: movss xmm2,[abs] (8 bytes); flag in EAX; cancel -> +0x41 (jmp past the familiar add).
+	SigScan cambionSig("f30f1015????????518b0d????????c704240000803f6a006a0268f1030000e8????????8b85????????8bcf0987");  // 1.9.7.12: 818f????????000200000bc2
+	if (!cambionSig.Scan()) {
+		ZHL::Log("[ERROR] Unable to find signature for MC_PRE_PLAYER_GIVE_BIRTH_CAMBION patch\n");
+	} else {
+		void* cambionAddr = cambionSig.GetAddress();
+		ZHL::Log("[REPENTOGON] Patching Entity_Player::TakeDamage at %p for MC_PRE_PLAYER_GIVE_BIRTH_CAMBION\n", cambionAddr);
+		PreBirthPatch(cambionAddr, true, ASMPatch::Registers::EAX, 0x8, 0x41);  // Cambion
+	}
 
-	SigScan immaculateSig("818f????????000200000bc6");
-	immaculateSig.Scan();
-	void* immaculateAddr = immaculateSig.GetAddress();
-	ZHL::Log("[REPENTOGON] Patching Entity_Player::TriggerHeartPickedUp at %p for MC_PRE_PLAYER_GIVE_BIRTH_IMMACULATE\n", immaculateAddr);
-	PreBirthPatch(immaculateAddr, false);  // Immaculate
+	// Entity_Player::TriggerHeartPickedUp, Immaculate Conception. Site: mov esi,[abs] (6 bytes); flag in EBX; cancel -> +0x5B (call after the familiar add).
+	SigScan immaculateSig("8b35????????8d4c24??c74424??f2030000e8????????83ec08");  // 1.9.7.12: 818f????????000200000bc6
+	if (!immaculateSig.Scan()) {
+		ZHL::Log("[ERROR] Unable to find signature for MC_PRE_PLAYER_GIVE_BIRTH_IMMACULATE patch\n");
+	} else {
+		void* immaculateAddr = immaculateSig.GetAddress();
+		ZHL::Log("[REPENTOGON] Patching Entity_Player::TriggerHeartPickedUp at %p for MC_PRE_PLAYER_GIVE_BIRTH_IMMACULATE\n", immaculateAddr);
+		PreBirthPatch(immaculateAddr, false, ASMPatch::Registers::EBX, 0x6, 0x5B);  // Immaculate
+	}
 
 }
 
@@ -1609,7 +1664,7 @@ void ASMPatchPrePlayerPocketItemSwap() {
 		.AddInternalCall(RunPrePlayerPocketItemSwapCallback)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0xC5) // Skipping pocket item swap
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0xC0) // Skipping pocket item swap (1.9.7.20: was +0xC5; target = the `jne` before the sig / `cmp [edi+0x13c4],0x15`)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 6))  // Restore the commands we overwrote
 		.AddRelativeJump((char*)addr + 6);
 	sASMPatcher.PatchAt(addr, &patch);
@@ -1635,7 +1690,7 @@ void ASMPatchMainMenuCallback() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS, true);
 	ASMPatch patch;
 
-	SigScan scanner_transition("8b86????????f30f101d????????83f801");
+	SigScan scanner_transition("8b86????????83f80174??83f80374??0f57c9"); // 1.9.7.12: 8b86????????f30f101d????????83f801 (1.9.7.20: movss xmm3 moved below; still 6-byte mov eax,[esi+0x153c] at +0)
 	scanner_transition.Scan();
 	void* addr = scanner_transition.GetAddress();
 	printf("[REPENTOGON] Patching MenuManager::Render at %p for MainMenuRender callback\n", addr);
@@ -1727,7 +1782,10 @@ void ASMPatchVanillaCharacterWheel() {
 	patch.LoadEffectiveAddress(ASMPatch::Registers::ESP, renderPositionStackOffset, ASMPatch::Registers::EAX)
 		.PreserveRegisters(reg)
 		.Push(ASMPatch::Registers::EAX)  // Vector* pos
-		.AddBytes(ByteBuffer().AddAny((char*)getCharacterIdAddr, 0x8))  // MOV EAX,[0x????????]; ECX,dword ptr [EAX + EBX*0x1];
+		// 1.9.7.20: the def no longer covers a contiguous "mov eax,[g]; mov ecx,[eax+ebx]" pair; the wheel entry offset now lives in ESI
+		// (vanilla: mov edx,[esi+eax]). Copy only the 5-byte MOV EAX,[0x????????] and emit MOV ECX,[EAX+ESI] ourselves.
+		.AddBytes(ByteBuffer().AddAny((char*)getCharacterIdAddr, 0x5))  // MOV EAX,[0x????????]
+		.AddBytes("\x8B\x0C\x30")  // MOV ECX,dword ptr [EAX + ESI*0x1]
 		.Push(ASMPatch::Registers::ECX)  // int menuid
 		.AddInternalCall(RenderVanillaCharacterWheelTrampoline)
 		.RestoreRegisters(reg)
@@ -1846,10 +1904,10 @@ void ASMPatchRenderVanillaCharacterMenu() {
 	ASMPatch::SavedRegisters reg(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(reg)
-		.Push(ASMPatch::Registers::ESI)  // Vector* pos
+		.Push(ASMPatch::Registers::EDI)  // Vector* pos (1.9.7.20: was ESI)
 		.AddInternalCall(RenderVanillaCharacterMenuTrampoline)
 		.RestoreRegisters(reg)
-		.AddRelativeJump((char*)patchAddr + 0x12);
+		.AddRelativeJump((char*)patchAddr + 0x13);  // 1.9.7.20: was +0x12 (lea ecx,[esi+0x40] replaced mov ecx,edx)
 	sASMPatcher.PatchAt(patchAddr, &patch);
 }
 
@@ -1886,7 +1944,9 @@ void __stdcall RenderCustomCharacterMenuTrampoline(int playerType, ANM2* customS
 			}
 			customSprite->Render(pos, &zeroVector, &zeroVector);
 		} else {
-			vanillaSprite->Render(pos, &zeroVector, &zeroVector);
+			// 1.9.7.20: vanilla's fallback path (no custom menu sprite) now only renders layer 0 (background) of the vanilla page
+			// sprite instead of the whole sprite (1.9.7.12: vanillaSprite->Render(pos, &zeroVector, &zeroVector);)
+			vanillaSprite->RenderLayer(0, pos, &zeroVector, &zeroVector);
 		}
 		
 		RunPostRenderCharacterMenuCallback(playerType, pos, vanillaSprite, customSprite, renderCustomBackground, true);
@@ -1894,7 +1954,7 @@ void __stdcall RenderCustomCharacterMenuTrampoline(int playerType, ANM2* customS
 }
 void ASMPatchRenderCustomCharacterMenu_Custom() {
 	void* nopAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::RenderCustomCharacterMenu_Nop);
-	ASMPatch nopPatch(ByteBuffer().AddByte(0x90, 0x16));
+	ASMPatch nopPatch(ByteBuffer().AddByte(0x90, 0x18));  // 1.9.7.20: was 0x16 (jne + RenderLayer(0) call now 0x18 bytes; the following mov esi,[edi+0x134] reload is kept)
 	sASMPatcher.FlatPatch(nopAddr, &nopPatch);
 
 	void* patchAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::RenderCustomCharacterMenu_RenderCustom);
@@ -1913,7 +1973,9 @@ void ASMPatchRenderCustomCharacterMenu_Custom() {
 }
 void ASMPatchRenderCustomCharacterMenu_Default() {
 	void* patchAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::RenderCustomCharacterMenu_RenderDefault);
-	const int jump = *(int*)((char*)patchAddr + 0x9) + 0xD;
+	// 1.9.7.20: the default path is now just the inlined vanillaSprite->RenderLayer(0, pos, ...) call (0x16 bytes) followed by the function epilogue.
+	// 1.9.7.12: const int jump = *(int*)((char*)patchAddr + 0x9) + 0xD;
+	const int jump = 0x16;
 
 	ASMPatch::SavedRegisters reg(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
@@ -1995,7 +2057,9 @@ void __stdcall RunPreModUnloadCallbacks() {
 	}
 }
 void ASMPatchPreModUnloadCallbackDuringShutdown() {
-	SigScan scanner("b9????????e8????????8b35????????85f674??8bcee8");
+	// 1.9.7.20: the `mov ecx, imm32; call` that followed the save no longer sits there; the first thing after
+	// the (optional) save is now `mov edi, [global]; test edi, edi; je` deleting the 0xF938-sized object, then Game/Manager.
+	SigScan scanner("8b3d????????85ff74??8bcfe8????????6838f90000"); // 1.9.7.12: b9????????e8????????8b35????????85f674??8bcee8
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -2006,8 +2070,8 @@ void ASMPatchPreModUnloadCallbackDuringShutdown() {
 	patch.PreserveRegisters(savedRegisters)
 		.AddInternalCall(RunPreModUnloadCallbacks)
 		.RestoreRegisters(savedRegisters)
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x5))  // Restore the push we overwrote
-		.AddRelativeJump((char*)addr + 0x5);
+		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6))  // Restore the mov edi, dword ptr [?] we overwrote (1.9.7.20: 6 bytes, was 5)
+		.AddRelativeJump((char*)addr + 0x6);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -2052,7 +2116,7 @@ void ASMPatchPreRoomRenderEntities() {
 }
 
 void ASMPatchPostRoomRenderEntitiesCallback() {
-	SigScan scanner("33f68d87????????39b0????????76??8bbd????????6690");
+	SigScan scanner("33f68d87????????39b0????????76??8bbd????????8b47"); // 1.9.7.12: 33f68d87????????39b0????????76??8bbd????????6690
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -2139,7 +2203,7 @@ void ASMPatchPreItemTextDisplayCallback() {
 	patchScanner.Scan();
 	void* patchAddr = patchScanner.GetAddress();
 
-	SigScan cancelScanner("ffb5????????e8????????83c40456");
+	SigScan cancelScanner("ffb5????????ba01000000c645fc036a006a008acae8????????83c40c56"); // 1.9.7.12: ffb5????????e8????????83c40456 (the string frees now use a different 3-arg call)
 	if (!cancelScanner.Scan()) {
 		ZHL::Log("[ERROR] Unable to find signature for MC_PRE_ITEM_TEXT_DISPLAY patch's cancel jump\n");
 		return;
@@ -2322,7 +2386,8 @@ HOOK_METHOD(PlayerHUD, RenderActiveItem, (unsigned int activeSlot, const Vector&
 }
 
 void ASMPatchHideChargeBar() {
-	SigScan scanner("8b55??85d20f8e????????8b4d");
+	// 1.9.7.20: the max-charge load is now `mov edx, dword ptr [ebp - disp32]` (6 bytes, was 3 with disp8)
+	SigScan scanner("8b95????????85d20f8e????????8b4d??8b85"); // 1.9.7.12: 8b55??85d20f8e????????8b4d
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -2330,15 +2395,14 @@ void ASMPatchHideChargeBar() {
 
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
-	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x3))  // mov EDX, dword ptr [EBP + ?] (active item max charge)
+	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6))  // mov EDX, dword ptr [EBP - ?] (active item max charge)
 		.AddBytes("\x31\xC9")  // xor ecx,ecx
 		.PreserveRegisters(savedRegisters)
 		.AddInternalCall(ShouldHideChargebar)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
 		.AddBytes("\x0F\x45\xD1")  // cmovnz edx,ecx
-		.AddBytes("\x85\xD2")  // test edx, edx
-		.AddRelativeJump((char*)addr + 0x5);
+		.AddRelativeJump((char*)addr + 0x6);  // 1.9.7.20: resume at the original `test edx, edx` (kept intact; no longer re-emitted)
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -2364,8 +2428,8 @@ void PatchGFXPath() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS & ~ASMPatch::SavedRegisters::Registers::EAX, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EBP, -0x1024) //push activeSlot idx
-		.Push(ASMPatch::Registers::EBP, -0x1028) //push PlayerHUD
+		.Push(ASMPatch::Registers::EBP, -0x1428) //push activeSlot idx (1.9.7.20: was -0x1024)
+		.Push(ASMPatch::Registers::EBP, -0x1430) //push PlayerHUD (1.9.7.20: was -0x1028)
 		.Push(ASMPatch::Registers::EAX) //push original filepath to Active item sprite
 		.AddInternalCall(ReplaceGFXPath)
 		.RestoreRegisters(savedRegisters)
@@ -2402,17 +2466,19 @@ void ASMPatchActiveItemRender() {
 
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS | ASMPatch::SavedRegisters::XMM_REGISTERS, true);
 	ASMPatch patch;
+	// 1.9.7.20: crop offset vector moved [ebp-0x30] -> [ebp-0x68], PlayerHUD* [ebp-0x38] -> [ebp-0x74];
+	// overwritten prologue is now push ecx; lea eax,[ebp-disp32]; push eax (8 bytes, was 5)
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EBP, -0x2c)
-		.Push(ASMPatch::Registers::EBP, -0x30)
-		.Push(ASMPatch::Registers::EBP, -0x38) //push PlayerHUD
+		.Push(ASMPatch::Registers::EBP, -0x64)
+		.Push(ASMPatch::Registers::EBP, -0x68)
+		.Push(ASMPatch::Registers::EBP, -0x74) //push PlayerHUD
 		.Push(ASMPatch::Registers::EBX, 0x8) //push activeSlot
 		.AddInternalCall(GetPlayerHUDActiveItemCropOffset)
-		.AddBytes("\xF3\x0F\x11\x55\xD4") // movss [ebp-0x2c], xmm2
-		.AddBytes("\xF3\x0F\x11\x4d\xD0") // movvs [ebp-0x30], xmm1
+		.AddBytes("\xF3\x0F\x11\x55\x9C") // movss [ebp-0x64], xmm2
+		.AddBytes("\xF3\x0F\x11\x4d\x98") // movss [ebp-0x68], xmm1
 		.RestoreRegisters(savedRegisters)
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x5))
-		.AddRelativeJump((char*)addr + 0x5);
+		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x8))
+		.AddRelativeJump((char*)addr + 0x8);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -2508,7 +2574,7 @@ static void patch_post_backwards_treasure_restore(const char* signature, const c
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EAX) // roomIndex
+		.Push(ASMPatch::Registers::ESI) // roomIndex (1.9.7.20: loop counter is ESI, was EAX)
 		.AddInternalCall(RunPostBackwardsTreasureRestore)
 		.RestoreRegisters(savedRegisters)
 		.AddBytes(ByteBuffer().AddAny((char*)address, 0x7)) // restore
@@ -2519,7 +2585,7 @@ static void patch_post_backwards_treasure_restore(const char* signature, const c
 void ASMPatchPostBackwardsRoomRestore()
 {
 	patch_post_backwards_boss_restore("894d??8955??85c90f89", "Level::place_rooms_backwards (Post Boss Room Restore)", "MC_POST_BACKWARDS_ROOM_RESTORE");
-	patch_post_backwards_treasure_restore("4883ea0c", "Level::place_rooms_backwards (Post Treasure Room Restore)", "MC_POST_BACKWARDS_ROOM_RESTORE");
+	patch_post_backwards_treasure_restore("4e83e90c8975??894d??85f60f89", /* 1.9.7.12: 4883ea0c (dec eax; sub edx,0xc) */"Level::place_rooms_backwards (Post Treasure Room Restore)", "MC_POST_BACKWARDS_ROOM_RESTORE");
 }
 
 static RoomConfig_Room* __stdcall RunWaveRoomCallback(RoomConfig_Room* room, bool isGreed) {

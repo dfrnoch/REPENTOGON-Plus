@@ -101,10 +101,18 @@ bool __stdcall BulletGridCollisionCallbackHook(Entity* entity, GridEntity* gridE
 	entity->_collidesWithGrid = true;
 	return false;
 }
+// 1.9.7.20 notes for the Entity grid collision function (0x6b0af0 in 1.9.7.20, 0x6a5310 in 1.9.7.12):
+// the Entity is now in ESI and the Room in EDI (swapped). The stack frame is unchanged
+// (push ebp; mov ebp, esp; and esp, -8; sub esp, 0x68; push esi; push edi) and the Entity is still saved at
+// [esp + 0x1c] (frame base). The old `push [ebp - 0x58]` only equals [esp + 0x1c] when ebp % 8 == 4, so the
+// patches below read the Entity relative to esp instead.
 void ASMPatchBulletGridCollisionCallback() {
-	SigScan scanner("c687????????018b87????????8987????????8b87????????8987????????5f");
+	// 1.9.7.20: pattern now starts at the preceding `je <epilogue>` so the skip target can be read from it.
+	SigScan scanner("0f84????????c686????????018b86????????8986????????8b86????????8986????????5f"); // 1.9.7.12: c687????????018b87????????8987????????8b87????????8987????????5f
 	scanner.Scan();
-	void* addr = scanner.GetAddress();
+	char* jeAddr = (char*)scanner.GetAddress();
+	char* addr = jeAddr + 0x6;
+	char* skipAddr = addr + *(int32_t*)(jeAddr + 0x2);  // pop edi; pop esi; ...; ret 4 (1.9.7.12: addr + 0x10DB)
 
 	printf("[REPENTOGON] Patching 'GRIDCOLL_BULLET' grid collision callback at % p\n", addr);
 
@@ -113,12 +121,12 @@ void ASMPatchBulletGridCollisionCallback() {
 
 	patch.PreserveRegisters(savedRegisters)
 		.Push(ASMPatch::Registers::EAX)  // Push the GridEntity
-		.Push(ASMPatch::Registers::EDI)  // Push the Entity
+		.Push(ASMPatch::Registers::ESI)  // Push the Entity (1.9.7.20: ESI, was EDI)
 		.AddInternalCall(BulletGridCollisionCallbackHook)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x10DB)  // If call returned true, ignore collision
-		.AddRelativeJump((char*)addr + 0x7);
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, skipAddr)  // If call returned true, ignore collision
+		.AddRelativeJump(addr + 0x7);
 
 	sASMPatcher.PatchAt(addr, &patch);
 }
@@ -134,7 +142,7 @@ int __stdcall GroundGridCollisionCallbackHook(Entity* entity, const int gridInde
 	return gridCol;
 }
 void ASMPatchGroundGridCollisionCallback() {
-	SigScan scanner("508bcee8????????f30f104424??85c0");
+	SigScan scanner("508bcfe8????????85c074??807c24??0074??83f805"); // 1.9.7.12: 508bcee8????????f30f104424??85c0
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -143,9 +151,9 @@ void ASMPatchGroundGridCollisionCallback() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS - ASMPatch::SavedRegisters::EAX, true);
 	ASMPatch patch;
 
-	patch.PreserveRegisters(savedRegisters)
+	patch.PreserveRegisters(savedRegisters)  // 5 registers = 0x14 bytes
 		.Push(ASMPatch::Registers::EAX)  // Push the grid index
-		.AddBytes("\xFF\x75\xA8")  // push DWORD PTR [ebp-0x58] (Entity*)
+		.AddBytes("\xFF\x74\x24\x34")  // push DWORD PTR [esp+0x34] = frame [esp+0x1c] (Entity*) (1.9.7.12: push [ebp-0x58])
 		.AddInternalCall(GroundGridCollisionCallbackHook)  // Ignore collision if result is 0
 		.RestoreRegisters(savedRegisters)
 		.AddRelativeJump((char*)addr + 0x8);
@@ -159,25 +167,31 @@ bool __stdcall NoPitsGridCollisionCallbackHook(Entity* entity, const int gridRow
 	return TriggerGridCollisionCallbacks(entity, gridIndex);
 }
 void ASMPatchNoPitsGridCollisionCallback() {
-	SigScan scanner("8b7424??8b87????????f30f104c24");
+	// 1.9.7.20: pattern now starts at the preceding `je <skip>` (the "no collision" target shared by the checks above).
+	SigScan scanner("74??8b4c24??8b86????????f30f104424??f30f104c24"); // 1.9.7.12: 8b7424??8b87????????f30f104c24
 	scanner.Scan();
-	void* addr = scanner.GetAddress();
+	char* jeAddr = (char*)scanner.GetAddress();
+	char* addr = jeAddr + 0x2;
+	// 1.9.7.20: 1.9.7.12 used addr + 0x35, which was not an instruction boundary (2 bytes short of the
+	// `cmp byte ptr [ebp+8], 0` that the vanilla "no collision" branches jump to). Use the vanilla target.
+	char* skipAddr = addr + *(int8_t*)(jeAddr + 0x1);
 
 	printf("[REPENTOGON] Patching 'GRIDCOLL_NOPITS' grid collision callback at % p\n", addr);
 
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
-	patch.PreserveRegisters(savedRegisters)
-		.AddBytes("\xFF\x75\xB4")  // push DWORD PTR [ebp-0x4c] (column)		// push DWORD PTR [esp+0x28] (column) +c = -4C?
-		.AddBytes("\xFF\x75\xAC")  // push DWORD PTR [ebp-0x54] (row)			// push DWORD PTR [esp+0x20] (row) +4 = -54?
-		.Push(ASMPatch::Registers::EDI)  // Push the Entity*
+	// 1.9.7.20: row is at frame [esp+0x28], column at frame [esp+0x2c] (1.9.7.12: [esp+0x20] / [esp+0x28]).
+	patch.PreserveRegisters(savedRegisters)  // 6 registers = 0x18 bytes
+		.AddBytes("\xFF\x74\x24\x44")  // push DWORD PTR [esp+0x44] = frame [esp+0x2c] (column) (1.9.7.12: push [ebp-0x4c])
+		.AddBytes("\xFF\x74\x24\x44")  // push DWORD PTR [esp+0x44] = frame [esp+0x28] (row) (1.9.7.12: push [ebp-0x54])
+		.Push(ASMPatch::Registers::ESI)  // Push the Entity* (1.9.7.20: ESI, was EDI)
 		.AddInternalCall(NoPitsGridCollisionCallbackHook)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x35)  // If call returned true, ignore collision
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0xA))  // Restore the commands we overwrote
-		.AddRelativeJump((char*)addr + 0xA);
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, skipAddr)  // If call returned true, ignore collision
+		.AddBytes(ByteBuffer().AddAny(addr, 0xA))  // Restore the commands we overwrote (mov ecx, [esp+0x30]; mov eax, [esi+0x178])
+		.AddRelativeJump(addr + 0xA);
 
 	sASMPatcher.PatchAt(addr, &patch);
 }
@@ -193,7 +207,7 @@ int __stdcall PitsOnlyCollisionCallbackHook(Entity* entity, const int gridIndex)
 	return gridCol;
 }
 void ASMPatchPitsOnlyGridCollisionCallback() {
-	SigScan scanner("508bcee8????????f30f104424??83f801");
+	SigScan scanner("508bcfe8????????83f80174??807c24??0074??83f805"); // 1.9.7.12: 508bcee8????????f30f104424??83f801
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -202,9 +216,9 @@ void ASMPatchPitsOnlyGridCollisionCallback() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS - ASMPatch::SavedRegisters::EAX, true);
 	ASMPatch patch;
 
-	patch.PreserveRegisters(savedRegisters)
+	patch.PreserveRegisters(savedRegisters)  // 5 registers = 0x14 bytes
 		.Push(ASMPatch::Registers::EAX)  // Push the grid index
-		.AddBytes("\xFF\x75\xA8")  // push DWORD PTR [ebp-0x58] (Entity*)
+		.AddBytes("\xFF\x74\x24\x34")  // push DWORD PTR [esp+0x34] = frame [esp+0x1c] (Entity*) (1.9.7.12: push [ebp-0x58])
 		.AddInternalCall(PitsOnlyCollisionCallbackHook)  // Entity collides if this returns anything other than 1
 		.RestoreRegisters(savedRegisters)
 		.AddRelativeJump((char*)addr + 0x8);
@@ -224,7 +238,8 @@ int __stdcall WallCollisionCallbackHook(Entity* entity, const int gridIndex) {
 	return gridCol;
 }
 void ASMPatchWallCollisionCallback() {
-	SigScan scanner("508bcee8????????83f80474??83f80575");
+	// 1.9.7.20: vanilla now only treats gridcoll 5 as a wall when a new flag ([esp+0xe]) is clear; returning 0 still ignores the collision.
+	SigScan scanner("508bcfe8????????83f804740c807c24??0075??83f805"); // 1.9.7.12: 508bcee8????????83f80474??83f80575
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -233,9 +248,9 @@ void ASMPatchWallCollisionCallback() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS - ASMPatch::SavedRegisters::EAX, true);
 	ASMPatch patch;
 
-	patch.PreserveRegisters(savedRegisters)
+	patch.PreserveRegisters(savedRegisters)  // 5 registers = 0x14 bytes
 		.Push(ASMPatch::Registers::EAX)  // Push the grid index
-		.AddBytes("\xFF\x75\xA8")  // push DWORD PTR [ebp-0x58] (Entity*)
+		.AddBytes("\xFF\x74\x24\x34")  // push DWORD PTR [esp+0x34] = frame [esp+0x1c] (Entity*) (1.9.7.12: push [ebp-0x58])
 		.AddInternalCall(WallCollisionCallbackHook)  // Entity collides if this returns 4 or 5, and roomtype != 0x10 (16, crawlspace)
 		.RestoreRegisters(savedRegisters)
 		.AddRelativeJump((char*)addr + 0x8);
@@ -253,7 +268,7 @@ void __stdcall PlayerGridCollisionTrackGridIndex(const int gridIndex) {
 	playerGridCollisionCurrentGridIndex = gridIndex;
 }
 void ASMPatchPlayerGridCollisionTrackGridIndex() {
-	SigScan scanner("3dc00100007d??8b4c24??8b74");
+	SigScan scanner("3dc00100007d??8b4d??8b7481"); // 1.9.7.12: 3dc00100007d??8b4c24??8b74
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -276,9 +291,13 @@ int __stdcall PlayerGridCollisionCallbackHook(Entity_Player* player) {
 	return TriggerGridCollisionCallbacks(player, playerGridCollisionCurrentGridIndex);
 }
 void ASMPatchPlayerGridCollisionCallback() {
-	SigScan scanner("8b5424??8b87????????8d0cd5");
+	// 1.9.7.20: the function now uses an ebp frame; `mov edx, [ebp-0x30]` is 3 bytes (was `mov edx, [esp+0x30]`, 4 bytes).
+	// Pattern starts at the preceding `je <no collision>` so the skip target can be read from it.
+	SigScan scanner("0f84????????8b55??8b87????????8d0cd5"); // 1.9.7.12: 8b5424??8b87????????8d0cd5
 	scanner.Scan();
-	void* addr = scanner.GetAddress();
+	char* jeAddr = (char*)scanner.GetAddress();
+	char* addr = jeAddr + 0x6;
+	char* skipAddr = addr + *(int32_t*)(jeAddr + 0x2);  // 1.9.7.12: addr - 0x5DD
 
 	printf("[REPENTOGON] Patching player grid collision callback at % p\n", addr);
 
@@ -290,9 +309,9 @@ void ASMPatchPlayerGridCollisionCallback() {
 		.AddInternalCall(PlayerGridCollisionCallbackHook)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr - 0x5DD)  // If call returned true, ignore collision
-		.AddBytes(ByteBuffer().AddAny((char*)addr, 0xA))  // Restore the commands we overwrote
-		.AddRelativeJump((char*)addr + 0xA);
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, skipAddr)  // If call returned true, ignore collision
+		.AddBytes(ByteBuffer().AddAny(addr, 0x9))  // Restore the commands we overwrote (1.9.7.20: 9 bytes, was 0xA)
+		.AddRelativeJump(addr + 0x9);
 
 	sASMPatcher.PatchAt(addr, &patch);
 }

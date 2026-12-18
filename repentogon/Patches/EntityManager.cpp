@@ -315,7 +315,9 @@ static void Patch_EntityListUpdate_PreCommitRemovedEntities()
     ASMPatch patch;
 
     intptr_t cmpAddr = addr;
-    int8_t cmp_m8_disp = *(int8_t*)cmpAddr + 2;
+    // 1.9.7.20: fixed operator precedence (was `*(int8_t*)cmpAddr + 2`, i.e. the 0x80 opcode byte + 2 = -0x7E instead of
+    // the disp8 of `cmp byte ptr [ebp+disp8], 0`; .12: -0x4C, .20: -0x48).
+    int8_t cmp_m8_disp = *(int8_t*)(cmpAddr + 2);
     intptr_t jeAddr = addr + 4;
     intptr_t skipCommitJmp_rel32 = *(int32_t*)(jeAddr + 2);
     intptr_t skipCommitAddr = jeAddr + 6 + skipCommitJmp_rel32;

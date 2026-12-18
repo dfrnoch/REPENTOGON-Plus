@@ -233,7 +233,9 @@ void PatchSporeSplitTears() {
 	patch.PreserveRegisters(savedRegisters)
 		.Push(SPLIT_SPORE)
 		.Push(0x1)
-		.Push(ASMPatch::Registers::ESI)  // Original Tear
+		// 1.9.7.20: the original tear is no longer kept in ESI here; it is reloaded from [ebp-0x87c]
+		// (see `mov eax, [ebp-0x87c]; push [eax+0x3bc]` just before the site). 1.9.7.12: Push(ESI)
+		.Push(ASMPatch::Registers::EBP, -0x87c)  // Original Tear
 		.Push(ASMPatch::Registers::EDI)  // New Tear
 		.AddInternalCall(PostFireSplitTearCallbackTrampoline)
 		.RestoreRegisters(savedRegisters)
@@ -390,7 +392,7 @@ void PatchAngelicPrismTears() {
 		.Push(SPLIT_ANGELIC_PRISM)
 		.Push(0x1)
 		.Push(ASMPatch::Registers::EBP, originalTearOffset)  // Original Tear
-		.Push(ASMPatch::Registers::ESI)  // New Tear
+		.Push(ASMPatch::Registers::EDI)  // New Tear (1.9.7.20: the new tear lives in EDI, was ESI in 1.9.7.12)
 		.AddInternalCall(PostFireSplitTearCallbackTrampoline)
 		.RestoreRegisters(tearSavedRegisters)
 		.AddRelativeJump((char*)tearAddr + 0x7);

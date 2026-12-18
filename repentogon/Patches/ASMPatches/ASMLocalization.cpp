@@ -48,15 +48,18 @@ void ASMPatchRedirectToLocalizedResources() {
 
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::RedirectToLocalizedResources);
 
+	// 1.9.7.20: the RedirectedPath* is no longer spilled to [ebp-0xa0], it stays in EDI for the whole loop;
+	// the target file std::string* moved from [ebp-0xa4] to [ebp-0x98]; the post-loop result check
+	// (`cmp dword ptr [edi+8], 0`) is now at +0x3B6 (was +0x2D4, `mov edi,[ebp-0xa0]` before it).
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EBP, -0xa0) // RedirectedPath*
+		.Push(ASMPatch::Registers::EDI) // RedirectedPath* (1.9.7.12: [ebp-0xa0])
 		.Push(ASMPatch::Registers::ESI) // ModEntry
-		.Push(ASMPatch::Registers::EBP, -0xa4) // Target file
+		.Push(ASMPatch::Registers::EBP, -0x98) // Target file (1.9.7.12: [ebp-0xa4])
 		.Push(ASMPatch::Registers::EAX) //Mod resources folder
 		.AddInternalCall(TryToRedirectToLocalizedResources)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0x2D4) // jump for true
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0x3B6) // jump for true (1.9.7.12: +0x2D4)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x7))  // Restore the commands we overwrote
 		.AddRelativeJump((char*)addr + 0x7);
 	sASMPatcher.PatchAt(addr, &patch);

@@ -16,7 +16,7 @@ namespace ASMPatches {
 	static unsigned int __stdcall __SetLeaderboardGoalOffset(Leaderboard* leaderboard);
 
 	bool FixGodheadEntityPartition() {
-		SigScan signature("6aff56f3??????????????50f3??????????????e8????????8b");
+		SigScan signature("6aff5651f30f581d????????8bc8e8"); // 1.9.7.12: 6aff56f3??????????????50f3??????????????e8????????8b
 		if (!signature.Scan()) {
 			return false;
 		}
@@ -65,9 +65,11 @@ namespace ASMPatches {
 		list->Untie();
 	}
 
+	// 1.9.7.20: NOTE: this patch is not called upstream (commented out in ASMPatches.cpp). Patterns were ported
+	// mechanically but the patch is untested on 1.9.7.20 (RenderVeins was restructured: no lock, inlined vein render).
 	bool FixHushFXVeins() {
 		// update_vein_tree
-		SigScan signature("76??8d70");
+		SigScan signature("76??8d7004bf03000000"); // 1.9.7.12: 76??8d70
 		if (!signature.Scan()) {
 			return false;
 		}
@@ -78,14 +80,15 @@ namespace ASMPatches {
 		sASMPatcher.FlatPatch(addr, &patch);
 
 		// RenderVeins
-		SigScan signature2("83bf????????0074??8d87");
+		SigScan signature2("83bf????????000f84????????f30f101d????????8d9f"); // 1.9.7.12: 83bf????????0074??8d87
 		if (!signature2.Scan()) {
 			return false;
 		}
 
 		void* addr2 = signature2.GetAddress();
 		ASMPatch patch2;
-		patch2.AddBytes("\xEB\x07\x90\x90\x90\x90\x90"); // jmp
+		// 1.9.7.20: the je is now near (0f84 rel32): skip cmp (7 bytes) + je (6 bytes). 1.9.7.12: "\xEB\x07\x90\x90\x90\x90\x90"
+		patch2.AddBytes("\xEB\x0B"); // jmp
 		sASMPatcher.FlatPatch(addr2, &patch2);
 
 		return true;
@@ -116,6 +119,10 @@ namespace ASMPatches {
 	}
 
 	bool LeaderboarEntryCheckerUpdate() {
+		// 1.9.7.20: DISABLED, unported: not called upstream (commented out in ASMPatches.cpp); the pattern has no
+		// 1.9.7.20 match and the embedded ebp offsets (-0xb4, -0x4ec, setnz [ebp-0x541]) are 1.9.7.12-only.
+		return false;
+#if 0
 		ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS, true);
 		ASMPatch patch;
 
@@ -144,6 +151,7 @@ namespace ASMPatches {
 		sASMPatcher.PatchAt(addr, &patch);
 
 		return true;
+#endif
 	}
 
 	bool AllowConsoleInOnline() {
@@ -159,11 +167,11 @@ namespace ASMPatches {
 	const char* repentogonResourcesName = "resources-repentogon";
 
 	static bool PatchResourcePath() {
-		SigScan scanner("e8????????8d4424??50e8????????50");
+		SigScan scanner("e8????????8d45??50e8????????8bf081fe"); // 1.9.7.12: e8????????8d4424??50e8????????50
 		scanner.Scan();
 		void* addr = scanner.GetAddress();
 
-		SigScan addFilepath("558bec6aff68????????64a1????????5083ec6ca1????????33c58945??5650");
+		SigScan addFilepath("558bec6aff68????????64a1????????5081ec84000000a1????????33c58945??5650"); // 1.9.7.12: 558bec6aff68????????64a1????????5083ec6ca1????????33c58945??5650
 		if (!addFilepath.Scan()) {
 			return false;
 		}
@@ -188,10 +196,13 @@ namespace ASMPatches {
 		return true;
 	}
 	bool FixGridDebugInfo() {
-		SigScan spot1_scan("8d8f????????f30f1085????????f30f105d");
-		SigScan spot2_scan("8d8f????????f30f105d");
-		SigScan x_coord_scan("f30f5c05????????8b3d????????f30f1145");
-		SigScan y_coord_scan("f30f5c05????????f30f5840");
+		// 1.9.7.20: the grid debug renderer (called from Room::Render, debug flag 0x400) was restructured:
+		// the font is now loaded as `mov ecx, [g_Manager]; ...; lea ecx, [ecx + 0x4b144]` (TeamMeatEx12) right
+		// before each Font::DrawString, and the y offset is subtracted in xmm3 instead of xmm0.
+		SigScan spot1_scan("8d89????????c745800000803fc74584ffffffffc7458800000000c7458c00000000f30f1045"); // 1.9.7.12: 8d8f????????f30f1085????????f30f105d
+		SigScan spot2_scan("8d89????????c745800000803fc74584ffffffffc7458800000000c7458c00000000f30f105d"); // 1.9.7.12: 8d8f????????f30f105d
+		SigScan x_coord_scan("f30f5c05????????f30f5c1d????????50"); // 1.9.7.12: f30f5c05????????8b3d????????f30f1145
+		SigScan y_coord_scan("f30f5c1d????????508d85????????500f28d0"); // 1.9.7.12: f30f5c05????????f30f5840
 
 
 		if (!spot1_scan.Scan() ||
@@ -205,7 +216,9 @@ namespace ASMPatches {
 		printf("[REPENTOGON] Patching grid debug info!\n");
 
 		ASMPatch patch;
-		patch.AddBytes("\x8D\x8F\x1C\xAC\x04").AddZeroes(1);	//replace with luamini!
+		// 1.9.7.20: lea ecx, [ecx + 0x4b30c] (Manager::_font8_LuaMiniOutlined, was lea ecx, [edi + 0x4ac1c] in 1.9.7.12;
+		// offset verified from the font/luaminioutlined.fnt load in the Manager font init)
+		patch.AddBytes("\x8D\x89\x0C\xB3\x04").AddZeroes(1);	//replace with luamini!
 
 		ASMPatch patch_x;
 		ASMPatch patch_y;
@@ -214,7 +227,7 @@ namespace ASMPatches {
 		float* x_off_addr = &x_offset;
 		float* y_off_addr = &y_offset;
 		patch_x.AddBytes("\xF3\x0F\x5C\x05").AddBytes(patch_x.ToHexString((int32_t)x_off_addr, false));
-		patch_y.AddBytes("\xF3\x0F\x5C\x05").AddBytes(patch_y.ToHexString((int32_t)y_off_addr, false));
+		patch_y.AddBytes("\xF3\x0F\x5C\x1D").AddBytes(patch_y.ToHexString((int32_t)y_off_addr, false)); // 1.9.7.20: subss xmm3 (was xmm0)
 
 		sASMPatcher.FlatPatch(addr1, &patch);
 		sASMPatcher.FlatPatch(addr2, &patch);
@@ -224,8 +237,8 @@ namespace ASMPatches {
 	};
 
 	static bool PatchPushResourcePath() {
-		SigScan scanner1("b9????????e8????????8bf083c4088975");
-		SigScan scanner2("68????????8d4d??c745??01000000e8????????8d4d");
+		SigScan scanner1("b9????????e8????????8bf083c40889b5"); // 1.9.7.12: b9????????e8????????8bf083c4088975
+		SigScan scanner2("68????????8d4d??c645??03e8????????8d4d"); // 1.9.7.12: 68????????8d4d??c745??01000000e8????????8d4d
 		if (!scanner1.Scan() || !scanner2.Scan()) {
 			return false;
 		}
@@ -269,7 +282,7 @@ namespace ASMPatches {
 	}
 
 	void PatchGotInvaldParameterReadingChallengesXml() {
-		SigScan scanner("5068????????6a03e8????????83c40ce9????????50");
+		SigScan scanner("5068????????6a10e8????????83c40ce9????????50"); // 1.9.7.12: 5068????????6a03e8????????83c40ce9????????50 (log level 3 -> 0x10 in 1.9.7.20)
 		scanner.Scan();
 		void* addr = scanner.GetAddress();
 
@@ -301,7 +314,7 @@ namespace ASMPatches {
 		patch.AddInternalCall(__DisallowAchievements)
 			.AddBytes("\x84\xC0") // test al, al
 			.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0x27)
-			.AddRelativeJump((char*)addr + 0x31);
+			.AddRelativeJump((char*)addr + 0x30); // 1.9.7.20: `xor al, al` epilogue is at +0x30 (was +0x31: `pop esi; xor al, al`)
 		
 		sASMPatcher.PatchAt(addr, &patch);
 
@@ -319,7 +332,12 @@ namespace ASMPatches {
 	 }
 
 	 void DisableExitPrompt() {
-		 void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::DisableExitPrompt);
+		 // 1.9.7.20: Menu_Title::Update was inlined into MenuManager::Update (case 1 of the menu-state switch).
+		 // The ASM def now starts at the `je <skip prompt>` that guards the exit prompt:
+		 //   +0x0: je rel32 (-> end of the switch, i.e. the old "return")   +0x6: mov eax, [g_Manager] (5 bytes)
+		 char* jeAddr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::DisableExitPrompt);
+		 char* addr = jeAddr + 0x6;
+		 char* skipPromptAddr = addr + *(int32_t*)(jeAddr + 0x2);
 
 		 printf("[REPENTOGON] Patching Menu_Title::Update for exit prompt patch at %p\n", addr);
 
@@ -330,9 +348,9 @@ namespace ASMPatches {
 			 .AddInternalCall(__ExecuteGameExit)
 			 .AddBytes("\x84\xC0") // TEST AL, AL
 			 .RestoreRegisters(reg)
-			 .AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x98) // Jump to return if true
-			 .AddBytes(ByteBuffer().AddAny((char*)addr, 0xA))  // Restore the bytes we overwrote
-			 .AddRelativeJump((char*)addr + 0xA);  // Skip to original behaviour
+			 .AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, skipPromptAddr) // Skip the prompt if true (1.9.7.12: addr + 0x98)
+			 .AddBytes(ByteBuffer().AddAny(addr, 0x5))  // Restore the bytes we overwrote (mov eax, [g_Manager]; 1.9.7.12: 0xA bytes)
+			 .AddRelativeJump(addr + 0x5);  // Skip to original behaviour
 
 		 sASMPatcher.PatchAt(addr, &patch);
 
@@ -386,7 +404,7 @@ namespace ASMPatches {
 	 void PatchLeaderboardGoalSprite() {
 		 void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::LeaderboardGoalPatch);
 
-		 SigScan goalExitScanner("68????????8d8e????????e8????????85c075??68????????68????????6a01e8????????83c40c8dbe");
+		 SigScan goalExitScanner("68????????8d8e????????e8????????85c075??68????????68????????6a04e8????????83c40c8dbe"); // 1.9.7.12: 68????????8d8e????????e8????????85c075??68????????68????????6a01e8????????83c40c8dbe (log level 1 -> 4)
 		 if (!goalExitScanner.Scan()) {
 			 ZHL::Log("[ERROR] Unable to find exit signature in LeaderboardGoalPatch for max coins\n");
 			 return;
@@ -457,7 +475,10 @@ namespace ASMPatches {
 
 		 {
 			 // this is the SetCurrentLanguage function. The language ID is inlined with '0', which is marked as `~` below.
-			 char patch[] = "558bec83ec10568bf1c745fc~~0000008d45fc508d45f08d8e20a6040050e8????????8b45f880780d007518837810~~7f123b8620a60400740ac7861ca60400~~0000008d45fcc745fc~~000000508d45f08d8e38a6040050e8????????8b45f880780d007518837810~~7f123b8638a60400740ac78634a60400~~000000";
+			 // 1.9.7.20: prologue now also pushes edi, the two lea/push pairs are swapped and the Manager offsets moved
+			 // (0x4a620/0x4a61c/0x4a638/0x4a634 -> 0x4abf4/0x4abf0/0x4ac0c/0x4ac08). Same 6 placeholder slots.
+			 // 1.9.7.12: "558bec83ec10568bf1c745fc~~0000008d45fc508d45f08d8e20a6040050e8????????8b45f880780d007518837810~~7f123b8620a60400740ac7861ca60400~~0000008d45fcc745fc~~000000508d45f08d8e38a6040050e8????????8b45f880780d007518837810~~7f123b8638a60400740ac78634a60400~~000000"
+			 char patch[] = "558bec83ec1056578bf1c745fc~~0000008d45fc508d45f0508d8ef4ab0400e8????????8b45f880780d007518837810~~7f123b86f4ab0400740ac786f0ab0400~~0000008d45fcc745fc~~000000508d45f0508d8e0cac0400e8????????8b45f880780d007518837810~~7f123b860cac0400740ac78608ac0400~~000000";
 			 std::vector<int> patch_offset;
 			 size_t patch_length = 0;
 			 for (int i = 0; patch[i] && patch[i + 1]; i += 2) {

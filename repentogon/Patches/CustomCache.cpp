@@ -435,18 +435,23 @@ void PatchHudRenderCoins() {
 
 	printf("[REPENTOGON] Patching HUD::Render for max coins at %p\n", addr);
 
+	// 1.9.7.20: the coin count is already loaded into ESI before the FirstCollectibleOwner call, and the
+	// "push esi" (coins) sits between the format-string movs and the cmove. Layout from addr:
+	// +0 call (5), +5 test eax,eax, +7 mov edx,imm, +0xC mov ecx,imm, +0x11 push esi, +0x12 cmove ecx,edx, +0x15 push ecx.
+	// So: pop the args, set ECX = our format, re-emit "push esi" and resume at +0x15 (push ecx).
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS & ~(ASMPatch::SavedRegisters::Registers::EAX | ASMPatch::SavedRegisters::Registers::ECX), true);
 	ASMPatch patch;
 	patch.Pop(ASMPatch::Registers::EAX)  // Pop inputs to overridden FirstCollectibleOwner
 		.Pop(ASMPatch::Registers::EAX)
 		.Pop(ASMPatch::Registers::EAX)
-		.AddBytes(ByteBuffer().AddAny((char*)addr + 0x5, 3))  // Restore a thing
 		.PreserveRegisters(savedRegisters)
 		.AddInternalCall(GetHudCoinsStringFormat)
 		.CopyRegister(ASMPatch::Registers::ECX, ASMPatch::Registers::EAX)
 		.MoveImmediate(ASMPatch::Registers::EAX, 0x0, true)
 		.RestoreRegisters(savedRegisters)
-		.AddRelativeJump((char*)addr + 0x17);
+		.Push(ASMPatch::Registers::ESI)  // push coins (vanilla "push esi" at +0x11)
+		.AddRelativeJump((char*)addr + 0x15);
+	// 1.9.7.12: .AddBytes(ByteBuffer().AddAny((char*)addr + 0x5, 3)) (mov esi,[ebp-0x3c]) ... .AddRelativeJump((char*)addr + 0x17);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 void PatchAddCoins() {
@@ -459,11 +464,13 @@ void PatchAddCoins() {
 	patch.Pop(ASMPatch::Registers::EAX)  // Pop inputs to overridden FirstCollectibleOwner
 		.Pop(ASMPatch::Registers::EAX)
 		.Pop(ASMPatch::Registers::EAX)
-		.AddBytes(ByteBuffer().AddAny((char*)addr + 0x7, 0xF))  // Restore a things
+		// 1.9.7.20: locals are now esp-relative (mov [esp+0x14],0 / lea edx,[esp+0x10] / sbb / lea ecx,[esp+0xc]),
+		// 0x12 bytes instead of 0xF; the pops above restore the post-call esp so the copied esp-relative code is valid.
+		.AddBytes(ByteBuffer().AddAny((char*)addr + 0x7, 0x12))  // Restore a things (1.9.7.12: +0x7, 0xF)
 		.PreserveRegisters(savedRegisters)
 		.AddInternalCall(GetMaxCoins)
 		.RestoreRegisters(savedRegisters)
-		.AddRelativeJump((char*)addr + 0x1E);
+		.AddRelativeJump((char*)addr + 0x21);  // cmp esi,eax (1.9.7.12: +0x1E)
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -597,6 +604,8 @@ void __stdcall TearsCapHook(Entity_Player* player, float* minimumFiredDelayOut) 
 void PatchTearsCap() {
 	void* patchAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::TearsCap);
 	void* ebpOffsetAddr = (char*)patchAddr + 0x2;
+	// 1.9.7.20: +0x23 is now "mov ecx,[ebp-0x458]" (8B 8D disp32) instead of "mov esi,[ebp-0x458]" (8B B5 disp32);
+	// we re-encode it as mov esi using the disp32 at +0x25.
 	void* movEsiPlayerAddr = (char*)patchAddr + 0x23;
 
 	printf("[REPENTOGON] Patching EvaluateItems for tears cap at %p\n", patchAddr);
@@ -606,7 +615,7 @@ void PatchTearsCap() {
 	patch.PreserveRegisters(savedRegisters)
 		.AddBytes("\x8D\x9D").AddBytes(ByteBuffer().AddAny((char*)ebpOffsetAddr, 0x4))  // lea ebx, [ebp+?]
 		.Push(ASMPatch::Registers::EBX)  // float* minimumFiredDelay
-		.AddBytes(ByteBuffer().AddAny((char*)movEsiPlayerAddr, 0x6))  // mov ESI,dword ptr [ebp+?]
+		.AddBytes("\x8B\xB5").AddBytes(ByteBuffer().AddAny((char*)movEsiPlayerAddr + 0x2, 0x4))  // mov ESI,dword ptr [ebp+?] (1.9.7.12: copied 6 bytes at +0x23)
 		.Push(ASMPatch::Registers::ESI)  // Entity_Player*
 		.AddInternalCall(TearsCapHook)
 		.RestoreRegisters(savedRegisters)

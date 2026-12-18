@@ -64,25 +64,23 @@
 *  We pass ECX to our trampoline as a result.
    */
 void ASMPatchLogMessage() {
-	SigScan scanner("8d51??8a014184c075??2bca80b9????????0a");
+	// 1.9.7.20: KAGE::LogMessage (0xa2ac20) was recompiled. The hook point is now the "mov edx, <logbuffer>" (5 bytes) that
+	// starts the final strlen loop (0xa2adb3, also a jump target), right before "cmp byte ptr [edx+buf-1], 0xa".
+	// The message buffer pointer is taken from EDX after re-emitting that instruction.
+	SigScan scanner("ba????????8d72010f1f4400008a024284c075f92bd680ba????????0a"); // 1.9.7.12: 8d51??8a014184c075??2bca80b9????????0a
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
 	ZHL::Log("[REPENTOGON] Adding LogMessage callback for ImGui at %p\n", addr);
 
+	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
-	patch.AddBytes("\x51") // Push ECX to the stack, so we can restore it as the function expects later
-		.AddBytes("\x51") // Push ECX one more time, for use on our function (this will be consumed).
+	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x5)) // mov edx, <logbuffer>
+		.PreserveRegisters(savedRegisters)
+		.Push(ASMPatch::Registers::EDX) // const char* logMessage
 		.AddInternalCall(LogMessageCallback)
-		.AddBytes("\x59") // Pop ECX
-
-		// Reintroduce overwritten assembly + some extra to work around some broken jumps
-		.AddBytes("\x8D\x51\x01") // lea edx,dword pointer ds:[ecx+1]
-		.AddBytes("\x8A\x01") // mov al,byte ptr ds:[ecx]
-		.AddBytes("\x41") // inc ecx
-		.AddBytes("\x84\xC0") // test al, al
-		.AddBytes("\x75\xF9") // jne xxxxxxxx
-		.AddRelativeJump((char*)addr + 10);
+		.RestoreRegisters(savedRegisters)
+		.AddRelativeJump((char*)addr + 0x5);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -93,7 +91,7 @@ void ASMPatchLogMessage() {
 *  We just skip over the check by replacing the conditional JMP with an unconditional one.
 */
 void ASMPatchConsoleRunCommand() {
-	SigScan scanner("75??8b0d????????5781c1a8ba0100");
+	SigScan scanner("75??8b0d????????578d89a8ba0100"); // 1.9.7.12: 75??8b0d????????5781c1a8ba0100
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 

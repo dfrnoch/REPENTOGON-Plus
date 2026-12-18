@@ -25,12 +25,16 @@ void ASMPatchNightmareSceneNoShake() {
 	void* addr = signature.GetAddress();
 	ZHL::Log("[REPENTOGON] Patching NightmareScene::Show for noshake tag patch at %p\n", addr);
 
+	// 1.9.7.20: the "no shake" branch moved from +0x3F to +0x47 (an extra mov esi, [ebp-0x240] was added
+	// in each branch); read it from the "je" that follows "cmp edi, 4" instead of hardcoding it.
+	void* noShakeAddr = (char*)addr + 0x5 + *(int8_t*)((char*)addr + 0x4);
+
 	patch.PreserveRegisters(savedRegisters)
 		.Push(ASMPatch::Registers::EDI) // playerType
 		.AddInternalCall(PlayerTypeNoShake)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0x3F) // jump for true
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, noShakeAddr) // jump for true (1.9.7.12: addr + 0x3F)
 		.AddRelativeJump((char*)addr + 0x23);
 	sASMPatcher.PatchAt(addr, &patch);
 }
@@ -73,22 +77,24 @@ void ASMPatchPlayerItemNoMetronome() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
-	SigScan patchSignature("81ffe80100000f84????????");
+	// 1.9.7.20: the rolled item id is now in ESI instead of EDI.
+	SigScan patchSignature("81fee80100000f84????????81fedb010000"); // 1.9.7.12: 81ffe80100000f84????????
 	patchSignature.Scan();
 
 	void* patchAddr = patchSignature.GetAddress();
 	ZHL::Log("[REPENTOGON] Patching Player::UseActiveItem for nometronome tag at %p\n", patchAddr);
 
-	SigScan exitSignature("8bbd????????85ff0f8f");
-	exitSignature.Scan();
-	void* exitAddr = exitSignature.GetAddress();
+	// 1.9.7.12: SigScan exitSignature("8bbd????????85ff0f8f");
+	// 1.9.7.20: the exit ("mov esi, [ebp-0x604]; test esi, esi; jg <retry>") is the target of the
+	// "je" right after "cmp esi, 0x1E8", read it from there.
+	void* exitAddr = (char*)patchAddr + 0xC + *(int32_t*)((char*)patchAddr + 0x8);
 
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EDI) // playerType
+		.Push(ASMPatch::Registers::ESI) // itemID (1.9.7.12: EDI)
 		.AddInternalCall(PlayerItemNoMetronome)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)patchAddr + 0x42) // jump for true
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)patchAddr + 0x42) // jump for true (1.9.7.20: same cmp/je ladder layout, +0x42 is still the "je" before "cmp esi, 0x280")
 		.AddRelativeJump(exitAddr);
 	sASMPatcher.PatchAt(patchAddr, &patch);
 }
@@ -108,16 +114,18 @@ void ASMPatchPlayerItemNoExpansionPack() {
 	void* patchAddr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::PlayerItemNoMetronome);
 	ZHL::Log("[REPENTOGON] Patching Player::TriggerActiveItemUsed for noexpansionpack tag at %p\n", patchAddr);
 
-	SigScan exitSignature("8b45??ff45??8b55??8b88????????8b80????????2bc1c1f8023bd00f82????????8b8b????????81c1500b0000");
-	exitSignature.Scan();
-	void* exitAddr = exitSignature.GetAddress();
+	// 1.9.7.20: the exclusion check was recompiled as "cmp eax, 0x1E9; jg ..; je <continue>; ..." with the item id in EAX.
+	// The patch now overwrites "cmp eax, 0x1E9" (exactly 5 bytes); the loop "continue" target is read from the "je" at +0x7
+	// and the "add to list" path (charge type check) starts at +0x1F.
+	// 1.9.7.12: SigScan exitSignature("8b45??ff45??8b55??8b88????????8b80????????2bc1c1f8023bd00f82????????8b8b????????81c1500b0000");
+	void* exitAddr = (char*)patchAddr + 0x9 + *(int8_t*)((char*)patchAddr + 0x8);
 
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::ECX) // itemId
+		.Push(ASMPatch::Registers::EAX) // itemId (1.9.7.12: ECX)
 		.AddInternalCall(PlayerItemNoExpansionPack)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)patchAddr + 0x20) // jump for true
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)patchAddr + 0x1F) // jump for true (1.9.7.12: +0x20)
 		.AddRelativeJump(exitAddr);
 	sASMPatcher.PatchAt(patchAddr, &patch);
 }

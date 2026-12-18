@@ -35,12 +35,14 @@ static void fix_modded_crafting_quality(const char* signature, const char* locat
     const size_t craftingQualityOffset = offsetof(ItemConfig_Item, craftingQuality);
     const uint32_t specialCraftingQuality = 0x8FFFFFFF;
 
+    // 1.9.7.20: the hook site is now "mov [ebp-0x100fc], eax" (6 bytes) right after the ItemConfig::Item ctor call (0x729f40, still zeroes craftingQuality).
+    // ECX is clobbered by the ctor there, so use EAX (ctor returns this). 1.9.7.12 used ECX and restored 7 bytes.
     ASMPatch patch;
-    patch.AddBytes("\xC7\x81") // Mov [ECX + craftingQualityOffset], specialCratingQuality
+    patch.AddBytes("\xC7\x80") // Mov [EAX + craftingQualityOffset], specialCratingQuality
     .AddBytes(ByteBuffer().AddAny((char*)&craftingQualityOffset, sizeof(craftingQualityOffset))) // add bytes for craftingQualityOffset
     .AddBytes(ByteBuffer().AddAny((char*)&specialCraftingQuality, sizeof(specialCraftingQuality))) // add bytes for specialCraftingQuality
-    .AddBytes(ByteBuffer().AddAny((char*)address, 0x7)) // restore
-    .AddRelativeJump((char*)address + 0x7); // resume
+    .AddBytes(ByteBuffer().AddAny((char*)address, 0x6)) // restore mov [ebp-0x100fc], eax
+    .AddRelativeJump((char*)address + 0x6); // resume
     sASMPatcher.PatchAt(address, &patch);
 }
 
@@ -105,6 +107,7 @@ static void fix_handle_collisions_playeronly_entity_class(const char* signature,
 // The check is entirely unnecessary anyway because the code also checks if the trinket has a valid ItemConfig entry.
 // Note: This is a Rep+ bug on v1.9.7.12 (https://github.com/epfly6/RepentanceAPIIssueTracker/issues/605)
 // Fixed on v1.9.7.13, so this patch can likely be removed if we port to a new version.
+#if 0 // 1.9.7.20: obsolete, vanilla fixed in 1.9.7.13 (TryRemoveSmeltedTrinket 0x77a5f0 no longer has the cmp ebx,0xbe / jae check)
 static void fix_try_remove_smelted_trinket()
 {
     void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::TryRemoveSmeltedTrinketIdCheck);
@@ -115,10 +118,12 @@ static void fix_try_remove_smelted_trinket()
     patch.AddBytes(buffer);
     sASMPatcher.FlatPatch(addr, &patch, true);
 }
+#endif
 
 // nop's out a PillEffect validity check added in ForceAddPillEffect that mostly served to prevent modded pill effects from being added.
 // Note: This is a Rep+ bug on v1.9.7.12 (https://github.com/epfly6/RepentanceAPIIssueTracker/issues/599)
 // Fixed on v1.9.7.13, so this patch can likely be removed if we port to a new version.
+#if 0 // 1.9.7.20: obsolete, vanilla fixed in 1.9.7.13 (ForceAddPillEffect 0x73e7a0 no longer has the cmp esi,0x31 validity check)
 static void fix_force_add_pill_effect()
 {
     void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::ForceAddPillEffectIdCheck);
@@ -129,17 +134,22 @@ static void fix_force_add_pill_effect()
     patch.AddBytes(buffer);
     sASMPatcher.FlatPatch(addr, &patch, true);
 }
+#endif
 
 // Fix handling of invalid PillColors in a few places (the game sometimes treats them as a Gold Pill instead of just skipping/ignoring them).
 static void fix_render_pocket_item_pill_identified_check()
 {
     void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::RenderPocketItemPillIdentifiedCheck);
     ZHL::Log("[REPENTOGON] Patching RenderPocketItem identified PillColor check @ %p\n", addr);
+    // 1.9.7.20: the site is now "cmp ecx,eax(=0xe); cmovb eax,ecx; mov al,[eax+edi+0x7e0]; mov edi,[g_Manager]; test al,al; je unidentified"
+    // (1.9.7.12 was "cmp eax,ecx; cmova eax,ecx; ..."). For an invalid PillColor (ecx > 0xe) we skip the identified lookup and
+    // go straight to the identified path at +0x1A, re-emitting the "mov edi,[g_Manager]" (+0xC, 6 bytes) that path relies on.
     ASMPatch patch;
-    patch.AddBytes("\x3B\xC1")  // CMP EAX,ECX
-        .CopyRegister(ASMPatch::Registers::ECX, ASMPatch::Registers::EAX)
-        .AddConditionalRelativeJump(ASMPatcher::CondJumps::JA, (char*)addr + 0x13)  // Skip
-        .AddRelativeJump((char*)addr + 0x5);
+    patch.AddBytes("\x3B\xC8")  // CMP ECX,EAX
+        .CopyRegister(ASMPatch::Registers::EAX, ASMPatch::Registers::ECX)
+        .AddConditionalRelativeJump(ASMPatcher::CondJumps::JBE, (char*)addr + 0x5)  // valid color: mov al,[eax+edi+0x7e0]
+        .AddBytes(ByteBuffer().AddAny((char*)addr + 0xC, 0x6))  // mov edi,[g_Manager]
+        .AddRelativeJump((char*)addr + 0x1A);  // Skip (identified path)
     sASMPatcher.PatchAt(addr, &patch);
 }
 static void fix_use_pill_identify_pill()
@@ -191,7 +201,9 @@ static void fix_game_state_read_missing_item_pool_fail_check()
     intptr_t addr = (intptr_t)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::GameState_Read_ItemPoolRead);
     ZHL::Log("[REPENTOGON] Patching GameState::read @ %p\n", addr);
 
-    intptr_t return_addr = (intptr_t)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::GameState_Read_Return);
+    // 1.9.7.20: GameState_Read_Return now starts 5 bytes earlier ("add esp, 0xc; xor al, al") to stay unique, so skip those;
+    // the target is still the epilogue's "mov ecx, dword ptr [ebp - 0xc]" as in 1.9.7.12.
+    intptr_t return_addr = (intptr_t)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::GameState_Read_Return) + 0x5;
     ASMPatch patch;
 
     intptr_t resumeAddr = addr + 5;
@@ -211,6 +223,7 @@ static void fix_game_state_read_missing_item_pool_fail_check()
     sASMPatcher.PatchAt((void*)addr, &patch);
 }
 
+#if 0 // 1.9.7.20: obsolete, the "PushRenderTarget: stack overflow" log string no longer exists in 1.9.7.20, nothing to suppress
 // https://github.com/epfly6/RepentanceAPIIssueTracker/issues/603
 // I honest to god believe that this log doesn't actually mean anything despite how it sounds, but I will keep ONE in the log.
 // If it appears at all, it's probably being spammed constantly.
@@ -233,6 +246,7 @@ static void suppress_push_render_target_stack_overflow() {
 		.AddRelativeJump((char*)addr + 0xC);
 	sASMPatcher.PatchAt((void*)addr, &patch);
 }
+#endif
 
 // Fixes a couple of spots in MoveRandomlyAxisAligned that do not check if the pathfinding entity is a Familiar instead of an EntityNPC (so the result of the dynamic cast was nullptr).
 // This function does actually check for nullptr, but not enough apparantly.
@@ -275,6 +289,8 @@ static void fix_load_button_maps_crash() {
 	sASMPatcher.PatchAt((void*)addr, &patch);
 }
 
+#if 0 // 1.9.7.20: obsolete, vanilla now passes its own attribute list to alcCreateContext in KAGE::Sound::Manager::Initialize
+      // (0xaa04ff..0xaa0533: {0x1991,0x1402, 0x1990,0x1501, 0x19AC,0x19AE, 0} then call [alcCreateContext]), which already includes ALC_OUTPUT_MODE_SOFT = ALC_STEREO_BASIC_SOFT
 constexpr int OPENAL_ATTRIBUTES[] = {
 	0x19AC, // ALC_OUTPUT_MODE_SOFT
 	0x19AE, // ALC_STEREO_BASIC_SOFT
@@ -297,7 +313,10 @@ static void fix_openal_attributes() {
 		.AddRelativeJump(jumpAddr);
 	sASMPatcher.PatchAt((void*)patchAddr, &patch);
 }
+#endif
 
+#if 0 // 1.9.7.20: obsolete, GridEntity_Door::Update (0x71376e..0x7137c4) now only forces the secret exit door open when the room
+      // descriptor is flagged clear (test byte ptr [desc + 0x44], 1), so the Mom's Heart side no longer reopens every frame
 static int __fastcall asm_door_update_get_secret_exit_type(GridEntity_Door* door)
 {
 	if ((int)g_Game->_currentRoomIdx == ROOM_SECRET_EXIT_IDX)
@@ -321,6 +340,7 @@ static void fix_mausoleum_heart_door_forced_open()
 		.AddRelativeJump((char*)addr + 0x5);
 	sASMPatcher.PatchAt(addr, &patch);
 }
+#endif
 
 static bool __fastcall asm_evaluate_items_is_own_lil_delirium(Entity_Familiar* familiar, Entity_Player* player)
 {
@@ -348,6 +368,55 @@ static void fix_evaluate_items_lil_delirium_owner()
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
+/* 1.9.7.20: obsolete, every vanilla bug fix backported below (up to fix_satan_stomp_phase_exact_damage) is present in 1.9.7.20:
+ * - bag_of_crafting_queue_item_pool: ControlActiveItem 0x79b193 calls GetFirstItemPoolForCollectible (0x73aa50) and pushes the result
+ * - rotgut_thematic_item: GetBossThematicItem tests [desc + 0x44] & 0x10000 (ROTGUT_CLEARED) -> Yuck Heart (0x27f) at 0x8170d8
+ * - glowing_hourglass_blood_puppy: RepositionFriendlyNPCs 0x7b0fc0 checks game->_isRestoringGlowingHourglassState && type 0x322 -> Remove()
+ * - fissure_spawner_not_saved: ShouldSaveEntity has "cmp edx, 0xc0; je save" at 0x7f713d
+ * - filigree_feather_key_piece_priority: TriggerBossDeath checks Filigree Feather (push 0x7b) before the Key Piece flags (0x80878d+)
+ * - death_certificate_item_pool: InitDeathCertificateArea 0x75a10a calls GetFirstItemPoolForCollectible and stores it to [ebp - 0x40]
+ * - glowing_hourglass_alt_path_home: StartRoomTransition 0x7046bf calls Level::IsAltPath (0x7539a0)
+ * - glowing_hourglass_detached_entity_references: RestoreGlowingHourglassState 0x70d178 calls [vtable + 0x44] (ClearReferences)
+ * - soul_of_jacob_esau_item_pool_decrease: UseCard 0x7c1409+ pushes 7
+ * - epiphora_charged_weapon_release: ControlFire 0x7889e9 fires weapons after the Epiphora EvaluateItems (flag 0x4000 handling)
+ * - spectral_bobs_head_wall_bounce: Tear::Update 0x676d28 has "jne; cmp dword ptr [edi + 0x2c], 4"
+ * - star_of_bethlehem_off_grid_speed: 0x653c2b has "test ebx, ebx; js normalSpeed"
+ * - dull_razor_damage_block: Belly Jelly / Cone Head checks already use "and eax, 0x2200000" (0x77b757 / 0x77bf02)
+ * - black_maw_charge_right_bound: AiBlackMaw 0x542108 uses room bottomRight.x + constant
+ * - satan_chest_labyrinth_stage: SpawnClearAward 0x8042d5 has "cmp edi, 8; jl"
+ * - greed_keeper_item_pool_removal: the roll is gone, TriggerBossDeath 0x8080ec/0x8080f3 jump straight to the spawn (0x80812a)
+ * - dogma_room_bombs: AiGenericProp 0x558795 kills every ENTITY_BOMB after the Dogma spawn
+ * - familiar_sound_delays: Lil Haunt / Big Chubby / Little Chubby already push 450 (0x1c2) as frame delay
+ * - found_soul_item_text_popup: ShowItemText 0x9ba99d / ShowItemTextCustom (fn 0x9bab50) check net peers (manager + 0x4b6a8 != + 0x4b6ac)
+ * - suplex_mega_mush: UseActiveItem 0x5ca43d checks HasCollectibleEffect(0x271) -> fail
+ * - suplex_fireplace_grab: HandleCollision 0x797818 has a "cmp eax, 0x21" fireplace branch
+ * - camo_undies_mouse_shooting: Update 0x78e30c checks mouse control + GetMouseShootingDirection
+ * - eye_of_the_occult_mouse_direction: Tear::Update 0x673dc9..0x673dec calls GetMouseShootingDirection (0x7c2b30)
+ * - dark_esau_birthright_damage: NPC HandleCollision 0x6d6642+ and Player TakeDamage 0x77b0ec have the extra Dark Esau checks
+ * - camillo_jr_offscreen_fire: AiTumor 0x520b57 checks the "Shoot" event then Camera::IsPosVisible (room + 0x11f8)
+ * - frozen_enemy_ice_shard_spawner_type: UpdateFrozenEnemy 0x6d26e9 sets [esi + 0x34] = 1
+ * - red_poop_hurt_radius: GridEntityPoop::Update (0x71be68) already uses 18.5 / 22.5
+ * - consolation_prize_tainted_blue_baby: AddCollectible 0x769e2c has "cmp eax, 0x19" -> poop mana [edi + 0x1f54]
+ * - dream_catcher_alt_path_treasure_room: NightmareScene::Show 0x9375ba computes the alt path stage
+ * - tainted_bethany_coop_starting_blood_charge / bethany_starting_book_of_virtues_bookworm: InitPreLevelInitStats 0x7c4b1e has
+ *   the Tainted Bethany AddBloodCharge call and the Bethany + Book of Virtues -> IncrementPlayerFormCounter(10, 1)
+ * - keeper_mothers_kiss_health_limit: GetHealthLimit 0x7d3b35 uses cmovl with 0x18
+ * - soul_of_cain_mirror_door: UseCard 0x7c0761 checks HasFlag(0x10)
+ * - crawl_space_rock_type: Room::Init 0x7fc3df rejects grid types 0xf, 3, 0x16, 5
+ * - glowing_hourglass_pocket_item_refund (incl. the Game hooks below): ControlPocketItem 0x7acbb9 calls StoreGlowingHourglassState(-1)
+ *   and sets game + 0x69460; StoreGlowingHourglassState (0x70cf10) skips while it is set, door transitions (0x7f8a2c)
+ *   and Game::Update (0x7025be) clear it
+ * - tainted_lazarus_type_change_merge: 0x7d825f merges twins for old type 0x1d / 0x26; MergeTwins (0x7ac460) falls back to the backup player
+ * - alabaster_box_negative_soul_hearts: AddSoulHearts 0x760f71 uses jg
+ * - bloaty_creep_splash_damage: AiBloaty 0x56a849 no longer calls the explosion
+ * - blood_donation_machine_swallowed_m80: Slot HandleCollision 0x669865 re-reads the state after TakeDamage ("cmp esi, 1; jne")
+ * - glowing_hourglass_dads_note_softlock: Pickup HandleCollision 0x6f1ff2 (cmp eax, 0x29c -> StoreGlowingHourglassState(-1)),
+ *   StartStageTransition 0x704a8a skips the store for "cmp esi, 5"
+ * - mr_me_dead_pickup_grab: AiMrMe 0x5d997c checks dead / collision state
+ * - greedier_wave_champion: SpawnGreedModeWave 0x81fff4 and GreedSpawnIndicator 0x5da418 call MakeChampion
+ * - satan_stomp_phase_exact_damage: AiSatan 0x483a5a now checks the dead flag (cmp byte ptr [edi + 0x173], 0)
+ */
+#if 0
 static int __fastcall asm_bag_of_crafting_queue_item_pool(ItemConfig_Item* item)
 {
 	return g_Game->_itemPool.GetFirstItemPoolForCollectible(item->id);
@@ -1580,16 +1649,19 @@ static void fix_satan_stomp_phase_exact_damage()
 
 	sASMPatcher.FlatPatch(addr, "\x82", 1); // jbe -> jb
 }
+#endif
 
 // Fixes a vanilla bug (partially fixed in 1.9.7.19) where de-skulled Hosts couldn't be damaged by some sources, like Mom's Knife.
 // Armored Hosts set FLAG_NO_TARGET while closed and only clear it while armored, so a Host that loses its skull keeps it forever.
 // 1.9.7.19's fix is partial. It clears it in Morph but doesn't account for Mom's Bracelet. We clear it there, too.
 static void fix_deskulled_host_no_target()
 {
+	const int32_t flagsOffset = offsetof(Entity, _flags);
+
+#if 0 // 1.9.7.20: obsolete, Entity_NPC::Morph already clears FLAG_NO_TARGET for ENTITY_HOST / ENTITY_FLOATING_HOST (0x6c86e8)
 	char* morphAddr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityNPC_Morph_SetTypeVariant);
 	ZHL::Log("[REPENTOGON] Patching Entity_NPC::Morph host NO_TARGET clear at %p\n", morphAddr);
 
-	const int32_t flagsOffset = offsetof(Entity, _flags);
 	const int32_t typeOffset = offsetof(Entity, _type);
 
 	ASMPatch morphPatch;
@@ -1603,8 +1675,10 @@ static void fix_deskulled_host_no_target()
 		.AddBytes(ByteBuffer().AddAny(morphAddr, 0x6)) // mov dword ptr [esi + _type], edi; mov dword ptr [esi + _variant], edx
 		.AddRelativeJump(morphAddr + 0x6);
 	sASMPatcher.PatchAt(morphAddr, &morphPatch);
+#endif
 
-	char* braceletAddr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_UseMomsBracelet_DeskullHost) + 0x2;
+	// 1.9.7.20: still not fixed in vanilla (UseMomsBracelet 0x5b7d9c). The def now starts at "mov ecx, 0x30" (5 bytes, was "push 0x30", 2 bytes).
+	char* braceletAddr = (char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlayer_UseMomsBracelet_DeskullHost) + 0x5;
 	ZHL::Log("[REPENTOGON] Patching Mom's Bracelet host de-skull NO_TARGET clear at %p\n", braceletAddr);
 
 	ASMPatch braceletPatch;
@@ -1614,6 +1688,15 @@ static void fix_deskulled_host_no_target()
 	sASMPatcher.PatchAt(braceletAddr, &braceletPatch);
 }
 
+/* 1.9.7.20: obsolete, every vanilla bug fix backported below (up to fix_incubus_c_section_idle_animation) is present in 1.9.7.20:
+ * - curse_of_the_maze_ultra_secret_room: Level::ChangeRoom 0x7479f5 also rejects room type 0x1d
+ * - esau_jr_tainted_isaac_inventory: DischargeActiveItem 0x7b5b75 checks type 0x15 and rebuilds the inventory (0x729370)
+ * - remote_detonator_new_bomb_detonation: EntityBomb::Update 0x6aaf0e requires frameCount - spawnFrame > 1
+ * - d12_wisp_reroll_destroyed_grid: Tear::Update 0x676a1a also checks GetCollisionClass() == 3
+ * - d12_wisp_reroll_metal_block: Tear::Update 0x676aeb now uses "cmp eax, 3", no metal block case
+ * - incubus_c_section_idle_animation: Weapon::PlayItemAnim 0xa0dabb uses an aim length threshold -> Float animations
+ */
+#if 0
 // Fixes a vanilla bug (fixed in 1.9.7.19) where Curse of the Maze could trap players in the Ultra Secret Room.
 // On a room change, Curse of the Maze can redirect the player to a random nearby room. The candidate filter skipped
 // secret, super secret and curse rooms, but not the Ultra Secret Room, which is only reachable through red rooms.
@@ -1782,7 +1865,10 @@ static void fix_incubus_c_section_idle_animation()
 		.AddRelativeJump(addr + 0x9);
 	sASMPatcher.PatchAt(addr, &patch);
 }
+#endif
 
+// 1.9.7.20: Room is now 0x78b0 bytes (was 0x7898), see the push before operator new in Level::Reset; sizeof(Room) below must match
+// (Room struct / ctor / dtor addresses come from IsaacRepentance.h / zhl function defs).
 static Room* __fastcall asm_room_reset(Room* room)
 {
     if (room == nullptr)
@@ -1821,71 +1907,75 @@ static void patch_in_place_room_reset()
 
 void ASMFixes()
 {
-    fix_modded_crafting_quality("8b0eba????????85c9c745", "ItemConfig::Load");
+    // 1.9.7.12: 8b0eba????????85c9c745
+    fix_modded_crafting_quality("8985????????eb??c785????????000000008b06ba", "ItemConfig::Load");
     fix_variant_set_add_unique("8b0283c002", "ModManager::UpdateRooms (inline RoomConfig::VariantSet::AddUnique)");
     fix_handle_collisions_playeronly_entity_class("83f80174??83f901", "Entity::handle_collisions");
-    fix_try_remove_smelted_trinket();
-    fix_force_add_pill_effect();
+    // fix_try_remove_smelted_trinket(); // 1.9.7.20: obsolete, vanilla fixed in 1.9.7.13
+    // fix_force_add_pill_effect(); // 1.9.7.20: obsolete, vanilla fixed in 1.9.7.13
     fix_render_pocket_item_pill_identified_check();
     fix_use_pill_identify_pill();
     fix_itempool_getpilleffect();
     fix_game_state_read_missing_item_pool_fail_check();
-	suppress_push_render_target_stack_overflow();
-	fix_familiar_pathfinder_move_randomly_axis_aligned(&AsmDefinitions::MoveRandomlyAxisAligned_FamiliarCheckA, &AsmDefinitions::MoveRandomlyAxisAligned_FamiliarCheckA_JumpTarget, "\x85\xc9", 0x6);  // TEST ECX,ECX
+	// suppress_push_render_target_stack_overflow(); // 1.9.7.20: obsolete, log message removed from vanilla
+	// 1.9.7.20: the CheckA site is now "mov ecx, dword ptr [esp + 0x24]; mov dword ptr [esp + 0x18], eax" (8 bytes) before the call, so ECX is loaded inside it
+	fix_familiar_pathfinder_move_randomly_axis_aligned(&AsmDefinitions::MoveRandomlyAxisAligned_FamiliarCheckA, &AsmDefinitions::MoveRandomlyAxisAligned_FamiliarCheckA_JumpTarget, "\x8b\x4c\x24\x24\x85\xc9", 0x8);  // MOV ECX,[ESP+0x24]; TEST ECX,ECX
 	fix_familiar_pathfinder_move_randomly_axis_aligned(&AsmDefinitions::MoveRandomlyAxisAligned_FamiliarCheckB, &AsmDefinitions::MoveRandomlyAxisAligned_FamiliarCheckB_JumpTarget, "\x85\xc0", 0x7);  // TEST EAX,EAX
 	fix_load_button_maps_crash();
-	fix_openal_attributes();
-	fix_mausoleum_heart_door_forced_open();
+	// fix_openal_attributes(); // 1.9.7.20: obsolete, vanilla passes ALC_OUTPUT_MODE_SOFT itself
+	// fix_mausoleum_heart_door_forced_open(); // 1.9.7.20: obsolete, vanilla only forces the door open in cleared rooms
 	fix_evaluate_items_lil_delirium_owner();
-	fix_bag_of_crafting_queue_item_pool();
-	fix_rotgut_thematic_item();
-	fix_glowing_hourglass_blood_puppy();
-	fix_fissure_spawner_not_saved();
-	fix_filigree_feather_key_piece_priority();
-	fix_death_certificate_item_pool();
-	fix_glowing_hourglass_alt_path_home();
-	fix_glowing_hourglass_detached_entity_references();
-	fix_soul_of_jacob_esau_item_pool_decrease();
-	fix_epiphora_charged_weapon_release();
-	fix_spectral_bobs_head_wall_bounce();
-	fix_star_of_bethlehem_off_grid_speed();
-	fix_dull_razor_damage_block();
-	fix_black_maw_charge_right_bound();
-	fix_satan_chest_labyrinth_stage();
-	fix_greed_keeper_item_pool_removal();
-	fix_dogma_room_bombs();
-	fix_familiar_sound_delays();
-	fix_found_soul_item_text_popup();
-	fix_suplex_mega_mush();
-	fix_suplex_fireplace_grab();
-	fix_camo_undies_mouse_shooting();
-	fix_eye_of_the_occult_mouse_direction();
-	fix_dark_esau_birthright_damage();
-	fix_camillo_jr_offscreen_fire();
-	fix_frozen_enemy_ice_shard_spawner_type();
-	fix_red_poop_hurt_radius();
-	fix_consolation_prize_tainted_blue_baby();
-	fix_dream_catcher_alt_path_treasure_room();
-	fix_tainted_bethany_coop_starting_blood_charge();
-	fix_bethany_starting_book_of_virtues_bookworm();
-	fix_keeper_mothers_kiss_health_limit();
-	fix_soul_of_cain_mirror_door();
-	fix_crawl_space_rock_type();
-	fix_glowing_hourglass_pocket_item_refund();
-	fix_tainted_lazarus_type_change_merge();
-	fix_alabaster_box_negative_soul_hearts();
-	fix_bloaty_creep_splash_damage();
-	fix_blood_donation_machine_swallowed_m80();
-	fix_glowing_hourglass_dads_note_softlock();
-	fix_mr_me_dead_pickup_grab();
-	fix_greedier_wave_champion();
-	fix_satan_stomp_phase_exact_damage();
+	// 1.9.7.20: obsolete, vanilla fixed (see the comments above the #if 0 blocks)
+	// fix_bag_of_crafting_queue_item_pool();
+	// fix_rotgut_thematic_item();
+	// fix_glowing_hourglass_blood_puppy();
+	// fix_fissure_spawner_not_saved();
+	// fix_filigree_feather_key_piece_priority();
+	// fix_death_certificate_item_pool();
+	// fix_glowing_hourglass_alt_path_home();
+	// fix_glowing_hourglass_detached_entity_references();
+	// fix_soul_of_jacob_esau_item_pool_decrease();
+	// fix_epiphora_charged_weapon_release();
+	// fix_spectral_bobs_head_wall_bounce();
+	// fix_star_of_bethlehem_off_grid_speed();
+	// fix_dull_razor_damage_block();
+	// fix_black_maw_charge_right_bound();
+	// fix_satan_chest_labyrinth_stage();
+	// fix_greed_keeper_item_pool_removal();
+	// fix_dogma_room_bombs();
+	// fix_familiar_sound_delays();
+	// fix_found_soul_item_text_popup();
+	// fix_suplex_mega_mush();
+	// fix_suplex_fireplace_grab();
+	// fix_camo_undies_mouse_shooting();
+	// fix_eye_of_the_occult_mouse_direction();
+	// fix_dark_esau_birthright_damage();
+	// fix_camillo_jr_offscreen_fire();
+	// fix_frozen_enemy_ice_shard_spawner_type();
+	// fix_red_poop_hurt_radius();
+	// fix_consolation_prize_tainted_blue_baby();
+	// fix_dream_catcher_alt_path_treasure_room();
+	// fix_tainted_bethany_coop_starting_blood_charge();
+	// fix_bethany_starting_book_of_virtues_bookworm();
+	// fix_keeper_mothers_kiss_health_limit();
+	// fix_soul_of_cain_mirror_door();
+	// fix_crawl_space_rock_type();
+	// fix_glowing_hourglass_pocket_item_refund();
+	// fix_tainted_lazarus_type_change_merge();
+	// fix_alabaster_box_negative_soul_hearts();
+	// fix_bloaty_creep_splash_damage();
+	// fix_blood_donation_machine_swallowed_m80();
+	// fix_glowing_hourglass_dads_note_softlock();
+	// fix_mr_me_dead_pickup_grab();
+	// fix_greedier_wave_champion();
+	// fix_satan_stomp_phase_exact_damage();
 	fix_deskulled_host_no_target();
-	fix_curse_of_the_maze_ultra_secret_room();
-	fix_esau_jr_tainted_isaac_inventory();
-	fix_remote_detonator_new_bomb_detonation();
-	fix_d12_wisp_reroll_destroyed_grid();
-	fix_d12_wisp_reroll_metal_block();
-	fix_incubus_c_section_idle_animation();
+	// 1.9.7.20: obsolete, vanilla fixed (see the comments above the #if 0 blocks)
+	// fix_curse_of_the_maze_ultra_secret_room();
+	// fix_esau_jr_tainted_isaac_inventory();
+	// fix_remote_detonator_new_bomb_detonation();
+	// fix_d12_wisp_reroll_destroyed_grid();
+	// fix_d12_wisp_reroll_metal_block();
+	// fix_incubus_c_section_idle_animation();
     patch_in_place_room_reset();
 }

@@ -417,14 +417,15 @@ HOOK_STATIC(ItemPool, GetCardEx, (int seed, int specialChance, int runeChance, i
 // Edit the vanilla function so that when OnlyRunes is set to true the RuneChance is set to -1 instead of 1
 static void asm_patch_get_card()
 {
-    SigScan scanner("8d4f??eb??33c9");
+    SigScan scanner("8d42??eb??33c0"); // 1.9.7.12: 8d4f??eb??33c9
     scanner.Scan();
     void* setOnlyRunesChanceSig = scanner.GetAddress();
 
     ZHL::Log("[REPENTOGON] Patching ItemPool::GetCard at %p\n", setOnlyRunesChanceSig);
 
+    // 1.9.7.20: rune chance is now built in eax from edx=10 (was ecx from edi=10); same GetCardEx arg slot. lea eax,[edx-9] -> lea eax,[edx-0xB]
     ASMPatch patch;
-    patch.AddBytes("\x8D\x4F\xF5");
+    patch.AddBytes("\x8D\x42\xF5"); // 1.9.7.12: \x8D\x4F\xF5
     sASMPatcher.FlatPatch(setOnlyRunesChanceSig, &patch, true);
 }
 

@@ -12,7 +12,7 @@ std::bitset<36> generateLevels;
 // Prevents Curse of the Lost in Blue Womb in addition to Curse of Darkness (Vanilla)
 // changes evaluated bitmask from 0xfe to 0xfa
 void ASMPatchBlueWombCurse() {
-	SigScan scanner("8367??fe6a00");
+	SigScan scanner("8367??fe8d8e????????6a00"); // 1.9.7.12: 8367??fe6a00
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -246,7 +246,7 @@ void PatchPortalsVoidEx1() {
 	patch.AddBytes(ByteBuffer().AddAny((char*)addr, 0x6))  // Restore overwritten bytes
 		.CopyRegister(ASMPatch::Registers::ESI, ASMPatch::Registers::ESP)
 		.PreserveRegisters(savedRegisters)
-		.AddBytes("\x8D\x46\x4F")
+		.AddBytes("\x8D\x46\x13")  // lea eax, [esi+0x13] (isNonBaseStageType byte; 1.9.7.20: [esp+0x13], was [esp+0x4F])
 		.Push(ASMPatch::Registers::EAX)
 		.Push(ASMPatch::Registers::EDX)
 		.AddInternalCall(PortalsVoidExTrampoline1)
@@ -480,12 +480,14 @@ void PatchDealRoomVariant(char * signature, char* message) {
 void ASMPatchDealRoomVariants()
 {
 	PatchDealRoomVariant("e8????????8bcf8943", "InitializeDevilAngelRoom");
-	PatchDealRoomVariant("e8????????85c075??68????????6a00", "MakeRedRoomDoor call #1");
-	PatchDealRoomVariant("e8????????85c00f85????????83fe01", "MakeRedRoomDoor call #2");
-	PatchDealRoomVariant("e8????????85c00f85????????6aff", "MakeRedRoomDoor call #3");
+	PatchDealRoomVariant("e8????????85c075??68????????6a01e8????????83c4088b45", "MakeRedRoomDoor call #1"); // 1.9.7.12: e8????????85c075??68????????6a00
+	PatchDealRoomVariant("e8????????85c00f85????????83ff01", "MakeRedRoomDoor call #2"); // 1.9.7.12: e8????????85c00f85????????83fe01
+	PatchDealRoomVariant("e8????????85c00f85????????8b35????????8d8d????????c745a00f000000", "MakeRedRoomDoor call #3"); // 1.9.7.12: e8????????85c00f85????????6aff
 }
 
 // eliminates the checks that replaces the current OverrideData if it's not a miniboss RoomConfig_Room
+// 1.9.7.20: NOT PORTED. This function is never called (disabled upstream before Rep+, see ASMPatches.cpp).
+// Both signatures still match in .20, but the hardcoded +0x135 target is wrong there (the je target is now +0x289).
 void PatchOverrideDataHandling() {
 	const char* signature[2] = { "74??83380075??8378??06", "8945??85c974??833900" };
 	SigScan scanner(signature[0]); // jz 0x0061bcb2

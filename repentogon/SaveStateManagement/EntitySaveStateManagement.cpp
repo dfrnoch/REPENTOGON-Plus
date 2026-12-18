@@ -3000,17 +3000,19 @@ static void Patch_LevelPlaceRoomsBackwards_Treasure_AssignEntitySaveStateVector(
     ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
     ASMPatch patch;
 
-    intptr_t callAddr = addr + 10;
+    // 1.9.7.20: the "mov ecx, edx" is gone; the vector is already in ECX and the call follows 8 bytes of pushes
+    // (push [ebp-0x30]; push [ebx]; push [ebx-4]; call assign). 1.9.7.12: callAddr = addr + 10, RESTORED_BYTES = 10, vector in EDX.
+    intptr_t callAddr = addr + 8;
     intptr_t resumeAddr = callAddr + 5;
-    const size_t RESTORED_BYTES = 10;
+    const size_t RESTORED_BYTES = 8;
     int32_t call_rel32 = *(int32_t*)(callAddr + 1);
     intptr_t calleeAddress = callAddr + 5 + call_rel32;
 
     patch.PreserveRegisters(savedRegisters)
-        .Push(ASMPatch::Registers::EDX) // saveStateVector
+        .Push(ASMPatch::Registers::ECX) // saveStateVector
         .AddInternalCall(asm_clear_vector_pre_backwards_assign)
         .RestoreRegisters(savedRegisters)
-        .Push(ASMPatch::Registers::EDX) // saveStateVector (for asm_copy_vector_post_backwards_assign)
+        .Push(ASMPatch::Registers::ECX) // saveStateVector (for asm_copy_vector_post_backwards_assign)
         .AddBytes(ByteBuffer().AddAny((void*)addr, RESTORED_BYTES))
         .AddInternalCall((void*)calleeAddress) // restore call to assign
         .AddInternalCall((void*)asm_copy_vector_post_backwards_assign)
@@ -3108,8 +3110,9 @@ static void Patch_PlayerStoreGameState_FamiliarStoreState()
     const size_t RESTORED_BYTES = 6;
 
     patch.PreserveRegisters(savedRegisters)
-        .MoveFromMemory(ASMPatch::Registers::EBP, -0x28, ASMPatch::Registers::EDX) // roomELIndex
-        .LoadEffectiveAddress(ASMPatch::Registers::EBP, -0x90, ASMPatch::Registers::ECX) // saveState
+        // 1.9.7.20: frame moved; index loop var [ebp-0x14] (was -0x28), FamiliarData at [ebp-0xA0] (was -0x90, now filled by call 0x636de0)
+        .MoveFromMemory(ASMPatch::Registers::EBP, -0x14, ASMPatch::Registers::EDX) // roomELIndex
+        .LoadEffectiveAddress(ASMPatch::Registers::EBP, -0xA0, ASMPatch::Registers::ECX) // saveState
         .AddInternalCall(asm_store_familiar_data)
         .RestoreRegisters(savedRegisters)
         .AddBytes(ByteBuffer().AddAny((void*)addr, RESTORED_BYTES))
@@ -3175,9 +3178,10 @@ static void Patch_PlayerManagerRestoreGameState_AssignBackupFamiliarData()
     ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
     ASMPatch patch;
 
-    intptr_t callAddr = addr + 15;
+    // 1.9.7.20: arg pushes are now push [ebp+8]; push [eax+0x384]; mov eax,[ebp-0x18]; push [eax] (14 bytes, was 15); vector still in ECX
+    intptr_t callAddr = addr + 14;
     intptr_t resumeAddr = callAddr + 5;
-    const size_t RESTORED_BYTES = 15;
+    const size_t RESTORED_BYTES = 14;
     int32_t call_rel32 = *(int32_t*)(callAddr + 1);
     intptr_t calleeAddress = callAddr + 5 + call_rel32;
 
@@ -3308,8 +3312,10 @@ static void Patch_EntityNPCAiMothersShadow_ChangeMineshaftRoom()
     ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
     ASMPatch patch;
 
-    intptr_t resumeAddr = addr + 5;
-    const size_t RESTORED_BYTES = 5;
+    // 1.9.7.20: site is now mov eax,[edx+0xc]; lea ecx,[edi+0x18910] (9 bytes, no relative operands) before push -1.
+    // 1.9.7.12: resumeAddr = addr + 5, RESTORED_BYTES = 5 (mov eax,[ecx+0xc]; push -1). listIdx is still [ebp-0x48].
+    intptr_t resumeAddr = addr + 9;
+    const size_t RESTORED_BYTES = 9;
 
     patch.PreserveRegisters(savedRegisters)
         .Push(ASMPatch::Registers::EBP, -0x48) // listIdx

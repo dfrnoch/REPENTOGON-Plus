@@ -4989,7 +4989,8 @@ static void Patch_EntityPickupGetLootList_SelectRNG()
 
 	ASMPatch patch;
 	ByteBuffer buffer;
-	buffer.AddString("\x89\xFE\x90"); // Replace CMOV with MOV + NOP padding
+	// 1.9.7.20: registers swapped, the site is now "cmovne edi, esi" (esi = &dropRNG, edi = local copy)
+	buffer.AddString("\x89\xF7\x90"); // Replace CMOV with MOV + NOP padding (1.9.7.12: "\x89\xFE\x90" for cmovne esi, edi)
 	patch.AddBytes(buffer);
 
 	sASMPatcher.FlatPatch((void*)addr, &patch);
