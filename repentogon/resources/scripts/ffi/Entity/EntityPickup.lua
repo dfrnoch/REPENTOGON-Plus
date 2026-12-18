@@ -12,11 +12,11 @@ ffi.cdef("struct EntityPickup { " .. Entity.Fields .. [[
     private int DropDelay : 0x554;
     unsigned int State : 0x584;
     private struct EntityEffect* PickupGhost : 0x590;
-    private struct EntityPickup* MegaChestLeft : 0x594;
-    private struct EntityPickup* MegaChestRight : 0x598;
-    private int VarData : 0x59c;
-    private uint32_t CycleCollectibleList[8] : 0x5a0;
-    private uint32_t CycleCollectibleCount : 0x5c0;
+    private struct EntityPickup* MegaChestLeft : 0x594; // PORT 1.9.7.20 UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+    private struct EntityPickup* MegaChestRight : 0x598; // PORT 1.9.7.20 UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+    private int VarData : 0x59c; // PORT 1.9.7.20 UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+    private uint32_t CycleCollectibleList[8] : 0x5a0; // PORT 1.9.7.20 UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+    private uint32_t CycleCollectibleCount : 0x5c4; // PORT 1.9.7.20: 0x5c0 -> 0x5c4 (exact:confirmed:_cycleCollectibleCount)
 } : 0x6f0;
 typedef struct EntityPickup* EntityPickupPtr;
 ]])

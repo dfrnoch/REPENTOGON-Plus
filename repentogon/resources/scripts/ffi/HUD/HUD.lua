@@ -1,21 +1,21 @@
 ffi.cdef [[
     struct HUD {
-        private struct PlayerHUD PlayerHUDs[8] : 0x0;
-        private struct Sprite ChargeBarSprite : 0x3798;
-        private struct Sprite HeartsSprite : 0x39c0;
-        private struct Sprite PickupHUDSprite : 0x3ad4;
-        private struct Sprite CardsPillsSprite : 0x3be8;
-        private struct HUDMessage MessageMain : 0x3cfc;
-        private struct HUDMessage MessageStack[6] : 0x3ef0;
-        private struct HUDMessage MessagePlayerHUD[4] : 0x4aa8;
-        private struct Sprite FortuneSprite : 0x5278;
-        private float BossHPBarFill : 0x54b0;
-        private bool Visible : 0x54e4;
-        private struct Sprite CoopMenuSprite : 0x54f4;
-        private struct Sprite InventorySprite : 0x5608;
-        private struct Sprite CraftingTableSprite : 0x571c;
-        private struct Sprite PoopSpellsSprite : 0x5830;
-        private struct HistoryHUD HistoryHUD : 0x5c64;
+        private struct PlayerHUD PlayerHUDs[8] : 0x0; // PORT 1.9.7.20 UNVERIFIED: before _chargeBarSprite (-0x20)
+        private struct Sprite ChargeBarSprite : 0x3778; // PORT 1.9.7.20: 0x3798 -> 0x3778 (exact:probable:_chargeBarSprite)
+        private struct Sprite HeartsSprite : 0x39a0; // PORT 1.9.7.20: 0x39c0 -> 0x39a0 (exact:probable:_heartsSprite)
+        private struct Sprite PickupHUDSprite : 0x3ab4; // PORT 1.9.7.20: 0x3ad4 -> 0x3ab4 (exact:probable:_pickupHUDSprite)
+        private struct Sprite CardsPillsSprite : 0x3bc8; // PORT 1.9.7.20: 0x3be8 -> 0x3bc8 (exact:probable:_cardsPillsSprite)
+        private struct HUDMessage MessageMain : 0x3cdc; // PORT 1.9.7.20: 0x3cfc -> 0x3cdc (exact:probable:_messageMain)
+        private struct HUDMessage MessageStack[6] : 0x3ed0; // PORT 1.9.7.20: 0x3ef0 -> 0x3ed0 (exact:confirmed:_messageStack)
+        private struct HUDMessage MessagePlayerHUD[4] : 0x4a88; // PORT 1.9.7.20: 0x4aa8 -> 0x4a88 (exact:probable:_messagePlayerHUD)
+        private struct Sprite FortuneSprite : 0x5258; // PORT 1.9.7.20: 0x5278 -> 0x5258 (exact:probable:_fortuneSprite)
+        private float BossHPBarFill : 0x5490; // PORT 1.9.7.20: 0x54b0 -> 0x5490 (exact:probable:_bossHPBarFill)
+        private bool Visible : 0x54cc; // PORT 1.9.7.20: 0x54e4 -> 0x54cc (exact:confirmed:_isVisible)
+        private struct Sprite CoopMenuSprite : 0x54dc; // PORT 1.9.7.20: 0x54f4 -> 0x54dc (exact:probable:_coopMenuSprite)
+        private struct Sprite InventorySprite : 0x55f0; // PORT 1.9.7.20: 0x5608 -> 0x55f0 (bracket:_coopMenuSprite.._poopSpellsSprite:-0x18)
+        private struct Sprite CraftingTableSprite : 0x5704; // PORT 1.9.7.20: 0x571c -> 0x5704 (bracket:_coopMenuSprite.._poopSpellsSprite:-0x18)
+        private struct Sprite PoopSpellsSprite : 0x5818; // PORT 1.9.7.20: 0x5830 -> 0x5818 (exact:probable:_poopSpellsSprite)
+        private struct HistoryHUD HistoryHUD : 0x5c54; // PORT 1.9.7.20: 0x5c64 -> 0x5c54 (exact:confirmed:_historyHUD)
     } : 0x5c90;
     typedef struct HUD* HUDPtr;
 

@@ -35,29 +35,29 @@ ffi.cdef [[
         private int SecondBossID : 0x1bb4;
         private struct Backdrop Backdrop : 0x1bc8;
         private int ShopLevel : 0x7068;
-        private bool HasTriggerPressurePlates : 0x7229;
-        private bool FirstEnemyDead : 0x72a0;
-        private int WallBloodDuration : 0x7214;
-	    private int WallBloodCount : 0x7218;
-        private int SlowDownDuration : 0x722c;
-        private int GreedWaveTimer : 0x723c;
-        private float WaterAmount : 0x7240;
-        private struct KColor WaterColor : 0x7244;
-	    private struct KColor WaterColorMultiplier : 0x7258;
-        private struct KColor WaterLerpTargetColor : 0x726c;
-        private struct KColor WaterLerpTargetColorMult : 0x7280;
-        private int WaterLerpColorDuration : 0x7294;
-        private struct Color FloorColor : 0x72a4;
-        private struct Color WallColor : 0x72d0;
-        private struct TemporaryEffects TemporaryEffects : 0x7310;
-        private bool StopRain : 0x745c;
-        private int NumRainSpawners : 0x7454;
-        private float RainIntensity : 0x7458;
-        private struct Vector WaterCurrent : 0x7460;
-        private struct RailManager RailManager : 0x7468;
-        private float LavaIntensity : 0x7740;
-        private bool InvalidatePickupVision : 0x7894;
-    } : 0x7898;
+        private bool HasTriggerPressurePlates : 0x7241; // PORT 1.9.7.20: 0x7229 -> 0x7241 (bracket:_slowdownDuration.._greedWaveTimer:+0x18)
+        private bool FirstEnemyDead : 0x72b8; // PORT 1.9.7.20: 0x72a0 -> 0x72b8 (bracket:_waterLerpColorCountdown.._pacifist:+0x18)
+        private int WallBloodDuration : 0x7214; // PORT 1.9.7.20 UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
+	    private int WallBloodCount : 0x7218; // PORT 1.9.7.20 UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
+        private int SlowDownDuration : 0x7244; // PORT 1.9.7.20: 0x722c -> 0x7244 (bracket:_slowdownDuration.._greedWaveTimer:+0x18)
+        private int GreedWaveTimer : 0x7254; // PORT 1.9.7.20: 0x723c -> 0x7254 (exact:confirmed:_greedWaveTimer)
+        private float WaterAmount : 0x7258; // PORT 1.9.7.20: 0x7240 -> 0x7258 (exact:confirmed:_waterAmount)
+        private struct KColor WaterColor : 0x725c; // PORT 1.9.7.20: 0x7244 -> 0x725c (exact:probable:_waterColor)
+	    private struct KColor WaterColorMultiplier : 0x7270; // PORT 1.9.7.20: 0x7258 -> 0x7270 (exact:probable:_waterColorMultiplier)
+        private struct KColor WaterLerpTargetColor : 0x7284; // PORT 1.9.7.20: 0x726c -> 0x7284 (exact:probable:_waterLerpTargetColor)
+        private struct KColor WaterLerpTargetColorMult : 0x7298; // PORT 1.9.7.20: 0x7280 -> 0x7298 (exact:probable:_waterLerpTargetColorMult)
+        private int WaterLerpColorDuration : 0x72ac; // PORT 1.9.7.20: 0x7294 -> 0x72ac (exact:probable:_waterLerpColorDuration)
+        private struct Color FloorColor : 0x72bc; // PORT 1.9.7.20: 0x72a4 -> 0x72bc (exact:probable:_floorColor)
+        private struct Color WallColor : 0x72e8; // PORT 1.9.7.20: 0x72d0 -> 0x72e8 (exact:probable:_wallColor)
+        private struct TemporaryEffects TemporaryEffects : 0x7328; // PORT 1.9.7.20: 0x7310 -> 0x7328 (exact:confirmed:_temporaryEffects)
+        private bool StopRain : 0x7474; // PORT 1.9.7.20: 0x745c -> 0x7474 (bracket:_rainIntensity.._waterCurrent:+0x18)
+        private int NumRainSpawners : 0x746c; // PORT 1.9.7.20: 0x7454 -> 0x746c (exact:probable:_numRainSpawners)
+        private float RainIntensity : 0x7470; // PORT 1.9.7.20: 0x7458 -> 0x7470 (exact:probable:_rainIntensity)
+        private struct Vector WaterCurrent : 0x7478; // PORT 1.9.7.20: 0x7460 -> 0x7478 (exact:confirmed:_waterCurrent)
+        private struct RailManager RailManager : 0x7480; // PORT 1.9.7.20: 0x7468 -> 0x7480 (exact:probable:_railManager)
+        private float LavaIntensity : 0x7758; // PORT 1.9.7.20: 0x7740 -> 0x7758 (exact:confirmed:_lavaIntensity)
+        private bool InvalidatePickupVision : 0x78ac; // PORT 1.9.7.20: 0x7894 -> 0x78ac (tail:_redDoorOutlines:+0x18(size))
+    } : 0x78b0;
 
     typedef struct Room* RoomPtr;
 

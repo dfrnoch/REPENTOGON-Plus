@@ -47,44 +47,47 @@ struct OptionsConfig depends (Game) {
     bool _enableAimLock : 0x55;
     int _touchMode : 0x58;
     bool _enableDebugConsole : 0x5c;
-    bool _enableVSync : 0x5d;
-    bool _enableSteamCloud : 0x5e;
-    bool _enablePauseOnFocusLost : 0x5f;
-    bool _enableMouseControl : 0x60;
-    int _maxScale : 0x64;
-    int _maxRenderScale : 0x68;
-    int _windowWidth : 0x6c;
-    int _windowHeight : 0x70;
-    int _windowPosX : 0x74;
-    int _windowPosY : 0x78;
-    int _consoleFont : 0x7c;
-    bool _enableFadedConsoleDisplay : 0x80;
-    bool _enableSaveCommandHistory : 0x81;
-    bool _enableBorderlessFullscreen : 0x82;
-    bool _enableInterpolation : 0x83;
-    bool _enableColorCorrection : 0x84;
-    bool _enableLighting : 0x85;
-    bool _enableShockwave : 0x86;
-    bool _enableCaustics : 0x87;
-    bool _enableFilter : 0x88;
-    bool _enablePixelation : 0x89;
-    bool _enableBloom : 0x8a;
-    bool _enableWaterSurface : 0x8b;
-    bool _getsSetToEnableWaterSurface : 0x8c;
-    bool _enableColorModifier : 0x8d;
-    bool _bossHpOnBottom : 0x8e;
-    int _announcerVoiceMode : 0x90;
-	int _jacobEsauControls : 0x94;
-	bool _ascentVoiceover: 0x98;
-	int _onlineHud : 0x9c;
-	bool _streamerMode : 0xa0;
-	int _onlinePlayerVolume : 0xa4;
-	int _onlinePlayerOpacity : 0xa8;
-	bool _onlineChatEnabled : 0xac;
-	bool _onlineFilterEnabled : 0xad;
-	int _onlineColorSet : 0xb0;
-	int _onlineInputDelay : 0xb4;
-	bool _acceptedPublicBeta_VERSION : 0xb8; // VERSION changes to version string
-	bool _acceptedModDisclaimer : 0xb9;
-	bool _acceptedDataCollectionDisclaimer : 0xba;
-} : 0xbc;
+    int _consoleFont : 0x60; // PORT 1.9.7.20: was 0x7c
+    bool _enableFadedConsoleDisplay : 0x64; // PORT 1.9.7.20: was 0x80
+    bool _enableSaveCommandHistory : 0x65; // PORT 1.9.7.20: was 0x81
+    bool _useExclusiveFullscreen : 0x66; // PORT 1.9.7.20: replaces _enableBorderlessFullscreen (0x82), options.ini UseExclusiveFullscreen
+    bool _enableVSync : 0x67; // PORT 1.9.7.20: was 0x5d
+    bool _enableSteamCloud : 0x68; // PORT 1.9.7.20: was 0x5e
+    bool _enablePauseOnFocusLost : 0x69; // PORT 1.9.7.20: was 0x5f
+    bool _enableMouseControl : 0x6a; // PORT 1.9.7.20: was 0x60
+    int _maxScale : 0x6c; // PORT 1.9.7.20: was 0x64
+    int _maxRenderScale : 0x70; // PORT 1.9.7.20: was 0x68
+    int _windowWidth : 0x74; // PORT 1.9.7.20: was 0x6c
+    int _windowHeight : 0x78; // PORT 1.9.7.20: was 0x70
+    int _windowPosX : 0x7c; // PORT 1.9.7.20: was 0x74
+    int _windowPosY : 0x80; // PORT 1.9.7.20: was 0x78
+    bool _enableInterpolation : 0x84; // PORT 1.9.7.20: was 0x83
+	bool _enableEpicOverlay : 0x85; // PORT 1.9.7.20: new
+    bool _enableColorCorrection : 0x86; // PORT 1.9.7.20: was 0x84
+    bool _enableLighting : 0x87; // PORT 1.9.7.20: was 0x85
+    bool _enableShockwave : 0x88; // PORT 1.9.7.20: was 0x86
+    bool _enableCaustics : 0x89; // PORT 1.9.7.20: was 0x87
+    bool _enableFilter : 0x8a; // PORT 1.9.7.20: was 0x88
+    bool _enablePixelation : 0x8b; // PORT 1.9.7.20: was 0x89
+    bool _enableBloom : 0x8c; // PORT 1.9.7.20: was 0x8a
+    bool _enableWaterSurface : 0x8d; // PORT 1.9.7.20: was 0x8b
+    bool _getsSetToEnableWaterSurface : 0x8e; // PORT 1.9.7.20: was 0x8c
+    bool _enableColorModifier : 0x8f; // PORT 1.9.7.20: was 0x8d
+    bool _bossHpOnBottom : 0x90; // PORT 1.9.7.20: was 0x8e
+    int _announcerVoiceMode : 0x94; // PORT 1.9.7.20: was 0x90
+	int _jacobEsauControls : 0x98; // PORT 1.9.7.20: was 0x94
+	bool _ascentVoiceover : 0x9c; // PORT 1.9.7.20: was 0x98
+	int _onlineHud : 0xa0; // PORT 1.9.7.20: was 0x9c
+	bool _streamerMode : 0xa4; // PORT 1.9.7.20: was 0xa0
+	int _onlinePlayerVolume : 0xa8; // PORT 1.9.7.20: was 0xa4
+	int _onlinePlayerOpacity : 0xac; // PORT 1.9.7.20: was 0xa8
+	bool _onlineChatEnabled : 0xb0; // PORT 1.9.7.20: was 0xac
+	bool _onlineFilterEnabled : 0xb1; // PORT 1.9.7.20: was 0xad
+	int _onlineColorSet : 0xb4; // PORT 1.9.7.20: was 0xb0
+	int _onlineInputDelay : 0xb8; // PORT 1.9.7.20: was 0xb4
+	bool _itemInfoDisplayEnabled : 0xbc; // PORT 1.9.7.20: new
+	bool _acceptedPublicBeta_VERSION : 0xc4; // VERSION changes to version string // PORT 1.9.7.20: was 0xb8
+	bool _acceptedDataCollectionDisclaimer : 0xc5; // PORT 1.9.7.20: was 0xba
+	// PORT 1.9.7.20: _acceptedModDisclaimer (0xb9) is no longer read from options.ini; offset unknown
+	// PORT 1.9.7.20: size was 0xbc (Manager 0x2a178 -> 0x2a60c, next field +0xc8); layout from the options.ini loader (.12 0x8fe470 / .20 0x9396c0) and Manager-relative xrefs
+} : 0xc8;

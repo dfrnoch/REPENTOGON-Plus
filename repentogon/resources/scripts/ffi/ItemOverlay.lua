@@ -3,10 +3,10 @@ ffi.cdef[[
         int State : 0x0;
         int OverlayID : 0x4;
         struct Sprite Sprite : 0x8;
-        int Delay : 0x1144;
-        private struct EntityPlayer* Player : 0x1148;
-        struct Sprite MegaMushPlayerSprite : 0x114c;
-	} : 0x1260;
+        int Delay : 0x119c; // PORT 1.9.7.20: 0x1144 -> 0x119c (exact:confirmed:_delay)
+        private struct EntityPlayer* Player : 0x11a0; // PORT 1.9.7.20: 0x1148 -> 0x11a0 (exact:confirmed:_player)
+        struct Sprite MegaMushPlayerSprite : 0x11a4; // PORT 1.9.7.20: 0x114c -> 0x11a4 (exact:confirmed:_megaMushPlayerSprite)
+	} : 0x12b8;
 
     struct ItemOverlay* L_ItemOverlay_Get();
     void L_ItemOverlay_Show(int, int, struct EntityPlayer*);

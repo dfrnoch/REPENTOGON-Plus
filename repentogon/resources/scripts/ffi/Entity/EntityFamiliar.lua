@@ -19,11 +19,11 @@ ffi.cdef("struct EntityFamiliar { " .. Entity.Fields .. [[
     int Keys : 0xd84;
     int State : 0xd88;
     int RoomClearCount : 0xd8c;
-    private struct Weapon* Weapon : 0xdb0;
-    private bool IsLilDelirium : 0xdb4;
-    private struct ItemConfigItem* Item : 0xed4;
-    private struct Color DirtColor : 0xedc;
-} : 0xf30;
+    private struct Weapon* Weapon : 0xdc4; // PORT 1.9.7.20: 0xdb0 -> 0xdc4 (exact:confirmed:_weapon)
+    private bool IsLilDelirium : 0xdc8; // PORT 1.9.7.20: 0xdb4 -> 0xdc8 (exact:probable:_isLilDelirium)
+    private struct ItemConfigItem* Item : 0xee8; // PORT 1.9.7.20: 0xed4 -> 0xee8 (exact:probable:_item)
+    private struct Color DirtColor : 0xedc; // PORT 1.9.7.20 UNVERIFIED: after _item (+0x14), size 3888->3912
+} : 0xf48;
 typedef struct EntityFamiliar* EntityFamiliarPtr;
 ]])
 

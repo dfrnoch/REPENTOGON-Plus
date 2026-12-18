@@ -1,6 +1,6 @@
 ffi.cdef [[
     struct Shape {
-        private int Timeout : 0x4;
+        private int Timeout : 0x4; // PORT 1.9.7.20 UNVERIFIED: no zhl struct mapping
     }: 0x8;
     
     typedef struct Shape* ShapePtr;

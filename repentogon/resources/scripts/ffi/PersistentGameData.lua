@@ -2,7 +2,7 @@ ffi.cdef [[
     struct PersistentGameData {
         private bool ItemsCollection[733] : 0xae8;
         private bool Bosses[104] : 0xe07;
-    } : 0xf90;
+    } : 0xfb8;
 
     struct PersistentGameData* L_PersistentGameData_Get();
     bool L_PersistentGameData_AddBestiaryKill(struct PersistentGameData*, int, int);

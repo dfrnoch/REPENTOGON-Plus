@@ -3,42 +3,42 @@ ffi.cdef [[
         private struct Room* CurrentRoom : 0x18300;
         private struct ItemPool ItemPool : 0x1a740;
         private struct Seeds Seeds : 0x1bb84;
-        private struct HUD HUD : 0x1d9ac;
-        int FrameCount : 0x25a70;
-        private int TimeCounter : 0x25a74;
-        private int BossRushParTime : 0x25a78;
-        private int BlueWombParTime : 0x25a7c;
-        private int ScreenShakeCountdown : 0x25a80;
-        private struct Vector ScreenShakeOffset : 0x25a84;
-        private int DarknessDuration : 0x25a8c;
-        private float DarknessModifier : 0x25a90;
-        private float TargetDarkness : 0x25a94;
-        private int HallucinationFrames : 0x25ab0;
-        private unsigned int DebugFlags : 0x25abc;
-        private int LastDevilRoomStage : 0x25acc;
-        private int TreasureRoomsVisited : 0x25ad0;
-        private int PlanetariumsVisited : 0x25ad4;
-        private int StagesWithoutHeartsPicked : 0x25ad8;
-        private int StagesWithoutDamage : 0x25adc;
-        private int DevilRoomDeals : 0x25ae0;
-        private int DonationModGreed : 0x25ae4;
-        private int DonationModAngel : 0x25ae8;
-        private int ShopVisits : 0x25aec;
-        private unsigned int Challenge : 0x25afc;
-        private bool Rerun : 0x25b00;
-        private int VictoryLap : 0x25cec;
-        private int LastLevelWithoutHalfHp : 0x25f38;
-        private unsigned int Difficulty : 0x25f40;
-        private int LastLevelWithDamage : 0x25f44;
-        private uint8_t* EncounteredBossesBegin : 0x25f4c;
-        private uint8_t* EncounteredBossesEnd : 0x25f50;
-        private bool StartingFromState : 0x25f61;
-        private struct ColorModifier CurrentColorModifier : 0x66920;
-        private struct ColorModifier TargetColorModifier : 0x66938;
-        private struct ColorModifier LerpColorModifier : 0x66950;
-        private float LightningIntensity : 0x6699c;
-        private float DizzyIntensity : 0x669a0;
-        private float DizzyTargetIntensity : 0x669a4;
+        private struct HUD HUD : 0x1d9ac; // PORT 1.9.7.20 UNVERIFIED: between _leaderboard (+0x58) and _pauseScreen (+0x440)
+        int FrameCount : 0x26508; // PORT 1.9.7.20: 0x25a70 -> 0x26508 (exact:confirmed:_frameCount)
+        private int TimeCounter : 0x2650c; // PORT 1.9.7.20: 0x25a74 -> 0x2650c (bracket:_frameCount.._screenShakeOffset:+0xa98)
+        private int BossRushParTime : 0x26510; // PORT 1.9.7.20: 0x25a78 -> 0x26510 (bracket:_frameCount.._screenShakeOffset:+0xa98)
+        private int BlueWombParTime : 0x26514; // PORT 1.9.7.20: 0x25a7c -> 0x26514 (bracket:_frameCount.._screenShakeOffset:+0xa98)
+        private int ScreenShakeCountdown : 0x26518; // PORT 1.9.7.20: 0x25a80 -> 0x26518 (bracket:_frameCount.._screenShakeOffset:+0xa98)
+        private struct Vector ScreenShakeOffset : 0x2651c; // PORT 1.9.7.20: 0x25a84 -> 0x2651c (exact:confirmed:_screenShakeOffset)
+        private int DarknessDuration : 0x26524; // PORT 1.9.7.20: 0x25a8c -> 0x26524 (bracket:_screenShakeOffset.._triggerWindowResize:+0xa98)
+        private float DarknessModifier : 0x26528; // PORT 1.9.7.20: 0x25a90 -> 0x26528 (bracket:_screenShakeOffset.._triggerWindowResize:+0xa98)
+        private float TargetDarkness : 0x2652c; // PORT 1.9.7.20: 0x25a94 -> 0x2652c (bracket:_screenShakeOffset.._triggerWindowResize:+0xa98)
+        private int HallucinationFrames : 0x26548; // PORT 1.9.7.20: 0x25ab0 -> 0x26548 (exact:confirmed:_hallucinationTimer)
+        private unsigned int DebugFlags : 0x26554; // PORT 1.9.7.20: 0x25abc -> 0x26554 (exact:confirmed:_debugFlags)
+        private int LastDevilRoomStage : 0x26564; // PORT 1.9.7.20: 0x25acc -> 0x26564 (exact:confirmed:_lastDevilRoomStage)
+        private int TreasureRoomsVisited : 0x26568; // PORT 1.9.7.20: 0x25ad0 -> 0x26568 (exact:confirmed:_treasureRoomsVisited)
+        private int PlanetariumsVisited : 0x2656c; // PORT 1.9.7.20: 0x25ad4 -> 0x2656c (exact:probable:_planetariumsVisited)
+        private int StagesWithoutHeartsPicked : 0x26570; // PORT 1.9.7.20: 0x25ad8 -> 0x26570 (bracket:_planetariumsVisited.._donationModGreed:+0xa98)
+        private int StagesWithoutDamage : 0x26574; // PORT 1.9.7.20: 0x25adc -> 0x26574 (bracket:_planetariumsVisited.._donationModGreed:+0xa98)
+        private int DevilRoomDeals : 0x26578; // PORT 1.9.7.20: 0x25ae0 -> 0x26578 (bracket:_planetariumsVisited.._donationModGreed:+0xa98)
+        private int DonationModGreed : 0x2657c; // PORT 1.9.7.20: 0x25ae4 -> 0x2657c (exact:confirmed:_donationModGreed)
+        private int DonationModAngel : 0x26580; // PORT 1.9.7.20: 0x25ae8 -> 0x26580 (exact:confirmed:_donationModAngel)
+        private int ShopVisits : 0x26584; // PORT 1.9.7.20: 0x25aec -> 0x26584 (exact:confirmed:_shopVisits)
+        private unsigned int Challenge : 0x26594; // PORT 1.9.7.20: 0x25afc -> 0x26594 (exact:confirmed:_challenge)
+        private bool Rerun : 0x26598; // PORT 1.9.7.20: 0x25b00 -> 0x26598 (exact:confirmed:_isRerun)
+        private int VictoryLap : 0x26c14; // PORT 1.9.7.20: 0x25cec -> 0x26c14 (bracket:_scoreSheet.._genericPrompt:+0xf28)
+        private int LastLevelWithoutHalfHp : 0x26e60; // PORT 1.9.7.20: 0x25f38 -> 0x26e60 (exact:confirmed:_lastLevelWithoutHalfHp)
+        private unsigned int Difficulty : 0x26e68; // PORT 1.9.7.20: 0x25f40 -> 0x26e68 (exact:confirmed:_difficulty)
+        private int LastLevelWithDamage : 0x26e6c; // PORT 1.9.7.20: 0x25f44 -> 0x26e6c (exact:confirmed:_lastLevelWithDamage)
+        private uint8_t* EncounteredBossesBegin : 0x26e74; // PORT 1.9.7.20: 0x25f4c -> 0x26e74 (exact:confirmed:_encounteredBosses)
+        private uint8_t* EncounteredBossesEnd : 0x26e78; // PORT 1.9.7.20: 0x25f50 -> 0x26e78 (bracket:_encounteredBosses.._isStartingFromState:+0xf28)
+        private bool StartingFromState : 0x26e89; // PORT 1.9.7.20: 0x25f61 -> 0x26e89 (exact:confirmed:_isStartingFromState)
+        private struct ColorModifier CurrentColorModifier : 0x67da8; // PORT 1.9.7.20: 0x66920 -> 0x67da8 (exact:confirmed:_currentColorModifier)
+        private struct ColorModifier TargetColorModifier : 0x67dc0; // PORT 1.9.7.20: 0x66938 -> 0x67dc0 (exact:confirmed:_targetColorModifier)
+        private struct ColorModifier LerpColorModifier : 0x67dd8; // PORT 1.9.7.20: 0x66950 -> 0x67dd8 (exact:confirmed:_lerpColorModifier)
+        private float LightningIntensity : 0x67e24; // PORT 1.9.7.20: 0x6699c -> 0x67e24 (exact:confirmed:_lightningIntensity)
+        private float DizzyIntensity : 0x67e28; // PORT 1.9.7.20: 0x669a0 -> 0x67e28 (exact:confirmed:_dizzyIntensity)
+        private float DizzyTargetIntensity : 0x67e2c; // PORT 1.9.7.20: 0x669a4 -> 0x67e2c (exact:confirmed:_dizzyTargetIntensity)
     } : 0x680e8;
     typedef struct Game* GamePtr;
 

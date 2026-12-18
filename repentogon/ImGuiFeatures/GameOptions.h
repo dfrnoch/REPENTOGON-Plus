@@ -324,9 +324,11 @@ struct GameOptionsWindow : ImGuiWindowObject {
                         ImGui::Checkbox(LANG.OPT_VIS_VSYNC, &g_Manager->GetOptions()->_enableVSync);
                         AddResetButton(++resetCounter, g_Manager->GetOptions()->_enableVSync, true);
                         AddNewTableRow();
-                        ImGui::Checkbox(LANG.OPT_VIS_BORDERLESS_FULLSCREEN, &g_Manager->GetOptions()->_enableBorderlessFullscreen);
-                        AddResetButton(++resetCounter, g_Manager->GetOptions()->_enableBorderlessFullscreen, false);
-                        AddNewTableRow();
+                        // PORT 1.9.7.20: the "borderless fullscreen" option was replaced by "UseExclusiveFullscreen"
+                        // (OptionsConfig 0x66, the game's own menu exposes it), so the old checkbox is hidden.
+                        //ImGui::Checkbox(LANG.OPT_VIS_BORDERLESS_FULLSCREEN, &g_Manager->GetOptions()->_enableBorderlessFullscreen);
+                        //AddResetButton(++resetCounter, g_Manager->GetOptions()->_enableBorderlessFullscreen, false);
+                        //AddNewTableRow();
 //                        ImGui::SeparatorText(LANG.OPT_VIS_EFFECTS);
                         ImGui::SeparatorTextEx(0, LANG.OPT_VIS_EFFECTS, ImGui::FindRenderedTextEnd(LANG.OPT_VIS_EFFECTS), 24.0f*ImGui::GetCurrentWindow()->FontWindowScale);
                         //     ^ separatortextex is used to apply an offset for the help marker icon

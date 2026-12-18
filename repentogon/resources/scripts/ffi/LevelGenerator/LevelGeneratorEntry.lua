@@ -1,8 +1,8 @@
 ffi.cdef [[
     struct LevelGeneratorEntry {
-        private uint32_t ColIdx : 0x8;
-        private uint32_t LineIdx : 0xc;
-        private uint32_t Doors : 0x1c;
+        private uint32_t ColIdx : 0x8; // PORT 1.9.7.20 UNVERIFIED: no zhl struct mapping
+        private uint32_t LineIdx : 0xc; // PORT 1.9.7.20 UNVERIFIED: no zhl struct mapping
+        private uint32_t Doors : 0x1c; // PORT 1.9.7.20 UNVERIFIED: no zhl struct mapping
     } : 0x48;
     typedef struct LevelGeneratorEntry* LevelGeneratorEntryPtr;
 ]]

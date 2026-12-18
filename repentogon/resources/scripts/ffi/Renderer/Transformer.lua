@@ -1,6 +1,6 @@
 ffi.cdef [[
     struct Transformer {
-        private bool Valid : 0x14;
+        private bool Valid : 0x14; // PORT 1.9.7.20 UNVERIFIED: no zhl struct mapping
     } : 0x18;
     typedef struct Transformer* TransformerPtr;
 

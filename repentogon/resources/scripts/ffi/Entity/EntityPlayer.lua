@@ -33,148 +33,148 @@ ffi.cdef("struct EntityPlayer { " .. Entity.Fields .. [[
     private short BloodLustCounter : 0x137c;
     private short DeadCatCounter : 0x137E;
     private int MetronomeCollectibleID : 0x1388;
-    private bool ExtraAnimationA : 0x1398;
-    private bool ExtraAnimationB : 0x139a;
-    private int DamageCooldown : 0x13b8;
-    private int PlayerType : 0x13bc;
-    private struct StdString Name : 0x13c0;
-    private struct EntityEffect* MarkedTarget : 0x1408;
-    private struct Entity* HeldEntity : 0x140c;
-    private struct Entity* TractorBeam : 0x142c;
-    private struct EntityLaser* MegaBlastLaser : 0x1454;
-    private int RUAWizardTimer : 0x1458;
-    float MaxFireDelay : 0x145c;
-    float ShotSpeed : 0x1460;
-    float Damage : 0x146c;
-    float TearHeight : 0x1470;
-    float TearFallingSpeed : 0x1474;
-    float TearFallingAcceleration : 0x1478;
-    float TearRange : 0x147c;
-    private struct BitSet128 TearFlags : 0x1480;
-    private struct Color TearColor : 0x1490;
-    private struct Color LaserColor : 0x14bc;
-    private struct Vector PlayerSpriteScale : 0x14e8;
-    private struct Vector BodyScale : 0x14f0;
-    private struct Vector HeadScale : 0x14f8;
-    private int SpeedModifier : 0x1518;
-    private int FireDelayModifier : 0x151c;
-    private int DamageModifier : 0x1520;
-    private int TearRangeModifier : 0x1524;
-    private int ShotSpeedModifier : 0x1528;
-    private int LuckModifier : 0x152c;
-    private int DonateLuck : 0x1530;
-    private int PotatoPeelerCounter : 0x1534;
-    private float EdenSpeed : 0x1540;
-    private float EdenFireDelay : 0x1544;
-    private float EdenDamage : 0x1548;
-    private float EdenTearRange : 0x154c;
-    private float EdenShotSpeed : 0x1550;
-    private float EdenLuck : 0x1554;
-    float MoveSpeed : 0x155c;
-    float Luck : 0x1560;
-    private bool CanFly : 0x1564;
-    private uint32_t CacheFlags : 0x1568;
-    private int8_t TearDisplacement : 0x156c;
-    private float TearPoisonDamage : 0x1570;
-    private int ItemState : 0x15f4;
-    private int ItemStateCooldown : 0x15f8;
-    private uint32_t VampireCharmKills : 0x15fc;
-    private int BombPlaceDelay : 0x1604;
-    private int ForgottenSwapFormCooldown : 0x1608;
-    private int ControllerIndex : 0x160c;
-    private int PlayerIndex : 0x1610;
-    private int MoveDirection : 0x1618;
-    private int HeadDirection : 0x161c;
-    private int FireDirection : 0x1620;
-    private struct Vector AimDirection : 0x1624;
-    private bool OpposingShootDirections : 0x162c;
-    private struct Vector LastDirection : 0x1630;
-    private struct Vector MovementInput : 0x1638;
-    private struct Vector TearsOffset : 0x1640;
-    private struct Vector RecentMovementVector : 0x1648;
-    private struct Vector VelocityBeforeUpdate : 0x1654;
-    private uint64_t LastDamageFlags : 0x1698;
-    private int TotalDamageTaken : 0x16a4;
-    private uint32_t Trinket0 : 0x16b0;
-    private uint32_t Trinket1 : 0x16b4;
-    private int* CollectibleCountsFirst : 0x16b8;
-    private int* CollectibleCountsLast : 0x16bc;
-    private struct SmeltedTrinketDesc* SmeltedTrinketsFirst : 0x1738;
-    private struct SmeltedTrinketDesc* SmeltedTrinketsLast : 0x173c;
-    private int* VoidedCollectiblesFirst : 0x1744;
-    private int* VoidedCollectiblesLast : 0x1748;
-    private uint32_t ActionHoldDrop : 0x17b0;
-    private struct QueueItemData QueuedItem : 0x17b4;
-    private bool PostLevelInitFinished : 0x1810;
-    private bool CanShoot : 0x1811;
-    int ItemHoldCooldown : 0x1870;
-    private int PonyCharge : 0x1874;
-    private int PlanCKillCountdown : 0x1878;
-    private int HeadColor : 0x1880;
-    private int BodyColor : 0x1884;
-    private int EpiphoraCharge : 0x1890;
-    private uint32_t DeadEyeCharges : 0x189c;
-    private uint32_t DeadEyeMisses : 0x18a0;
-    private uint32_t MawOfTheVoidChargeTimer : 0x18a8;
-    private uint32_t ImExcitedSpeedupCountdown : 0x18d4;
-    private int MegaBlastDuration : 0x18e0;
-    private int PeeBurstCooldown : 0x18e4;
-    private int MaxPeeBurstCooldown : 0x18e8;
-    private int BladderCharge : 0x18ec;
-    private int MaxBladderCharge : 0x18f0;
-    private bool IsUrethraBlocked : 0x18f4;
-    private int NextUrethraBlockFrame : 0x18f8;
-    private struct EntityDesc FriendBallEnemy : 0x18fc;
-    private int PurityState : 0x1918;
-    private int ImmaculateConceptionState : 0x191c;
-    private int CambionConceptionState : 0x1920;
-    private uint32_t ConceptionFamiliarFlags : 0x1924;
-    private float D8DamageModifier : 0x1928;
-    private float D8SpeedModifier : 0x192c;
-    private float D8RangeModifier : 0x1930;
-    private float D8FireDelayModifier : 0x1934;
-    private int GoldenHearts : 0x1938;
-    private float SmoothBodyRotation : 0x1ad0;
-    int BabySkin : 0x1ad8;
-    private int BoneHearts : 0x1d74;
-    private int HallowedGroundCountdown : 0x1d7c;
-    private struct EntityPlayer* SubPlayer : 0x1d84;
-    private int BrokenHearts : 0x1d8c;
-    private int RottenHearts : 0x1d90;
-    private int SoulCharge : 0x1d94;
-    private int BloodCharge : 0x1d98;
-    private uint32_t UrnSouls : 0x1dbc;
-    private int NumGigaBombs : 0x1dc0;
-    private struct EntityPlayer* TwinPlayer : 0x1e4c;
-    private struct EntityPlayer* BackupPlayer : 0x1e50;
-    private float FallingSpeed : 0x1e54;
-    private int RedStewBonusDuration : 0x1e58;
-    private float RockBottomMoveSpeed : 0x1e94;
-    private float RockBottomMaxFireDelay : 0x1e98;
-    private float RockBottomDamage : 0x1e9c;
-    private float RockBottomTearRange : 0x1ea0;
-    private float RockBottomShotSpeed : 0x1ea4;
-    private float RockBottomLuck : 0x1ea8;
-    private uint32_t RevelationChargeTimer : 0x1ec0;
-    private uint32_t MontezumaChargeTimer : 0x1ec4;
-    private uint32_t MaggyHealthDrainCooldown : 0x1ed0;
-    private int MaggySwingCooldown : 0x1ed4;
-    private int SuplexState : 0x1f08;
-    private int SuplexAimCountdown : 0x1f0c;
-    private struct Vector SuplexTargetPos : 0x1f10;
-    private struct Vector SuplexLandPos : 0x1f18;
-    private int PoopMana : 0x1f30;
-    private int EveSumptoriumCharge : 0x1f58;
-    private int ModelingClayEffect : 0x1f94;
-    private int KeepersSackBonus : 0x1f98;
-    private bool CurseMistEffect : 0x2010;
-    private uint8_t WildCardItemType : 0x2064;
-    private int WildCardItem : 0x2068;
-    int SamsonBerserkCharge : 0x2070;
-    float IBSCharge : 0x2074;
-    private bool IsCoopGhost : 0x207d;
-    private struct PlayerHUD* PlayerHUD : 0x20a8;
-]] .. "} : 0x2ea0;\ntypedef struct EntityPlayer* EntityPlayerPtr;")
+    private bool ExtraAnimationA : 0x139c; // PORT 1.9.7.20: 0x1398 -> 0x139c (exact:probable:_extraAnimationA)
+    private bool ExtraAnimationB : 0x139e; // PORT 1.9.7.20: 0x139a -> 0x139e (exact:confirmed:_extraAnimationB)
+    private int DamageCooldown : 0x13c0; // PORT 1.9.7.20: 0x13b8 -> 0x13c0 (exact:confirmed:_damageCooldown)
+    private int PlayerType : 0x13c4; // PORT 1.9.7.20: 0x13bc -> 0x13c4 (exact:confirmed:_playerType)
+    private struct StdString Name : 0x13c8; // PORT 1.9.7.20: 0x13c0 -> 0x13c8 (bracket:_playerType.._weapon:+0x8)
+    private struct EntityEffect* MarkedTarget : 0x1410; // PORT 1.9.7.20: 0x1408 -> 0x1410 (exact:confirmed:_markedTarget)
+    private struct Entity* HeldEntity : 0x1414; // PORT 1.9.7.20: 0x140c -> 0x1414 (exact:confirmed:_heldEntity)
+    private struct Entity* TractorBeam : 0x1434; // PORT 1.9.7.20: 0x142c -> 0x1434 (bracket:_spearOfDestiny.._megaBlastLaser:+0x8)
+    private struct EntityLaser* MegaBlastLaser : 0x145c; // PORT 1.9.7.20: 0x1454 -> 0x145c (exact:probable:_megaBlastLaser)
+    private int RUAWizardTimer : 0x1460; // PORT 1.9.7.20: 0x1458 -> 0x1460 (exact:probable:_rUaWizardTimer)
+    float MaxFireDelay : 0x1464; // PORT 1.9.7.20: 0x145c -> 0x1464 (exact:probable:_maxfiredelay)
+    float ShotSpeed : 0x1468; // PORT 1.9.7.20: 0x1460 -> 0x1468 (exact:confirmed:_shotspeed)
+    float Damage : 0x1474; // PORT 1.9.7.20: 0x146c -> 0x1474 (exact:confirmed:_damage)
+    float TearHeight : 0x1478; // PORT 1.9.7.20: 0x1470 -> 0x1478 (exact:confirmed:_tearheight)
+    float TearFallingSpeed : 0x147c; // PORT 1.9.7.20: 0x1474 -> 0x147c (exact:confirmed:_tearfallspeed)
+    float TearFallingAcceleration : 0x1480; // PORT 1.9.7.20: 0x1478 -> 0x1480 (exact:confirmed:_tearfallaccel)
+    float TearRange : 0x1484; // PORT 1.9.7.20: 0x147c -> 0x1484 (exact:confirmed:_tearrange)
+    private struct BitSet128 TearFlags : 0x1488; // PORT 1.9.7.20: 0x1480 -> 0x1488 (exact:confirmed:_tearFlags)
+    private struct Color TearColor : 0x1498; // PORT 1.9.7.20: 0x1490 -> 0x1498 (exact:probable:_tearColor)
+    private struct Color LaserColor : 0x14c4; // PORT 1.9.7.20: 0x14bc -> 0x14c4 (exact:confirmed:_laserColor)
+    private struct Vector PlayerSpriteScale : 0x14f0; // PORT 1.9.7.20: 0x14e8 -> 0x14f0 (exact:confirmed:_spriteScale)
+    private struct Vector BodyScale : 0x14f8; // PORT 1.9.7.20: 0x14f0 -> 0x14f8 (exact:probable:_bodyScale)
+    private struct Vector HeadScale : 0x1500; // PORT 1.9.7.20: 0x14f8 -> 0x1500 (exact:probable:_headScale)
+    private int SpeedModifier : 0x1520; // PORT 1.9.7.20: 0x1518 -> 0x1520 (exact:probable:_speedModifier)
+    private int FireDelayModifier : 0x1524; // PORT 1.9.7.20: 0x151c -> 0x1524 (exact:probable:_fireDelayModifier)
+    private int DamageModifier : 0x1528; // PORT 1.9.7.20: 0x1520 -> 0x1528 (exact:probable:_damageModifier)
+    private int TearRangeModifier : 0x152c; // PORT 1.9.7.20: 0x1524 -> 0x152c (exact:probable:_tearRangeModifier)
+    private int ShotSpeedModifier : 0x1530; // PORT 1.9.7.20: 0x1528 -> 0x1530 (exact:probable:_shotSpeedModifier)
+    private int LuckModifier : 0x1534; // PORT 1.9.7.20: 0x152c -> 0x1534 (exact:probable:_luckModifier)
+    private int DonateLuck : 0x1538; // PORT 1.9.7.20: 0x1530 -> 0x1538 (exact:probable:_donateLuck)
+    private int PotatoPeelerCounter : 0x153c; // PORT 1.9.7.20: 0x1534 -> 0x153c (exact:probable:_potatoPeelerCounter)
+    private float EdenSpeed : 0x154c; // PORT 1.9.7.20: 0x1540 -> 0x154c (exact:probable:_edenSpeed)
+    private float EdenFireDelay : 0x1550; // PORT 1.9.7.20: 0x1544 -> 0x1550 (exact:probable:_edenFireDelay)
+    private float EdenDamage : 0x1554; // PORT 1.9.7.20: 0x1548 -> 0x1554 (exact:probable:_edenDamage)
+    private float EdenTearRange : 0x1558; // PORT 1.9.7.20: 0x154c -> 0x1558 (exact:probable:_edenTearRange)
+    private float EdenShotSpeed : 0x155c; // PORT 1.9.7.20: 0x1550 -> 0x155c (exact:probable:_edenShotSpeed)
+    private float EdenLuck : 0x1560; // PORT 1.9.7.20: 0x1554 -> 0x1560 (exact:probable:_edenLuck)
+    float MoveSpeed : 0x1568; // PORT 1.9.7.20: 0x155c -> 0x1568 (exact:probable:_movespeed)
+    float Luck : 0x156c; // PORT 1.9.7.20: 0x1560 -> 0x156c (exact:confirmed:_luck)
+    private bool CanFly : 0x1570; // PORT 1.9.7.20: 0x1564 -> 0x1570 (exact:confirmed:_canFly)
+    private uint32_t CacheFlags : 0x1574; // PORT 1.9.7.20: 0x1568 -> 0x1574 (exact:confirmed:_cacheFlags)
+    private int8_t TearDisplacement : 0x1578; // PORT 1.9.7.20: 0x156c -> 0x1578 (exact:confirmed:_tearDisplacement)
+    private float TearPoisonDamage : 0x157c; // PORT 1.9.7.20: 0x1570 -> 0x157c (exact:confirmed:_tearPoisonDamage)
+    private int ItemState : 0x1600; // PORT 1.9.7.20: 0x15f4 -> 0x1600 (exact:confirmed:_itemState)
+    private int ItemStateCooldown : 0x1604; // PORT 1.9.7.20: 0x15f8 -> 0x1604 (exact:confirmed:_itemStateCooldown)
+    private uint32_t VampireCharmKills : 0x1608; // PORT 1.9.7.20: 0x15fc -> 0x1608 (exact:probable:_vampireCharmKills)
+    private int BombPlaceDelay : 0x1610; // PORT 1.9.7.20: 0x1604 -> 0x1610 (exact:probable:_bombPlaceDelay)
+    private int ForgottenSwapFormCooldown : 0x1614; // PORT 1.9.7.20: 0x1608 -> 0x1614 (exact:probable:_forgottenSwapFormCooldown)
+    private int ControllerIndex : 0x161c; // PORT 1.9.7.20: 0x160c -> 0x161c (exact:confirmed:_controllerIndex)
+    private int PlayerIndex : 0x1620; // PORT 1.9.7.20: 0x1610 -> 0x1620 (exact:confirmed:_playerIndex)
+    private int MoveDirection : 0x1628; // PORT 1.9.7.20: 0x1618 -> 0x1628 (exact:probable:_moveDirection)
+    private int HeadDirection : 0x162c; // PORT 1.9.7.20: 0x161c -> 0x162c (exact:probable:_headDirection)
+    private int FireDirection : 0x1630; // PORT 1.9.7.20: 0x1620 -> 0x1630 (exact:probable:_fireDirection)
+    private struct Vector AimDirection : 0x1634; // PORT 1.9.7.20: 0x1624 -> 0x1634 (exact:probable:_aimDirection)
+    private bool OpposingShootDirections : 0x163c; // PORT 1.9.7.20: 0x162c -> 0x163c (bracket:_aimDirection.._lastDirection:+0x10)
+    private struct Vector LastDirection : 0x1640; // PORT 1.9.7.20: 0x1630 -> 0x1640 (exact:probable:_lastDirection)
+    private struct Vector MovementInput : 0x1648; // PORT 1.9.7.20: 0x1638 -> 0x1648 (exact:probable:_movementInput)
+    private struct Vector TearsOffset : 0x1650; // PORT 1.9.7.20: 0x1640 -> 0x1650 (exact:confirmed:_tearsOffset)
+    private struct Vector RecentMovementVector : 0x1658; // PORT 1.9.7.20: 0x1648 -> 0x1658 (exact:confirmed:_recentMovementVector)
+    private struct Vector VelocityBeforeUpdate : 0x1664; // PORT 1.9.7.20: 0x1654 -> 0x1664 (exact:probable:_velocityBeforeUpdate)
+    private uint64_t LastDamageFlags : 0x16a8; // PORT 1.9.7.20: 0x1698 -> 0x16a8 (bracket:_lastDamageSource.._trinketsID:+0x10)
+    private int TotalDamageTaken : 0x16b4; // PORT 1.9.7.20: 0x16a4 -> 0x16b4 (bracket:_lastDamageSource.._trinketsID:+0x10)
+    private uint32_t Trinket0 : 0x16c0; // PORT 1.9.7.20: 0x16b0 -> 0x16c0 (exact:confirmed:_trinketsID)
+    private uint32_t Trinket1 : 0x16c4; // PORT 1.9.7.20: 0x16b4 -> 0x16c4 (bracket:_trinketsID.._collectibleCounts:+0x10)
+    private int* CollectibleCountsFirst : 0x16c8; // PORT 1.9.7.20: 0x16b8 -> 0x16c8 (exact:confirmed:_collectibleCounts)
+    private int* CollectibleCountsLast : 0x16cc; // PORT 1.9.7.20: 0x16bc -> 0x16cc (bracket:_collectibleCounts.._smeltedTrinkets:+0x10)
+    private struct SmeltedTrinketDesc* SmeltedTrinketsFirst : 0x1748; // PORT 1.9.7.20: 0x1738 -> 0x1748 (exact:confirmed:_smeltedTrinkets)
+    private struct SmeltedTrinketDesc* SmeltedTrinketsLast : 0x174c; // PORT 1.9.7.20: 0x173c -> 0x174c (bracket:_smeltedTrinkets.._voidedCollectibles:+0x10)
+    private int* VoidedCollectiblesFirst : 0x1754; // PORT 1.9.7.20: 0x1744 -> 0x1754 (exact:confirmed:_voidedCollectibles)
+    private int* VoidedCollectiblesLast : 0x1758; // PORT 1.9.7.20: 0x1748 -> 0x1758 (bracket:_voidedCollectibles.._actionHoldDrop:+0x10)
+    private uint32_t ActionHoldDrop : 0x17c0; // PORT 1.9.7.20: 0x17b0 -> 0x17c0 (exact:probable:_actionHoldDrop)
+    private struct QueueItemData QueuedItem : 0x17c4; // PORT 1.9.7.20: 0x17b4 -> 0x17c4 (exact:confirmed:_queuedItem)
+    private bool PostLevelInitFinished : 0x1824; // PORT 1.9.7.20: 0x1810 -> 0x1824 (exact:probable:_postLevelInitFinished)
+    private bool CanShoot : 0x1825; // PORT 1.9.7.20: 0x1811 -> 0x1825 (exact:confirmed:_canShoot)
+    int ItemHoldCooldown : 0x1884; // PORT 1.9.7.20: 0x1870 -> 0x1884 (bracket:_footprintColor2.._ponyCharge:+0x14)
+    private int PonyCharge : 0x1888; // PORT 1.9.7.20: 0x1874 -> 0x1888 (exact:probable:_ponyCharge)
+    private int PlanCKillCountdown : 0x188c; // PORT 1.9.7.20: 0x1878 -> 0x188c (exact:probable:_planCKillCountdown)
+    private int HeadColor : 0x1894; // PORT 1.9.7.20: 0x1880 -> 0x1894 (bracket:_planCKillCountdown.._epiphoraCharge:+0x14)
+    private int BodyColor : 0x1898; // PORT 1.9.7.20: 0x1884 -> 0x1898 (bracket:_planCKillCountdown.._epiphoraCharge:+0x14)
+    private int EpiphoraCharge : 0x18a4; // PORT 1.9.7.20: 0x1890 -> 0x18a4 (exact:probable:_epiphoraCharge)
+    private uint32_t DeadEyeCharges : 0x18b0; // PORT 1.9.7.20: 0x189c -> 0x18b0 (exact:confirmed:_deadEyeCharges)
+    private uint32_t DeadEyeMisses : 0x18b4; // PORT 1.9.7.20: 0x18a0 -> 0x18b4 (exact:confirmed:_deadEyeMisses)
+    private uint32_t MawOfTheVoidChargeTimer : 0x18bc; // PORT 1.9.7.20: 0x18a8 -> 0x18bc (exact:probable:_mawOfTheVoidChargeTimer)
+    private uint32_t ImExcitedSpeedupCountdown : 0x18e8; // PORT 1.9.7.20: 0x18d4 -> 0x18e8 (exact:probable:_imExcitedSpeedupCountdown)
+    private int MegaBlastDuration : 0x18f4; // PORT 1.9.7.20: 0x18e0 -> 0x18f4 (exact:probable:_megaBlastDuration)
+    private int PeeBurstCooldown : 0x18f8; // PORT 1.9.7.20: 0x18e4 -> 0x18f8 (exact:probable:_peeBurstCooldown)
+    private int MaxPeeBurstCooldown : 0x18fc; // PORT 1.9.7.20: 0x18e8 -> 0x18fc (exact:probable:_maxPeeBurstCooldown)
+    private int BladderCharge : 0x1900; // PORT 1.9.7.20: 0x18ec -> 0x1900 (exact:probable:_bladderCharge)
+    private int MaxBladderCharge : 0x1904; // PORT 1.9.7.20: 0x18f0 -> 0x1904 (exact:probable:_maxBladderCharge)
+    private bool IsUrethraBlocked : 0x1908; // PORT 1.9.7.20: 0x18f4 -> 0x1908 (exact:probable:_isUrethraBlocked)
+    private int NextUrethraBlockFrame : 0x190c; // PORT 1.9.7.20: 0x18f8 -> 0x190c (exact:probable:_nextUrethraBlockFrame)
+    private struct EntityDesc FriendBallEnemy : 0x1910; // PORT 1.9.7.20: 0x18fc -> 0x1910 (exact:confirmed:_friendBallEnemy)
+    private int PurityState : 0x192c; // PORT 1.9.7.20: 0x1918 -> 0x192c (exact:probable:_purityState)
+    private int ImmaculateConceptionState : 0x1930; // PORT 1.9.7.20: 0x191c -> 0x1930 (exact:probable:_immaculateConceptionState)
+    private int CambionConceptionState : 0x1934; // PORT 1.9.7.20: 0x1920 -> 0x1934 (exact:probable:_cambionConceptionState)
+    private uint32_t ConceptionFamiliarFlags : 0x1938; // PORT 1.9.7.20: 0x1924 -> 0x1938 (exact:probable:_conceptionFamiliarFlags)
+    private float D8DamageModifier : 0x193c; // PORT 1.9.7.20: 0x1928 -> 0x193c (exact:probable:_d8DamageModifier)
+    private float D8SpeedModifier : 0x1940; // PORT 1.9.7.20: 0x192c -> 0x1940 (exact:probable:_d8SpeedModifier)
+    private float D8RangeModifier : 0x1944; // PORT 1.9.7.20: 0x1930 -> 0x1944 (exact:probable:_d8RangeModifier)
+    private float D8FireDelayModifier : 0x1948; // PORT 1.9.7.20: 0x1934 -> 0x1948 (exact:probable:_d8FireDelayModifier)
+    private int GoldenHearts : 0x194c; // PORT 1.9.7.20: 0x1938 -> 0x194c (exact:confirmed:_goldenHearts)
+    private float SmoothBodyRotation : 0x1ae4; // PORT 1.9.7.20: 0x1ad0 -> 0x1ae4 (bracket:_goldenHearts.._babySkin:+0x14)
+    int BabySkin : 0x1aec; // PORT 1.9.7.20: 0x1ad8 -> 0x1aec (exact:confirmed:_babySkin)
+    private int BoneHearts : 0x1d88; // PORT 1.9.7.20: 0x1d74 -> 0x1d88 (exact:confirmed:_boneHearts)
+    private int HallowedGroundCountdown : 0x1d90; // PORT 1.9.7.20: 0x1d7c -> 0x1d90 (exact:probable:_hallowedGroundCountdown)
+    private struct EntityPlayer* SubPlayer : 0x1d98; // PORT 1.9.7.20: 0x1d84 -> 0x1d98 (bracket:_starOfBethlehemAuraCount.._brokenHearts:+0x14)
+    private int BrokenHearts : 0x1da0; // PORT 1.9.7.20: 0x1d8c -> 0x1da0 (exact:confirmed:_brokenHearts)
+    private int RottenHearts : 0x1da4; // PORT 1.9.7.20: 0x1d90 -> 0x1da4 (exact:confirmed:_rottenHearts)
+    private int SoulCharge : 0x1da8; // PORT 1.9.7.20: 0x1d94 -> 0x1da8 (bracket:_rottenHearts.._candyHeartStatUps:+0x14)
+    private int BloodCharge : 0x1dac; // PORT 1.9.7.20: 0x1d98 -> 0x1dac (bracket:_rottenHearts.._candyHeartStatUps:+0x14)
+    private uint32_t UrnSouls : 0x1dd0; // PORT 1.9.7.20: 0x1dbc -> 0x1dd0 (exact:confirmed:_urnSouls)
+    private int NumGigaBombs : 0x1dd4; // PORT 1.9.7.20: 0x1dc0 -> 0x1dd4 (exact:confirmed:_numGigaBombs)
+    private struct EntityPlayer* TwinPlayer : 0x1e68; // PORT 1.9.7.20: 0x1e4c -> 0x1e68 (exact:confirmed:_twinPlayer)
+    private struct EntityPlayer* BackupPlayer : 0x1e6c; // PORT 1.9.7.20: 0x1e50 -> 0x1e6c (exact:confirmed:_backupPlayer)
+    private float FallingSpeed : 0x1e70; // PORT 1.9.7.20: 0x1e54 -> 0x1e70 (exact:probable:_posOffsetYSpeed)
+    private int RedStewBonusDuration : 0x1e74; // PORT 1.9.7.20: 0x1e58 -> 0x1e74 (exact:probable:_redStewBonusDuration)
+    private float RockBottomMoveSpeed : 0x1eb0; // PORT 1.9.7.20: 0x1e94 -> 0x1eb0 (exact:probable:_rockBottomMoveSpeed)
+    private float RockBottomMaxFireDelay : 0x1eb4; // PORT 1.9.7.20: 0x1e98 -> 0x1eb4 (exact:probable:_rockBottomMaxFireDelay)
+    private float RockBottomDamage : 0x1eb8; // PORT 1.9.7.20: 0x1e9c -> 0x1eb8 (exact:probable:_rockBottomDamage)
+    private float RockBottomTearRange : 0x1ebc; // PORT 1.9.7.20: 0x1ea0 -> 0x1ebc (exact:probable:_rockBottomTearRange)
+    private float RockBottomShotSpeed : 0x1ec0; // PORT 1.9.7.20: 0x1ea4 -> 0x1ec0 (exact:probable:_rockBottomShotSpeed)
+    private float RockBottomLuck : 0x1ec4; // PORT 1.9.7.20: 0x1ea8 -> 0x1ec4 (exact:probable:_rockBottomLuck)
+    private uint32_t RevelationChargeTimer : 0x1edc; // PORT 1.9.7.20: 0x1ec0 -> 0x1edc (exact:probable:_revelationChargeTimer)
+    private uint32_t MontezumaChargeTimer : 0x1ee0; // PORT 1.9.7.20: 0x1ec4 -> 0x1ee0 (exact:probable:_montezumaChargeTimer)
+    private uint32_t MaggyHealthDrainCooldown : 0x1ef4; // PORT 1.9.7.20: 0x1ed0 -> 0x1ef4 (exact:probable:_maggyHealthDrainCooldown)
+    private int MaggySwingCooldown : 0x1ef8; // PORT 1.9.7.20: 0x1ed4 -> 0x1ef8 (exact:probable:_maggySwingCooldown)
+    private int SuplexState : 0x1f2c; // PORT 1.9.7.20: 0x1f08 -> 0x1f2c (exact:probable:_suplexState)
+    private int SuplexAimCountdown : 0x1f30; // PORT 1.9.7.20: 0x1f0c -> 0x1f30 (exact:probable:_suplexAimCountdown)
+    private struct Vector SuplexTargetPos : 0x1f34; // PORT 1.9.7.20: 0x1f10 -> 0x1f34 (exact:probable:_suplexTargetPos)
+    private struct Vector SuplexLandPos : 0x1f3c; // PORT 1.9.7.20: 0x1f18 -> 0x1f3c (exact:probable:_suplexLandPos)
+    private int PoopMana : 0x1f54; // PORT 1.9.7.20: 0x1f30 -> 0x1f54 (exact:confirmed:_poopMana)
+    private int EveSumptoriumCharge : 0x1f7c; // PORT 1.9.7.20: 0x1f58 -> 0x1f7c (exact:probable:_eveSumptoriumCharge)
+    private int ModelingClayEffect : 0x1fb8; // PORT 1.9.7.20: 0x1f94 -> 0x1fb8 (exact:confirmed:_modelingClayEffect)
+    private int KeepersSackBonus : 0x1fbc; // PORT 1.9.7.20: 0x1f98 -> 0x1fbc (exact:probable:_keepersSackBonus)
+    private bool CurseMistEffect : 0x202c; // PORT 1.9.7.20: 0x2010 -> 0x202c (exact:confirmed:_hasCurseMistEffect)
+    private uint8_t WildCardItemType : 0x2090; // PORT 1.9.7.20: 0x2064 -> 0x2090 (exact:probable:_wildCardItemType)
+    private int WildCardItem : 0x2094; // PORT 1.9.7.20: 0x2068 -> 0x2094 (exact:probable:_wildCardItem)
+    int SamsonBerserkCharge : 0x209c; // PORT 1.9.7.20: 0x2070 -> 0x209c (bracket:_wildCardItem.._isCoopGhost:+0x2c)
+    float IBSCharge : 0x20a0; // PORT 1.9.7.20: 0x2074 -> 0x20a0 (bracket:_wildCardItem.._isCoopGhost:+0x2c)
+    private bool IsCoopGhost : 0x20a9; // PORT 1.9.7.20: 0x207d -> 0x20a9 (exact:confirmed:_isCoopGhost)
+    private struct PlayerHUD* PlayerHUD : 0x20d4; // PORT 1.9.7.20: 0x20a8 -> 0x20d4 (exact:confirmed:_playerHUD)
+]] .. "} : 0x2f28;\ntypedef struct EntityPlayer* EntityPlayerPtr;")
 
 ffi.cdef [[
     void L_EntityPlayer_AddMaxHearts(struct EntityPlayer*, int, bool);

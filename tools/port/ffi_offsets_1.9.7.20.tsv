@@ -1,0 +1,1033 @@
+file	ffi_struct	zhl_struct	field	off12	off20	status
+repentogon/resources/scripts/ffi/Backdrop.lua	Backdrop	Backdrop	private struct Image FloorImage	0x0	0x0	exact:probable:floorBuffer
+repentogon/resources/scripts/ffi/Backdrop.lua	Backdrop	Backdrop	private struct Image WallImage	0x8	0x8	exact:probable:wallsBuffer
+repentogon/resources/scripts/ffi/Backdrop.lua	Backdrop	Backdrop	private struct Sprite FloorANM2	0x3c	0x3c	exact:confirmed:floorANM2
+repentogon/resources/scripts/ffi/Backdrop.lua	Backdrop	Backdrop	private int Type	0x150	0x150	exact:probable:backdropId
+repentogon/resources/scripts/ffi/Backdrop.lua	Backdrop	Backdrop	private struct Sprite DetailANM2	0x4f3c	0x4f3c	exact:probable:_wallDetailANM2
+repentogon/resources/scripts/ffi/Backdrop.lua	Backdrop	Backdrop	private struct Sprite ControlsANM2	0x5050	0x5050	exact:probable:_controlsANM2
+repentogon/resources/scripts/ffi/Backdrop.lua	Backdrop	Backdrop	private struct Sprite ControlsButtonsANM2	0x5164	0x5164	same
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Point	Point	private struct Vector Position	0x0	0x0	head:_width:+0
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Point	Point	private float Width	0x8	0x8	exact:confirmed:_width
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Point	Point	private float SpritesheetCoordinate	0xc	0xc	exact:confirmed:_spritesheetCoordinate
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Point	Point	private struct Color Color	0x10	0x10	exact:probable:_color
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Point	Point	private bool WorldSpace	0x3c	0x3c	exact:probable:_worldSpace
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Beam	BeamRenderer	private struct Sprite Sprite	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Beam	BeamRenderer	private unsigned int Layer	0x118	0x118	same(no data)
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Beam	BeamRenderer	private bool UseOverlay	0x11c	0x11c	same(no data)
+repentogon/resources/scripts/ffi/BeamRenderer.lua	Beam	BeamRenderer	private bool UnkBool	0x11d	0x11d	same(no data)
+repentogon/resources/scripts/ffi/BossPool.lua	BossPool	BossPool	private struct StdString Name	0x0	0x0	exact:probable:_pool
+repentogon/resources/scripts/ffi/BossPool.lua	BossPool	BossPool	private struct BossPoolEntry* EntriesFirst	0x18	0x18	bracket:_pool.._removedBosses:+0x0
+repentogon/resources/scripts/ffi/BossPool.lua	BossPool	BossPool	private struct BossPoolEntry* EntriesLast	0x1c	0x1c	bracket:_pool.._removedBosses:+0x0
+repentogon/resources/scripts/ffi/BossPool.lua	BossPool	BossPool	private float TotalWeight	0x24	0x24	bracket:_pool.._removedBosses:+0x0
+repentogon/resources/scripts/ffi/BossPool.lua	BossPool	BossPool	private struct RNG RNG	0x28	0x28	bracket:_pool.._removedBosses:+0x0
+repentogon/resources/scripts/ffi/BossPool.lua	BossPool	BossPool	private int DoubleTroubleRoomVariantStart	0x38	0x38	bracket:_pool.._removedBosses:+0x0
+repentogon/resources/scripts/ffi/BossPool.lua	BossPoolManager	-	private struct BossPool Pools[37]	0x0	0x0	same(verified: BossPool fields 0x0/0x8ac/0x8bc confirmed unchanged)
+repentogon/resources/scripts/ffi/BossPool.lua	BossPoolManager	-	private struct BossPoolBoolVector RemovedBosses	0x8ac	0x8ac	same(verified: BossPool fields 0x0/0x8ac/0x8bc confirmed unchanged)
+repentogon/resources/scripts/ffi/BossPool.lua	BossPoolManager	-	private struct BossPoolBoolVector LevelBlacklist	0x8bc	0x8bc	same(verified: BossPool fields 0x0/0x8ac/0x8bc confirmed unchanged)
+repentogon/resources/scripts/ffi/Capsule.lua	Capsule	Capsule	private struct Vector Position	0x0	0x0	exact:confirmed:_position
+repentogon/resources/scripts/ffi/Capsule.lua	Capsule	Capsule	private struct Vector StartPoint	0x8	0x8	exact:confirmed:_vec2
+repentogon/resources/scripts/ffi/Capsule.lua	Capsule	Capsule	private struct Vector EndPoint	0x10	0x10	exact:confirmed:_vec3
+repentogon/resources/scripts/ffi/Capsule.lua	Capsule	Capsule	private struct Vector Direction	0x18	0x18	exact:confirmed:_direction
+repentogon/resources/scripts/ffi/Capsule.lua	Capsule	Capsule	private float Size	0x20	0x20	exact:confirmed:_unkFloat1
+repentogon/resources/scripts/ffi/Capsule.lua	Capsule	Capsule	private float SizeDifference	0x24	0x24	exact:confirmed:_unkFloat2
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private struct StdString Name	0x0	0x0	exact:probable:_name
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private struct ChallengeParamIntVector CollectibleList	0x20	0x20	exact:confirmed:_collectibleList
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private struct ChallengeParamIntVector TrinketList	0x2c	0x2c	exact:probable:_trinketList
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int StartingPill	0x38	0x38	exact:probable:_startingPill
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int StartingCard	0x3c	0x3c	exact:probable:_startingCard
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int EndStage	0x40	0x40	exact:confirmed:_endStage
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int PlayerType	0x44	0x44	exact:probable:_playerType
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private struct ChallengeParamIntVector AchievementList	0x48	0x48	exact:probable:_achievementList
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int SoulHearts	0x54	0x54	exact:probable:_soulHearts
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int BlackHearts	0x58	0x58	exact:probable:_blackHearts
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int Hearts	0x5c	0x5c	exact:probable:_hearts
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int MaxHearts	0x60	0x60	exact:probable:_maxHearts
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int Coins	0x64	0x64	exact:probable:_coins
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private float AddDamage	0x68	0x68	exact:probable:_addDamage
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private bool CanShoot	0x6c	0x6c	exact:confirmed:_canShoot
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int Difficulty	0x70	0x70	exact:probable:_difficulty
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private bool IsMegaSatan	0x74	0x74	exact:confirmed:_isMegaSatan
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private float MinFireRate	0x78	0x78	exact:probable:_minFireRate
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private bool MaxDamage	0x7c	0x7c	exact:probable:_maxDamage
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private bool MinShotSpeed	0x7d	0x7d	exact:probable:_minShotSpeed
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private bool BigRange	0x7e	0x7e	exact:probable:_bigRange
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private int PathType	0x80	0x80	exact:confirmed:_pathType
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private unsigned int Curse	0x84	0x84	exact:probable:_getCurse
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private unsigned int CurseFilter	0x88	0x88	exact:probable:_curseFilter
+repentogon/resources/scripts/ffi/ChallengeParam.lua	ChallengeParam	ChallengeParam	private struct ChallengeParamIntVector CollectibleTwinList	0x8c	0x8c	exact:confirmed:_collectibleTwinList
+repentogon/resources/scripts/ffi/ColorParams.lua	ColorParams	ColorModState	private int Priority	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/ColorParams.lua	ColorParams	ColorModState	private struct Color Color	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/ColorParams.lua	ColorParams	ColorModState	private int Duration	0x30	0x30	same(no data)
+repentogon/resources/scripts/ffi/ColorParams.lua	ColorParams	ColorModState	private int Lifespan	0x34	0x34	same(no data)
+repentogon/resources/scripts/ffi/ColorParams.lua	ColorParams	ColorModState	private bool Fadeout	0x38	0x38	same(no data)
+repentogon/resources/scripts/ffi/ColorParams.lua	ColorParams	ColorModState	private bool Shared	0x39	0x39	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private struct Sprite Sprite	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private struct ItemConfigItem* Item	0x114	0x114	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private int Priority	0x118	0x118	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private bool ItemAnimPlay	0x11c	0x11c	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private bool Flying	0x11d	0x11d	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private bool Overlay	0x11e	0x11e	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private bool SkinAlt	0x11f	0x11f	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private int DefaultSkinColor	0x120	0x120	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private int SkinColor	0x124	0x124	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private bool OverwriteColor	0x128	0x128	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private bool ItemStateOnly	0x129	0x129	same(no data)
+repentogon/resources/scripts/ffi/CostumeSpriteDesc.lua	CostumeSpriteDesc	CostumeSpriteDesc	private int PlayerType	0x12c	0x12c	same(no data)
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private int ExplosionCountdown	0x410	0x410	exact:confirmed:_explosionCountdown1
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private int ExplosionCountdownCopy	0x414	0x414	bracket:_explosionCountdown1.._fallSpeed:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	float ExplosionDamage	0x418	0x418	bracket:_explosionCountdown1.._fallSpeed:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private float FallSpeed	0x41c	0x41c	exact:confirmed:_fallSpeed
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private float FallAcceleration	0x420	0x420	exact:probable:_fallAcceleration
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private float RocketAngle	0x428	0x428	exact:probable:_rocketAngle
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private float RocketSpeed	0x42c	0x42c	exact:probable:_rocketSpeed
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private float Scale	0x434	0x434	exact:confirmed:_scale
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private struct BitSet128 Flags	0x438	0x438	exact:confirmed:_tearFlags
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private bool IsFetus	0x448	0x448	bracket:_tearFlags.._prismTouched:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	float RadiusMultiplier	0x44c	0x44c	bracket:_tearFlags.._prismTouched:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private bool PrismTouched	0x45c	0x45c	exact:probable:_prismTouched
+repentogon/resources/scripts/ffi/Entity/EntityBomb.lua	EntityBomb	Entity_Bomb	private bool LoadCostumes	0x463	0x463	exact:confirmed:_loadCostumes
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	float m_Height	0x410	0x410	head:_varData:+0
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	float FallingSpeed	0x414	0x414	head:_varData:+0
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	float FallingAcceleration	0x418	0x418	head:_varData:+0
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	private struct BitSet128 VarData	0x420	0x420	exact:probable:_varData
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	int State	0x450	0x450	exact:confirmed:_state
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	float MinRadius	0x454	0x454	bracket:_state.._timeout:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	float MaxRadius	0x458	0x458	bracket:_state.._timeout:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	int Timeout	0x45c	0x45c	exact:probable:_timeout
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	int LifeSpan	0x460	0x460	exact:probable:_lifespan
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	private bool IsFollowing	0x464	0x464	bracket:_lifespan.._parentOffset:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	private struct Vector ParentOffset	0x468	0x468	exact:confirmed:_parentOffset
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	int DamageSource	0x470	0x470	bracket:_parentOffset.._rotation:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	float Rotation	0x474	0x474	exact:confirmed:_rotation
+repentogon/resources/scripts/ffi/Entity/EntityEffect.lua	EntityEffect	Entity_Effect	float Scale	0x478	0x478	bracket:_rotation.._indicatorSpawnType:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct Entity* Player	0x410	0x410	exact:confirmed:_player
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private int MoveDelayNum	0x5f8	0x5f8	exact:probable:_moveDelayNum
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int FireCooldown	0xd4c	0xd4c	exact:confirmed:_fireCooldown
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int HeadFrameDelay	0xd50	0xd50	bracket:_fireCooldown.._shootDir:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int MoveDirection	0xd54	0xd54	bracket:_fireCooldown.._shootDir:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int ShootDirection	0xd58	0xd58	exact:probable:_shootDir
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int LastDirection	0xd5c	0xd5c	bracket:_shootDir.._orbitDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	float OrbitAngleOffset	0xd60	0xd60	bracket:_shootDir.._orbitDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct Vector OrbitDistance	0xd64	0xd64	exact:confirmed:_orbitDistance
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	float OrbitSpeed	0xd6c	0xd6c	bracket:_orbitDistance.._isFollower:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int OrbitLayer	0xd70	0xd70	bracket:_orbitDistance.._isFollower:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private bool IsFollower	0xd74	0xd74	exact:confirmed:_isFollower
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private bool IsDelayed	0xd75	0xd75	exact:confirmed:_isDelayed
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int Coins	0xd7c	0xd7c	exact:confirmed:_coins
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int Hearts	0xd80	0xd80	exact:confirmed:_hearts
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int Keys	0xd84	0xd84	exact:confirmed:_keys
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int State	0xd88	0xd88	exact:confirmed:_state
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	int RoomClearCount	0xd8c	0xd8c	exact:confirmed:_roomClearCount
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct Weapon* Weapon	0xdb0	0xdc4	exact:confirmed:_weapon
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private bool IsLilDelirium	0xdb4	0xdc8	exact:probable:_isLilDelirium
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct ItemConfigItem* Item	0xed4	0xee8	exact:probable:_item
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct Color DirtColor	0xedc	-	UNVERIFIED: after _item (+0x14), size 3888->3912
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	-	(size)	0xf30	0xf48	size
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private struct BitSet128 TearFlags	0x410	0x410	exact:confirmed:_tearFlags
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float Scale	0x430	0x430	bracket:_tearFlags.._knifeDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float Rotation	0x438	0x438	bracket:_tearFlags.._knifeDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float RotationOffset	0x43c	0x43c	bracket:_tearFlags.._knifeDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private float KnifeDistance	0x444	0x444	exact:confirmed:_knifeDistance
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private float KnifeVelocity	0x448	0x448	exact:confirmed:_knifeVelocity
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float MaxDistance	0x45c	0x45c	bracket:_knifeVelocity.._isSwinging:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float Charge	0x460	0x460	bracket:_knifeVelocity.._isSwinging:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private bool IsFlying	0x464	0x464	bracket:_knifeVelocity.._isSwinging:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private bool IsSwinging	0x465	0x465	exact:probable:_isSwinging
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float PathOffset	0x4c4	0x4c4	exact:probable:_pathOffset
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float PathFollowSpeed	0x4c8	0x4c8	exact:probable:_pathFollowSpeed
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private bool PrismApplied	0x4e5	0x4e5	exact:probable:_prismApplied
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private bool MultidimensionalApplied	0x4e6	0x4e6	exact:probable:_multidimensionalApplied
+repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private bool IsSpinAttack	0x4ea	0x4ea	exact:probable:_isSpinAttack
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private struct Vector ParentOffset	0x410	0x410	exact:confirmed:_parentOffset
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float StartAngleDegrees	0x418	0x418	bracket:_parentOffset.._tearFlags:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float AngleDegrees	0x41c	0x41c	bracket:_parentOffset.._tearFlags:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float LastAngleDegrees	0x420	0x420	bracket:_parentOffset.._tearFlags:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private struct BitSet128 TearFlags	0x428	0x428	exact:confirmed:_tearFlags
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	int Timeout	0x458	0x458	exact:confirmed:_timeout
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool FirstUpdate	0x45c	0x45c	bracket:_timeout.._sampleLaser:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool SampleLaser	0x45d	0x45d	exact:confirmed:_sampleLaser
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool Shrink	0x45e	0x45e	exact:confirmed:_shrink
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float LaserLength	0x460	0x460	bracket:_shrink.._homingLaser:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private struct HomingLaser HomingLaser	0x464	0x464	exact:confirmed:_homingLaser
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private struct VectorList Samples	0x480	0x480	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private struct VectorList NonOptimizedSamples	0x48c	0x48c	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float CurveStrength	0x4b8	0x4b8	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float Radius	0x4bc	0x4bc	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool IsActiveRotating	0x4c0	0x4c0	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	unsigned int RotationDelay	0x4c4	0x4c4	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float RotationDegrees	0x4c8	0x4c8	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float RotationSpd	0x4cc	0x4cc	bracket:_homingLaser.._maxDistance:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float MaxDistance	0x4d0	0x4d0	exact:confirmed:_maxDistance
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	uint32_t HomingType	0x4d4	0x4d4	exact:confirmed:_homingType
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private struct Vector EndPoint	0x4d8	0x4d8	exact:confirmed:_endPoint
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private float Scale	0x4e0	0x4e0	exact:confirmed:_scale
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool DisableFollowParent	0x4e4	0x4e4	exact:confirmed:_disableFollowParent
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private struct Entity* BounceLaser	0x4e8	0x4e8	bracket:_disableFollowParent.._multidimensionalTouched:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	float BlackHpDropChance	0x4f4	0x4f4	bracket:_disableFollowParent.._multidimensionalTouched:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool MultidimensionalTouched	0x500	0x500	exact:confirmed:_multidimensionalTouched
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool PrismTouched	0x514	0x514	exact:confirmed:_prismTouched
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool OneHit	0x515	0x515	exact:confirmed:_oneHit
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private bool GridHit	0x516	0x516	bracket:_oneHit.._disableInitSound:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private float DamageMultiplier	0x51c	0x51c	exact:confirmed:_damageMultiplier
+repentogon/resources/scripts/ffi/Entity/EntityLaser.lua	EntityLaser	Entity_Laser	private int ChainedLasers	0x560	0x560	exact:confirmed:_chainedLasers
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	int Charge	0x524	0x524	bracket:_priceANM2.._isForceBlind:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	int OptionsPickupIndex	0x528	0x528	bracket:_priceANM2.._isForceBlind:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private bool Touched	0x52c	0x52c	bracket:_priceANM2.._isForceBlind:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private int Price	0x534	0x534	exact:confirmed:_price
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private bool AutoUpdatePrice	0x538	0x538	bracket:_price.._timeout:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private int ShopItemId	0x53c	0x53c	bracket:_price.._timeout:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	int Timeout	0x540	0x540	exact:confirmed:_timeout
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	int Wait	0x544	0x544	exact:confirmed:_wait
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private int DropDelay	0x554	0x554	exact:probable:_dropDelay
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	unsigned int State	0x584	0x584	bracket:_dropDelay.._pickupGhost:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityEffect* PickupGhost	0x590	0x590	exact:confirmed:_pickupGhost
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityPickup* MegaChestLeft	0x594	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityPickup* MegaChestRight	0x598	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private int VarData	0x59c	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private uint32_t CycleCollectibleList[8]	0x5a0	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private uint32_t CycleCollectibleCount	0x5c0	0x5c4	exact:confirmed:_cycleCollectibleCount
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool ControlsEnabled	0x410	0x410	head:_bodySprite:+0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	int ControlsCooldown	0x414	0x414	head:_bodySprite:+0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct CostumeSpriteDesc* CostumeSpriteDescsFirst	0x1220	0x1220	exact:confirmed:_costumeSpriteDescs
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct CostumeSpriteDesc* CostumeSpriteDescsLast	0x1224	0x1224	bracket:_costumeSpriteDescs.._playerCostumeMap:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	int HeadFrameDelay	0x1338	0x1338	exact:probable:_blinkTime
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int HeadDirectionTime	0x133c	0x133c	exact:probable:_headDirectionTime
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int MaxHearts	0x1340	0x1340	exact:confirmed:_maxHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int RedHearts	0x1344	0x1344	exact:confirmed:_redHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int EternalHearts	0x1348	0x1348	exact:confirmed:_eternalHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int SoulHearts	0x134c	0x134c	exact:confirmed:_soulHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int BlackHearts	0x1350	0x1350	exact:confirmed:_blackHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int JarHearts	0x1354	0x1354	bracket:_blackHearts.._numKeys:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int JarFlies	0x1358	0x1358	bracket:_blackHearts.._numKeys:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int NumKeys	0x135c	0x135c	exact:confirmed:_numKeys
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool HasGoldenKey	0x1360	0x1360	exact:confirmed:_hasGoldenKey
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool HasGoldenBomb	0x1361	0x1361	exact:confirmed:_hasGoldenBomb
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int NumBombs	0x1364	0x1364	exact:confirmed:_numBombs
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int NumCoins	0x1368	0x1368	exact:confirmed:_numCoins
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int NumBlueFlies	0x136c	0x136c	bracket:_numCoins.._gnawedLeafTimer:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int NumBlueSpiders	0x1370	0x1370	bracket:_numCoins.._gnawedLeafTimer:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int GnawedLeafTimer	0x1374	0x1374	exact:probable:_gnawedLeafTimer
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t LastActionTriggers	0x1378	0x1378	bracket:_gnawedLeafTimer.._bloodLustCounter:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private short BloodLustCounter	0x137c	0x137c	exact:probable:_bloodLustCounter
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private short DeadCatCounter	0x137e	0x137e	exact:confirmed:_deadCatCounter
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int MetronomeCollectibleID	0x1388	0x1388	exact:confirmed:_metronomeCollectibleID
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool ExtraAnimationA	0x1398	0x139c	exact:probable:_extraAnimationA
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool ExtraAnimationB	0x139a	0x139e	exact:confirmed:_extraAnimationB
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int DamageCooldown	0x13b8	0x13c0	exact:confirmed:_damageCooldown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PlayerType	0x13bc	0x13c4	exact:confirmed:_playerType
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct StdString Name	0x13c0	0x13c8	bracket:_playerType.._weapon:+0x8
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct EntityEffect* MarkedTarget	0x1408	0x1410	exact:confirmed:_markedTarget
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Entity* HeldEntity	0x140c	0x1414	exact:confirmed:_heldEntity
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Entity* TractorBeam	0x142c	0x1434	bracket:_spearOfDestiny.._megaBlastLaser:+0x8
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct EntityLaser* MegaBlastLaser	0x1454	0x145c	exact:probable:_megaBlastLaser
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int RUAWizardTimer	0x1458	0x1460	exact:probable:_rUaWizardTimer
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float MaxFireDelay	0x145c	0x1464	exact:probable:_maxfiredelay
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float ShotSpeed	0x1460	0x1468	exact:confirmed:_shotspeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float Damage	0x146c	0x1474	exact:confirmed:_damage
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float TearHeight	0x1470	0x1478	exact:confirmed:_tearheight
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float TearFallingSpeed	0x1474	0x147c	exact:confirmed:_tearfallspeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float TearFallingAcceleration	0x1478	0x1480	exact:confirmed:_tearfallaccel
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float TearRange	0x147c	0x1484	exact:confirmed:_tearrange
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct BitSet128 TearFlags	0x1480	0x1488	exact:confirmed:_tearFlags
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Color TearColor	0x1490	0x1498	exact:probable:_tearColor
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Color LaserColor	0x14bc	0x14c4	exact:confirmed:_laserColor
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector PlayerSpriteScale	0x14e8	0x14f0	exact:confirmed:_spriteScale
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector BodyScale	0x14f0	0x14f8	exact:probable:_bodyScale
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector HeadScale	0x14f8	0x1500	exact:probable:_headScale
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int SpeedModifier	0x1518	0x1520	exact:probable:_speedModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int FireDelayModifier	0x151c	0x1524	exact:probable:_fireDelayModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int DamageModifier	0x1520	0x1528	exact:probable:_damageModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int TearRangeModifier	0x1524	0x152c	exact:probable:_tearRangeModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int ShotSpeedModifier	0x1528	0x1530	exact:probable:_shotSpeedModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int LuckModifier	0x152c	0x1534	exact:probable:_luckModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int DonateLuck	0x1530	0x1538	exact:probable:_donateLuck
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PotatoPeelerCounter	0x1534	0x153c	exact:probable:_potatoPeelerCounter
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float EdenSpeed	0x1540	0x154c	exact:probable:_edenSpeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float EdenFireDelay	0x1544	0x1550	exact:probable:_edenFireDelay
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float EdenDamage	0x1548	0x1554	exact:probable:_edenDamage
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float EdenTearRange	0x154c	0x1558	exact:probable:_edenTearRange
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float EdenShotSpeed	0x1550	0x155c	exact:probable:_edenShotSpeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float EdenLuck	0x1554	0x1560	exact:probable:_edenLuck
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float MoveSpeed	0x155c	0x1568	exact:probable:_movespeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float Luck	0x1560	0x156c	exact:confirmed:_luck
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool CanFly	0x1564	0x1570	exact:confirmed:_canFly
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t CacheFlags	0x1568	0x1574	exact:confirmed:_cacheFlags
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int8_t TearDisplacement	0x156c	0x1578	exact:confirmed:_tearDisplacement
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float TearPoisonDamage	0x1570	0x157c	exact:confirmed:_tearPoisonDamage
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int ItemState	0x15f4	0x1600	exact:confirmed:_itemState
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int ItemStateCooldown	0x15f8	0x1604	exact:confirmed:_itemStateCooldown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t VampireCharmKills	0x15fc	0x1608	exact:probable:_vampireCharmKills
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int BombPlaceDelay	0x1604	0x1610	exact:probable:_bombPlaceDelay
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int ForgottenSwapFormCooldown	0x1608	0x1614	exact:probable:_forgottenSwapFormCooldown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int ControllerIndex	0x160c	0x161c	exact:confirmed:_controllerIndex
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PlayerIndex	0x1610	0x1620	exact:confirmed:_playerIndex
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int MoveDirection	0x1618	0x1628	exact:probable:_moveDirection
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int HeadDirection	0x161c	0x162c	exact:probable:_headDirection
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int FireDirection	0x1620	0x1630	exact:probable:_fireDirection
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector AimDirection	0x1624	0x1634	exact:probable:_aimDirection
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool OpposingShootDirections	0x162c	0x163c	bracket:_aimDirection.._lastDirection:+0x10
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector LastDirection	0x1630	0x1640	exact:probable:_lastDirection
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector MovementInput	0x1638	0x1648	exact:probable:_movementInput
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector TearsOffset	0x1640	0x1650	exact:confirmed:_tearsOffset
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector RecentMovementVector	0x1648	0x1658	exact:confirmed:_recentMovementVector
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector VelocityBeforeUpdate	0x1654	0x1664	exact:probable:_velocityBeforeUpdate
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint64_t LastDamageFlags	0x1698	0x16a8	bracket:_lastDamageSource.._trinketsID:+0x10
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int TotalDamageTaken	0x16a4	0x16b4	bracket:_lastDamageSource.._trinketsID:+0x10
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t Trinket0	0x16b0	0x16c0	exact:confirmed:_trinketsID
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t Trinket1	0x16b4	0x16c4	bracket:_trinketsID.._collectibleCounts:+0x10
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int* CollectibleCountsFirst	0x16b8	0x16c8	exact:confirmed:_collectibleCounts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int* CollectibleCountsLast	0x16bc	0x16cc	bracket:_collectibleCounts.._smeltedTrinkets:+0x10
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct SmeltedTrinketDesc* SmeltedTrinketsFirst	0x1738	0x1748	exact:confirmed:_smeltedTrinkets
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct SmeltedTrinketDesc* SmeltedTrinketsLast	0x173c	0x174c	bracket:_smeltedTrinkets.._voidedCollectibles:+0x10
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int* VoidedCollectiblesFirst	0x1744	0x1754	exact:confirmed:_voidedCollectibles
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int* VoidedCollectiblesLast	0x1748	0x1758	bracket:_voidedCollectibles.._actionHoldDrop:+0x10
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t ActionHoldDrop	0x17b0	0x17c0	exact:probable:_actionHoldDrop
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct QueueItemData QueuedItem	0x17b4	0x17c4	exact:confirmed:_queuedItem
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool PostLevelInitFinished	0x1810	0x1824	exact:probable:_postLevelInitFinished
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool CanShoot	0x1811	0x1825	exact:confirmed:_canShoot
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	int ItemHoldCooldown	0x1870	0x1884	bracket:_footprintColor2.._ponyCharge:+0x14
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PonyCharge	0x1874	0x1888	exact:probable:_ponyCharge
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PlanCKillCountdown	0x1878	0x188c	exact:probable:_planCKillCountdown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int HeadColor	0x1880	0x1894	bracket:_planCKillCountdown.._epiphoraCharge:+0x14
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int BodyColor	0x1884	0x1898	bracket:_planCKillCountdown.._epiphoraCharge:+0x14
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int EpiphoraCharge	0x1890	0x18a4	exact:probable:_epiphoraCharge
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t DeadEyeCharges	0x189c	0x18b0	exact:confirmed:_deadEyeCharges
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t DeadEyeMisses	0x18a0	0x18b4	exact:confirmed:_deadEyeMisses
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t MawOfTheVoidChargeTimer	0x18a8	0x18bc	exact:probable:_mawOfTheVoidChargeTimer
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t ImExcitedSpeedupCountdown	0x18d4	0x18e8	exact:probable:_imExcitedSpeedupCountdown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int MegaBlastDuration	0x18e0	0x18f4	exact:probable:_megaBlastDuration
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PeeBurstCooldown	0x18e4	0x18f8	exact:probable:_peeBurstCooldown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int MaxPeeBurstCooldown	0x18e8	0x18fc	exact:probable:_maxPeeBurstCooldown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int BladderCharge	0x18ec	0x1900	exact:probable:_bladderCharge
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int MaxBladderCharge	0x18f0	0x1904	exact:probable:_maxBladderCharge
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool IsUrethraBlocked	0x18f4	0x1908	exact:probable:_isUrethraBlocked
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int NextUrethraBlockFrame	0x18f8	0x190c	exact:probable:_nextUrethraBlockFrame
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct EntityDesc FriendBallEnemy	0x18fc	0x1910	exact:confirmed:_friendBallEnemy
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PurityState	0x1918	0x192c	exact:probable:_purityState
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int ImmaculateConceptionState	0x191c	0x1930	exact:probable:_immaculateConceptionState
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int CambionConceptionState	0x1920	0x1934	exact:probable:_cambionConceptionState
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t ConceptionFamiliarFlags	0x1924	0x1938	exact:probable:_conceptionFamiliarFlags
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float D8DamageModifier	0x1928	0x193c	exact:probable:_d8DamageModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float D8SpeedModifier	0x192c	0x1940	exact:probable:_d8SpeedModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float D8RangeModifier	0x1930	0x1944	exact:probable:_d8RangeModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float D8FireDelayModifier	0x1934	0x1948	exact:probable:_d8FireDelayModifier
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int GoldenHearts	0x1938	0x194c	exact:confirmed:_goldenHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float SmoothBodyRotation	0x1ad0	0x1ae4	bracket:_goldenHearts.._babySkin:+0x14
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	int BabySkin	0x1ad8	0x1aec	exact:confirmed:_babySkin
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int BoneHearts	0x1d74	0x1d88	exact:confirmed:_boneHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int HallowedGroundCountdown	0x1d7c	0x1d90	exact:probable:_hallowedGroundCountdown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct EntityPlayer* SubPlayer	0x1d84	0x1d98	bracket:_starOfBethlehemAuraCount.._brokenHearts:+0x14
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int BrokenHearts	0x1d8c	0x1da0	exact:confirmed:_brokenHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int RottenHearts	0x1d90	0x1da4	exact:confirmed:_rottenHearts
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int SoulCharge	0x1d94	0x1da8	bracket:_rottenHearts.._candyHeartStatUps:+0x14
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int BloodCharge	0x1d98	0x1dac	bracket:_rottenHearts.._candyHeartStatUps:+0x14
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t UrnSouls	0x1dbc	0x1dd0	exact:confirmed:_urnSouls
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int NumGigaBombs	0x1dc0	0x1dd4	exact:confirmed:_numGigaBombs
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct EntityPlayer* TwinPlayer	0x1e4c	0x1e68	exact:confirmed:_twinPlayer
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct EntityPlayer* BackupPlayer	0x1e50	0x1e6c	exact:confirmed:_backupPlayer
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float FallingSpeed	0x1e54	0x1e70	exact:probable:_posOffsetYSpeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int RedStewBonusDuration	0x1e58	0x1e74	exact:probable:_redStewBonusDuration
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float RockBottomMoveSpeed	0x1e94	0x1eb0	exact:probable:_rockBottomMoveSpeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float RockBottomMaxFireDelay	0x1e98	0x1eb4	exact:probable:_rockBottomMaxFireDelay
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float RockBottomDamage	0x1e9c	0x1eb8	exact:probable:_rockBottomDamage
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float RockBottomTearRange	0x1ea0	0x1ebc	exact:probable:_rockBottomTearRange
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float RockBottomShotSpeed	0x1ea4	0x1ec0	exact:probable:_rockBottomShotSpeed
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private float RockBottomLuck	0x1ea8	0x1ec4	exact:probable:_rockBottomLuck
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t RevelationChargeTimer	0x1ec0	0x1edc	exact:probable:_revelationChargeTimer
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t MontezumaChargeTimer	0x1ec4	0x1ee0	exact:probable:_montezumaChargeTimer
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint32_t MaggyHealthDrainCooldown	0x1ed0	0x1ef4	exact:probable:_maggyHealthDrainCooldown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int MaggySwingCooldown	0x1ed4	0x1ef8	exact:probable:_maggySwingCooldown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int SuplexState	0x1f08	0x1f2c	exact:probable:_suplexState
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int SuplexAimCountdown	0x1f0c	0x1f30	exact:probable:_suplexAimCountdown
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector SuplexTargetPos	0x1f10	0x1f34	exact:probable:_suplexTargetPos
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct Vector SuplexLandPos	0x1f18	0x1f3c	exact:probable:_suplexLandPos
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int PoopMana	0x1f30	0x1f54	exact:confirmed:_poopMana
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int EveSumptoriumCharge	0x1f58	0x1f7c	exact:probable:_eveSumptoriumCharge
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int ModelingClayEffect	0x1f94	0x1fb8	exact:confirmed:_modelingClayEffect
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int KeepersSackBonus	0x1f98	0x1fbc	exact:probable:_keepersSackBonus
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool CurseMistEffect	0x2010	0x202c	exact:confirmed:_hasCurseMistEffect
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private uint8_t WildCardItemType	0x2064	0x2090	exact:probable:_wildCardItemType
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private int WildCardItem	0x2068	0x2094	exact:probable:_wildCardItem
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	int SamsonBerserkCharge	0x2070	0x209c	bracket:_wildCardItem.._isCoopGhost:+0x2c
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	float IBSCharge	0x2074	0x20a0	bracket:_wildCardItem.._isCoopGhost:+0x2c
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool IsCoopGhost	0x207d	0x20a9	exact:confirmed:_isCoopGhost
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private struct PlayerHUD* PlayerHUD	0x20a8	0x20d4	exact:confirmed:_playerHUD
+repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	-	(size)	0x2ea0	0x2f28	size
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float Height	0x410	0x410	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float FallingSpeed	0x414	0x414	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float FallingAccel	0x418	0x418	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float Damage	0x41c	0x41c	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float Scale	0x420	0x420	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float HomingStrength	0x424	0x424	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float CurvingStrength	0x428	0x428	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float Acceleration	0x42c	0x42c	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	private uint64_t ProjectileFlags	0x438	0x438	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	int WiggleFrameOffset	0x448	0x448	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	private uint64_t ChangeFlags	0x450	0x450	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	float ChangeVelocity	0x458	0x458	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntityProjectile.lua	EntityProjectile	-	int ChangeTimeout	0x45c	0x45c	same(verified: Entity_Projectile size 0x470 in both; HandleCollision .12 0x657c60/.20 0x662200 use the same 0x410..0x43c offsets)
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private int State	0x410	0x410	exact:confirmed:_state
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private int PrizeType	0x414	0x414	exact:probable:_prizeType
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private int16_t ShellGameAnimationIndex	0x41a	0x41a	exact:probable:_shellGameAnimationIndex
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private int16_t Timeout	0x41c	0x41c	exact:confirmed:_timeout
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private int DonationValue	0x420	0x420	exact:probable:_donationValue
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private uint32_t TriggerTimerNum	0x424	0x424	exact:probable:_triggerTimer
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private uint16_t Touch	0x42a	0x42a	exact:probable:_touch
+repentogon/resources/scripts/ffi/Entity/EntitySlot.lua	EntitySlot	Entity_Slot	private int PrizeCollectible	0x540	0x540	exact:confirmed:_prizeCollectible
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private float Height	0x410	0x410	exact:confirmed:_height
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	float FallingSpeed	0x414	0x414	exact:confirmed:_fallingSpeed
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	float FallingAcceleration	0x418	0x418	exact:confirmed:_fallingAccel
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	float HomingFriction	0x41c	0x41c	exact:probable:_homingFriction
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private float Scale	0x420	0x420	exact:confirmed:_fScale
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private float BaseScale	0x424	0x424	exact:confirmed:_baseScale
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private struct BitSet128 TearFlags	0x428	0x428	exact:confirmed:_tearFlags
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	int WaitFrames	0x438	0x438	exact:confirmed:_waitFrames
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private struct Vector ContinueVelocity	0x43c	0x43c	exact:probable:_continueVelocity
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private int TearIndex	0x450	0x450	exact:confirmed:_tearIdx
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private float BaseDamage	0x454	0x454	exact:confirmed:_baseDamage
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	float Rotation	0x458	0x458	exact:confirmed:_rotation
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	float KnockbackMultiplier	0x460	0x460	exact:confirmed:_knockbackMultiplier
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private float DeadEyeIntensity	0x464	0x464	exact:confirmed:_deadEyeIntensity
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private bool MultidimensionalTouched	0x468	0x468	exact:probable:_multidimensionalTouched
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private bool PrismTouched	0x469	0x469	exact:probable:_prismTouched
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private struct Entity* StickTarget	0x478	0x478	bracket:_prismTouched.._stickDiff:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private struct Vector StickDiff	0x47c	0x47c	exact:confirmed:_stickDiff
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	int StickTimer	0x484	0x484	bracket:_stickDiff.._tearHaloANM2:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private bool CanTriggerStreakEnd	0x7e8	0x7e8	bracket:_deadEyeANM2.._posDisplacement:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private struct Vector PosDisplacement	0x7ec	0x7ec	exact:confirmed:_posDisplacement
+repentogon/resources/scripts/ffi/Entity/EntityTear.lua	EntityTear	Entity_Tear	private struct Vector ParentOffset	0x7f4	0x7f4	exact:confirmed:_parentOffset
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBaby.lua	EntityConfigBaby	EntityConfig_Baby	private int ID	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBaby.lua	EntityConfigBaby	EntityConfig_Baby	private struct StdString Name	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBaby.lua	EntityConfigBaby	EntityConfig_Baby	private struct StdString Gfx	0x1c	0x1c	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBaby.lua	EntityConfigBaby	EntityConfig_Baby	private int AchievementID	0x34	0x34	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBoss.lua	EntityConfigBoss	EntityConfig_Boss	private int bossID	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBoss.lua	EntityConfigBoss	EntityConfig_Boss	private struct StdString name	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBoss.lua	EntityConfigBoss	EntityConfig_Boss	private struct StdString namePath	0x1c	0x1c	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBoss.lua	EntityConfigBoss	EntityConfig_Boss	private struct StdString portraitPath	0x34	0x34	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBoss.lua	EntityConfigBoss	EntityConfig_Boss	private struct Vector pivot	0x4c	0x4c	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBoss.lua	EntityConfigBoss	EntityConfig_Boss	private int achievement	0x54	0x54	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBossAlt.lua	EntityConfigBossAlt	EntityConfig_Boss	private int stageId	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigBossAlt.lua	EntityConfigBossAlt	EntityConfig_Boss	private struct StdString portraitPath	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private int Type	0x0	0x0	exact:confirmed:id
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private int Variant	0x4	0x4	exact:confirmed:variant
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private int SubType	0x8	0x8	exact:probable:subtype
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct StdString Name	0xc	0xc	exact:probable:name
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float ShadowSize	0x24	0x24	exact:probable:shadowSize
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float CollisionDamage	0x28	0x28	exact:confirmed:collisionDamage
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private bool Boss	0x2c	0x2c	exact:confirmed:isBoss
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private int BossID	0x30	0x30	exact:confirmed:bossID
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private bool Champion	0x34	0x34	exact:confirmed:canBeChampion
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float CollisionRadius	0x38	0x38	exact:confirmed:collisionRadius
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct Vector CollisionRadiusMulti	0x3c	0x3c	exact:confirmed:collisionRadiusMulti
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float Mass	0x44	0x44	exact:probable:mass
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private unsigned int GridCollisionPoints	0x48	0x48	exact:confirmed:gridCollisionPoints
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float Friction	0x4c	0x4c	exact:probable:friction
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float BaseHP	0x50	0x50	exact:probable:baseHP
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float StageHP	0x54	0x54	exact:probable:stageHP
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private bool ShutDoors	0x58	0x58	exact:probable:shutDoors
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private unsigned int GibsAmount	0x5c	0x5c	exact:probable:gibsAmount
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private unsigned int GibFlags	0x60	0x60	exact:probable:gibFlags
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private int Portrait	0x64	0x64	exact:probable:portrait
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct StdString Anm2Path	0x74	0x74	exact:probable:anm2Path
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private bool Reroll	0xcc	0xcc	exact:probable:reroll
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private bool FloorAlts	0xcd	0xcd	exact:probable:hasFloorAlts
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private unsigned int CollisionInterval	0xd0	0xd0	exact:probable:collisionInterval
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private unsigned int Tags	0xd8	0xd8	exact:probable:tags
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float ShieldStrength	0xe0	0xe0	exact:probable:shieldStrength
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct Vector BestiaryOffset	0xec	0xec	exact:probable:bestiaryOffset
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private float BestiaryScale	0xf4	0xf4	exact:probable:bestiaryScale
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct StdString BestiaryAnm2Path	0xf8	0xf8	exact:probable:bestiaryAnm2Path
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct StdString BestiaryAnim	0x110	0x110	exact:probable:bestiaryAnim
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct StdString BestiaryOverlay	0x128	0x128	exact:probable:bestiaryOverlay
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigEntity.lua	EntityConfigEntity	EntityConfig_Entity	private struct StdString BestiaryFloorAlt	0x140	0x140	exact:probable:bestiaryFloorAlt
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int ID	0x0	0x0	exact:probable:_id
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString Name	0x4	0x4	exact:confirmed:_name
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString SkinPath	0x1c	0x1c	exact:probable:_skinPath
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString NameImagePath	0x34	0x34	exact:probable:_nameImagePath
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString PortraitPath	0x4c	0x4c	exact:probable:_portraitPath
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString ExtraPortraitPath	0x7c	0x7c	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString CostumeSuffixName	0x94	0x94	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int CostumeID	0xac	0xac	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Heart	0xb0	0xb0	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Armor	0xb4	0xb4	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int BlackHeart	0xb8	0xb8	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Coins	0xbc	0xbc	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Bombs	0xc0	0xc0	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Keys	0xc4	0xc4	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Card	0xc8	0xc8	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Pill	0xcc	0xcc	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private bool Shooting	0xd0	0xd0	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int* CollectiblesFirst	0xd4	0xd4	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int* CollectiblesLast	0xd8	0xd8	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Trinket	0xe0	0xe0	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int SkinColor	0xe4	0xe4	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int Achievement	0xe8	0xe8	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private int BrokenHeart	0xec	0xec	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private uint32_t PocketActiveID	0xf0	0xf0	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString BirthrightDescription	0xf4	0xf4	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct StdString BSkinParentName	0x10c	0x10c	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private bool Hidden	0x128	0x128	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct Sprite* ModdedMenuBackgroundANM2	0x134	0x134	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct Sprite* ModdedMenuPortraitANM2	0x138	0x138	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct Sprite* ModdedGameOverANM2	0x13c	0x13c	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct Sprite* ModdedCoopMenuANM2	0x140	0x140	same
+repentogon/resources/scripts/ffi/EntityConfig/EntityConfigPlayer.lua	EntityConfigPlayer	EntityConfig_Player	private struct Sprite* ModdedControlsANM2	0x144	0x144	same
+repentogon/resources/scripts/ffi/EntityList.lua	EntityList_EL	EntityList_EL	private bool Sublist	0x0	0x0	exact:confirmed:_sublist
+repentogon/resources/scripts/ffi/EntityList.lua	EntityList_EL	EntityList_EL	private struct Entity** Data	0x4	0x4	exact:confirmed:_data
+repentogon/resources/scripts/ffi/EntityList.lua	EntityList_EL	EntityList_EL	private unsigned int Capacity	0x8	0x8	exact:confirmed:_capacity
+repentogon/resources/scripts/ffi/EntityList.lua	EntityList_EL	EntityList_EL	private unsigned int Size	0xc	0xc	exact:confirmed:_size
+repentogon/resources/scripts/ffi/EntityPtr.lua	EntitySmartPtr	EntityPtr	private struct Entity* Ref	0x0	0x0	exact:confirmed:_ref
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int Type	0x0	0x0	exact:probable:type
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int Variant	0x4	0x4	exact:probable:variant
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int SubType	0x8	0x8	exact:probable:subtype
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	union EntitySaveStateI1 I1	0xc	0xc	exact:probable:intStorage1
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	uint32_t I2	0x10	0x10	exact:probable:intStorage2
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	uint32_t I3	0x14	0x14	exact:probable:intStorage3
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int I4	0x18	0x18	exact:probable:intStorage4
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int I5	0x1c	0x1c	exact:probable:intStorage5
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	bool B1	0x22	0x22	exact:probable:boolStorage1
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	bool B2	0x23	0x23	exact:probable:boolStorage2
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	uint32_t I6	0x24	0x24	exact:probable:intStorage6
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	struct Vector TargetPosition	0x28	0x28	exact:confirmed:targetPosition
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	uint32_t InitSeed	0x34	0x34	exact:probable:_initSeed
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	uint32_t DropSeed	0x38	0x38	exact:probable:_dropSeed
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int SpawnerType	0x3c	0x3c	exact:probable:spawnerType
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int SpawnerVariant	0x40	0x40	exact:probable:spawnerVariant
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	float F1	0x50	0x50	exact:probable:floatStorage1
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	float F2	0x54	0x54	exact:probable:floatStorage2
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	uint32_t I8	0x5c	0x5c	exact:probable:intStorage8
+repentogon/resources/scripts/ffi/EntitySaveState/EntitySaveState.lua	EntitySaveStateData	EntitySaveState	int8_t U1	0x60	0x60	exact:probable:byteStorage
+repentogon/resources/scripts/ffi/Font/Font.lua	Font	Font	private bool Loaded	0x0	0x0	exact:probable:_isLoaded
+repentogon/resources/scripts/ffi/Font/Font.lua	Font	Font	private uint16_t LineHeight	0x14	0x14	exact:probable:_lineHeight
+repentogon/resources/scripts/ffi/Font/Font.lua	Font	Font	private uint16_t BaselineHeight	0x16	0x16	exact:probable:_base
+repentogon/resources/scripts/ffi/Font/FontRenderSettings.lua	FontRenderSettings	FontSettings	private int Align	0x0	0x0	exact:probable:_align
+repentogon/resources/scripts/ffi/Font/FontRenderSettings.lua	FontRenderSettings	FontSettings	private uint16_t MaxCharacters	0x4	0x4	exact:probable:_maxChars
+repentogon/resources/scripts/ffi/Font/FontRenderSettings.lua	FontRenderSettings	FontSettings	private uint16_t MaxLineWidth	0x6	0x6	exact:probable:_maxLineWidth
+repentogon/resources/scripts/ffi/Font/FontRenderSettings.lua	FontRenderSettings	FontSettings	private int WrapMode	0x8	0x8	exact:probable:_wrapMode
+repentogon/resources/scripts/ffi/Font/FontRenderSettings.lua	FontRenderSettings	FontSettings	private float LineHeightModifier	0xc	0xc	exact:probable:_lineHeightModifier
+repentogon/resources/scripts/ffi/Font/FontRenderSettings.lua	FontRenderSettings	FontSettings	private int MissingCharacterOverride	0x10	0x10	exact:probable:_missingCharOverride
+repentogon/resources/scripts/ffi/FXLayers.lua	FXLayers	FXLayers	private struct FXParams FXParams	0x4f8	0x4f8	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	private struct KColor RoomColor	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	private float Brightness	0x14	0x14	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	private float Contrast	0x18	0x18	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	bool UseWaterV2	0x1c	0x1c	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	struct KColor WaterColor	0x20	0x20	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	struct KColor WaterColorMultiplier	0x34	0x34	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	float ShadowAlpha	0x48	0x48	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	struct KColor ShadowColor	0x4c	0x4c	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	struct KColor LightColor	0x60	0x60	same(no data)
+repentogon/resources/scripts/ffi/FXParams.lua	FXParams	FXParams	struct Color WaterEffectColor	0x74	0x74	same(no data)
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct Room* CurrentRoom	0x18300	0x18300	exact:confirmed:_room
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct ItemPool ItemPool	0x1a740	0x1a740	exact:confirmed:_itemPool
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct Seeds Seeds	0x1bb84	0x1bb84	exact:confirmed:_seedEffects
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct HUD HUD	0x1d9ac	-	UNVERIFIED: between _leaderboard (+0x58) and _pauseScreen (+0x440)
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	int FrameCount	0x25a70	0x26508	exact:confirmed:_frameCount
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int TimeCounter	0x25a74	0x2650c	bracket:_frameCount.._screenShakeOffset:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int BossRushParTime	0x25a78	0x26510	bracket:_frameCount.._screenShakeOffset:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int BlueWombParTime	0x25a7c	0x26514	bracket:_frameCount.._screenShakeOffset:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int ScreenShakeCountdown	0x25a80	0x26518	bracket:_frameCount.._screenShakeOffset:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct Vector ScreenShakeOffset	0x25a84	0x2651c	exact:confirmed:_screenShakeOffset
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int DarknessDuration	0x25a8c	0x26524	bracket:_screenShakeOffset.._triggerWindowResize:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private float DarknessModifier	0x25a90	0x26528	bracket:_screenShakeOffset.._triggerWindowResize:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private float TargetDarkness	0x25a94	0x2652c	bracket:_screenShakeOffset.._triggerWindowResize:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int HallucinationFrames	0x25ab0	0x26548	exact:confirmed:_hallucinationTimer
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private unsigned int DebugFlags	0x25abc	0x26554	exact:confirmed:_debugFlags
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int LastDevilRoomStage	0x25acc	0x26564	exact:confirmed:_lastDevilRoomStage
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int TreasureRoomsVisited	0x25ad0	0x26568	exact:confirmed:_treasureRoomsVisited
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int PlanetariumsVisited	0x25ad4	0x2656c	exact:probable:_planetariumsVisited
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int StagesWithoutHeartsPicked	0x25ad8	0x26570	bracket:_planetariumsVisited.._donationModGreed:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int StagesWithoutDamage	0x25adc	0x26574	bracket:_planetariumsVisited.._donationModGreed:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int DevilRoomDeals	0x25ae0	0x26578	bracket:_planetariumsVisited.._donationModGreed:+0xa98
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int DonationModGreed	0x25ae4	0x2657c	exact:confirmed:_donationModGreed
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int DonationModAngel	0x25ae8	0x26580	exact:confirmed:_donationModAngel
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int ShopVisits	0x25aec	0x26584	exact:confirmed:_shopVisits
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private unsigned int Challenge	0x25afc	0x26594	exact:confirmed:_challenge
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private bool Rerun	0x25b00	0x26598	exact:confirmed:_isRerun
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int VictoryLap	0x25cec	0x26c14	bracket:_scoreSheet.._genericPrompt:+0xf28
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int LastLevelWithoutHalfHp	0x25f38	0x26e60	exact:confirmed:_lastLevelWithoutHalfHp
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private unsigned int Difficulty	0x25f40	0x26e68	exact:confirmed:_difficulty
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private int LastLevelWithDamage	0x25f44	0x26e6c	exact:confirmed:_lastLevelWithDamage
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private uint8_t* EncounteredBossesBegin	0x25f4c	0x26e74	exact:confirmed:_encounteredBosses
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private uint8_t* EncounteredBossesEnd	0x25f50	0x26e78	bracket:_encounteredBosses.._isStartingFromState:+0xf28
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private bool StartingFromState	0x25f61	0x26e89	exact:confirmed:_isStartingFromState
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct ColorModifier CurrentColorModifier	0x66920	0x67da8	exact:confirmed:_currentColorModifier
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct ColorModifier TargetColorModifier	0x66938	0x67dc0	exact:confirmed:_targetColorModifier
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private struct ColorModifier LerpColorModifier	0x66950	0x67dd8	exact:confirmed:_lerpColorModifier
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private float LightningIntensity	0x6699c	0x67e24	exact:confirmed:_lightningIntensity
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private float DizzyIntensity	0x669a0	0x67e28	exact:confirmed:_dizzyIntensity
+repentogon/resources/scripts/ffi/Game.lua	Game	Game	private float DizzyTargetIntensity	0x669a4	0x67e2c	exact:confirmed:_dizzyTargetIntensity
+repentogon/resources/scripts/ffi/GenericPrompt.lua	GenericPrompt	GenericPrompt	private struct Sprite Sprite	0x0	0x0	exact:probable:_anm2
+repentogon/resources/scripts/ffi/GenericPrompt.lua	GenericPrompt	GenericPrompt	private int CurrentSelection	0x128	0x128	exact:confirmed:_currentSelection
+repentogon/resources/scripts/ffi/GenericPrompt.lua	GenericPrompt	GenericPrompt	private int SubmittedSelection	0x12c	0x12c	exact:probable:_submittedSelection
+repentogon/resources/scripts/ffi/History.lua	HistoryItem	History_HistoryItem	private int Time	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/History.lua	HistoryItem	History_HistoryItem	private bool Trinket	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/History.lua	HistoryItem	History_HistoryItem	private int ItemID	0x8	0x8	same(no data)
+repentogon/resources/scripts/ffi/History.lua	HistoryItem	History_HistoryItem	private int LevelStage	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/History.lua	HistoryItem	History_HistoryItem	private int StageType	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/History.lua	HistoryItem	History_HistoryItem	private int RoomType	0x14	0x14	same(no data)
+repentogon/resources/scripts/ffi/History.lua	HistoryItem	History_HistoryItem	private int ItemPoolType	0x18	0x18	same(no data)
+repentogon/resources/scripts/ffi/History.lua	History	History	private struct HistoryItem* First	0x0	0x0	exact:confirmed:_historyItems
+repentogon/resources/scripts/ffi/History.lua	History	History	private struct HistoryItem* Last	0x4	0x4	same
+repentogon/resources/scripts/ffi/History.lua	History	History	private struct HistoryItem* End	0x8	0x8	same
+repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUDItemData	HistoryHUD_Item	private struct HistoryItem HistoryItem	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUDPlayer	HistoryHUD_Player	private struct EntityPlayer* Player	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUDPlayer	HistoryHUD_Player	private struct HistoryHUDItemData* ItemsFirst	0x8	0x8	same(no data)
+repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUDPlayer	HistoryHUD_Player	private struct HistoryHUDItemData* ItemsLast	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUD	HistoryHUD	private struct HistoryHUDPlayer Players[2]	0x0	0x0	exact:probable:_playerHistoryHuds
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct PlayerHUD PlayerHUDs[8]	0x0	-	UNVERIFIED: before _chargeBarSprite (-0x20)
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite ChargeBarSprite	0x3798	0x3778	exact:probable:_chargeBarSprite
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite HeartsSprite	0x39c0	0x39a0	exact:probable:_heartsSprite
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite PickupHUDSprite	0x3ad4	0x3ab4	exact:probable:_pickupHUDSprite
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite CardsPillsSprite	0x3be8	0x3bc8	exact:probable:_cardsPillsSprite
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct HUDMessage MessageMain	0x3cfc	0x3cdc	exact:probable:_messageMain
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct HUDMessage MessageStack[6]	0x3ef0	0x3ed0	exact:confirmed:_messageStack
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct HUDMessage MessagePlayerHUD[4]	0x4aa8	0x4a88	exact:probable:_messagePlayerHUD
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite FortuneSprite	0x5278	0x5258	exact:probable:_fortuneSprite
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private float BossHPBarFill	0x54b0	0x5490	exact:probable:_bossHPBarFill
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private bool Visible	0x54e4	0x54cc	exact:confirmed:_isVisible
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite CoopMenuSprite	0x54f4	0x54dc	exact:probable:_coopMenuSprite
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite InventorySprite	0x5608	0x55f0	bracket:_coopMenuSprite.._poopSpellsSprite:-0x18
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite CraftingTableSprite	0x571c	0x5704	bracket:_coopMenuSprite.._poopSpellsSprite:-0x18
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite PoopSpellsSprite	0x5830	0x5818	exact:probable:_poopSpellsSprite
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct HistoryHUD HistoryHUD	0x5c64	0x5c54	exact:confirmed:_historyHUD
+repentogon/resources/scripts/ffi/HUD/HUDMessage.lua	HUDMessage	HUD_Message	private bool Showing	0x8	0x8	exact:confirmed:_showing
+repentogon/resources/scripts/ffi/HUD/HUDMessage.lua	HUDMessage	HUD_Message	private struct Sprite Sprite	0x20	0x20	exact:confirmed:_streakSprite
+repentogon/resources/scripts/ffi/HUD/Minimap.lua	Minimap	Minimap	int State	0x0	0x0	exact:probable:_state
+repentogon/resources/scripts/ffi/HUD/Minimap.lua	Minimap	Minimap	uint32_t HoldTime	0x8	0x8	exact:probable:_holdTime
+repentogon/resources/scripts/ffi/HUD/Minimap.lua	Minimap	Minimap	struct Sprite ItemIconsSprite	0x2d8	0x2d8	exact:probable:_itemIconsSprite
+repentogon/resources/scripts/ffi/HUD/Minimap.lua	Minimap	Minimap	struct Sprite IconsSprite	0x500	0x500	same
+repentogon/resources/scripts/ffi/HUD/Minimap.lua	Minimap	Minimap	int ShakeDuration	0x61c	0x61c	same
+repentogon/resources/scripts/ffi/HUD/Minimap.lua	Minimap	Minimap	struct Vector ShakeOffset	0x620	0x620	same
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private struct Sprite Sprite	0x0	0x0	exact:probable:_mapSprite
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private struct Vector Vec1	0x11c	0x11c	exact:probable:_vec1
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private struct Vector BorderPadding	0x124	0x124	exact:probable:_borderPadding
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private float PosOffsetX	0x12c	0x12c	exact:probable:_posOffsetX
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private float BorderScale	0x130	0x130	exact:probable:_borderScale
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private int I1	0x134	0x134	exact:probable:_i1
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private int I2	0x138	0x138	exact:probable:_i2
+repentogon/resources/scripts/ffi/HUD/MinimapConfig.lua	MinimapConfig	MinimapConfig	private int IconNum	0x13c	0x13c	exact:probable:_minimapIconNum
+repentogon/resources/scripts/ffi/HUD/PlayerHUD.lua	PlayerHUD	PlayerHUD	private struct EntityPlayer* Player	0x0	0x0	exact:confirmed:_player
+repentogon/resources/scripts/ffi/HUD/PlayerHUD.lua	PlayerHUD	PlayerHUD	private struct HUD* HUD	0x4	0x4	exact:confirmed:_HUD
+repentogon/resources/scripts/ffi/HUD/PlayerHUD.lua	PlayerHUD	PlayerHUD	private int16_t Index	0x8	0x8	same
+repentogon/resources/scripts/ffi/HUD/PlayerHUD.lua	PlayerHUD	PlayerHUD	private int8_t RedHeartFlashCountdown	0xc	0xc	same
+repentogon/resources/scripts/ffi/HUD/PlayerHUD.lua	PlayerHUD	PlayerHUD	private int8_t SoulHeartFlashCountdown	0xd	0xd	same
+repentogon/resources/scripts/ffi/HUD/PlayerHUD.lua	PlayerHUD	PlayerHUD	private int8_t GoldHeartFlashCountdown	0xe	0xe	same
+repentogon/resources/scripts/ffi/HUD/PlayerHUD.lua	PlayerHUD	PlayerHUD	private struct PlayerHUDHeart Hearts[24]	0x10	0x10	same
+repentogon/resources/scripts/ffi/HUD/PlayerHUDHeart.lua	PlayerHUDHeart	PlayerHUDHeart	private bool Visible	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/HUD/PlayerHUDHeart.lua	PlayerHUDHeart	PlayerHUDHeart	private bool EternalHeartVisible	0x1	0x1	same(no data)
+repentogon/resources/scripts/ffi/HUD/PlayerHUDHeart.lua	PlayerHUDHeart	PlayerHUDHeart	private bool GoldenHeartVisible	0x2	0x2	same(no data)
+repentogon/resources/scripts/ffi/HUD/PlayerHUDHeart.lua	PlayerHUDHeart	PlayerHUDHeart	private bool FadeHeart	0x3	0x3	same(no data)
+repentogon/resources/scripts/ffi/HUD/PlayerHUDHeart.lua	PlayerHUDHeart	PlayerHUDHeart	private int8_t FlashType	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/HUD/PlayerHUDHeart.lua	PlayerHUDHeart	PlayerHUDHeart	private const char* SpriteAnim	0x8	0x8	same(no data)
+repentogon/resources/scripts/ffi/HUD/PlayerHUDHeart.lua	PlayerHUDHeart	PlayerHUDHeart	private const char* SpriteOverlayAnim	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int StageBonus	0x0	0x0	exact:probable:_stageBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int SchwagBonus	0x4	0x4	exact:probable:_schwagBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int BlueBabyBonus	0x8	0x8	exact:probable:_blueBabyBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int LambBonus	0xc	0xc	exact:probable:_lambBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int MegaSatanBonus	0x10	0x10	exact:probable:_megaSatanBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int MotherBonus	0x14	0x14	exact:probable:_motherBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int DeliriumBonus	0x18	0x18	exact:probable:_deliriumBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int BeastBonus	0x1c	0x1c	exact:probable:_beastBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int RushBonus	0x20	0x20	exact:probable:_rushBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int ExplorationBonus	0x24	0x24	exact:probable:_explorationBonus
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int DamagePenalty	0x28	0x28	exact:probable:_damagePenalty
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int TimePenalty	0x2c	0x2c	exact:probable:_timePenalty
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int ItemPenalty	0x30	0x30	exact:probable:_itemPenalty
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int TotalScore	0x34	0x34	exact:probable:_totalScore
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int RunTimeLevel	0x38	0x38	exact:confirmed:_runTimeLevel
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int RunTimeLevelType	0x3c	0x3c	exact:probable:_runTimeLevelType
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	uint32_t RunTime	0x40	0x40	exact:probable:_runTime
+repentogon/resources/scripts/ffi/HUD/ScoreSheet.lua	ScoreSheet	ScoreSheet	int RunEnding	0x58	0x58	exact:probable:_runEnding
+repentogon/resources/scripts/ffi/ItemConfig/CardConfigList.lua	CardConfigList	-	private struct ItemConfigCard** Begin	0x0	0x0	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/CardConfigList.lua	CardConfigList	-	private struct ItemConfigCard** End	0x4	0x4	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/CardConfigList.lua	CardConfigList	-	private struct ItemConfigCard** Capacity	0x8	0x8	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfig.lua	ItemConfig	ItemConfig	private struct ItemConfigList CollectibleList	0x0	0x0	head:_collectibleNameMap:+0
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfig.lua	ItemConfig	ItemConfig	private struct ItemConfigList TrinketList	0xc	0xc	head:_collectibleNameMap:+0
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfig.lua	ItemConfig	ItemConfig	private struct ItemConfigList NullItemList	0x18	0x18	head:_collectibleNameMap:+0
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfig.lua	ItemConfig	ItemConfig	private struct CardConfigList CardList	0x24	0x24	head:_collectibleNameMap:+0
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfig.lua	ItemConfig	ItemConfig	private struct PillConfigList PillEffectList	0x30	0x30	head:_collectibleNameMap:+0
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	int ID	0x0	0x0	exact:confirmed:id
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	int AchievementID	0x4	0x4	exact:probable:achievementId
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	private struct StdString NameString	0x8	0x8	exact:probable:name
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	private struct StdString DescriptionString	0x20	0x20	exact:probable:desc
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	private struct StdString HudAnimString	0x38	0x38	exact:probable:hudAnim
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	bool GreedModeAllowed	0x50	0x50	exact:probable:greedModeAllowed
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	unsigned int PickupSubtype	0x54	0x54	exact:probable:pickupSubtype
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	int CardType	0x58	0x58	exact:probable:cardType
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	int AnnouncerVoice	0x5c	0x5c	exact:probable:announcerVoice
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	int AnnouncerDelay	0x60	0x60	exact:probable:announcerDelay
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	int MimicCharge	0x64	0x64	exact:probable:mimicCharge
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigCard.lua	ItemConfigCard	ItemConfig_Card	private struct Sprite* ModdedCardFrontSprite	0x6c	0x6c	exact:probable:moddedCardFront
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigList.lua	ItemConfigList	-	private struct ItemConfigItem** Begin	0x0	0x0	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigList.lua	ItemConfigList	-	private struct ItemConfigItem** End	0x4	0x4	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigList.lua	ItemConfigList	-	private struct ItemConfigItem** Capacity	0x8	0x8	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	int ID	0x0	0x0	exact:probable:id
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	int AchievementID	0x4	0x4	exact:probable:achievementId
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	private struct StdString NameString	0x8	0x8	exact:probable:name
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	bool GreedModeAllowed	0x38	0x38	exact:probable:greedModeAllowed
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	int AnnouncerVoice	0x3c	0x3c	exact:probable:announcerVoice
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	int AnnouncerVoiceSuper	0x40	0x40	exact:probable:announcerVoiceSuper
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	int AnnouncerDelay	0x44	0x44	exact:probable:announcerVoiceDelay
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	int MimicCharge	0x48	0x48	exact:probable:mimicCharge
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	uint8_t EffectClass	0x4c	0x4c	exact:probable:effectClass
+repentogon/resources/scripts/ffi/ItemConfig/ItemConfigPillEffect.lua	ItemConfigPillEffect	ItemConfig_Pill	uint8_t EffectSubClass	0x4d	0x4d	exact:probable:effectSubClass
+repentogon/resources/scripts/ffi/ItemConfig/PillConfigList.lua	PillConfigList	-	private struct ItemConfigPillEffect** Begin	0x0	0x0	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/PillConfigList.lua	PillConfigList	-	private struct ItemConfigPillEffect** End	0x4	0x4	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemConfig/PillConfigList.lua	PillConfigList	-	private struct ItemConfigPillEffect** Capacity	0x8	0x8	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemOverlay.lua	ItemOverlay	ItemOverlay	int State	0x0	0x0	exact:confirmed:_state
+repentogon/resources/scripts/ffi/ItemOverlay.lua	ItemOverlay	ItemOverlay	int OverlayID	0x4	0x4	exact:confirmed:_overlayID
+repentogon/resources/scripts/ffi/ItemOverlay.lua	ItemOverlay	ItemOverlay	struct Sprite Sprite	0x8	0x8	exact:confirmed:_sprite
+repentogon/resources/scripts/ffi/ItemOverlay.lua	ItemOverlay	ItemOverlay	int Delay	0x1144	0x119c	exact:confirmed:_delay
+repentogon/resources/scripts/ffi/ItemOverlay.lua	ItemOverlay	ItemOverlay	private struct EntityPlayer* Player	0x1148	0x11a0	exact:confirmed:_player
+repentogon/resources/scripts/ffi/ItemOverlay.lua	ItemOverlay	ItemOverlay	struct Sprite MegaMushPlayerSprite	0x114c	0x11a4	exact:confirmed:_megaMushPlayerSprite
+repentogon/resources/scripts/ffi/ItemOverlay.lua	ItemOverlay	-	(size)	0x1260	0x12b8	size
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPool	ItemPool	private int LastPool	0x650	0x650	exact:probable:_lastPool
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPool	ItemPool	private int NumAvailableTrinkets	0x7a0	0x7a0	exact:confirmed:_numAvailableTrinkets
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItem	ItemPool_Item	uint32_t ItemID	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItem	ItemPool_Item	float InitialWeight	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItem	ItemPool_Item	float Weight	0x8	0x8	same(no data)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItem	ItemPool_Item	float DecreaseBy	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItem	ItemPool_Item	float RemoveOn	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItem	ItemPool_Item	bool IsUnlocked	0x14	0x14	same(no data)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItem	ItemPool_Item	bool IsSpecial	0x15	0x15	same(no data)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItemList	-	private struct ItemPoolItem* Begin	0x0	0x0	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItemList	-	private struct ItemPoolItem* End	0x4	0x4	same(verified: std::vector)
+repentogon/resources/scripts/ffi/ItemPool.lua	ItemPoolItemList	-	private struct ItemPoolItem* Capacity	0x8	0x8	same(verified: std::vector)
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private uint32_t Stage	0x0	0x0	exact:confirmed:_stage
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private uint32_t StageType	0x4	0x4	exact:confirmed:_stageType
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private bool BossChallenge	0x8	0x8	bracket:_stageType.._greedwavesclearedwithoutredheartdamage:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private bool DevilRoomDisabled	0x9	0x9	bracket:_stageType.._greedwavesclearedwithoutredheartdamage:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private bool HeartPicked	0x10	0x10	bracket:_stageType.._greedwavesclearedwithoutredheartdamage:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private bool CanSeeEverything	0x11	0x11	bracket:_stageType.._greedwavesclearedwithoutredheartdamage:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private struct RoomDescriptor GridRooms[507]	0x14	0x14	bracket:_stageType.._greedwavesclearedwithoutredheartdamage:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private uint32_t GreedWavesClearedWithoutRedHeartDamage	0x18204	0x18204	exact:probable:_greedwavesclearedwithoutredheartdamage
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private uint32_t RoomCount	0x182cc	0x182cc	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int StartingRoomIndex	0x182d0	0x182d0	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private struct RNG GenerationRNG	0x182d4	0x182d4	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private struct RNG DevilAngelRoomRNG	0x182e4	0x182e4	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private float AngelRoomChance	0x182f4	0x182f4	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private struct Room* CurrentRoom	0x18300	0x18300	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int CurrentRoomIndex	0x18304	0x18304	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int PreviousRoomIndex	0x18308	0x18308	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int CurrentDimension	0x1830c	0x1830c	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int LastBossRoomListIndex	0x18314	0x18314	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int LeaveDoor	0x18318	0x18318	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int EnterDoor	0x1831c	0x1831c	bracket:_levelStateFlag.._dungeonReturnPos:+0x0
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private struct Vector DungeonReturnPos	0x18320	0x18320	exact:confirmed:_dungeonReturnPos
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private int DungeonReturnRoomIndex	0x18328	0x18328	same
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private uint32_t DungeonPlacementSeed	0x1832c	0x1832c	same
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private uint32_t GreedModeWave	0x18334	0x18334	same
+repentogon/resources/scripts/ffi/Level.lua	Level	Level	private struct EntitiesSaveStateVector MyosotisPickups	0x183a4	0x183a4	same
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGenerator.lua	LevelGenerator	LevelGenerator	private struct LevelGeneratorRoom* RoomsFirst	0x364	0x364	exact:confirmed:_rooms
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGenerator.lua	LevelGenerator	LevelGenerator	private struct LevelGeneratorRoom* RoomsLast	0x368	0x368	bracket:_rooms.._deadEnds:+0x0
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGenerator.lua	LevelGenerator	LevelGenerator	private int* DeadEndsFirst	0x370	0x370	exact:confirmed:_deadEnds
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGenerator.lua	LevelGenerator	LevelGenerator	private int* DeadEndsLast	0x374	0x374	bracket:_deadEnds.._nonDeadEnds:+0x0
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGenerator.lua	LevelGenerator	LevelGenerator	private int* NonDeadEndsFirst	0x37c	0x37c	exact:confirmed:_nonDeadEnds
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGenerator.lua	LevelGenerator	LevelGenerator	private int* NonDeadEndsLast	0x380	0x380	bracket:_nonDeadEnds.._nextBossRoomIdx:+0x0
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorEntry.lua	LevelGeneratorEntry	-	private uint32_t ColIdx	0x8	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorEntry.lua	LevelGeneratorEntry	-	private uint32_t LineIdx	0xc	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorEntry.lua	LevelGeneratorEntry	-	private uint32_t Doors	0x1c	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorRoom.lua	LevelGeneratorRoom	LevelGenerator_Room	private uint32_t GenIndex	0x4	0x4	exact:confirmed:_generationIndex
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorRoom.lua	LevelGeneratorRoom	LevelGenerator_Room	private uint32_t ColIdx	0x8	0x8	exact:probable:_gridColIdx
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorRoom.lua	LevelGeneratorRoom	LevelGenerator_Room	private uint32_t LineIdx	0xc	0xc	exact:probable:_gridLineIdx
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorRoom.lua	LevelGeneratorRoom	LevelGenerator_Room	private uint32_t RoomShape	0x18	0x18	exact:probable:_shape
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorRoom.lua	LevelGeneratorRoom	LevelGenerator_Room	private uint32_t Doors	0x1c	0x1c	exact:probable:_doors
+repentogon/resources/scripts/ffi/LevelGenerator/LevelGeneratorRoom.lua	LevelGeneratorRoom	LevelGenerator_Room	private bool DeadEnd	0x3c	0x3c	exact:probable:_deadEnd
+repentogon/resources/scripts/ffi/LootListEntry.lua	LootListEntry	LootListEntry	private uint32_t Type	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/LootListEntry.lua	LootListEntry	LootListEntry	private uint32_t Variant	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/LootListEntry.lua	LootListEntry	LootListEntry	private uint32_t SubType	0x8	0x8	same(no data)
+repentogon/resources/scripts/ffi/LootListEntry.lua	LootListEntry	LootListEntry	private uint32_t Seed	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/LootListEntry.lua	LootListEntry	LootListEntry	private struct RNG* RNG	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private int16_t NumTears	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private int16_t NumLanesPerEye	0x2	0x2	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private float SpreadAngleTears	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private float SpreadAngleLaser	0x8	0x8	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private float SpreadAngleTechX	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private float SpreadAngleKnife	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private int NumEyesActive	0x14	0x14	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private float MultiEyeAngle	0x18	0x18	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private bool CrossEyed	0x1c	0x1c	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private bool ShootingBackwards	0x1d	0x1d	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private bool ShootingSideways	0x1e	0x1e	same(no data)
+repentogon/resources/scripts/ffi/MultiShotParams.lua	MultiShotParams	Weapon_MultiShotParams	private int16_t NumRandomDirTears	0x20	0x20	same(no data)
+repentogon/resources/scripts/ffi/NightmareScene.lua	NightmareScene	NightmareScene	struct Sprite BackgroundSprite	0x20	0x20	same(no data)
+repentogon/resources/scripts/ffi/NightmareScene.lua	NightmareScene	NightmareScene	struct Sprite BubbleSprite	0x134	0x134	same(no data)
+repentogon/resources/scripts/ffi/NightmareScene.lua	NightmareScene	NightmareScene	struct Sprite ProgressBarSprite	0x248	0x248	same(no data)
+repentogon/resources/scripts/ffi/NightmareScene.lua	NightmareScene	NightmareScene	int ProgressBarMap[14]	0x36c	0x36c	same(no data)
+repentogon/resources/scripts/ffi/NightmareScene.lua	NightmareScene	NightmareScene	struct Sprite PlayerExtraPortraitSprite	0x4d4	0x4d4	same(no data)
+repentogon/resources/scripts/ffi/NightmareScene.lua	NightmareScene	NightmareScene	bool _IsDogmaNightmare	0x5e8	0x5e8	same(no data)
+repentogon/resources/scripts/ffi/Pathfinder.lua	PathFinder	NPCAI_Pathfinder	private int GridIndex	0x20	0x20	exact:probable:_gridIndex
+repentogon/resources/scripts/ffi/Pathfinder.lua	PathFinder	NPCAI_Pathfinder	private bool HasDirectPath	0x72c	0x72c	exact:probable:_hasDirectPath
+repentogon/resources/scripts/ffi/Pathfinder.lua	PathFinder	NPCAI_Pathfinder	private bool CanCrushRocks	0x738	0x738	exact:probable:_canCrushRocks
+repentogon/resources/scripts/ffi/Pathfinder.lua	PathFinder	NPCAI_Pathfinder	private int EvadeMovementCountdown	0x73c	0x73c	exact:probable:_evadeMovementCountdown
+repentogon/resources/scripts/ffi/PersistentGameData.lua	PersistentGameData	PersistentGameData	private bool ItemsCollection[733]	0xae8	0xae8	exact:confirmed:itemsCollection
+repentogon/resources/scripts/ffi/PersistentGameData.lua	PersistentGameData	PersistentGameData	private bool Bosses[104]	0xe07	0xe07	exact:probable:bosses
+repentogon/resources/scripts/ffi/PersistentGameData.lua	PersistentGameData	-	(size)	0xf90	0xfb8	size
+repentogon/resources/scripts/ffi/PocketItem.lua	PocketItem	PocketItem	private int Slot	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/PocketItem.lua	PocketItem	PocketItem	private uint32_t Type	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int ConditionType	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int ActionType	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int16_t SpawnConditionVariant	0xc	0xc	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int16_t SpawnConditionType	0xe	0xe	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int ActionCollectible	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int16_t ActionShort0	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int16_t ActionShort1	0x12	0x12	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int16_t ActionShort2	0x14	0x14	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int16_t ActionShort3	0x16	0x16	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private float FartScale	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private float AreaRadius	0x18	0x18	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private float AreaDamage	0x1c	0x1c	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private float FartRadius	0x1c	0x1c	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int64_t AreaFlags1	0x20	0x20	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private int64_t AreaFlags2	0x28	0x28	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private float TriggerChanceScale	0x30	0x30	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralEffect.lua	ProceduralEffect	ProceduralEffect	private float Score	0x60	0x60	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private struct ItemConfigItem* Item	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private int ID	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private struct ItemConfigItem* TargetItem	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private float Damage	0x14	0x14	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private float FireDelay	0x18	0x18	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private float Speed	0x1c	0x1c	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private float Range	0x20	0x20	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private float ShotSpeed	0x24	0x24	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private float Luck	0x28	0x28	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private struct ProceduralEffect** EffectsFirst	0x2c	0x2c	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItem.lua	ProceduralItem	ProceduralItem	private struct ProceduralEffect** EffectsLast	0x30	0x30	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItemManager.lua	ProceduralItemManager	ProceduralItemManager	private struct ProceduralItem** ItemsFirst	0x0	0x0	same(no data)
+repentogon/resources/scripts/ffi/ProceduralItems/ProceduralItemManager.lua	ProceduralItemManager	ProceduralItemManager	private struct ProceduralItem** ItemsLast	0x4	0x4	same(no data)
+repentogon/resources/scripts/ffi/RailManager.lua	RailManager	RailManager	private struct Sprite RailsSprite	0x1c4	0x1c4	same(no data)
+repentogon/resources/scripts/ffi/Renderer/Transformer.lua	Transformer	-	private bool Valid	0x14	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/Room/Room.lua	EntityList	EntityList	private struct EntityList_EL UpdateEL	0x40	0x40	exact:confirmed:_updateEL
+repentogon/resources/scripts/ffi/Room/Room.lua	EntityList	EntityList	int RenderMode	0xa4	0xa4	same
+repentogon/resources/scripts/ffi/Room/Room.lua	EntityList	EntityList	int EnemyCount	0xa8	0xa8	same
+repentogon/resources/scripts/ffi/Room/Room.lua	EntityList	EntityList	int EnemyCount2	0xac	0xac	same
+repentogon/resources/scripts/ffi/Room/Room.lua	EntityList	EntityList	int BossCount	0xb0	0xb0	same
+repentogon/resources/scripts/ffi/Room/Room.lua	EntityList	EntityList	int BossCount2	0xb4	0xb4	same
+repentogon/resources/scripts/ffi/Room/Room.lua	EntityList	EntityList	float EnemyDamageInflicted	0xbc	0xbc	same
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool Initialized	0x0	0x0	head:_descriptor:+0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool FirstVisit	0x1	0x1	head:_descriptor:+0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct RoomDescriptor* RoomDescriptor	0x4	0x4	exact:confirmed:_descriptor
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int Type	0x8	0x8	exact:confirmed:_roomType
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int GridWidth	0xc	0xc	exact:confirmed:_gridWidth
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int GridHeight	0x10	0x10	exact:confirmed:_gridHeight
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Vector TopLeftPos	0x14	0x14	exact:confirmed:_topLeftPos
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Vector BottomRightPos	0x1c	0x1c	exact:confirmed:_bottomRightPos
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct GridEntity* GridEntities[448]	0x24	0x24	exact:confirmed:_gridEntities
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int TintedRockIdx	0x764	0x764	bracket:_doorGridPositions.._gridPaths:+0x0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int DungeonRockIdx	0x768	0x768	bracket:_doorGridPositions.._gridPaths:+0x0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int GridPaths[456]	0x76c	0x76c	exact:probable:_gridPaths
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Camera* Camera	0x11f8	0x11f8	exact:probable:_Camera
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int RoomClearDelay	0x11ec	0x11ec	exact:probable:_roomClearDelay
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool CardAgainstHumanity	0x11f4	0x11f4	bracket:_roomClearDelay.._Camera:+0x0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Vector RenderSurfaceTopLeft	0x11fc	0x11fc	exact:probable:_renderSurfaceTopLeft
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Vector RenderScrollOffset	0x1204	0x1204	exact:confirmed:_renderScrollOffset
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool RedHeartDamage	0x120c	0x120c	exact:confirmed:_redHeartDamage
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int BrokenWatchState	0x1210	0x1210	bracket:_redHeartDamage.._entityList:+0x0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct EntityList EntityList	0x1218	0x1218	exact:confirmed:_entityList
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct FXLayers FXLayers	0x1618	0x1618	exact:confirmed:_fxLayers
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int BossID	0x1bb0	0x1bb0	exact:probable:_bossId
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int SecondBossID	0x1bb4	0x1bb4	bracket:_bossId.._backdrop:+0x0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Backdrop Backdrop	0x1bc8	0x1bc8	exact:confirmed:_backdrop
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int ShopLevel	0x7068	0x7068	bracket:_backdrop.._shopItemDeque:+0x0
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool HasTriggerPressurePlates	0x7229	0x7241	bracket:_slowdownDuration.._greedWaveTimer:+0x18
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool FirstEnemyDead	0x72a0	0x72b8	bracket:_waterLerpColorCountdown.._pacifist:+0x18
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int WallBloodDuration	0x7214	-	UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int WallBloodCount	0x7218	-	UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int SlowDownDuration	0x722c	0x7244	bracket:_slowdownDuration.._greedWaveTimer:+0x18
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int GreedWaveTimer	0x723c	0x7254	exact:confirmed:_greedWaveTimer
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private float WaterAmount	0x7240	0x7258	exact:confirmed:_waterAmount
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct KColor WaterColor	0x7244	0x725c	exact:probable:_waterColor
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct KColor WaterColorMultiplier	0x7258	0x7270	exact:probable:_waterColorMultiplier
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct KColor WaterLerpTargetColor	0x726c	0x7284	exact:probable:_waterLerpTargetColor
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct KColor WaterLerpTargetColorMult	0x7280	0x7298	exact:probable:_waterLerpTargetColorMult
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int WaterLerpColorDuration	0x7294	0x72ac	exact:probable:_waterLerpColorDuration
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Color FloorColor	0x72a4	0x72bc	exact:probable:_floorColor
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Color WallColor	0x72d0	0x72e8	exact:probable:_wallColor
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct TemporaryEffects TemporaryEffects	0x7310	0x7328	exact:confirmed:_temporaryEffects
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool StopRain	0x745c	0x7474	bracket:_rainIntensity.._waterCurrent:+0x18
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int NumRainSpawners	0x7454	0x746c	exact:probable:_numRainSpawners
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private float RainIntensity	0x7458	0x7470	exact:probable:_rainIntensity
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Vector WaterCurrent	0x7460	0x7478	exact:confirmed:_waterCurrent
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct RailManager RailManager	0x7468	0x7480	exact:probable:_railManager
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private float LavaIntensity	0x7740	0x7758	exact:confirmed:_lavaIntensity
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool InvalidatePickupVision	0x7894	0x78ac	tail:_redDoorOutlines:+0x18(size)
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	-	(size)	0x7898	0x78b0	size
+repentogon/resources/scripts/ffi/Room/RoomConfigEntry.lua	RoomConfigEntry	RoomEntry	uint32_t Type	0x0	0x0	exact:confirmed:type
+repentogon/resources/scripts/ffi/Room/RoomConfigEntry.lua	RoomConfigEntry	RoomEntry	uint16_t Variant	0x4	0x4	exact:probable:variant
+repentogon/resources/scripts/ffi/Room/RoomConfigEntry.lua	RoomConfigEntry	RoomEntry	uint16_t Subtype	0x6	0x6	exact:probable:subtype
+repentogon/resources/scripts/ffi/Room/RoomConfigEntry.lua	RoomConfigEntry	RoomEntry	float Weight	0x8	0x8	exact:confirmed:weight
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int32_t StageID	0x0	0x0	exact:probable:StageId
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int32_t Mode	0x4	0x4	exact:probable:Mode
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int32_t Type	0x8	0x8	exact:confirmed:Type
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const uint32_t Variant	0xc	0xc	exact:probable:Variant
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int32_t Subtype	0x10	0x10	exact:probable:Subtype
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	private struct StdString NameString	0x14	0x14	exact:probable:Name
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int32_t Difficulty	0x2c	0x2c	exact:probable:Difficulty
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const float InitialWeight	0x30	0x30	exact:probable:InitialWeight
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const float Weight	0x34	0x34	exact:probable:Weight
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const uint32_t Doors	0x38	0x38	exact:confirmed:Doors
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	private struct RoomConfigSpawn* Spawns	0x40	0x40	exact:probable:Spawns
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const uint16_t SpawnCount	0x44	0x44	exact:probable:SpawnCount
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int8_t Width	0x46	0x46	exact:probable:Width
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int8_t Height	0x47	0x47	exact:probable:Height
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const int32_t Shape	0x48	0x48	exact:confirmed:Shape
+repentogon/resources/scripts/ffi/Room/RoomConfigRoom.lua	RoomConfigRoom	RoomConfig_Room	const uint32_t OriginalVariant	0x58	0x58	exact:probable:originalVariant
+repentogon/resources/scripts/ffi/Room/RoomConfigSet.lua	RoomSet	RoomSet	private struct RoomConfigRoom* Configs	0x18	0x18	exact:probable:_configs
+repentogon/resources/scripts/ffi/Room/RoomConfigSet.lua	RoomSet	RoomSet	private unsigned int Count	0x1c	0x1c	exact:probable:_count
+repentogon/resources/scripts/ffi/Room/RoomConfigSet.lua	RoomSet	RoomSet	private bool Loaded	0x28	0x28	exact:probable:_loaded
+repentogon/resources/scripts/ffi/Room/RoomConfigSpawn.lua	RoomConfigSpawn	RoomSpawn	int16_t X	0x0	0x0	exact:probable:X
+repentogon/resources/scripts/ffi/Room/RoomConfigSpawn.lua	RoomConfigSpawn	RoomSpawn	int16_t Y	0x2	0x2	exact:probable:Y
+repentogon/resources/scripts/ffi/Room/RoomConfigSpawn.lua	RoomConfigSpawn	RoomSpawn	private struct RoomConfigEntry* Entries	0x4	0x4	exact:confirmed:Entries
+repentogon/resources/scripts/ffi/Room/RoomConfigSpawn.lua	RoomConfigSpawn	RoomSpawn	uint8_t EntryCount	0x8	0x8	exact:probable:CountEntries
+repentogon/resources/scripts/ffi/Room/RoomConfigSpawn.lua	RoomConfigSpawn	RoomSpawn	float SumWeights	0xc	0xc	exact:probable:SumWeights
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private unsigned int ID	0x0	0x0	exact:probable:_id
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private struct StdString DisplayName	0x4	0x4	exact:confirmed:_displayName
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private struct StdString PlayerSpot	0x1c	0x1c	exact:confirmed:_playerSpot
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private struct StdString BossSpot	0x34	0x34	exact:confirmed:_bossSpot
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private struct StdString Suffix	0x4c	0x4c	exact:confirmed:_suffix
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private struct RoomSet Rooms[2]	0x64	0x64	exact:probable:_rooms
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private int Music	0xbc	0xbc	exact:probable:_musicId
+repentogon/resources/scripts/ffi/Room/RoomConfigStage.lua	RoomConfigStage	RoomConfig_Stage	private int Backdrop	0xc0	0xc0	exact:probable:_backdrop
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int GridIndex	0x0	0x0	exact:confirmed:GridIndex
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int SafeGridIndex	0x4	0x4	exact:probable:SafeGridIndex
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int ListIndex	0x8	0x8	exact:confirmed:ListIndex
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	private int Dimension	0xc	0xc	exact:confirmed:Dimension
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	struct RoomConfigRoom* Data	0x10	0x10	exact:confirmed:Data
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	struct RoomConfigRoom* OverrideData	0x14	0x14	exact:probable:OverrideData
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int AllowedDoors	0x18	0x18	exact:probable:AllowedDoors
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	private int Doors[8]	0x1c	0x1c	exact:confirmed:Doors
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	unsigned int DisplayFlags	0x3c	0x3c	exact:confirmed:DisplayFlags
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	unsigned int VisitedCount	0x40	0x40	exact:confirmed:VisitedCount
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	unsigned int Flags	0x44	0x44	exact:confirmed:Flags
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int16_t ClearCount	0x4a	0x4a	exact:probable:ClearCount
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int16_t PoopCount	0x50	0x50	exact:probable:PoopCount
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	private int16_t TaintedKeeperCoinSpawns	0x52	0x52	exact:probable:TKeeperCoinSpawns
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int PitsCount	0x54	0x54	exact:probable:PitsCount
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	unsigned int DecorationSeed	0x58	0x58	exact:confirmed:DecorationSeed
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	unsigned int SpawnSeed	0x5c	0x5c	exact:confirmed:SpawnSeed
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	unsigned int AwardSeed	0x60	0x60	exact:probable:AwardSeed
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	const unsigned int BossDeathSeed	0x64	0x64	exact:probable:BossDeathSeed
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int16_t ShopItemIdx	0xac	0xac	exact:probable:ShopItemIdx
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int16_t ShopItemDiscountIdx	0xae	0xae	exact:probable:ShopItemDiscountIdx
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	int DeliriumDistance	0xb0	0xb0	exact:probable:DeliriumDistance
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptor	RoomDescriptor	private int Group	0xb4	0xb4	exact:probable:Group
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptorList	-	private uint32_t _size	0x0	0x0	same(verified: {size, data} pair)
+repentogon/resources/scripts/ffi/Room/RoomDescriptor.lua	RoomDescriptorList	-	private struct RoomDescriptor* _data	0x4	0x4	same(verified: {size, data} pair)
+repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private bool CustomRun	0x0	0x0	exact:confirmed:_isCustomRun
+repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private uint32_t GameStartSeed	0x4	0x4	exact:confirmed:_gameStartSeed
+repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private uint32_t StageSeeds[14]	0x18	0x18	exact:probable:_stageSeeds
+repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private uint32_t PlayerInitSeed	0x50	0x50	exact:confirmed:_playerInitSeed
+repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private int SeedEffectsCount	0x58	0x58	exact:probable:_seedEffectsCount
+repentogon/resources/scripts/ffi/Shader.lua	Shader	-	const bool Initialized	0x4	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/Shader.lua	Shader	-	private const struct VertexDescriptor* VertexAttributes	0x8	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/Shader.lua	Shader	-	private unsigned int NumVertexAttributes	0xc	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/Shader.lua	VertexDescriptor	-	const char* Name	0x0	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/Shader.lua	VertexDescriptor	-	unsigned int Format	0x4	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/Shape.lua	Shape	-	private int Timeout	0x4	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/StageTransition.lua	StageTransition	StageTransition	bool SameStage	0x10	0x10	same(no data)
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private struct Entity* Owner	0x4	0x4	exact:confirmed:_owner
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private float FireDelay	0xc	0xc	exact:probable:_fireDelay
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private float MaxFireDelay	0x10	0x10	exact:probable:_maxFireDelay
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private float Charge	0x14	0x14	exact:probable:_charge
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private struct Vector Direction	0x20	0x20	exact:probable:_direction
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private int WeaponType	0x30	0x30	exact:probable:_weaponType
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private uint32_t Modifiers	0x34	0x34	exact:probable:_modifiers
+repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private int NumFired	0x38	0x38	exact:probable:_numFired
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private float AccumulatedDamage	0x14	0x14	head:_index:+0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private uint32_t Index	0x20	0x20	exact:confirmed:_index
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private uint32_t Type	0x28	0x28	exact:confirmed:_type
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private uint32_t Variant	0x2c	0x2c	exact:confirmed:_variant
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	uint32_t SubType	0x30	0x30	exact:confirmed:_subtype
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	uint32_t SpawnerType	0x34	0x34	exact:confirmed:_spawnerType
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	uint32_t SpawnerVariant	0x38	0x38	exact:confirmed:_spawnerVariant
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector SpriteOffset	0xdc	0xdc	bracket:_sprite.._shadowSize:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector SpriteScale	0xe4	0xe4	bracket:_sprite.._shadowSize:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Color SpriteColor	0xf0	0xf0	bracket:_sprite.._shadowSize:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	float SpriteRotation	0xec	0xec	bracket:_sprite.._shadowSize:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private bool FlipX	0x148	0x148	bracket:_sprite.._shadowSize:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private float ShadowSize	0x15c	0x15c	exact:probable:_shadowSize
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private uint64_t EntityFlags	0x168	0x168	exact:confirmed:_flags
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private bool Visible	0x171	0x171	exact:confirmed:_visible
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private bool Exists	0x172	0x172	exact:confirmed:_exists
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private bool Dead	0x173	0x173	exact:confirmed:_dead
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	int GridCollisionClass	0x184	0x184	exact:confirmed:_entityGridCollisionClass
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	int EntityCollisionClass	0x188	0x188	exact:confirmed:_entityCollisionClass
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private bool CollidesWithGrid	0x190	0x190	exact:confirmed:_collidesWithGrid
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Color Color	0x1b8	0x1b8	exact:confirmed:_color
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Color SplatColor	0x1e4	0x1e4	exact:confirmed:_splatColor
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int FireDamageCooldown	0x210	0x210	exact:confirmed:_fireDamageCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int DamageCountdown	0x214	0x214	exact:confirmed:_damageCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int FreezeCountdown	0x218	0x218	exact:confirmed:_freezeCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int PoisonCountdown	0x21c	0x21c	exact:confirmed:_poisonCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int SlowingCountdown	0x220	0x220	exact:confirmed:_slowingCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int CharmedCountdown	0x224	0x224	exact:confirmed:_charmedCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int ConfusionCountdown	0x228	0x228	exact:confirmed:_confusionCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int MidasFreezeCountdown	0x22c	0x22c	exact:confirmed:_midasFreezeCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int FearCountdown	0x230	0x230	exact:confirmed:_fearCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int BurnCountdown	0x234	0x234	exact:confirmed:_burnCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int BossStatusEffectCooldown	0x238	0x238	exact:confirmed:_bossStatusEffectCooldown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int ShrinkCountdown	0x23c	0x23c	exact:confirmed:_shrinkCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private float PoisonDamage	0x278	0x278	exact:probable:_poisonDamage
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private float BurnDamage	0x27c	0x27c	exact:probable:_burnDamage
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int PoisonDamageTimer	0x2e0	0x2e0	exact:probable:_poisonDamageTimer
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int BurnDamageTimer	0x2e4	0x2e4	exact:probable:_burnDamageTimer
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int BleedingCountdown	0x2e8	0x2e8	exact:confirmed:_bleedingCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int MagnetizedCountdown	0x2f0	0x2f0	exact:confirmed:_magnetizedCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int BaitedCountdown	0x2f4	0x2f4	exact:confirmed:_baitedCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int KnockbackCountdown	0x2f8	0x2f8	exact:confirmed:_knockbackCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int WeaknessCountdown	0x2fc	0x2fc	exact:confirmed:_weaknessCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int IceCountdown	0x300	0x300	exact:confirmed:_iceCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int BrimstoneMarkCountdown	0x304	0x304	exact:confirmed:_brimstoneMarkCountdown
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector KnockbackDirection	0x308	0x308	exact:confirmed:_knockbackDirection
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int PauseTime	0x31c	0x31c	exact:probable:_pauseTimer
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private int SpawnGridIndex	0x32c	0x32c	exact:confirmed:_spawnGridIdx
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector TargetPosition	0x334	0x334	exact:confirmed:_targetPos
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector Position	0x33c	0x33c	exact:confirmed:_pos
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector PositionOffset	0x34c	0x34c	exact:confirmed:_posOffset
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	int RenderZOffset	0x354	0x354	bracket:_posOffset.._velocity:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	float DepthOffset	0x358	0x358	bracket:_posOffset.._velocity:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	int SortingLayer	0x35c	0x35c	bracket:_posOffset.._velocity:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector Velocity	0x360	0x360	exact:confirmed:_velocity
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	float Friction	0x36c	0x36c	exact:confirmed:_friction
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private float Size	0x370	0x370	exact:confirmed:_size
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Vector SizeMulti	0x374	0x374	exact:confirmed:_sizeMulti
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	float Mass	0x37c	0x37c	exact:confirmed:_mass
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	float HitPoints	0x380	0x380	exact:confirmed:_health
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	float MaxHitPoints	0x384	0x384	bracket:_health.._collisionDamage:+0x0
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private float CollisionDamage	0x388	0x388	exact:confirmed:_collisionDamage
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private float SpeedMultiplier	0x39c	0x39c	exact:confirmed:_speedMultiplier
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private bool Invincible	0x3b0	0x3b0	exact:confirmed:_isInvicible
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Entity* Parent	0x3bc	0x3bc	exact:confirmed:_parent
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Entity* Child	0x3c0	0x3c0	exact:confirmed:_child
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Entity* Target	0x3c4	0x3c4	exact:confirmed:_target
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private struct Entity* SpawnerEntity	0x3c8	0x3c8	exact:confirmed:_spawnerEntity
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private uint32_t DropSeed	0x3dc	0x3dc	exact:confirmed:_dropRNG
+repentogon/resources/scripts/ffi/Entity/Entity.lua	ENTITY	Entity	private uint32_t InitSeed	0x3ec	0x3ec	exact:confirmed:_initSeed
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	int StateFrame	0x410	0x410	exact:confirmed:_stateFrame
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private struct PathFinder Pathfinder	0x414	0x414	exact:confirmed:_pathfinder
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	unsigned int State	0xb64	0xb64	exact:confirmed:_state
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	int ProjectileCooldown	0xba0	0xba0	exact:probable:_projectileCooldown
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	int ProjectileDelay	0xba4	0xba4	exact:probable:_projectileDelay
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private struct Vector V1	0xbb0	0xbb0	exact:confirmed:_v1
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private struct Vector V2	0xbb8	0xbb8	exact:confirmed:_v2
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	int I1	0xbc0	0xbc0	exact:probable:_i1
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	int I2	0xbc4	0xbc4	exact:probable:_i2
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint32_t DeliriumBossType	0xbc8	0xbc8	exact:probable:_deliriumBossType
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint32_t DeliriumBossVariant	0xbcc	0xbcc	exact:probable:_deliriumBossVariant
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint16_t DeliriumTransformationTimer	0xbd0	0xbd0	exact:probable:_deliriumTransformationTimer
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint8_t DeliriumRemainingAttacks	0xbd2	0xbd2	exact:probable:_deliriumRemainingAttacks
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint8_t DeliriumState	0xbd3	0xbd3	exact:probable:_deliriumState
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint32_t DeliriumAttackId	0xbd8	0xbd8	exact:probable:_deliriumAttackID
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint8_t DeliriumAttackAngle	0xbdc	0xbdc	exact:probable:_deliriumAttackAngle
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint32_t DeliriumCycle	0xbe0	0xbe0	exact:probable:_deliriumCycleID
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private struct Entity* EntityRef	0xbec	0xbec	bracket:_deliriumCycleID.._isBoss:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private float Scale	0xc38	0xc38	bracket:_deliriumCycleID.._isBoss:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private float ShieldStrength	0xc40	0xc40	exact:probable:_shieldStrength
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private bool IsChampion	0xc63	0xc63	exact:confirmed:_isChampion
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private int ChampionColorIdx	0xc64	0xc64	exact:confirmed:_championColorIdx
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private uint16_t ChampionRegenTimer	0xc74	0xc74	exact:probable:_championRegenTimer
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private int BossColorIdx	0xc78	0xc78	exact:confirmed:_bosscoloridx
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	int GroupIdx	0xc7c	0xc7c	bracket:_bosscoloridx.._dirtColor:+0x0
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private struct Color DirtColor	0xcac	0xcac	exact:confirmed:_dirtColor
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private int32_t ControllerId	0xf1c	0xf1c	exact:probable:_controllerID
+repentogon/resources/scripts/ffi/Entity/EntityNPC.lua	NPC	Entity_NPC	private struct Entity* SirenPlayer	0xf40	0xf40	exact:confirmed:_sirenPlayerEntity

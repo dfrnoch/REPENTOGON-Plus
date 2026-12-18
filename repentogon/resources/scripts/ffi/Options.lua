@@ -1,51 +1,51 @@
 ffi.cdef [[
     struct OptionsConfig {
-        float MusicVolume : 0x18;
-        float SFXVolume : 0x1c;
-        float MapOpacity : 0x20;
-        bool Fullscreen : 0x24;
-        bool Filter : 0x25;
-        float Gamma : 0x28;
-        float Exposure : 0x2c;
-        float Brightness : 0x30;
-        float Contrast : 0x34;
-        int DisplayPopups : 0x3c;
-        bool FoundHUD : 0x40;
-        int CameraStyle : 0x44;
-        int ExtraHUDStyle : 0x48;
-        float HUDOffset : 0x4c;
-        bool RumbleEnabled : 0x52;
-        bool ChargeBars : 0x53;
-        bool BulletVisibility : 0x54;
-        bool AimLockEnabled : 0x55;
-        int TouchMode : 0x58;
-        bool DebugConsoleEnabled : 0x5c;
-        bool VSync : 0x5d;
-        bool PauseOnFocusLost : 0x5f;
-        bool MouseControl : 0x60;
-        uint32_t MaxScale : 0x64;
-        uint32_t MaxRenderScale : 0x68;
-        int WindowWidth : 0x6c;
-        int WindowHeight : 0x70;
-        int WindowPosX : 0x74;
-        int WindowPosY : 0x78;
-        uint32_t ConsoleFont : 0x7c;
-        bool FadedConsoleDisplay : 0x80;
-        bool SaveCommandHistory : 0x81;
-        bool UseBorderlessFullscreen : 0x82;
-        bool BossHPOnBottom : 0x8e;
-        int AnnouncerVoiceMode : 0x90;
-        int JacobEsauControls : 0x94;
-        bool AscentVoiceOver : 0x98;
-        int OnlineHUD : 0x9c;
-        bool StreamerMode : 0xa0;
-        int OnlinePlayerVolume : 0xa4;
-        int OnlinePlayerOpacity : 0xa8;
-        bool OnlineChatEnabled : 0xac;
-        bool OnlineChatFilterEnabled : 0xad;
-        int OnlineColorSet : 0xb0;
-        int OnlineInputDelay : 0xb4;
-    } : 0xbc;
+        float MusicVolume : 0x18; // PORT 1.9.7.20: unchanged
+        float SFXVolume : 0x1c; // PORT 1.9.7.20: unchanged
+        float MapOpacity : 0x20; // PORT 1.9.7.20: unchanged
+        bool Fullscreen : 0x24; // PORT 1.9.7.20: unchanged
+        bool Filter : 0x25; // PORT 1.9.7.20: unchanged
+        float Gamma : 0x28; // PORT 1.9.7.20: unchanged
+        float Exposure : 0x2c; // PORT 1.9.7.20: unchanged
+        float Brightness : 0x30; // PORT 1.9.7.20: unchanged
+        float Contrast : 0x34; // PORT 1.9.7.20: unchanged
+        int DisplayPopups : 0x3c; // PORT 1.9.7.20: unchanged
+        bool FoundHUD : 0x40; // PORT 1.9.7.20: unchanged
+        int CameraStyle : 0x44; // PORT 1.9.7.20: unchanged
+        int ExtraHUDStyle : 0x48; // PORT 1.9.7.20: unchanged
+        float HUDOffset : 0x4c; // PORT 1.9.7.20: unchanged
+        bool RumbleEnabled : 0x52; // PORT 1.9.7.20: unchanged
+        bool ChargeBars : 0x53; // PORT 1.9.7.20: unchanged
+        bool BulletVisibility : 0x54; // PORT 1.9.7.20: unchanged
+        bool AimLockEnabled : 0x55; // PORT 1.9.7.20: unchanged
+        int TouchMode : 0x58; // PORT 1.9.7.20: unchanged
+        bool DebugConsoleEnabled : 0x5c; // PORT 1.9.7.20: unchanged
+        bool VSync : 0x67; // PORT 1.9.7.20: was 0x5d (options.ini loader .20 0x9396c0)
+        bool PauseOnFocusLost : 0x69; // PORT 1.9.7.20: was 0x5f (options.ini loader .20 0x9396c0)
+        bool MouseControl : 0x6a; // PORT 1.9.7.20: was 0x60 (options.ini loader .20 0x9396c0)
+        uint32_t MaxScale : 0x6c; // PORT 1.9.7.20: was 0x64 (options.ini loader .20 0x9396c0)
+        uint32_t MaxRenderScale : 0x70; // PORT 1.9.7.20: was 0x68 (options.ini loader .20 0x9396c0)
+        int WindowWidth : 0x74; // PORT 1.9.7.20: was 0x6c (options.ini loader .20 0x9396c0)
+        int WindowHeight : 0x78; // PORT 1.9.7.20: was 0x70 (options.ini loader .20 0x9396c0)
+        int WindowPosX : 0x7c; // PORT 1.9.7.20: was 0x74 (options.ini loader .20 0x9396c0)
+        int WindowPosY : 0x80; // PORT 1.9.7.20: was 0x78 (options.ini loader .20 0x9396c0)
+        uint32_t ConsoleFont : 0x60; // PORT 1.9.7.20: was 0x7c (options.ini loader .20 0x9396c0)
+        bool FadedConsoleDisplay : 0x64; // PORT 1.9.7.20: was 0x80 (options.ini loader .20 0x9396c0)
+        bool SaveCommandHistory : 0x65; // PORT 1.9.7.20: was 0x81 (options.ini loader .20 0x9396c0)
+        bool UseBorderlessFullscreen : 0x66; // PORT 1.9.7.20: was 0x82; .20 replaced it with UseExclusiveFullscreen (meaning inverted)
+        bool BossHPOnBottom : 0x90; // PORT 1.9.7.20: was 0x8e (options.ini loader .20 0x9396c0)
+        int AnnouncerVoiceMode : 0x94; // PORT 1.9.7.20: was 0x90 (options.ini loader .20 0x9396c0)
+        int JacobEsauControls : 0x98; // PORT 1.9.7.20: was 0x94 (options.ini loader .20 0x9396c0)
+        bool AscentVoiceOver : 0x9c; // PORT 1.9.7.20: was 0x98 (options.ini loader .20 0x9396c0)
+        int OnlineHUD : 0xa0; // PORT 1.9.7.20: was 0x9c (options.ini loader .20 0x9396c0)
+        bool StreamerMode : 0xa4; // PORT 1.9.7.20: was 0xa0 (options.ini loader .20 0x9396c0)
+        int OnlinePlayerVolume : 0xa8; // PORT 1.9.7.20: was 0xa4 (options.ini loader .20 0x9396c0)
+        int OnlinePlayerOpacity : 0xac; // PORT 1.9.7.20: was 0xa8 (options.ini loader .20 0x9396c0)
+        bool OnlineChatEnabled : 0xb0; // PORT 1.9.7.20: was 0xac (options.ini loader .20 0x9396c0)
+        bool OnlineChatFilterEnabled : 0xb1; // PORT 1.9.7.20: was 0xad (options.ini loader .20 0x9396c0)
+        int OnlineColorSet : 0xb4; // PORT 1.9.7.20: was 0xb0 (options.ini loader .20 0x9396c0)
+        int OnlineInputDelay : 0xb8; // PORT 1.9.7.20: was 0xb4 (options.ini loader .20 0x9396c0)
+    } : 0xc8; // PORT 1.9.7.20: was 0xbc
 
     struct OptionsConfig* L_Options_Get();
     const char* L_Options_GetLanguage();
