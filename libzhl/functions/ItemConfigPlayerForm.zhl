@@ -1,8 +1,8 @@
 struct ItemConfig_PlayerForm
 {
-    int id : 0x00;
-    uint64_t tags : 0x08;
+    int id : 0x0;
+    uint64_t tags : 0x8;
     std_string name : 0x10;
     int costume : 0x28;
-    uint32_t cache : 0x2C;
+    uint32_t cache : 0x2c;
 } : 0x30;

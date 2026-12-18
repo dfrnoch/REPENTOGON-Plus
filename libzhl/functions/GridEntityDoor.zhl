@@ -58,8 +58,8 @@ struct GridEntity_Door depends (ANM2, Entity, Entity_Player) : public GridEntity
 	uint32_t _doorFlags : 0x3a0; // PORT 1.9.7.20: confirmed 0x28c -> 0x3a0
     std_string _openAnimation : 0x3a4; // PORT 1.9.7.20: confirmed 0x290 -> 0x3a4
     std_string _closeAnimation : 0x3bc; // PORT 1.9.7.20: probable 0x2a8 -> 0x3bc
-    std_string _lockedAnimation : 0x2c0; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0x2a8 (delta +276))
-    std_string _openLockedAnimation : 0x2d8; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0x2a8 (delta +276))
+    std_string _lockedAnimation : 0x3d4; // PORT 1.9.7.20: probable 0x2c0 -> 0x3d4 (after _closeAnimation (+276); the tail then ends exactly at the new size 0x404 -> 0x408)
+    std_string _openLockedAnimation : 0x3ec; // PORT 1.9.7.20: probable 0x2d8 -> 0x3ec (after _closeAnimation (+276); the tail then ends exactly at the new size 0x404 -> 0x408)
 	
 	__vtable {
 		skip; // Free
@@ -91,4 +91,4 @@ struct GridEntity_Door depends (ANM2, Entity, Entity_Player) : public GridEntity
 		// PORT 1.9.7.20: BeginBatches / EndBatches (1.9.7.12 slots 8, 9) are gone from every GridEntity vtable; InitSubclass moved 10 -> 8
 		skip; // InitSubclass
     };
-} : 0x2f0;
+} : 0x408; // PORT 1.9.7.20: size 0x2f0 -> 0x408 (allocation size before the constructor call: push 0x2f0 -> 0x408)

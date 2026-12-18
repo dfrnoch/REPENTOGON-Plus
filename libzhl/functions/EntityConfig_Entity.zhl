@@ -2,40 +2,40 @@ struct EntityConfig_Entity depends (Vector, ModEntry, Devolve) {
 	int id : 0x0;
 	int variant : 0x4;
 	int subtype : 0x8;
-	std_string name : 0xC;
+	std_string name : 0xc;
 	float shadowSize : 0x24;  // This is the shadowSize from the XML divided by 100
 	float collisionDamage : 0x28;
-	bool isBoss : 0x2C;
+	bool isBoss : 0x2c;
 	int bossID : 0x30;
 	bool canBeChampion : 0x34;
 	float collisionRadius : 0x38;
-	Vector collisionRadiusMulti : 0x3C;
+	Vector collisionRadiusMulti : 0x3c;
 	float mass : 0x44;
 	unsigned int gridCollisionPoints : 0x48;
-	float friction : 0x4C;
+	float friction : 0x4c;
 	float baseHP : 0x50;
 	float stageHP : 0x54;
 	bool shutDoors : 0x58;
-	unsigned int gibsAmount : 0x5C;
+	unsigned int gibsAmount : 0x5c;
 	unsigned int gibFlags : 0x60;
 	int portrait : 0x64;  // Defaults to -1
 	std_string anm2Path : 0x74;
 	vector_Devolve devolve : 0xa4;
-	std_string gridCollisionClassString : 0xB4;  // Why is this a string
-	bool reroll : 0xCC;
-	bool hasFloorAlts : 0xCD;
-	unsigned int collisionInterval : 0xD0;
-	unsigned int tags: 0xD8;
-	float shieldStrength : 0xE0;
-	bool bestiary : 0xE8;
-	Vector bestiaryOffset : 0xEC;
-	float bestiaryScale : 0xF4;
-	std_string bestiaryAnm2Path : 0xF8;
+	std_string gridCollisionClassString : 0xb4;  // Why is this a string
+	bool reroll : 0xcc;
+	bool hasFloorAlts : 0xcd;
+	unsigned int collisionInterval : 0xd0;
+	unsigned int tags: 0xd8;
+	float shieldStrength : 0xe0;
+	bool bestiary : 0xe8;
+	Vector bestiaryOffset : 0xec;
+	float bestiaryScale : 0xf4;
+	std_string bestiaryAnm2Path : 0xf8;
 	std_string bestiaryAnim : 0x110;
 	std_string bestiaryOverlay : 0x128;
 	std_string bestiaryFloorAlt : 0x140;
 	int bestiaryParentType : 0x158;
-	int bestiaryParentVariant : 0x15C;
+	int bestiaryParentVariant : 0x15c;
 	ModEntry* modEntry : 0x160;
     bool hasModPortrait : 0x164; // the portrait index is for the mod's death enemies anm2, instead of the vanilla anm2
 } : 0x168;

@@ -401,7 +401,7 @@ struct Room depends (EntityList, RoomDescriptor, TemporaryEffects, RailManager, 
 }} 
     RoomDescriptor* _descriptor : 0x4;
 	uint32_t _roomType : 0x8;
-	uint32_t _gridWidth : 0xC;
+	uint32_t _gridWidth : 0xc;
 	uint32_t _gridHeight : 0x10;
 	Vector _topLeftPos : 0x14;
 	Vector _bottomRightPos : 0x1c;
@@ -418,8 +418,8 @@ struct Room depends (EntityList, RoomDescriptor, TemporaryEffects, RailManager, 
 	FXLayers _fxLayers: 0x1618;
 	uint32_t _bossId : 0x1bb0;
 	Backdrop _backdrop : 0x1bc8;
-	deque_ShopRestockDesc _shopItemDeque : 0x7070; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(0, 8), (24, 3)])
-	int _slowdownDuration : 0x7238; // PORT 1.9.7.20: confirmed 0x7220 -> 0x7238
+	deque_ShopRestockDesc _shopItemDeque : 0x7070;
+	int _slowdownDuration : 0x7238; // PORT 1.9.7.20: probable 0x7220 -> 0x7238
 	int _greedWaveTimer : 0x7254; // PORT 1.9.7.20: confirmed 0x723c -> 0x7254
 	float _waterAmount : 0x7258; // PORT 1.9.7.20: confirmed 0x7240 -> 0x7258
 	KColor _waterColor : 0x725c; // PORT 1.9.7.20: probable 0x7244 -> 0x725c
@@ -427,17 +427,17 @@ struct Room depends (EntityList, RoomDescriptor, TemporaryEffects, RailManager, 
 	KColor _waterLerpTargetColor : 0x7284; // PORT 1.9.7.20: probable 0x726c -> 0x7284
 	KColor _waterLerpTargetColorMult : 0x7298; // PORT 1.9.7.20: probable 0x7280 -> 0x7298
 	int _waterLerpColorDuration: 0x72ac; // PORT 1.9.7.20: probable 0x7294 -> 0x72ac
-	int _waterLerpColorCountdown: 0x72b0; // PORT 1.9.7.20: confirmed 0x7298 -> 0x72b0
+	int _waterLerpColorCountdown: 0x72b0; // PORT 1.9.7.20: probable 0x7298 -> 0x72b0
 	bool _pacifist : 0x72b9; // PORT 1.9.7.20: probable 0x72a1 -> 0x72b9
 	ColorMod _floorColor : 0x72bc; // PORT 1.9.7.20: probable 0x72a4 -> 0x72bc
-	ColorMod _wallColor : 0x72e8; // PORT 1.9.7.20: confirmed 0x72d0 -> 0x72e8
-    TemporaryEffects _temporaryEffects : 0x7310; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(24, 3), (996, 1)])
-	int _numRainSpawners : 0x7454; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x7378+996 / 0x745c+24)
+	ColorMod _wallColor : 0x72e8; // PORT 1.9.7.20: probable 0x72d0 -> 0x72e8
+    TemporaryEffects _temporaryEffects : 0x7328; // PORT 1.9.7.20: confirmed 0x7310 -> 0x7328
+	int _numRainSpawners : 0x746c; // PORT 1.9.7.20: probable 0x7454 -> 0x746c
 	float _rainIntensity : 0x7470; // PORT 1.9.7.20: probable 0x7458 -> 0x7470
 	Vector _waterCurrent : 0x7478; // PORT 1.9.7.20: confirmed 0x7460 -> 0x7478
-	RailManager _railManager : 0x75c4; // PORT 1.9.7.20: probable 0x7468 -> 0x75c4
+	RailManager _railManager : 0x7480; // PORT 1.9.7.20: probable 0x7468 -> 0x7480
 	float _lavaIntensity : 0x7758; // PORT 1.9.7.20: confirmed 0x7740 -> 0x7758
-	Entity_Effect* _redDoorOutlines[8] : 0x7744; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(24, 2), (104, 1)])
+	Entity_Effect* _redDoorOutlines[8] : 0x775c; // PORT 1.9.7.20: probable 0x7744 -> 0x775c
 
 	// PORT 1.9.7.20: confirmed .12 0x7e51d0 -> .20 0x7f7210
 	"558bec6aff68????????64a1????????5083ec3456":

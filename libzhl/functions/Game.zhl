@@ -426,7 +426,7 @@ struct Game depends (Level, RoomDescriptor, RoomConfig, BossPool, PlayerManager,
 	uint32_t _stageType : 0x4;
 	bool _bossChallenge : 0x8;
 	bool _devilRoomDisabled : 0x9;
-	uint32_t _curses : 0xC;
+	uint32_t _curses : 0xc;
 	RoomDescriptor _gridRooms[507] : 0x14;
 	RoomDescriptor _negativeGridRooms[20] : 0x16c7c;
 	uint32_t _roomOffset[507] : 0x17adc;
@@ -455,11 +455,11 @@ struct Game depends (Level, RoomDescriptor, RoomConfig, BossPool, PlayerManager,
 	StageTransition _stageTransition : 0x1ba78;
 	PlayerManager _playerManager : 0x1baa8;
 	Seeds _seedEffects : 0x1bb84;
-	ItemOverlay _itemOverlay : 0x1c034; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(0, 10), (88, 10)])
+	ItemOverlay _itemOverlay : 0x1c034;
 	GameOver _gameOver : 0x1d520; // PORT 1.9.7.20: confirmed 0x1d4c8 -> 0x1d520
 	Leaderboard _leaderboard : 0x1d650; // PORT 1.9.7.20: confirmed 0x1d5f8 -> 0x1d650
-	HUD _hud : 0x1d9ac; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(64, 103), (88, 52), (56, 34)])
-	PauseScreen _pauseScreen : 0x2363c; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(2712, 14), (1088, 11), (2756, 1)])
+	HUD _hud : 0x1da04; // PORT 1.9.7.20: probable 0x1d9ac -> 0x1da04 (directly after _leaderboard, which moved +88; the HUD-internal votes +64 / +56 are +88 plus the -24 / -32 shifts inside HUD)
+	PauseScreen _pauseScreen : 0x23a7c; // PORT 1.9.7.20: confirmed 0x2363c -> 0x23a7c
 	Minimap _minimap : 0x25edc; // PORT 1.9.7.20: confirmed 0x25444 -> 0x25edc
 	int _frameCount : 0x26508; // PORT 1.9.7.20: confirmed 0x25a70 -> 0x26508
 	Vector _screenShakeOffset : 0x2651c; // PORT 1.9.7.20: confirmed 0x25a84 -> 0x2651c
@@ -469,7 +469,7 @@ struct Game depends (Level, RoomDescriptor, RoomConfig, BossPool, PlayerManager,
 	uint64_t _gameStateFlags : 0x26558; // PORT 1.9.7.20: confirmed 0x25ac0 -> 0x26558
 	int _lastDevilRoomStage : 0x26564; // PORT 1.9.7.20: confirmed 0x25acc -> 0x26564
 	int _treasureRoomsVisited : 0x26568; // PORT 1.9.7.20: confirmed 0x25ad0 -> 0x26568
-	int _planetariumsVisited : 0x2656c; // PORT 1.9.7.20: confirmed 0x25ad4 -> 0x2656c
+	int _planetariumsVisited : 0x2656c; // PORT 1.9.7.20: probable 0x25ad4 -> 0x2656c
 	int _donationModGreed : 0x2657c; // PORT 1.9.7.20: confirmed 0x25ae4 -> 0x2657c
 	int _donationModAngel : 0x26580; // PORT 1.9.7.20: confirmed 0x25ae8 -> 0x26580
 	int _shopVisits : 0x26584; // PORT 1.9.7.20: confirmed 0x25aec -> 0x26584
@@ -489,7 +489,7 @@ struct Game depends (Level, RoomDescriptor, RoomConfig, BossPool, PlayerManager,
 	bool _isStartingFromState : 0x26e89; // PORT 1.9.7.20: confirmed 0x25f61 -> 0x26e89
 	bool _isStoringGlowingHourglassState : 0x26e8a; // PORT 1.9.7.20: confirmed 0x25f62 -> 0x26e8a
 	bool _isRestoringGlowingHourglassState : 0x26e8b; // PORT 1.9.7.20: confirmed 0x25f63 -> 0x26e8b
-	GlowingHourglassState _glowingHourglassStates[2] : 0x25f64; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(3880, 3), (4568, 1)])
+	GlowingHourglassState _glowingHourglassStates[2] : 0x26e8c; // PORT 1.9.7.20: probable 0x25f64 -> 0x26e8c
 	int _currentGlowingHourglassSlot : 0x67d9c; // PORT 1.9.7.20: confirmed 0x66914 -> 0x67d9c
 	bool _shouldLerpColorModState : 0x67da4; // PORT 1.9.7.20: confirmed 0x6691c -> 0x67da4
 	ColorModState _currentColorModifier : 0x67da8; // PORT 1.9.7.20: confirmed 0x66920 -> 0x67da8
@@ -499,9 +499,9 @@ struct Game depends (Level, RoomDescriptor, RoomConfig, BossPool, PlayerManager,
 	float _lightningIntensity : 0x67e24; // PORT 1.9.7.20: confirmed 0x6699c -> 0x67e24
 	float _dizzyIntensity : 0x67e28; // PORT 1.9.7.20: confirmed 0x669a0 -> 0x67e28
 	float _dizzyTargetIntensity : 0x67e2c; // PORT 1.9.7.20: confirmed 0x669a4 -> 0x67e2c
-	float _dizzyIntensityChangeSpeed : 0x669a8; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(5260, 3), (5256, 1)])
+	float _dizzyIntensityChangeSpeed : 0x67e30; // PORT 1.9.7.20: probable 0x669a8 -> 0x67e30
 	vector_ErasedEntities _erasedEntities : 0x67e3c;  // PORT 1.9.7.20: confirmed 0x669b0 -> 0x67e3c
 	ProceduralItemManager _proceduralItemManager : 0x67e48; // PORT 1.9.7.20: confirmed 0x669bc -> 0x67e48
-	BackwardsStageDesc _backwardsStages[7]: 0x67e7c; // PORT 1.9.7.20: confirmed 0x669f0 -> 0x67e7c
+	BackwardsStageDesc _backwardsStages[7]: 0x67e7c; // PORT 1.9.7.20: probable 0x669f0 -> 0x67e7c
 	Console _console : 0x69468; // PORT 1.9.7.20: confirmed 0x67fd4 -> 0x69468
 } : 0x69578; // PORT 1.9.7.20: size 0x680e8 -> 0x69578 (allocation size before the constructor call)

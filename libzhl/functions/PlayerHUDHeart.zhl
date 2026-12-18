@@ -5,5 +5,5 @@ struct PlayerHUDHeart {
 	bool _fadeHeart : 0x3;
     int8_t _flashType : 0x4;
     const char* _spriteAnim : 0x8;
-    const char* _spriteOverlayAnim : 0xC;
+    const char* _spriteOverlayAnim : 0xc;
 } : 0x10;

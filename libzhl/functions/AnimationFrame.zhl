@@ -1,14 +1,14 @@
 struct AnimationFrame depends (Vector, ColorMod) {
     Vector crop : 0x0;
     float width : 0x8;
-    float height : 0xC;
+    float height : 0xc;
     Vector pos : 0x10;
     Vector scale : 0x18;
     Vector pivot : 0x20;
     int duration : 0x28;
-    bool visible : 0x2C;
+    bool visible : 0x2c;
     ColorMod color : 0x30;
-    float rotation : 0x5C;
+    float rotation : 0x5c;
     bool interpolated : 0x60;
     int startFrame : 0x64;
     int endFrame : 0x68;

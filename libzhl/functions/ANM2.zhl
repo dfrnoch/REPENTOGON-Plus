@@ -163,7 +163,7 @@ struct ANM2 depends (AnimationState, ColorMod, Vector, KColor) { {{
     bool _overlayRenderFirst : 0x70;
     AnimationData* _animData : 0x74;
     int _animCount : 0x78;
-    LayerState* _layerState : 0x7C;
+    LayerState* _layerState : 0x7c;
     unsigned int _layerCount : 0x80;
     std_string* _nullLayerNames : 0x84;
     unsigned int _numNullLayers : 0x88;

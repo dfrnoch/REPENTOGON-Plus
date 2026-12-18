@@ -17,7 +17,7 @@ struct AnimationLayer depends (AnimationFrame) { {{
     int _layerID : 0x0;
     AnimationFrame* _animFrames : 0x4;
     int _numFrames : 0x8;
-    bool _visible : 0xC;
+    bool _visible : 0xc;
 } : 0x10;
 
 // PORT 1.9.7.20: confirmed .12 0x404570 -> .20 0x40a3f0

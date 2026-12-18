@@ -67,7 +67,7 @@ struct Menu_Character depends (ANM2, CompletionWidget) {
     bool IsCharacterUnlocked : 0x5;
     bool IsInputPossible : 0x6;
     int Difficulty : 0x8;
-    int CooldownWhenHoldDirection : 0xC;
+    int CooldownWhenHoldDirection : 0xc;
     int SelectedCharacterID : 0x10;
     int _chosenRandomCharacter : 0x14;
     float _randomRotationVelocity : 0x18;

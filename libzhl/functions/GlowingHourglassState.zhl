@@ -1,7 +1,7 @@
 struct GlowingHourglassState depends (GameState){
     bool _isUsable : 0x0;
     GameState _gameState: 0x4;
-    int _leaveDoor : 0x1fca4;
-    uint32_t _timeCounter : 0x1fca8;
-    int _eventCounters[523] : 0x1fcac;
-} : 0x204d8;
+    int _leaveDoor : 0x1ff54; // PORT 1.9.7.20: probable 0x1fca4 -> 0x1ff54 (follows the embedded GameState (0x1fca0 -> 0x1ff50 bytes); fits the measured size 0x20788 exactly)
+    uint32_t _timeCounter : 0x1ff58; // PORT 1.9.7.20: probable 0x1fca8 -> 0x1ff58 (follows the embedded GameState (0x1fca0 -> 0x1ff50 bytes); fits the measured size 0x20788 exactly)
+    int _eventCounters[523] : 0x1ff5c; // PORT 1.9.7.20: probable 0x1fcac -> 0x1ff5c (follows the embedded GameState (0x1fca0 -> 0x1ff50 bytes); fits the measured size 0x20788 exactly)
+} : 0x20788; // PORT 1.9.7.20: size 0x204d8 -> 0x20788 (Game::_glowingHourglassStates[2] spans 0x409b0 -> 0x40f10 (up to _currentGlowingHourglassSlot); the embedded GameState grew by 0x2b0)

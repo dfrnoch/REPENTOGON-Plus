@@ -18,7 +18,7 @@ struct LevelGenerator_Room
     int32_t _linkLineIdx : 0x2c;
     std_set_int _neighbors : 0x30;
     uint32_t _setExtraField : 0x38;
-    bool _deadEnd : 0x3C;
+    bool _deadEnd : 0x3c;
     uint32_t _distanceFromStart : 0x40;
     bool _unk8 : 0x44;
 } : 0x48;

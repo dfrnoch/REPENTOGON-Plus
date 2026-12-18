@@ -31,4 +31,4 @@ struct ItemOverlay depends (ANM2) {
 	Entity_Player* _player : 0x11a0; // PORT 1.9.7.20: confirmed 0x1148 -> 0x11a0
 	ANM2 _megaMushPlayerSprite : 0x11a4; // PORT 1.9.7.20: confirmed 0x114c -> 0x11a4
 	
-} : 0x1260;
+} : 0x12b8; // PORT 1.9.7.20: size 0x1260 -> 0x12b8 (tail shift: the last field _megaMushPlayerSprite moved +88)

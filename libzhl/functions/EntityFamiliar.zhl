@@ -207,13 +207,13 @@ struct Entity_Familiar depends (ColorMod, ItemConfig_Item, NPCAI_Pathfinder, Vec
 	int _keys : 0xd84;
 	int _state : 0xd88;
 	int _roomClearCount : 0xd8c;
-	HitList _hitList : 0xd9c; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(20, 3), (16, 1)])
+	HitList _hitList : 0xdac; // PORT 1.9.7.20: probable 0xd9c -> 0xdac
 	Weapon* _weapon : 0xdc4; // PORT 1.9.7.20: confirmed 0xdb0 -> 0xdc4
 	bool _isLilDelirium : 0xdc8; // PORT 1.9.7.20: probable 0xdb4 -> 0xdc8
 	void* _extraData : 0xee0; // PORT 1.9.7.20: confirmed 0xecc -> 0xee0
 	ItemConfig_Item* _item : 0xee8; // PORT 1.9.7.20: probable 0xed4 -> 0xee8
-	ColorMod _dirtColor : 0xedc; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0xed4 (delta +20))
-	int _wispCollectibleType : 0xf0c; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0xed4 (delta +20))
+	ColorMod _dirtColor : 0xef0; // PORT 1.9.7.20: offset UNVERIFIED, assumed 0xedc -> 0xef0 (after the last observation (+20); unverified, shifted with it so it does not overlap the moved fields before it)
+	int _wispCollectibleType : 0xf20; // PORT 1.9.7.20: offset UNVERIFIED, assumed 0xf0c -> 0xf20 (after the last observation (+20); unverified, shifted with it so it does not overlap the moved fields before it)
 	
     __vtable {
 		override
@@ -298,7 +298,7 @@ struct Entity_Familiar depends (ColorMod, ItemConfig_Item, NPCAI_Pathfinder, Vec
 		skip; // LoadEntityConfig
     };
 
-} : 0xf30;
+} : 0xf48; // PORT 1.9.7.20: size 0xf30 -> 0xf48 (sized delete in the Free override: push 0xf30 -> 0xf48)
 
 // PORT 1.9.7.20: confirmed global .12 0xbd1310 -> .20 0xc8636c (site 0x43b5b3)
 "68(????????)68????????6a0050e8????????8bf883c4148d45":

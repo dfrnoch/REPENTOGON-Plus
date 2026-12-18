@@ -82,5 +82,5 @@ struct ItemConfig depends (ItemConfig_Item, ItemConfig_Card, ItemConfig_Pill, It
 		
 		static bool LIBZHL_API IsValidTrinket(unsigned int TrinketType);
 	}}
-	 std_map_string_int _collectibleNameMap : 0x3C;
+	 std_map_string_int _collectibleNameMap : 0x3c;
 } : 0x124;

@@ -12,8 +12,8 @@ __thiscall void Ambush::SpawnWave();
 
 struct Ambush depends (RNG) {
     int maxBossWaves : 0x18;
-    int bossesPerWave: 0x1C;
+    int bossesPerWave: 0x1c;
     bool active : 0x20;
     int currentWave : 0x24;
-    RNG rng : 0x3C;
+    RNG rng : 0x3c;
 } : 0x4C;

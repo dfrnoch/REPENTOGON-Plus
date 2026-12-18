@@ -62,7 +62,7 @@ struct MenuManager depends (KColor, ColorModState, ANM2, Seeds, Vector, Menu_Gam
     float _fadeOutProgress : 0x10;
     int _fadeInActive : 0x14;
     float _fadeInProgress : 0x18;
-    KColor _fadeInColor : 0x1C;
+    KColor _fadeInColor : 0x1c;
     int _returnState : 0x30; /* ??? 256 when opening main menu from a run */
     // int _unrecognizedControllerPopupVisible : 0x??; // lost in REP+
     float _vingnetteIntensity : 0x34;
@@ -94,13 +94,13 @@ struct MenuManager depends (KColor, ColorModState, ANM2, Seeds, Vector, Menu_Gam
     Menu_Cutscenes _menuCutscenes : 0xd3ac; // PORT 1.9.7.20: confirmed 0xd36c -> 0xd3ac
     Menu_Bestiary _menuBestiary : 0xd4d0; // PORT 1.9.7.20: confirmed 0xd490 -> 0xd4d0
     Menu_CustomChallenge _menuCustomChallenge : 0xd848; // PORT 1.9.7.20: confirmed 0xd808 -> 0xd848
-    Menu_Mods _menuMods : 0xd92c; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(0, 15), (64, 7)])
+    Menu_Mods _menuMods : 0xd96c; // PORT 1.9.7.20: confirmed 0xd92c -> 0xd96c
 	Vector _viewPositionSet[23] : 0xf70c;
 	bool _shouldLerpColorModState : 0xf7c4;
 	ColorModState _currentColorModState : 0xf7c8;
 	ColorModState _targetColorModState : 0xf7e0;
 	ColorModState _lerpColorModState : 0xf7f8; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0xf7b0+0 / -)
-	float _scrollinterpolationX : 0xf810; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0xf7b0+0 / -)
+	float _scrollinterpolationX : 0xf810;
 	float _scrollinterpolationY : 0xf814; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0xf7b0+0 / -)
-	ANM2 _flySprite : 0xf820; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0xf7b0+0 / -)
+	ANM2 _flySprite : 0xf820;
 } : 0xf938;

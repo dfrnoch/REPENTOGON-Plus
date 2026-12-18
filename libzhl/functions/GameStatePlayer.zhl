@@ -3,16 +3,16 @@
 __thiscall void GameStatePlayer::Init();
 
 struct GameStatePlayer depends (History, BagOfCraftingOutput) {
-    int _playerType : 0x0; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(8, 39), (0, 16), (12, 3)])
-    vector_EntitySaveState _movingBoxContents : 0x1d4; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(16, 2), (328, 2), (12, 1)])
-    int _immaculateConceptionState : 0x350; // Hijacked by ESSM // PORT 1.9.7.20: probable 0x340 -> 0x350
-    int _cambionConceptionState : 0x344; // Hijacked by ESSM // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(12, 4), (16, 2), (-312, 1)])
-    int _imExcitedSpeedupCountdown : 0x360; // Vanilla doesn't use this, we're just using the storage // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(12, 2), (-804, 1)])
-    vector_FamiliarData _familiarData : 0x374; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0x36c (delta +12))
-    History _history : 0x3b0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x36c+12 / -)
-    BagOfCraftingOutput _bagOfCraftingOutput : 0x4c4; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x36c+12 / -)
-    int _controllerIndex : 0x518; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x36c+12 / -)
-} : 0x5bc;
+    int _playerType : 0x0;
+    vector_EntitySaveState _movingBoxContents : 0x1e0; // PORT 1.9.7.20: probable 0x1d4 -> 0x1e0 (between StoreGameState copies 0x180 -> 0x18c and 0x1fc -> 0x208)
+    int _immaculateConceptionState : 0x34c; // Hijacked by ESSM // PORT 1.9.7.20: confirmed 0x340 -> 0x34c (Entity_Player::StoreGameState copy from player 0x191c -> 0x1930)
+    int _cambionConceptionState : 0x350; // Hijacked by ESSM // PORT 1.9.7.20: confirmed 0x344 -> 0x350 (Entity_Player::StoreGameState copy from player 0x1920 -> 0x1934)
+    int _imExcitedSpeedupCountdown : 0x36c; // Vanilla doesn't use this, we're just using the storage // PORT 1.9.7.20: probable 0x360 -> 0x36c (between StoreGameState copies 0x35c -> 0x368 and 0x368 -> 0x374)
+    vector_FamiliarData _familiarData : 0x380; // PORT 1.9.7.20: probable 0x374 -> 0x380 (between StoreGameState copies 0x36c -> 0x378 and 0x3cc -> 0x3d8)
+    History _history : 0x3bc; // PORT 1.9.7.20: probable 0x3b0 -> 0x3bc (between StoreGameState copies 0x36c -> 0x378 and 0x3cc -> 0x3d8)
+    BagOfCraftingOutput _bagOfCraftingOutput : 0x4dc; // PORT 1.9.7.20: confirmed 0x4c4 -> 0x4dc (Entity_Player::StoreGameState copy from player 0x1f28 -> 0x1f4c)
+    int _controllerIndex : 0x530; // PORT 1.9.7.20: confirmed 0x518 -> 0x530 (Entity_Player::StoreGameState copy from player 0x160c -> 0x161c)
+} : 0x5f4; // PORT 1.9.7.20: size 0x5bc -> 0x5f4 (array stride: imul ..., 0x5bc -> 0x5f4 in PlayerManager/GameState player loops (13 add + 4 imul uses each))
 
 struct FamiliarData {
     unsigned int _seed : 0x0;

@@ -92,16 +92,16 @@ struct HUD depends (PlayerHUD, ANM2, StatHUD, HUD_Message, HistoryHUD) { {{
 	HUD_Message _messageMain : 0x3cdc;  // Used for stage/curse text, at least // PORT 1.9.7.20: probable 0x3cfc -> 0x3cdc
 	HUD_Message _messageStack[6] : 0x3ed0;  // Used for item text / pills / etc // PORT 1.9.7.20: confirmed 0x3ef0 -> 0x3ed0
 	HUD_Message _messagePlayerHUD[4] : 0x4a88;  // Mini item text streaks displayed near player huds in co-op // PORT 1.9.7.20: probable 0x4aa8 -> 0x4a88
-    ANM2 _fortuneSprite : 0x5258; // PORT 1.9.7.20: confirmed 0x5278 -> 0x5258
+    ANM2 _fortuneSprite : 0x5258; // PORT 1.9.7.20: probable 0x5278 -> 0x5258
 	ANM2 _statsSprite : 0x5374; // PORT 1.9.7.20: probable 0x5394 -> 0x5374
-	float _bossHPBarFill : 0x5490; // PORT 1.9.7.20: confirmed 0x54b0 -> 0x5490
+	float _bossHPBarFill : 0x5490; // PORT 1.9.7.20: probable 0x54b0 -> 0x5490
 	bool _isVisible : 0x54cc; // PORT 1.9.7.20: confirmed 0x54e4 -> 0x54cc
-	int _hudRefreshType : 0x54d0; // PORT 1.9.7.20: confirmed 0x54e8 -> 0x54d0
+	int _hudRefreshType : 0x54d0; // PORT 1.9.7.20: probable 0x54e8 -> 0x54d0
 	int _hudRefreshCountdown : 0x54d8; // PORT 1.9.7.20: confirmed 0x54f0 -> 0x54d8
-	ANM2 _coopMenuSprite : 0x54f4; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x54f0-24 / 0x59b4-16)
-	ANM2 _inventorySprite : 0x5608; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x54f0-24 / 0x59b4-16)
-	ANM2 _craftingTableSprite : 0x571c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x54f0-24 / 0x59b4-16)
-	ANM2 _poopSpellsSprite : 0x5830; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x54f0-24 / 0x59b4-16)
+	ANM2 _coopMenuSprite : 0x54dc; // PORT 1.9.7.20: probable 0x54f4 -> 0x54dc
+	ANM2 _inventorySprite : 0x55f0; // PORT 1.9.7.20: probable 0x5608 -> 0x55f0 (bracketed by _coopMenuSprite and _poopSpellsSprite, both -24)
+	ANM2 _craftingTableSprite : 0x5704; // PORT 1.9.7.20: probable 0x571c -> 0x5704 (bracketed by _coopMenuSprite and _poopSpellsSprite, both -24)
+	ANM2 _poopSpellsSprite : 0x5818; // PORT 1.9.7.20: probable 0x5830 -> 0x5818
 	StatHUD _statHUD : 0x59a4; // PORT 1.9.7.20: probable 0x59b4 -> 0x59a4
 	HistoryHUD _historyHUD : 0x5c54; // PORT 1.9.7.20: confirmed 0x5c64 -> 0x5c54
-} : 0x5c90;
+} : 0x5c80; // PORT 1.9.7.20: size 0x5c90 -> 0x5c80 (tail shift: the last field _historyHUD moved -16)

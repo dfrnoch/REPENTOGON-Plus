@@ -73,9 +73,9 @@ struct AnimationState depends (AnimationData) { {{
     // Sprite:SetLayerFrame() advances the layer to the desired frame, rather than set this value directly.
     int* _layerFrames : 0x8;
     // Same as above for null layers.
-    int* _nullLayerFrames : 0xC;
+    int* _nullLayerFrames : 0xc;
     float _animFrame : 0x10;
     bool _isPlaying : 0x14;
     int _currentlyTriggeredEvents : 0x18;
-    int _previouslyTriggeredEvents : 0x1C;
+    int _previouslyTriggeredEvents : 0x1c;
 } : 0x20;
