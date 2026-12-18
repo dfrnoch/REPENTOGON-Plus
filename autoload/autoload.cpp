@@ -1,4 +1,4 @@
-﻿/* REPENTOGON drop-in autoloader.
+/* REPENTOGON drop-in autoloader.
  *
  * Compiled into REPENTOGON's Lua5.3.3r.dll (the LuaJIT build that replaces the game's Lua DLL).
  * isaac-ng.exe imports Lua5.3.3r.dll statically, so the Windows loader maps this DLL into the stock
