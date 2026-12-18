@@ -26,7 +26,10 @@
 // We still have the option of introducing automatic syncing in the future if we really wanted to, but its probably not a huge deal.
 
 constexpr char VANILLA_INPUTCONFIGS_PATH[] = "%s/inputconfigs.dat";
-constexpr char RGON_INPUTCONFIGS_PATH[] = "%s/inputconfigs_rgon.dat";
+// 1.9.7.20 port: separate file. v1.9.7.20 writes the newer inputconfigs encoding; keeping it apart from the v1.9.7.12
+// REPENTOGON install's inputconfigs_rgon.dat avoids the two builds reading each other's format. It is initialised once
+// from the vanilla (v1.9.7.20) inputconfigs.dat, like upstream does for inputconfigs_rgon.dat.
+constexpr char RGON_INPUTCONFIGS_PATH[] = "%s/inputconfigs_rgon_v20.dat";
 
 void PatchInputConfigsPath(const char* def, const char* name) {
 	void* addr = sASMDefinitionHolder->GetDefinition(def);
@@ -239,7 +242,9 @@ void TryImportInputConfigs() {
 			return;
 		}
 
-		if (!ConvertInputConfigsXml(doc.get(), INPUT_CONFIG_OLD)) {
+		// 1.9.7.20: the game itself now uses the NEW encoding (0xABAB + X axis values, 4/5/6/7 face buttons,
+		// "ToggleDescriptions" attributes), so convert to NEW instead of OLD (was INPUT_CONFIG_OLD for 1.9.7.12).
+		if (!ConvertInputConfigsXml(doc.get(), INPUT_CONFIG_NEW)) {
 			return;
 		}
 

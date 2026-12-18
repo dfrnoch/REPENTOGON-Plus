@@ -30,8 +30,14 @@ Options
   REPENTOGON_IGNORE_VERSION=1 (environment) skip the game-version question after a Steam update.
 
 Logs (game folder): repentogon_autoload.log, repentogon.log, zhl.log
-Saves: REPENTOGON keeps its own save file next to the vanilla one
-  (Documents\My Games\Binding of Isaac Repentance+\Repentogon\) and syncs it with the vanilla save.
+Saves: REPENTOGON keeps its own save files next to the vanilla ones and syncs them with the vanilla save:
+  local  Documents\My Games\Binding of Isaac Repentance+\Repentogon\rgon_v20_persistentgamedata<N>.dat
+  cloud  rgon_v20_steam_persistentgamedata<N>.dat (Steam Cloud, same folder as the vanilla cloud saves)
+  plus savesyncstatus_v20.json / rgon_v20_savesyncstatus.json and inputconfigs_rgon_v20.dat.
+  These names differ from the 1.9.7.12 launcher build (rgon_persistentgamedata<N>.dat), so that build's
+  641-achievement saves are never overwritten with 642-achievement ones. On first start a missing
+  rgon_v20 save is created from the vanilla 1.9.7.20 save. gamestate<N>.dat (run-in-progress) is shared
+  with vanilla, as upstream does.
 
 Uninstall
   powershell -ExecutionPolicy Bypass -File uninstall.ps1   (restores the original files)

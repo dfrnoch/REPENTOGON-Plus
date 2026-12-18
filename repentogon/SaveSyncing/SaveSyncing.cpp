@@ -55,15 +55,19 @@ static const std::unordered_map<GameVersion, SaveDataPathInfo> SAVE_DATA_PATHS =
 	{ AFTERBIRTH_PLUS,	{ "Afterbirth+",	"%s../Binding of Isaac Afterbirth+/persistentgamedata%d.dat",	"abp_persistentgamedata%d.dat",			} },
 	{ REPENTANCE,		{ "Repentance",		"%s../Binding of Isaac Repentance/persistentgamedata%d.dat",	"rep_persistentgamedata%d.dat",			} },
 	{ REPENTANCE_PLUS,	{ "Repentance+",	"%spersistentgamedata%d.dat",									"rep+persistentgamedata%d.dat",			} },
-	{ REPENTOGON,		{ "REPENTOGON",		"%sRepentogon/rgon_persistentgamedata%d.dat",					"rgon_steam_persistentgamedata%d.dat",	} },
+	// 1.9.7.20 port: own file names ("rgon_v20_..."). A v1.9.7.20 save holds 642 achievements and is written in the
+	// "ISAACNGSAVE10R" format; the upstream v1.9.7.12 REPENTOGON (launcher install) refuses such a save at load time
+	// (DifferentNumberOfAchievementsCheck). Separate files let both installs coexist; each one syncs with the shared
+	// vanilla Repentance+ save, and a missing rgon_v20 save is initialised from it (TryInitRepentogonSaveFile).
+	{ REPENTOGON,		{ "REPENTOGON",		"%sRepentogon/rgon_v20_persistentgamedata%d.dat",				"rgon_v20_steam_persistentgamedata%d.dat",	} },
 };
 
 // Given a PersistentGameData path to the REPENTOGON save file, returns the corresponding vanilla Repentance+ save file path.
 std::string ConvertRgonSavePathToVanilla(std::string rgonSavePath, const bool steamCloud) {
 	if (steamCloud) {
-		return std::regex_replace(rgonSavePath, std::regex(R"(rgon_steam_)", std::regex_constants::icase), "rep+");
+		return std::regex_replace(rgonSavePath, std::regex(R"(rgon_(v20_)?steam_)", std::regex_constants::icase), "rep+");
 	}
-	return std::regex_replace(rgonSavePath, std::regex(R"(Repentogon[\/\\]+rgon_)", std::regex_constants::icase), "");
+	return std::regex_replace(rgonSavePath, std::regex(R"(Repentogon[\/\\]+rgon_(v20_)?)", std::regex_constants::icase), "");
 }
 
 // Shared paths for GameState. At the moment, REPENTOGON still uses the same GameState file.
@@ -165,17 +169,27 @@ ImportExportResult ExportTo(const GameVersion dstVersion, const int slot, const 
 // ----------------------------------------------------------------------------------------------------
 // -- ASM Patches to replace the file path formats used for the save files
 
+// 1.9.7.20: Manager::SetSaveSlot no longer snprintf's a "%spersistentgamedata%d.dat" format. It builds a std::string:
+//   local: g_SaveDataPath + "persistentgamedata" + to_string(slot) + ".dat"
+//   cloud: "rep+" (inline SSO, size 4) + "persistentgamedata" + to_string(slot) + ".dat"
+// via std::string::append(const char*, size_t) (`push 0x12; push "persistentgamedata"; ...; call append`).
+// We replace the appended "persistentgamedata" piece so the results match SAVE_DATA_PATHS[REPENTOGON].
+static constexpr char RGON_LOCAL_SAVE_NAME_PIECE[] = "Repentogon/rgon_v20_persistentgamedata";  // %s + this + %d.dat
+static constexpr char RGON_CLOUD_SAVE_NAME_PIECE[] = "rgon_v20_steam_persistentgamedata";       // this + %d.dat
+
 // Replaces the filepath used for local saves.
 void ASMPatchLocalSaveFileName() {
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::SetSaveSlotLocalFilePath);
 
 	printf("[REPENTOGON] Patching Manager::SetSaveSlot for the local save file name @ %p\n", addr);
 
-	const char* ptr = SAVE_DATA_PATHS.at(REPENTOGON).localPath;
+	// 1.9.7.20: addr = `push 0x12; push "persistentgamedata"` (7 bytes) before `lea ecx,[ebp-0x2c]; ...; call append`.
+	const char* ptr = RGON_LOCAL_SAVE_NAME_PIECE;
 
 	ASMPatch patch;
-	patch.AddBytes("\x68").AddBytes(ByteBuffer().AddAny((char*)&ptr, 4))
-		.AddRelativeJump((char*)addr + 0x5);
+	patch.Push((int8_t)(sizeof(RGON_LOCAL_SAVE_NAME_PIECE) - 1))
+		.Push((int32_t)ptr)
+		.AddRelativeJump((char*)addr + 0x7);
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -185,11 +199,18 @@ void ASMPatchRemoteSaveFileName() {
 
 	printf("[REPENTOGON] Patching Manager::SetSaveSlot for the steam cloud save file name @ %p\n", addr);
 
-	const char* ptr = SAVE_DATA_PATHS.at(REPENTOGON).cloudPath;
+	// 1.9.7.20: addr = `push 0x12; push "persistentgamedata"` (7 bytes), followed by the movs that initialize the
+	// std::string to "rep+" (cap 0xf @ebp-0x18, size 4 @ebp-0x1c, data @ebp-0x2c, ...) (0x20 bytes, all matched by
+	// the pattern), then `call append` at +0x27. We re-emit those movs, then reset the size to 0 so the string is ""
+	// before appending RGON_CLOUD_SAVE_NAME_PIECE.
+	const char* ptr = RGON_CLOUD_SAVE_NAME_PIECE;
 
 	ASMPatch patch;
-	patch.AddBytes("\x68").AddBytes(ByteBuffer().AddAny((char*)&ptr, 4))
-		.AddRelativeJump((char*)addr + 0x5);
+	patch.Push((int8_t)(sizeof(RGON_CLOUD_SAVE_NAME_PIECE) - 1))
+		.Push((int32_t)ptr)
+		.AddBytes(ByteBuffer().AddAny((char*)addr + 0x7, 0x20))  // re-emit the std::string("rep+") initialization
+		.AddBytes(ByteBuffer().AddByte(0xC7).AddByte(0x45).AddByte(0xE4).AddZeroes(4))  // mov dword ptr [ebp-0x1c], 0 (size = 0)
+		.AddRelativeJump((char*)addr + 0x27);  // call std::string::append
 	sASMPatcher.PatchAt(addr, &patch);
 }
 
@@ -205,6 +226,11 @@ void __stdcall DifferentNumberOfAchievementsCheck(const int numAchievements) {
 	}
 }
 void ASMPatchDifferentNumberOfAchievementsCheck() {
+	// 1.9.7.20: obsolete, vanilla fixed it (the shared PersistentGameData parser 0x93c1b0, used by both Load and
+	// LoadFromSteamCloud, no longer clamps the count with cmova: it reads every achievement byte in the file and only
+	// stores indices < 0x282 (`cmp edi, 0x282; jae skip`), so the stream stays aligned and nothing else gets nuked).
+	return;
+#if 0
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::DifferentNumberOfAchievements);
 
 	printf("[REPENTOGON] Patching fatal error for invalid save files @ %p\n", addr);
@@ -218,6 +244,7 @@ void ASMPatchDifferentNumberOfAchievementsCheck() {
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x8))  // Restore overwritten bytes if we're still alive
 		.AddRelativeJump((char*)addr + 0x8);
 	sASMPatcher.PatchAt(addr, &patch);
+#endif
 }
 
 void ASMPatchesForSaveSyncing() {
@@ -237,9 +264,9 @@ std::string SyncStatus::GetKey(const int slot, const bool isRepentogon) {
 
 std::string SyncStatus::GetJsonPath() {
 	if (g_Manager->IsSteamCloudEnabled()) {
-		return "rgon_savesyncstatus.json";
+		return "rgon_v20_savesyncstatus.json";  // 1.9.7.20 port: kept apart from the v1.9.7.12 install's status
 	}
-	return std::string(REPENTOGON::GetRepentogonDataPath()) + "savesyncstatus.json";
+	return std::string(REPENTOGON::GetRepentogonDataPath()) + "savesyncstatus_v20.json";
 }
 
 bool SyncStatus::SaveToJson() {
