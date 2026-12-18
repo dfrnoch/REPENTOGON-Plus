@@ -127,11 +127,12 @@ HOOK_METHOD(Menu_Mods, Update, () -> void) {
 	}
 }
 
-HOOK_METHOD(InputManager, IsActionTriggered, (int btnaction, int controllerid, int unk) -> bool) {
-	if (issearching){// && ((btnaction == 17) || (btnaction == 18))) {
+// 1.9.7.20: action triggered queries go through InputManager::QueryDevices (see libzhl/functions/Input.zhl).
+HOOK_METHOD(InputManager, QueryDevices, (int controllerId, void* predicate, void* arg, void* arg2, int* outDeviceId) -> bool) {
+	if (issearching && predicate == InputManager::GetQueryPredicate(InputManager::ACTION_TRIGGERED)) {// && ((btnaction == 17) || (btnaction == 18))) {
 		return false;
 	}
-	return super(btnaction, controllerid, unk);
+	return super(controllerId, predicate, arg, arg2, outDeviceId);
 }
 
 HOOK_METHOD(Menu_Mods, Render, () -> void) {

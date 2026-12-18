@@ -2,6 +2,7 @@
 #include "HookSystem.h"
 #include "LuaCore.h"
 #include "Log.h"
+#include "PortCompat.h"
 #include "../REPENTOGONOptions.h"
 #include "EntityPlus.h"
 #include <filesystem>
@@ -100,10 +101,16 @@ HOOK_METHOD(ItemPool, IsPillIdentified, (uint32_t pillColor) -> bool) {
 // Fixes rendering bugs caused by starting a new render operation before presenting the previous one.
 HOOK_STATIC(Rendering, PushCurrentRenderTarget, () -> void, __stdcall)
 {
-	KAGE_Graphics_ImageManager& imageManager = g_KAGE_Graphics_ImageManager;
-	if (!(imageManager._frameImages.empty() && imageManager._transparentBatches.empty()))
+	// 1.9.7.20: the image manager global (restructured) and KAGE_Graphics_Manager::Present are unresolved;
+	// this fix is skipped then.
+	if (ZHL_RESOLVED("g_KAGE_Graphics_ImageManager", "the pre-render-target present fix") &&
+		ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "the pre-render-target present fix"))
 	{
-		g_KAGE_Graphics_Manager.Present();
+		KAGE_Graphics_ImageManager& imageManager = g_KAGE_Graphics_ImageManager;
+		if (!(imageManager._frameImages.empty() && imageManager._transparentBatches.empty()))
+		{
+			g_KAGE_Graphics_Manager.Present();
+		}
 	}
 
 	super();
@@ -382,9 +389,9 @@ HOOK_METHOD(Entity_Player, DestroyQueueItem, () -> void) {
 // Fixes a vanilla bug (fixed in 1.9.7.13) where cycling items (Tainted Isaac etc) didn't have a pickup buffer when spawned.
 // This results in a potentially undesired item being picked up immediately due to the lack of a buffer, like normal items have.
 // Normally this is set to 20 frames, but an item cycle resets that (hence the bug), so we'll just restore that ourselves.
-HOOK_METHOD(Entity_Pickup, UpdateCollectibleCycle, () -> void) {
+HOOK_METHOD(Entity_Pickup, UpdateCollectibleCycle, (bool unk) -> void) { // 1.9.7.20: new bool argument
 	const int wait = this->_wait;
-	super();
+	super(unk);
 	this->_wait = wait;
 }
 

@@ -205,7 +205,7 @@ extern "C" {
 	}
 
 	__declspec(dllexport) int L_Room_GetShopItemPrice(Room* room, unsigned int entityVariant, unsigned int entitySubType, int shopItemID) {
-		return room->GetShopItemPrice(entityVariant, entitySubType, shopItemID);
+		return room->GetShopItemPrice(entityVariant, entitySubType, shopItemID, 0); // 1.9.7.20: 4th argument, vanilla callers pass 0
 	}
 
 	//ditto

@@ -1549,8 +1549,8 @@ HOOK_METHOD(Entity_Player, UsePill, (int pillEffect, int pillColor, unsigned int
 HOOK_METHOD(LuaEngine, UsePill, (int pillEffect, Entity_Player* player, unsigned int useFlags) -> void) {}
 
 //GET_SHOP_ITEM_PRICE (id: 1066)
-HOOK_METHOD(Room, GetShopItemPrice, (unsigned int entVariant, unsigned int entSubtype, int shopItemID) -> int) {
-	int price = super(entVariant, entSubtype, shopItemID);
+HOOK_METHOD(Room, GetShopItemPrice, (unsigned int entVariant, unsigned int entSubtype, int shopItemID, int unk_v20) -> int) { // 1.9.7.20: 4th argument
+	int price = super(entVariant, entSubtype, shopItemID, unk_v20);
 	const int callbackid = 1066;
 	if (CallbackState.test(callbackid - 1000)) {
 		lua_State* L = g_LuaEngine->_state;
@@ -2389,8 +2389,8 @@ HOOK_METHOD(PlayerHUD, RenderActiveItem, (unsigned int activeSlot, const Vector&
 }
 
 //PLAYER_GET_ACTIVE_MAX_CHARGE (id: 1072)
-HOOK_OVERLOADED_METHOD(Entity_Player, GetActiveMaxCharge, int, (int, int), (int item, int vardata) -> int) {
-	const int normalMaxCharge = super(item, vardata);
+HOOK_OVERLOADED_METHOD(Entity_Player, GetActiveMaxCharge, int, (int, int, int), (int item, int vardata, int unused_v20) -> int) { // 1.9.7.20: 3rd argument
+	const int normalMaxCharge = super(item, vardata, unused_v20);
 
 	const int callbackid = 1072;
 	if (item != 0 && CallbackState.test(callbackid - 1000)) {
@@ -4052,7 +4052,7 @@ HOOK_METHOD(Manager, Render, () -> void) {
 	super();
 }
 
-HOOK_METHOD(Level, place_room, (LevelGenerator_Room* slot, RoomConfig_Room* config, uint32_t seed, uint32_t unk) -> bool) {
+HOOK_METHOD(Level, place_room, (LevelGenerator_Room* slot, RoomConfig_Room* config, uint32_t seed, uint32_t unk, uint32_t unk_v20) -> bool) { // 1.9.7.20: 5th argument
 	const int callbackid = 1137;
 	if (CallbackState.test(callbackid - 1000)) {
 		lua_State* L = g_LuaEngine->_state;
@@ -4093,11 +4093,11 @@ HOOK_METHOD(Level, place_room, (LevelGenerator_Room* slot, RoomConfig_Room* conf
 			}
 
 			if (ok) {
-				return super(slot, other, seed, unk);
+				return super(slot, other, seed, unk, unk_v20);
 			}
 		}
 	}
-	return super(slot, config, seed, unk);
+	return super(slot, config, seed, unk, unk_v20);
 }
 
 // Prevent infinite loops in MC_EVALUATE_MULTI_SHOT_PARAMS

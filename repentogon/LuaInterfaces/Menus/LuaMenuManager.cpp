@@ -109,22 +109,16 @@ MOD_EXPORT int L_Isaac_WorldToMenuPosition(int menuid, Vector* pos, Vector* out)
 	return 0;
 }
 
-HOOK_METHOD(InputManager, IsActionTriggered, (int btn, int controllerid, int unk)->bool) {
-	if (MainMenuInputBlock::_enabled==true) {
-		return (MainMenuInputBlock::_inputmask & (1 << btn)) && super(btn, controllerid, unk);
+// 1.9.7.20: IsActionTriggered/IsActionPressed are no longer functions of their own; every query goes through
+// InputManager::QueryDevices with a predicate (see libzhl/functions/Input.zhl). Block the action queries there.
+HOOK_METHOD(InputManager, QueryDevices, (int controllerId, void* predicate, void* arg, void* arg2, int* outDeviceId)->bool) {
+	if (MainMenuInputBlock::_enabled == true && arg &&
+		(predicate == InputManager::GetQueryPredicate(InputManager::ACTION_TRIGGERED) ||
+		 predicate == InputManager::GetQueryPredicate(InputManager::ACTION_PRESSED))) {
+		const int btn = *(int*)arg;
+		return (MainMenuInputBlock::_inputmask & (1 << btn)) && super(controllerId, predicate, arg, arg2, outDeviceId);
 	}
-	else {
-		return super(btn, controllerid, unk);
-	}
-};
-
-HOOK_METHOD(InputManager, IsActionPressed, (int btn, int controllerid, int unk)->bool) {
-	if (MainMenuInputBlock::_enabled==true) {
-		return (MainMenuInputBlock::_inputmask & (1 << btn)) && super(btn, controllerid, unk);
-	}
-	else{
-		return super(btn, controllerid, unk);
-	}
+	return super(controllerId, predicate, arg, arg2, outDeviceId);
 };
 
 HOOK_STATIC(LuaEngine, PostGameStart, (unsigned int state)->void,__stdcall) {
