@@ -3,9 +3,9 @@ struct ActiveItemDesc
     int _item : 0x0;
     int _unk : 0x4;  // Added in REP+
     int _charge : 0x8;
-    int _batteryCharge : 0xC;
+    int _batteryCharge : 0xc;
     int _subCharge : 0x10;
     int _timeRechargeCooldown : 0x14;
     float _partialCharge : 0x18;
-    int _varData : 0x1C;
+    int _varData : 0x1c;
 } : 0x20;

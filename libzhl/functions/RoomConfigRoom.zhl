@@ -3,20 +3,20 @@ struct RoomConfig_Room depends (RoomSpawn)
     int32_t StageId : 0x0;
     int32_t Mode : 0x4;
     int32_t Type : 0x8;
-    uint32_t Variant : 0xC;
+    uint32_t Variant : 0xc;
     int32_t Subtype : 0x10;
     std_string Name : 0x14;
-    int32_t Difficulty : 0x2C;
+    int32_t Difficulty : 0x2c;
     float InitialWeight : 0x30;
     float Weight : 0x34; 
     uint32_t Doors : 0x38;
-    DoorsBitSet QuestDoors : 0x3C;
+    DoorsBitSet QuestDoors : 0x3c;
     RoomSpawn* Spawns : 0x40;
     uint16_t SpawnCount : 0x44;
     int8_t Width : 0x46;
     int8_t Height : 0x47;
     int32_t Shape : 0x48;
-    RoomConfigFlags Flags : 0x4C;
+    RoomConfigFlags Flags : 0x4c;
     RoomConfig_Room* MergedData[2] : 0x50;
     uint32_t originalVariant : 0x58;
 

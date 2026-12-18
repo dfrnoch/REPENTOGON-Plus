@@ -1,16 +1,17 @@
-"568bf18b0d????????85c9":
+// PORT 1.9.7.20: confirmed .12 0x72b0e0 -> .20 0x738670
+"568bf18b0d????????85c974??807e??00":
 __thiscall bool ItemConfig_Pill::IsAvailable();
 
 struct ItemConfig_Pill
 {
-    int id : 0x00;
-    int achievementId : 0x04;
-    std_string name : 0x08;
+    int id : 0x0;
+    int achievementId : 0x4;
+    std_string name : 0x8;
     std_string desc : 0x20;
     bool greedModeAllowed : 0x38;
-    unsigned int announcerVoice : 0x3C;
+    unsigned int announcerVoice : 0x3c;
     unsigned int announcerVoiceSuper : 0x40;
     unsigned int announcerVoiceDelay : 0x44;
     unsigned int mimicCharge : 0x48;
-    uint8_t effectClass : 0x4C, effectSubClass : 0x4D;
+    uint8_t effectClass : 0x4c, effectSubClass : 0x4d;
 } : 0x50;

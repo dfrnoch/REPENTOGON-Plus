@@ -1,7 +1,9 @@
-"558bec83ec10538bd9568b75??578b53":
+// PORT 1.9.7.20: confirmed .12 0x42b3e0 -> .20 0x432fe0
+"558bec83e4f883ec0c53568bf1578b7d":
 __thiscall void Shape::Capsula(Capsule* Thing);
 
-"558bec83ec10538bd90f28c2":
+// PORT 1.9.7.20: confirmed .12 0x42b2d0 -> .20 0x432ec0
+"558bec83e4f883ec0c53568bf10f28c2":
 __thiscall void Shape::Circle(Vector * Position, float Scale<xmm2>);
 
 struct Shape { {{

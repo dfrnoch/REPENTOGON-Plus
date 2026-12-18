@@ -5,6 +5,6 @@ struct Menu_Cutscenes depends (ANM2) {
 	int HoldInputTimer : 0x0;
 	int SelectedElement : 0x4;
 	float PositionX : 0x8;
-	float PositionY : 0xC;
+	float PositionY : 0xc;
 	ANM2 CutscenesMenuSprite : 0x10;
 } : 0x124;

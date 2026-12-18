@@ -1,10 +1,13 @@
-"558bec83ec1053568b75??8bd9":
+// PORT 1.9.7.20: confirmed .12 0x9848b0 -> .20 0x9c4a50
+"558bec83ec1053568b75??8bd9895d":
 __thiscall void ItemOverlay::Show(int eOverlayID, int delay, Entity_Player *player);
 
+// PORT 1.9.7.20: confirmed .12 0x984110 -> .20 0x9c42d0
 "558bec83ec085356578bf98b07":
 __thiscall void ItemOverlay::Update(bool unk);
 
-"558bec83e4f883ec48568bf1":
+// PORT 1.9.7.20: confirmed .12 0x984660 -> .20 0x9c4820
+"558bec83e4c081ec????????56":
 __thiscall void ItemOverlay::Render();
 
 struct ItemOverlay depends (ANM2) {
@@ -24,8 +27,8 @@ struct ItemOverlay depends (ANM2) {
 	int _state : 0x0;
 	int _overlayID : 0x4;
 	ANM2 _sprite : 0x8;
-	int _delay : 0x1144;
-	Entity_Player* _player : 0x1148;
-	ANM2 _megaMushPlayerSprite : 0x114c;
+	int _delay : 0x119c; // PORT 1.9.7.20: confirmed 0x1144 -> 0x119c
+	Entity_Player* _player : 0x11a0; // PORT 1.9.7.20: confirmed 0x1148 -> 0x11a0
+	ANM2 _megaMushPlayerSprite : 0x11a4; // PORT 1.9.7.20: confirmed 0x114c -> 0x11a4
 	
-} : 0x1260;
+} : 0x12b8; // PORT 1.9.7.20: size 0x1260 -> 0x12b8 (tail shift: the last field _megaMushPlayerSprite moved +88)

@@ -4,10 +4,12 @@ struct GridEntity_Teleporter : public GridEntity {
 		skip; // PostInit
 		
 		override
-		"558bec83e4f883ec1453568bf1578b46":
+		// PORT 1.9.7.20: confirmed .12 0x82dc60 -> .20 0x841720
+		"558bec83e4f883ec10568bf1578b46??83f801":
         void Update();
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70cb80 -> .20 0x7192d0
 		"558bec83e4f883ec145356578d4424??8bf1":
         void Render(Vector& Offset);
 		
@@ -15,12 +17,12 @@ struct GridEntity_Teleporter : public GridEntity {
 		skip; // Destroy
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70f120 -> .20 0x71bb60
 		"558bec8b45??c70026000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects
-		skip; // BeginBatches
-		skip; // EndBatches
+		// PORT 1.9.7.20: BeginBatches / EndBatches (1.9.7.12 slots 8, 9) are gone from every GridEntity vtable; InitSubclass moved 10 -> 8
 		skip; // InitSubclass
     };
 } : 0x154;

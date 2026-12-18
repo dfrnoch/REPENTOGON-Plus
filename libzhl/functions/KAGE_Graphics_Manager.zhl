@@ -19,15 +19,19 @@ struct KAGE_Graphics_Manager depends (BlendMode, _GLFWwindow){
 	//this struct pointer got shifted in rep+, be careful
     _GLFWwindow* _window : 0xe0;
 
-    "558bec518a45":
+    // PORT 1.9.7.20: probable .12 0x9e80f0 -> .20 0xa31f10
+    "558bec568bf1578b7d??897e":
     void SetCurrentRenderTarget(KAGE_Graphics_ImageBase* target, bool usesScreenSize);
     
-    "568bf157837e??0074??83ec10":
+    // PORT 1.9.7.20: probable .12 0x9e8290 -> .20 0xa31e50
+    "568bf151c746??????????c746":
     void Clear();
 
+    // PORT 1.9.7.20: UNRESOLVED .12 0x9e4170 -> .20 0xa32e20: unresolved
     "568bf1c746??00000000e8????????e8????????8b068bcec705????????000080bfc746??00000000ff50":
     void Present();
 
+    // PORT 1.9.7.20: UNRESOLVED .12 0x9e4140 -> .20 ?: manual review: the vtable-slot candidate 0xa2cee0 is a one-field setter, not PresentWithoutSwap; KAGE Graphics Manager vtable was reordered (32 -> 33 slots)
     "568bf1c746??00000000e8????????e8????????8b068bcec746??00000000":
     void PresentWithoutSwap();
 };
@@ -36,17 +40,22 @@ struct Rendering {
 
 } : 0;
 
-"558bec83e4f88b0d????????56":
+// PORT 1.9.7.20: probable .12 0x67edd0 -> .20 0x68a4f0
+"558bec83e4f883ec088d04240f57c0":
 static void Rendering::PushCurrentRenderTarget();
 
-"51833d????????0075":
+// PORT 1.9.7.20: probable .12 0x67eeb0 -> .20 0x68a540
+"51833d????????0075??68":
 static void Rendering::RestorePreviousRenderTarget();
 
-"a1(????????)b9????????ff50??b9????????e8????????832d????????01":
+// PORT 1.9.7.20: confirmed global .12 0xbae190 -> .20 0xc9f950 (site 0x7fa2e5)
+"b9(????????)6a010f28c1":
 reference KAGE_Graphics_Manager g_KAGE_Graphics_Manager;
 
-"f30f100d(????????)f30f1025????????f30f1005????????0f28e9":
+// PORT 1.9.7.20: confirmed global .12 0xb887b8 -> .20 0xc9f9ec (site 0x96ba0c)
+"f30f1005(????????)518b70":
 reference float g_OrthographicWidth;
 
-"f30f100d????????f30f1025(????????)f30f1005????????0f28e9":
+// PORT 1.9.7.20: confirmed global .12 0xb887b4 -> .20 0xc9f9f0 (site 0x9d95ba)
+"f30f1035(????????)0f28ea":
 reference float g_OrthographicHeight;

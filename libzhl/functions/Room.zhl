@@ -1,105 +1,140 @@
+// PORT 1.9.7.20: confirmed .12 0x7df8f0 -> .20 0x7f1860
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec40a1????????33c58945??5657508d45??64a3????????8bf9897d??897d":
 __thiscall Room * Room::constructor();
 
-"558bec6aff68????????64a1????????5051535657a1????????33c5508d45??64a3????????8bf98d77":
+// PORT 1.9.7.20: confirmed .12 0x7e0190 -> .20 0x7f2010
+"558bec6aff68????????64a1????????5051535657a1????????33c5508d45??64a3????????8bf98d77??bb":
 __thiscall void Room::destructor();
 
+// PORT 1.9.7.20: confirmed .12 0x809590 -> .20 0x81c370
 "80390075??83c8ffc3":
 __thiscall int Room::GetFrameCount();
 
-"558bec83ec08f30f1005????????56578bf9f30f1145??8b0d":
+// PORT 1.9.7.20: confirmed .12 0x7ef200 -> .20 0x801af0
+"558bec83e4f883ec08f30f1005????????56":
 __thiscall float Room::GetDevilRoomChance();
 
-"558bec8b45??3dbf01000077??8b44":
+// PORT 1.9.7.20: confirmed .12 0x431710 -> .20 0x43a1f0
+"558bec8b45??3d????????77??8b4481":
 __thiscall GridEntity* Room::GetGridEntity(uint32_t idx);
 
+// PORT 1.9.7.20: confirmed .12 0x7e6af0 -> .20 0x7f8bc0
 "558bec8b41??8b40":
 __thiscall uint32_t Room::GetGridCollision(int index);
 
-"558bec6aff68????????64a1????????5081eca4000000a1????????33c58945??535657508d45??64a3????????8bd9":
+// PORT 1.9.7.20: confirmed .12 0x80aee0 -> .20 0x81e170
+"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??535657508d45??64a3????????8bd9895d??8b43":
 __thiscall void Room::ShopRestockFull();
 
+// PORT 1.9.7.20: confirmed .12 0x80aca0 -> .20 0x81df30
 "558bec83ec4453568bf157":
 __thiscall void Room::ShopRestockPartial();
 
-"558bec53568db1":
+// PORT 1.9.7.20: confirmed .12 0x80ac00 -> .20 0x81de90
+"558bec83e4f85153568db1":
 __thiscall void Room::TriggerRestock(int grid_idx, int shop_idx);
 
-"558bec83ec30f30f7e05????????8bc1":
-__thiscall int Room::GetShopItemPrice(unsigned int entVariant, unsigned int entSubType, int shopItemID);
+// PORT 1.9.7.20: confirmed .12 0x80a790 -> .20 0x81d870
+"558bec83ec44a1????????33c58945??f30f7e05":
+__thiscall int Room::GetShopItemPrice(unsigned int entVariant, unsigned int entSubType, int shopItemID, int unk_v20); // PORT 1.9.7.20: signature changed: 4th argument (ret 0x10); .20 callers mostly pass 0; hooked in repentogon/LuaInterfaces/CustomCallbacks.cpp
 
+// PORT 1.9.7.20: confirmed .12 0x7e21d0 -> .20 0x7f3fc0
 "558bec53568b75??8bd95785f6":
 __thiscall bool Room::SpawnGridEntity(int GridIndex, unsigned int Type, unsigned int Variant, unsigned int Seed, int VarData);
 
+// PORT 1.9.7.20: confirmed .12 0x7e2280 -> .20 0x7f4070
 "558bec5153568b75??8bd95785f6":
 __thiscall bool Room::SpawnGridEntityDesc(int GridIndex, GridEntityDesc *Desc);
 
-"558bec8b55??568bf181fabf010000":
+// PORT 1.9.7.20: confirmed .12 0x813bd0 -> .20 0x827440
+"558bec8b55??568bf181fa":
 __thiscall void Room::RemoveGridEntityImmediate(int GridIndex, int PathTrail, bool KeepDecoration);
 
+// PORT 1.9.7.20: confirmed .12 0x7fbdd0 -> .20 0x80ef30
 "558bec83ec08538bd98b0d":
 __thiscall void Room::TriggerClear(bool playSound);
 
+// PORT 1.9.7.20: confirmed .12 0x81c1e0 -> .20 0x82fc50
 "558bec83e4f883ec2ca1????????33c4894424??5356578b3d":
 __thiscall void Room::UpdateRedKey();
 
-"558bec83e4f883ec5ca1????????33c4894424??8b45??894424??":
+// PORT 1.9.7.20: confirmed .12 0x8179f0 -> .20 0x82b220
+"558bec83e4f883ec5ca1????????33c4894424??8b45":
 __thiscall bool Room::CanSpawnObstacleAtPosition(int GridIndex, bool Force);
 
+// PORT 1.9.7.20: confirmed .12 0x8134c0 -> .20 0x826d10
 "558bec83e4f883ec14538bd9565783bb????????39":
 __thiscall float Room::GetLightingAlpha();
 
-"558bec83e4f081eca800000056":
+// PORT 1.9.7.20: confirmed .12 0x803e20 -> .20 0x8172b0
+"558bec83e4f081ec????????56578d4424":
 __thiscall void Room::PreRender();
 
-"558bec83ec6cf30f7e05":
+// PORT 1.9.7.20: confirmed .12 0x801be0 -> .20 0x815040
+"558bec83ec64f30f7e05":
 __thiscall void Room::RenderGridLight(GridEntity* grid, Vector &offset);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec81ec50010000":
+// PORT 1.9.7.20: probable .12 0x7fc110 -> .20 0x80f3a0
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf189b5????????a1":
 __thiscall void Room::RenderEntityLight(Entity* ent, Vector &offset);
 
-"558bec8bc18b4d??81f9bf01000077??8b4c????85c974??8379??00":
+// PORT 1.9.7.20: confirmed .12 0x81a8b0 -> .20 0x82e140
+"558bec8bc18b4d??81f9????????77??8b4c88??85c974??8379??00":
 __thiscall bool Room::CanPickupGridEntity(int GridIndex);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec400100005657a1????????33c5508d45??64a3????????8bf9897d??8b43":
+// PORT 1.9.7.20: confirmed .12 0x81a920 -> .20 0x82e1b0
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec285657a1????????33c5508d45??64a3????????8bf18975??8b43??3d":
 __thiscall bool Room::PickupGridEntity(int GridIndex, GridEntityDesc* Desc, ANM2* Sprite);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec40010000a1????????33c58945??5657508d45??64a3????????8bf98d8d":
+// PORT 1.9.7.20: confirmed .12 0x81ae00 -> .20 0x82e6b0
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf98d8d":
 __thiscall Entity_Effect* Room::PickupGridEntity(int GridIndex);
 
+// PORT 1.9.7.20: confirmed .12 0x808700 -> .20 0x81b4f0
 "558bec8b55??568bf185d2":
 __thiscall int Room::GetGridIndexByTile(int GridRow, int GridColumn);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec30080000":
+// PORT 1.9.7.20: confirmed .12 0x7e8ad0 -> .20 0x7fab70
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????8b43??8d8f":
 __thiscall void Room::Init(RoomConfig_Room* room, RoomDescriptor* descriptor);
 
+// PORT 1.9.7.20: confirmed .12 0x7e0510 -> .20 0x7f2500
 "558bec578bf933d2":
 __thiscall void Room::SetPauseTimer(int Duration);
 
-"558becf30f101d":
+// PORT 1.9.7.20: confirmed .12 0x818540 -> .20 0x82bd70
+"558bec568b75??578bf98b87":
 __thiscall ColorModState Room::ComputeColorModifier();
 
-"558bec83ec0c5356578b7d??8bd9895d??85ff":
-__thiscall int Room::TryGetShopDiscount(int shopItemIdx, int price);
+// PORT 1.9.7.20: probable .12 0x80b5a0 -> .20 0x81eb10
+"558bec83ec30a1????????33c58945??8b45??53":
+__thiscall int Room::TryGetShopDiscount(int shopItemIdx, int price, int unk_v20); // PORT 1.9.7.20: signature changed: 3rd argument (ret 0xc); .20 callers mostly pass 0
 
+// PORT 1.9.7.20: confirmed .12 0x7e3790 -> .20 0x7f55e0
 "558bec8b45??83f82a":
 bool Room::IsPersistentRoomEntity(int type, int variant, int subtype);
 
+// PORT 1.9.7.20: confirmed .12 0x4316d0 -> .20 0x427cc0
 "558bec8b45??8d50":
 __thiscall GridEntity_Door* Room::GetDoor(int slot);
 
-"558bec6aff68????????64a1????????5083ec20a1????????33c58945??535657508d45??64a3????????8bf98b5d":
+// PORT 1.9.7.20: confirmed .12 0x7e4de0 -> .20 0x7f6df0
+"558bec6aff68????????64a1????????5083ec20a1????????33c58945??535657508d45??64a3????????8bf98b45":
 __thiscall void Room::MakeDoor(int slot);
 
-"558bec83ec0ca1????????53894d":
+// PORT 1.9.7.20: confirmed .12 0x81c970 -> .20 0x830440
+"558bec83ec0ca1????????53":
 __thiscall bool Room::TrySpawnSpecialQuestDoor();
 
-"558bec6aff68????????64a1????????5081ec1801000056":
+// PORT 1.9.7.20: confirmed .12 0x7e5d60 -> .20 0x7f7e10
+"558bec6aff68????????64a1????????5081ec????????5657a1????????33c5508d45??64a3????????8bf18975??83be????????00":
 __thiscall void Room::SaveState();
 
+// PORT 1.9.7.20: confirmed .12 0x7e6250 -> .20 0x7f8310
 "558bec83e4f883ec1c538bd98b0d":
 __thiscall void Room::RestoreState();
 
+// PORT 1.9.7.20: confirmed .12 0x8159e0 -> .20 0x8290f0
 "568b35????????578bf9833e0d":
 __thiscall uint32_t Room::GetBossVictoryJingle();
 
@@ -108,10 +143,12 @@ __thiscall uint32_t Room::GetBossVictoryJingle();
 __thiscall float<xmm0> Room::GetTimeScale(Vector* unused, Entity* ent);
 */
 
+// PORT 1.9.7.20: confirmed .12 0x7e0450 -> .20 0x7f2440
 "558bec518b55??5356578b0283f801":
 __thiscall void Room::TriggerEffectRemoved(ItemConfig_Item* item, int unused);
 
-"558bec83e4f883ec0c538bc1":
+// PORT 1.9.7.20: confirmed .12 0x81c550 -> .20 0x82ffc0
+"558bec83e4f883ec0c8bc1535633db":
 __thiscall void Room::TriggerRedRoomCreated(int param_1, RoomDescriptor* RoomDesc);
 
 //changed in rep+
@@ -119,166 +156,220 @@ __thiscall void Room::TriggerRedRoomCreated(int param_1, RoomDescriptor* RoomDes
 __thiscall int Room::GetSeededCollectible(uint32_t Seed, bool NoDecrease);
 */
 
-"558bec83ec288b45??538b5a":
+// PORT 1.9.7.20: confirmed .12 0x7e2350 -> .20 0x7f4140
+"558bec83ec288b45??538bda":
 static cleanup int Room::GetItemPool(uint32_t seed<ecx>, RoomDescriptor* roomDesc<edx>, int boss);
 
-"a1????????83b8????????16b802000000":
+// PORT 1.9.7.20: confirmed .12 0x814050 -> .20 0x8278a0
+"a1????????83b8????????16b8????????74":
 __thiscall uint32_t Room::GetBrokenWatchState();
 
+// PORT 1.9.7.20: confirmed .12 0x814b70 -> .20 0x828270
 "558bec83e4f883ec1c5356578bf98b47":
 __thiscall LRoomAreaDesc * Room::GetLRoomAreaDesc(LRoomAreaDesc * buffer);
 
+// PORT 1.9.7.20: confirmed .12 0x814de0 -> .20 0x8284e0
 "558bec8b41??8b55":
 __thiscall LRoomTileDesc * Room::GetLRoomTileDesc(LRoomTileDesc * buffer);
 
+// PORT 1.9.7.20: confirmed .12 0x818790 -> .20 0x82bf90
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec605657a1????????33c5508d45??64a3????????f30f115d":
 __thiscall KColor Room::GetFloorColorAt(Vector& pos, float radius<xmm3>);
 
-"558bec6aff68????????64a1????????5081ecc8000000a1????????33c58945??53":
+// PORT 1.9.7.20: confirmed .12 0x80ba70 -> .20 0x81f200
+"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??535657508d45??64a3????????8bd9895d??8b0d":
 __thiscall void Room::SpawnGreedModeWave(bool unusedBool);
 
-"558bec83e4f88b15????????83ec0c":
+// PORT 1.9.7.20: confirmed .12 0x7f7420 -> .20 0x80a5a0
+"558bec83e4f88b15????????83ec0c8b82????????5356":
 __thiscall void Room::UpdateGreedMode();
 
-"558bec83e4f851538b5d??56578bf9":
+// PORT 1.9.7.20: confirmed .12 0x818250 -> .20 0x82ba80
+"558bec83e4f851538b5d??56578bf98b94df":
 __thiscall void Room::TriggerOutput(unsigned int outputGroupdIdx);
 
+// PORT 1.9.7.20: confirmed .12 0x7e5010 -> .20 0x7f7040
 "8b41??85c074??8b40??85c074??8b00":
 __thiscall int Room::GetRoomConfigStage();
 
-"558bec83ec30a1????????33c58945??538b5d??8bc1":
+// PORT 1.9.7.20: confirmed .12 0x8036f0 -> .20 0x816b50
+"558bec83ec34a1????????33c58945??538b5d":
 __thiscall bool Room::GetBossThematicItem(int* retCollectibleType, int* retTrinketType, unsigned int* seed);
 
+// PORT 1.9.7.20: confirmed .12 0x81cb50 -> .20 0x830620
 "8b41??8b40??c1e80d":
 __thiscall bool Room::HasCurseMist();
 
+// PORT 1.9.7.20: confirmed .12 0x7e70e0 -> .20 0x7f91b0
 "558bec83e4f883ec4ca1????????33c4894424??8b45":
 __thiscall bool Room::CheckLine(Vector* pos1, Vector* pos2, int linecheckMode, int linePathThreshold, bool ignoreWalls, bool ignoreCrushable, Vector* returnPos);
 
+// PORT 1.9.7.20: confirmed .12 0x808dc0 -> .20 0x81bbb0
 "558bec83ec38f30f1005":
 __thiscall Vector * Room::FindFreePickupSpawnPosition(Vector* buffer, Vector* pos, float initialStep, bool avoidActiveEntities, bool allowPits, bool unk);
 
+// PORT 1.9.7.20: confirmed .12 0x813790 -> .20 0x826fe0
 "558bec83e4f8f30f100d????????83ec14":
 __thiscall Vector * Room::FindFreeTilePosition(Vector* buffer, Vector* pos, float distanceThreshold);
 
+// PORT 1.9.7.20: confirmed .12 0x8085a0 -> .20 0x81b390
 "558beca1????????8b88????????8b41":
 __thiscall Vector * Room::GetCenterPos(Vector * buffer);
 
+// PORT 1.9.7.20: confirmed .12 0x808680 -> .20 0x81b470
 "558bec8b45??f30f1015":
 __thiscall int Room::GetClampedGridIndex(Vector* position);
 
+// PORT 1.9.7.20: confirmed .12 0x8087f0 -> .20 0x81b5e0
 "558bec83e4f883ec34568bf10f28c3":
 __thiscall Vector * Room::GetClampedPosition (Vector* ret, Vector* pos, float topLeftXMargin<xmm3>, float topLeftYMargin, float bottomRightXMargin, float bottomRightYMargin);
 
+// PORT 1.9.7.20: confirmed .12 0x7ed9d0 -> .20 0x800210
 "558bec8b45??83f80777":
 __thiscall Vector * Room::GetDoorSlotPosition(Vector * buffer, int slot);
 
+// PORT 1.9.7.20: confirmed .12 0x7e6a70 -> .20 0x7f8b40
 "558becf30f1015????????f30f1045":
 __thiscall int Room::GetGridCollisionAtPos(Vector pos);
 
-"558bec8b55??f30f100d????????f30f1015????????56f30f1002f30f5cc1f30f5ec1f30f58c2f30f2cf085f678??8b41??3bf07d??f30f1042??f30f5c05????????f30f5ec1f30f58c2f30f2cd085d278??3b51??7d??0fafc203c63dbf01000077??8b44":
+// PORT 1.9.7.20: confirmed .12 0x452450 -> .20 0x45a2f0
+"558bec8b55??f30f100d????????f30f1015????????56f30f1002f30f5cc1f30f5ec1f30f58c2f30f2cf085f678??8b41??3bf07d??f30f1042??f30f5c05????????f30f5ec1f30f58c2f30f2cd085d278??3b51??7d??0fafc203c63d????????77??8b4481":
 __thiscall GridEntity* Room::GetGridEntityFromPos(Vector* pos);
 
+// PORT 1.9.7.20: confirmed .12 0x808530 -> .20 0x81b320
 "558becf30f100d????????568bf1f30f1015":
 __thiscall int Room::GetGridIndex(Vector * pos);
 
-"558bec8b55??f30f100d????????f30f1015????????56f30f1002f30f5cc1f30f5ec1f30f58c2f30f2cf085f678??8b41??3bf07d??f30f1042??f30f5c05????????f30f5ec1f30f58c2f30f2cd085d278??3b51??7d??0fafc203c63dbf01000077??8b84":
+// PORT 1.9.7.20: confirmed .12 0x8084b0 -> .20 0x81b2a0
+"558bec8b55??f30f100d????????f30f1015????????56f30f1002f30f5cc1f30f5ec1f30f58c2f30f2cf085f678??8b41??3bf07d??f30f1042??f30f5c05????????f30f5ec1f30f58c2f30f2cd085d278??3b51??7d??0fafc203c63d????????77??8b8481":
 __thiscall int Room::GetGridPathFromPos(Vector* pos);
 
+// PORT 1.9.7.20: confirmed .12 0x8087a0 -> .20 0x81b590
 "558bec8b45??99":
 __thiscall Vector* Room::GetGridPosition(Vector* buffer, int gridIdx);
 
+// PORT 1.9.7.20: confirmed .12 0x7e6e30 -> .20 0x7f8f00
 "558bec83e4f883ec3cf30f1015":
 __thiscall Vector* Room::GetLaserTarget(Vector* buffer, Vector* pos, Vector* dir);
 
+// PORT 1.9.7.20: confirmed .12 0x813c20 -> .20 0x827490
 "558bec83e4f883ec4856578bf98b47":
 __thiscall Vector* Room::GetRandomPosition(Vector* buffer, float margin);
 
-"558bec83e4f88b41??83ec0c":
+// PORT 1.9.7.20: confirmed .12 0x808c00 -> .20 0x81b9f0
+"558bec83e4f88b41??83ec0c8b40":
 __thiscall bool Room::IsPositionInRoom(Vector* pos, float margin);
 
-"558bec83e4f883ec0c538bd9568b75??578b43??8148??00400000":
+// PORT 1.9.7.20: confirmed .12 0x815bb0 -> .20 0x8292e0
+"558bec83e4f883ec0c538bd956578b43??8148":
 __thiscall void Room::MamaMegaExplosion(Vector* position, Entity_Player* player);
 
+// PORT 1.9.7.20: confirmed .12 0x808a80 -> .20 0x81b870
 "558bec83e4f883ec10f30f1045":
 __thiscall Vector* Room::ScreenWrapPosition (Vector* ret, Vector* pos, float topLeftXMargin<xmm3>, float topLeftYMargin, float bottomRightXMargin, float bottomRightYMargin);
 
+// PORT 1.9.7.20: confirmed .12 0x815e80 -> .20 0x8295d0
 "558bec83ec08f30f100d":
 __thiscall Vector* Room::WorldToScreenPosition(Vector* buffer, Vector pos);
 
+// PORT 1.9.7.20: confirmed .12 0x813950 -> .20 0x8271a0
 "558bec83e4f8518b45??53568bf157":
 __thiscall bool Room::TryMakeBridge(GridEntity_Pit* pit, GridEntity_Rock* rock);
 
+// PORT 1.9.7.20: confirmed .12 0x809410 -> .20 0x81c1f0
 "558bec83ec28f30f100d????????8bc1":
 __thiscall bool Room::DamageGrid(unsigned int index, int damage);
 
-"558bec8b45??3dbf01000077??8b4c":
+// PORT 1.9.7.20: confirmed .12 0x8093e0 -> .20 0x81c1c0
+"558bec8b45??3d????????77??8b4c81":
 __thiscall bool Room::DamageGrid(unsigned int index, int damage, EntityRef* source);
 
+// PORT 1.9.7.20: confirmed .12 0x8094f0 -> .20 0x81c2d0
 "558bec83ec2cf30f100d????????8bc1":
 __thiscall bool Room::DestroyGrid(unsigned int index, int damage, bool immediate);
 
-"558bec8bc18b4d??81f9bf01000077??8b4c????85c974??807d??00":
+// PORT 1.9.7.20: confirmed .12 0x8094a0 -> .20 0x81c280
+"558bec8bc18b4d??81f9????????77??8b4c88??85c974??807d??00":
 __thiscall bool Room::DestroyGrid(unsigned int index, int damage, bool immediate, EntityRef* source);
 
-"8b0d????????6affffb1????????e8????????8b48??a1????????3b88????????0f94c0":
+// PORT 1.9.7.20: confirmed .12 0x815b80 -> .20 0x8292b0
+"518b0d????????6affffb1":
 static cleanup bool Room::IsCurrentRoomLastBoss();
 
+// PORT 1.9.7.20: confirmed .12 0x81cb10 -> .20 0x8305e0
 "8b0d????????83b9????????018b01":
 static cleanup bool Room::IsMirrorWorld();
 
-"558bec83e4f883ec2c535657":
+// PORT 1.9.7.20: confirmed .12 0x7e16f0 -> .20 0x7f34b0
+"558bec83ec2c5356578b3d":
 __thiscall void Room::PlayMusic();
 
-"558bec6aff68????????64a1????????50535657a1????????33c5508d45??64a3????????8bd98b45":
+// PORT 1.9.7.20: confirmed .12 0x80b950 -> .20 0x81f0d0
+"558bec6aff68????????64a1????????5083ec08535657a1????????33c5508d45??64a3????????8bf98b45??83f807":
 __thiscall void Room::RemoveDoor(int slot);
 
-"558bec83e4f88b55??83ec08":
+// PORT 1.9.7.20: confirmed .12 0x813b80 -> .20 0x8273f0
+"558bec83e4f88b55??83ec0881fa":
 __thiscall void Room::RemoveGridEntity(int gridIndex, int pathTrail, bool keepDecoration);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ecb0020000a1????????33c58945??5657508d45??64a3????????8bf9":
+// PORT 1.9.7.20: confirmed .12 0x804500 -> .20 0x817a30
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf189b5????????8b3d":
 __thiscall void Room::Render();
 
+// PORT 1.9.7.20: confirmed .12 0x815020 -> .20 0x828730
 "558bec6aff68????????64a1????????5083ec6c535657a1????????33c5508d45??64a3????????8bd98b43":
 __thiscall void Room::RespawnEnemies();
 
-"558bec83ec24a1????????33c58945??f30f7e05":
+// PORT 1.9.7.20: confirmed .12 0x80b3b0 -> .20 0x81e670
+"558bec6aff68????????64a1????????5083ec34a1????????33c58945??535657508d45??64a3????????8bc1":
 __thiscall void Room::ShopReshuffle(bool keepCollectibleIdx, bool reselectSaleItem);
 
-"558bec6aff68????????64a1????????5081ece0000000a1????????33c58945??5657508d45??64a3????????8bf989bd":
+// PORT 1.9.7.20: confirmed .12 0x7f0de0 -> .20 0x803980
+"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??5657508d45??64a3????????8bf18975??8b46":
 __thiscall void Room::SpawnClearAward();
 
-"558bec6aff68????????64a1????????5083ec14535657a1????????33c5508d45??64a3????????894d??8a5d":
+// PORT 1.9.7.20: confirmed .12 0x815430 -> .20 0x828b40
+"558bec6aff68????????64a1????????5083ec18535657a1????????33c5508d45??64a3????????894d??8a5d":
 __thiscall bool Room::TrySpawnBlueWombDoor(bool firstTime, bool ignoreTime, bool force);
 
-"558bec6aff68????????64a1????????5083ec1c535657a1????????33c5508d45??64a3????????894d??807d??00":
+// PORT 1.9.7.20: confirmed .12 0x7ef830 -> .20 0x8021a0
+"558bec6aff68????????64a1????????5083ec14535657a1????????33c5508d45??64a3????????8bd9807d??00":
 __thiscall bool Room::TrySpawnBossRushDoor(bool ignoreTime, bool force);
 
+// PORT 1.9.7.20: confirmed .12 0x7ee350 -> .20 0x800bf0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec68a1????????33c58945??5657508d45??64a3????????8bf18975":
 __thiscall bool Room::TrySpawnDevilRoomDoor(bool animate, bool force);
 
-"558bec51568b35????????578bf98bce":
+// PORT 1.9.7.20: confirmed .12 0x7efcc0 -> .20 0x802630
+"558bec51568b35????????578bf9":
 __thiscall bool Room::TrySpawnMegaSatanRoomDoor(bool force);
 
+// PORT 1.9.7.20: confirmed .12 0x7eda40 -> .20 0x800280
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec83ec40807b??00":
 __thiscall bool Room::TrySpawnSecretExit(bool animate, bool force);
 
-"558bec6aff68????????64a1????????5083ec08535657a1????????33c5508d45??64a3????????8bf9807d??00":
+// PORT 1.9.7.20: confirmed .12 0x7ee180 -> .20 0x8009d0
+"558bec6aff68????????64a1????????5083ec08535657a1????????33c5508d45??64a3????????8bd9807d??00":
 __thiscall bool Room::TrySpawnSecretShop(bool force);
 
-"558bec6aff68????????64a1????????5083ec08535657a1????????33c5508d45??64a3????????894d??807d??00":
+// PORT 1.9.7.20: confirmed .12 0x815770 -> .20 0x828e80
+"558bec6aff68????????64a1????????5083ec08535657a1????????33c5508d45??64a3????????894d":
 __thiscall bool Room::TrySpawnTheVoidDoor(bool force);
 
-"558bec83e4f081ecc80000000f280d":
+// PORT 1.9.7.20: confirmed .12 0x815d40 -> .20 0x829490
+"558bec83e4f081ec????????0f280d":
 __thiscall void Room::TurnGold();
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ecc00a0000":
+// PORT 1.9.7.20: confirmed .12 0x7f7f60 -> .20 0x80b030
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????803f00":
 __thiscall void Room::Update();
 
-"558bec83e4f883ec2c538bd95657895c24??8b43":
+// PORT 1.9.7.20: confirmed .12 0x813f10 -> .20 0x827780
+"558bec83ec30538bd95657895d":
 __thiscall int Room::GetRandomTileIndex(unsigned int seed);
 
-"558bec83e4f883ec2453568bf157897424":
+// PORT 1.9.7.20: probable .12 0x7e86c0 -> .20 0x7fa720
+"558bec6aff68????????64a1????????5083ec24535657a1????????33c5508d45??64a3????????8bf18975??8b46":
 __thiscall void Room::RecomputeRoomBounds(bool init);
 
 struct Room depends (EntityList, RoomDescriptor, TemporaryEffects, RailManager, FXLayers, KColor, ColorMod, Backdrop, Vector) {
@@ -305,10 +396,12 @@ struct Room depends (EntityList, RoomDescriptor, TemporaryEffects, RailManager, 
     }
     bool LIBZHL_API IsChampionBossSeed() const;
     float LIBZHL_API GetChampionBossChance() const;
+    // PORT 1.9.7.20: pre-1.9.7.20 interface
+    inline int TryGetShopDiscount(int shopItemIdx, int price) { return this->TryGetShopDiscount(shopItemIdx, price, 0); }
 }} 
     RoomDescriptor* _descriptor : 0x4;
 	uint32_t _roomType : 0x8;
-	uint32_t _gridWidth : 0xC;
+	uint32_t _gridWidth : 0xc;
 	uint32_t _gridHeight : 0x10;
 	Vector _topLeftPos : 0x14;
 	Vector _bottomRightPos : 0x1c;
@@ -326,29 +419,31 @@ struct Room depends (EntityList, RoomDescriptor, TemporaryEffects, RailManager, 
 	uint32_t _bossId : 0x1bb0;
 	Backdrop _backdrop : 0x1bc8;
 	deque_ShopRestockDesc _shopItemDeque : 0x7070;
-	int _slowdownDuration : 0x7220;
-	int _greedWaveTimer : 0x723c;
-	float _waterAmount : 0x7240;
-	KColor _waterColor : 0x7244;
-	KColor _waterColorMultiplier : 0x7258;
-	KColor _waterLerpTargetColor : 0x726c;
-	KColor _waterLerpTargetColorMult : 0x7280;
-	int _waterLerpColorDuration: 0x7294;
-	int _waterLerpColorCountdown: 0x7298;
-	bool _pacifist : 0x72a1;
-	ColorMod _floorColor : 0x72a4;
-	ColorMod _wallColor : 0x72d0;
-    TemporaryEffects _temporaryEffects : 0x7310;
-	int _numRainSpawners : 0x7454;
-	float _rainIntensity : 0x7458;
-	Vector _waterCurrent : 0x7460;
-	RailManager _railManager : 0x7468;
-	float _lavaIntensity : 0x7740;
-	Entity_Effect* _redDoorOutlines[8] : 0x7744;
+	int _slowdownDuration : 0x7238; // PORT 1.9.7.20: probable 0x7220 -> 0x7238
+	int _greedWaveTimer : 0x7254; // PORT 1.9.7.20: confirmed 0x723c -> 0x7254
+	float _waterAmount : 0x7258; // PORT 1.9.7.20: confirmed 0x7240 -> 0x7258
+	KColor _waterColor : 0x725c; // PORT 1.9.7.20: probable 0x7244 -> 0x725c
+	KColor _waterColorMultiplier : 0x7270; // PORT 1.9.7.20: probable 0x7258 -> 0x7270
+	KColor _waterLerpTargetColor : 0x7284; // PORT 1.9.7.20: probable 0x726c -> 0x7284
+	KColor _waterLerpTargetColorMult : 0x7298; // PORT 1.9.7.20: probable 0x7280 -> 0x7298
+	int _waterLerpColorDuration: 0x72ac; // PORT 1.9.7.20: probable 0x7294 -> 0x72ac
+	int _waterLerpColorCountdown: 0x72b0; // PORT 1.9.7.20: probable 0x7298 -> 0x72b0
+	bool _pacifist : 0x72b9; // PORT 1.9.7.20: probable 0x72a1 -> 0x72b9
+	ColorMod _floorColor : 0x72bc; // PORT 1.9.7.20: probable 0x72a4 -> 0x72bc
+	ColorMod _wallColor : 0x72e8; // PORT 1.9.7.20: probable 0x72d0 -> 0x72e8
+    TemporaryEffects _temporaryEffects : 0x7328; // PORT 1.9.7.20: confirmed 0x7310 -> 0x7328
+	int _numRainSpawners : 0x746c; // PORT 1.9.7.20: probable 0x7454 -> 0x746c
+	float _rainIntensity : 0x7470; // PORT 1.9.7.20: probable 0x7458 -> 0x7470
+	Vector _waterCurrent : 0x7478; // PORT 1.9.7.20: confirmed 0x7460 -> 0x7478
+	RailManager _railManager : 0x7480; // PORT 1.9.7.20: probable 0x7468 -> 0x7480
+	float _lavaIntensity : 0x7758; // PORT 1.9.7.20: confirmed 0x7740 -> 0x7758
+	Entity_Effect* _redDoorOutlines[8] : 0x775c; // PORT 1.9.7.20: probable 0x7744 -> 0x775c
 
-	"558bec6aff68????????64a1????????5083ec305657a1????????33c5508d45??64a3????????8b75":
+	// PORT 1.9.7.20: confirmed .12 0x7e51d0 -> .20 0x7f7210
+	"558bec6aff68????????64a1????????5083ec3456":
 	bool save_entity(Entity* entity, EntitySaveState* data, bool savingMinecartEntity);
 
-	"558bec83e4f883ec245356578b7d??8bd9":
+	// PORT 1.9.7.20: confirmed .12 0x7e5730 -> .20 0x7f77c0
+	"558bec83e4f883ec1c5356578b7d??8bd9895c24":
 	void restore_entity(Entity* entity, EntitySaveState* data);
-} : 0x7898;
+} : 0x78b0; // PORT 1.9.7.20: size 0x7898 -> 0x78b0 (allocation size before the constructor call)

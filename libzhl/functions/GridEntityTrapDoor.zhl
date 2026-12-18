@@ -4,7 +4,8 @@ struct GridEntity_TrapDoor : public GridEntity {
 		skip; // PostInit
 		
 		override
-		"558bec6aff68????????64a1????????5083ec34535657a1????????33c5508d45??64a3????????8bd9895d??8b15":
+		// PORT 1.9.7.20: confirmed .12 0x71a6e0 -> .20 0x727360
+		"558bec6aff68????????64a1????????5083ec54a1????????33c58945??535657508d45??64a3????????8bd9895d??c745":
         void Update();
 		
 		skip; // Render
@@ -12,12 +13,12 @@ struct GridEntity_TrapDoor : public GridEntity {
 		skip; // Destroy
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70f120 -> .20 0x71bb60
 		"558bec8b45??c70026000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects
-		skip; // BeginBatches
-		skip; // EndBatches
+		// PORT 1.9.7.20: BeginBatches / EndBatches (1.9.7.12 slots 8, 9) are gone from every GridEntity vtable; InitSubclass moved 10 -> 8
 		skip; // InitSubclass
     };
 } : 0x154;

@@ -1,17 +1,26 @@
-"558bec6aff68????????64a1????????5081ec640e0000":
+// PORT 1.9.7.20: confirmed .12 0x9e6420 -> .20 0xa315d0
+"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??5657508d45??64a3????????8b7d??b9":
 static void KAGE_Filesys_FileManager::LoadArchiveFile(char *path, int unk1, unsigned short unk2);
 
-"558bec83e4f88b45??83ec0856":
-__thiscall KAGE_Filesys_IFile* KAGE_Filesys_FileManager::OpenRead(const char* filePath);
+// PORT 1.9.7.20: probable .12 0x9e6360 -> .20 0xa314c0
+"558bec6aff68????????64a1????????505657a1????????33c5508d45??64a3????????8bf98b45":
+__thiscall KAGE_Filesys_IFile* KAGE_Filesys_FileManager::OpenRead(const char* filePath, int unk_v20); // PORT 1.9.7.20: signature changed: 2nd argument; .20 callers mostly pass 0, non-zero takes another path
 
+// PORT 1.9.7.20: confirmed .12 0x9e61d0 -> .20 0xa2f650
 "568bf185f675??33c05ec38a2e":
 static __fastcall uint32_t KAGE_Filesys_FileManager::GetPrimaryFilePathHash(const char* filePath);
 
-"568bf185f675??33c05ec353":
+// PORT 1.9.7.20: probable .12 0x9e6230 -> .20 0xa2f730
+"85c975??33c0c3":
 static __fastcall uint32_t KAGE_Filesys_FileManager::GetSecondaryFilePathHash(const char* filePath);
 
 struct KAGE_Filesys_FileManager  {
+{{
+	// PORT 1.9.7.20: pre-1.9.7.20 interface
+	inline KAGE_Filesys_IFile* OpenRead(const char* filePath) { return this->OpenRead(filePath, 0); }
+}}
 };
 
-"b9(????????)50ff34fd":
+// PORT 1.9.7.20: confirmed global .12 0xbae2c0 -> .20 0xc5ff60 (site 0xa316ed)
+"b9(????????)50ff34fd????????e8":
 reference KAGE_Filesys_FileManager g_FileManager;

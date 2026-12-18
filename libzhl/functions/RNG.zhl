@@ -1,21 +1,28 @@
-"558bec6aff68????????64a1????????5081ec1c01000056":
+// PORT 1.9.7.20: confirmed .12 0x6eb4b0 -> .20 0x6f5910
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec81ec????????803d????????00":
 unsigned int Random();
 
+// PORT 1.9.7.20: confirmed .12 0x7df4a0 -> .20 0x7f1440
 "558bec8b45??33d23b55":
 __thiscall void RNG::SetSeed(unsigned int Seed, unsigned int ShiftIdx);
 
+// PORT 1.9.7.20: confirmed .12 0x7df4e0 -> .20 0x7f1480
 "558bec568bf18b16":
 __thiscall unsigned int RNG::RandomInt(unsigned int max);
 
+// PORT 1.9.7.20: confirmed .12 0x7df540 -> .20 0x7f14e0
 "558bec51568bf18b1685d2":
 __thiscall float RNG::RandomFloat();
 
-"568bf18b1685d275??68????????6a03e8????????8b1683c40885d275??cc8b4e??8bc2d3e88b4e??33c28bd0d3e28b4e??33d08bc2d3e833c289065ec3":
+// PORT 1.9.7.20: confirmed .12 0x7df5b0 -> .20 0x7f1550
+"568bf18b1685d275??68????????6a10e8????????8b1683c40885d275??cc8b4e048bc2d3e88b4e0833c28bd0d3e28b4e0c33d08bc2d3e833c289065ec3":
 __thiscall unsigned int RNG::Next();
 
+// PORT 1.9.7.20: confirmed .12 0x7df450 -> .20 0x7f13f0
 "558bec8b45??568bf1578b7d":
 __thiscall void RNG::game_constructor(unsigned int seed, unsigned int shiftidx);
 
+// PORT 1.9.7.20: confirmed global .12 0xaacca8 -> .20 0xb3fe90 (site 0x7f145f)
 "f30f7e0485(????????)8b0485????????660fd641":
 reference uint32_t s_Shifts;
 
@@ -24,7 +31,7 @@ struct RNG
     unsigned int _seed : 0x0; //0x0
     unsigned int _shift1 : 0x4;
     unsigned int _shift2 : 0x8;
-    unsigned int _shift3 : 0xC;
+    unsigned int _shift3 : 0xc;
 
     {{
         RNG() = default;

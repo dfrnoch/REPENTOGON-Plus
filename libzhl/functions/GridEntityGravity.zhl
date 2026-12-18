@@ -3,10 +3,12 @@ struct GridEntity_Gravity : public GridEntity {
 		skip; // Free
 		
 		override
-		"558bec6aff68????????64a1????????5083ec68a1????????33c58945??56":
+		// PORT 1.9.7.20: confirmed .12 0x973af0 -> .20 0x9b2cd0
+		"558bec6aff68????????64a1????????5083ec6ca1????????33c58945??5657508d45??64a3????????8bf9a1":
 		void PostInit();
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x973f40 -> .20 0x9b3130
 		"558bec83e4f8518b15????????8b82":
         void Update();
 		
@@ -15,12 +17,12 @@ struct GridEntity_Gravity : public GridEntity {
 		skip; // Destroy
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x705250 -> .20 0x7110c0
 		"558bec8b45??c70039000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects
-		skip; // BeginBatches
-		skip; // EndBatches
+		// PORT 1.9.7.20: BeginBatches / EndBatches (1.9.7.12 slots 8, 9) are gone from every GridEntity vtable; InitSubclass moved 10 -> 8
 		skip; // InitSubclass
     };
 } : 0x154;

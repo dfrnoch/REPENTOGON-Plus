@@ -5,6 +5,7 @@
 // If the referenced Entity is removed, or the EntityPtr object is destroyed, _ref is set to nullptr,
 // and things are automatically updated/cleaned up elsewhere accordingly.
 
+// PORT 1.9.7.20: confirmed .12 0x858760 -> .20 0x87bb40
 "558bec83ec08568bf18b0e":
 __thiscall void EntityPtr::SetReference(Entity* entity);
 

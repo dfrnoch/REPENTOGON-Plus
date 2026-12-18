@@ -1,52 +1,68 @@
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ece8000000a1????????33c58945??5657508d45??64a3????????8bf9c787????????8096184b":
+// PORT 1.9.7.20: confirmed .12 0x97c300 -> .20 0x9bb510
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????c787":
 __thiscall void HUD::Render();
 
-"558bec5153568bf15780be????????0074":
+// PORT 1.9.7.20: confirmed .12 0x97acf0 -> .20 0x9ba0f0
+"558bec515356578bf980bf????????00":
 __thiscall void HUD::Update();
 
+// PORT 1.9.7.20: confirmed .12 0x97ae90 -> .20 0x9ba290
 "558bec83e4f85153568bd9":
 __thiscall void HUD::PostUpdate();
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec98000000a1????????33c58945??5657508d45??64a3????????8bf1":
+// PORT 1.9.7.20: confirmed .12 0x979e10 -> .20 0x9b9190
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf9897d??80bf????????00":
 __thiscall void HUD::LoadGraphics();
 
-"558bec8b55??33c0391174??4081c1e006000083f80872??5dc20400":
+// PORT 1.9.7.20: confirmed .12 0x980c50 -> .20 0x9c0870
+"558bec8b55??33c0391174??4081c1????????83f80872??5dc2????c641??04":
 __thiscall void HUD::FlashRedHearts(Entity_Player *player);
 
 // Will use possibly-inlined code to show mini text on the player's hud in co-op (as of Rep+ v1.9.7.10), otherwise calls ShowStackedItemTextCustomUTF16.
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ecb0000000a1????????33c58945??5657508d45??64a3????????898d":
+// PORT 1.9.7.20: confirmed .12 0x97b080 -> .20 0x9ba480
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????898d????????8b7b??8d85":
 __thiscall void HUD::ShowItemText(Entity_Player* player, ItemConfig_Item* item);
 
 // Will call HUD_Message::Show to show mini text on the player's hud in co-op, otherwise calls ShowStackedItemTextCustomUTF8.
-"558bec51568b35????????578bf98d8e":
+// PORT 1.9.7.20: probable .12 0x97b720 -> .20 0x9bab50
+"558bec568bf18b0d":
 __thiscall void HUD::ShowItemTextCustomUTF8(Entity_Player* player, char* title, char* subtitle);
 
 // Shows on the "stacked" messages only. The booleans are currently unused and ignored (as of Rep+ v1.9.7.10).
-"558bec5153565733c08d91????????90803a0074??4081c2f401000083f80672??5f5e5b595dc210008b75":
+// PORT 1.9.7.20: confirmed .12 0x97b8b0 -> .20 0x9babe0
+"558bec5153565733c0":
 __thiscall void HUD::ShowStackedItemTextCustomUTF16(wchar_t* title, wchar_t* subtitle, bool unused1, bool unused2);
 
 // Shows on the "stacked" messages only. The first boolean is currently unused and ignored (as of Rep+ v1.9.7.10).
+// PORT 1.9.7.20: UNRESOLVED .12 0x97b790 -> .20 ?: unmatched
 "558bec5153565733c08d91????????90803a0074??4081c2f401000083f80672??5f5e5b595dc2100069c0f4010000":
 __thiscall void HUD::ShowStackedItemTextCustomUTF8(char* title, char* subtitle, bool unused, bool isCurseDisplay);
 
-"5356578db9????????bb06000000":
+// PORT 1.9.7.20: probable .12 0x97b980 -> .20 0x9baca0
+"5156578db1????????bf":
 __thiscall void HUD::ClearStackedItemText();
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec405657a1????????33c5508d45??64a3????????8bf9897d":
+// PORT 1.9.7.20: confirmed .12 0x97bee0 -> .20 0x9bb180
+"558bec6aff68????????64a1????????5083ec48535657a1????????33c5508d45??64a3????????894d??8b75":
 __thiscall void HUD::ShowFortuneText(int * * param_1);
 
+// PORT 1.9.7.20: confirmed .12 0x97afd0 -> .20 0x9ba3d0
 "558bec8b55??85d274??33c0":
 __thiscall void HUD::InvalidateCraftingItem(Entity_Player * player);
 
+// PORT 1.9.7.20: confirmed .12 0x980480 -> .20 0x9c0130
 "558bec51833900":
 __thiscall void HUD::InvalidateItemHistory(bool immediate, bool reset);
 
-"558bec8b55??33c0391174??4081c1e006000083f80872??5dc208008b55??85d2":
+// PORT 1.9.7.20: confirmed .12 0x97af20 -> .20 0x9ba320
+"558bec8b55??33c0391174??4081c1????????83f80872??5dc2????8b55??85d2":
 __thiscall void HUD::FlashChargeBar(Entity_Player* player, int activeSlot);
 
-"558bec8b55??33c0391174??4081c1e006000083f80872??5dc208008b55??83fa04":
+// PORT 1.9.7.20: confirmed .12 0x97af60 -> .20 0x9ba360
+"558bec8b55??33c0391174??4081c1????????83f80872??5dc2????8b55??83fa04":
 __thiscall void HUD::InvalidateActiveItem(Entity_Player* player, int activeSlot);
 
+// PORT 1.9.7.20: confirmed .12 0x980130 -> .20 0x9bfde0
 "558bec83e4f883ec0c53568bc1":
 __thiscall void HUD::AssignPlayerHUDs();
 
@@ -54,6 +70,7 @@ __thiscall void HUD::AssignPlayerHUDs();
 // 1 = Jacob & Esau
 // 2 = Compact (Used for co-op players, and for P1 if there are >2 players)
 // 3 = J&E Compact (Used for J&E if they are not P1 or if there are >3 players)
+// PORT 1.9.7.20: confirmed .12 0x97e4a0 -> .20 0x9bdcd0
 "558bec53568b35????????8bd1":
 __thiscall int HUD::GetPlayerHUDLayout(int playerHudIndex, Entity_Player* player);
 
@@ -67,24 +84,24 @@ struct HUD depends (PlayerHUD, ANM2, StatHUD, HUD_Message, HistoryHUD) { {{
 		return &this->_playerHUD[index];
 	}
 }} 
-    PlayerHUD _playerHUD[8] : 0x0;
-    ANM2 _chargeBarSprite : 0x3798;
-    ANM2 _heartsSprite : 0x39c0;
-    ANM2 _pickupHUDSprite : 0x3ad4;
-    ANM2 _cardsPillsSprite : 0x3be8;
-	HUD_Message _messageMain : 0x3cfc;  // Used for stage/curse text, at least
-	HUD_Message _messageStack[6] : 0x3ef0;  // Used for item text / pills / etc
-	HUD_Message _messagePlayerHUD[4] : 0x4aa8;  // Mini item text streaks displayed near player huds in co-op
-    ANM2 _fortuneSprite : 0x5278;
-	ANM2 _statsSprite : 0x5394;
-	float _bossHPBarFill : 0x54b0;
-	bool _isVisible : 0x54e4;
-	int _hudRefreshType : 0x54e8;
-	int _hudRefreshCountdown : 0x54f0;
-	ANM2 _coopMenuSprite : 0x54f4;
-	ANM2 _inventorySprite : 0x5608;
-	ANM2 _craftingTableSprite : 0x571c;
-	ANM2 _poopSpellsSprite : 0x5830;
-	StatHUD _statHUD : 0x59b4;
-	HistoryHUD _historyHUD : 0x5c64;
-} : 0x5c90;
+    PlayerHUD _playerHUD[8] : 0x0; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(0, 9), (-4, 3), (-8, 2)])
+    ANM2 _chargeBarSprite : 0x3778; // PORT 1.9.7.20: probable 0x3798 -> 0x3778
+    ANM2 _heartsSprite : 0x39a0; // PORT 1.9.7.20: probable 0x39c0 -> 0x39a0
+    ANM2 _pickupHUDSprite : 0x3ab4; // PORT 1.9.7.20: probable 0x3ad4 -> 0x3ab4
+    ANM2 _cardsPillsSprite : 0x3bc8; // PORT 1.9.7.20: probable 0x3be8 -> 0x3bc8
+	HUD_Message _messageMain : 0x3cdc;  // Used for stage/curse text, at least // PORT 1.9.7.20: probable 0x3cfc -> 0x3cdc
+	HUD_Message _messageStack[6] : 0x3ed0;  // Used for item text / pills / etc // PORT 1.9.7.20: confirmed 0x3ef0 -> 0x3ed0
+	HUD_Message _messagePlayerHUD[4] : 0x4a88;  // Mini item text streaks displayed near player huds in co-op // PORT 1.9.7.20: probable 0x4aa8 -> 0x4a88
+    ANM2 _fortuneSprite : 0x5258; // PORT 1.9.7.20: probable 0x5278 -> 0x5258
+	ANM2 _statsSprite : 0x5374; // PORT 1.9.7.20: probable 0x5394 -> 0x5374
+	float _bossHPBarFill : 0x5490; // PORT 1.9.7.20: probable 0x54b0 -> 0x5490
+	bool _isVisible : 0x54cc; // PORT 1.9.7.20: confirmed 0x54e4 -> 0x54cc
+	int _hudRefreshType : 0x54d0; // PORT 1.9.7.20: probable 0x54e8 -> 0x54d0
+	int _hudRefreshCountdown : 0x54d8; // PORT 1.9.7.20: confirmed 0x54f0 -> 0x54d8
+	ANM2 _coopMenuSprite : 0x54dc; // PORT 1.9.7.20: probable 0x54f4 -> 0x54dc
+	ANM2 _inventorySprite : 0x55f0; // PORT 1.9.7.20: probable 0x5608 -> 0x55f0 (bracketed by _coopMenuSprite and _poopSpellsSprite, both -24)
+	ANM2 _craftingTableSprite : 0x5704; // PORT 1.9.7.20: probable 0x571c -> 0x5704 (bracketed by _coopMenuSprite and _poopSpellsSprite, both -24)
+	ANM2 _poopSpellsSprite : 0x5818; // PORT 1.9.7.20: probable 0x5830 -> 0x5818
+	StatHUD _statHUD : 0x59a4; // PORT 1.9.7.20: probable 0x59b4 -> 0x59a4
+	HistoryHUD _historyHUD : 0x5c54; // PORT 1.9.7.20: confirmed 0x5c64 -> 0x5c54
+} : 0x5c80; // PORT 1.9.7.20: size 0x5c90 -> 0x5c80 (tail shift: the last field _historyHUD moved -16)

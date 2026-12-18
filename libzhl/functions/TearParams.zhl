@@ -1,4 +1,5 @@
-"c701000000008bc1c741??00000000c741??0000803f":
+// PORT 1.9.7.20: confirmed .12 0x5ccc40 -> .20 0x5d3950
+"c701000000008bc1c7410400000000c741080000803f":
 __thiscall void TearParams::constructor();
 
 struct TearParams depends (BitSet128, ColorMod) {

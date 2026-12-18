@@ -2,24 +2,24 @@ struct ChallengeParam {
     std_string _name : 0x0; //challenge name
     std_set_int _roomset : 0x18; //roomtype filter
     std_vector_int _collectibleList : 0x20; //list of collectibles
-    std_vector_int _trinketList : 0x2C; //list of trinkets
+    std_vector_int _trinketList : 0x2c; //list of trinkets
     int _startingPill : 0x38;
-    int _startingCard : 0x3C;
+    int _startingCard : 0x3c;
     int _endStage : 0x40; //LevelStage
     int _playerType : 0x44;
     std_vector_int _achievementList : 0x48;
     int _soulHearts : 0x54;
     int _blackHearts : 0x58;
-    int _hearts : 0x5C;
+    int _hearts : 0x5c;
     int _maxHearts : 0x60;
     int _coins : 0x64;
     float _addDamage : 0x68;
-    bool _canShoot : 0x6C;
+    bool _canShoot : 0x6c;
     //bool _isAltPath : 0x6D; //deprecated. Replaced with _pathType
     int _difficulty : 0x70;
     bool _isMegaSatan : 0x74;
     float _minFireRate : 0x78;
-    bool _maxDamage : 0x7C;
+    bool _maxDamage : 0x7c;
     bool _minShotSpeed : 0x7d;
     bool _bigRange : 0x7e;
 	int _pathType : 0x80; // 0 - Sheol/Dark Room, 1 - Cathedral/Chest, 2 - Repentance Path, 3 - Home Path

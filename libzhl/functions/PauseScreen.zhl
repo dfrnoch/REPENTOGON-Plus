@@ -1,7 +1,9 @@
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ecd0000000a1????????33c58945??5657508d45??64a3????????8bf98b0d":
+// PORT 1.9.7.20: probable .12 0x98dda0 -> .20 0x9ceca0
+"558bec83e4f883ec145356578b3d????????8bf183bf????????00":
 __thiscall void PauseScreen::Render();
 
-"558bec515356578bf933d2":
+// PORT 1.9.7.20: confirmed .12 0x98ed80 -> .20 0x9cf190
+"558bec83e4f883ec0c5356578bf9c74424":
 __thiscall void PauseScreen::Show();
 
 struct PauseScreen depends(ANM2, GenericPopup, Menu_Options, CompletionWidget) {
@@ -11,11 +13,11 @@ struct PauseScreen depends(ANM2, GenericPopup, Menu_Options, CompletionWidget) {
     int state : 0x0;
 	// bool notinfocus: 0x4;  // Possibly changed in rep+, uncertain
 	int selectedelement: 0x8;
-	ANM2 mainsprite : 0x2c;
-	ANM2 minisprite : 0x140;
-	ANM2 statssprite : 0x254;
-	ANM2 mystuffminispritebase : 0x368;
+	ANM2 mainsprite : 0x2c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	ANM2 minisprite : 0x140; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	ANM2 statssprite : 0x254; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	ANM2 mystuffminispritebase : 0x368; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
 	// GenericPopup _controllerconnectionpopup : 0x???;  // Went missing in REP+
-	Menu_Options menuoptions : 0x5b0;
-	CompletionWidget completionWidget : 0x840;
-} : 0xdf4;
+	Menu_Options menuoptions : 0x5b0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	CompletionWidget completionWidget : 0xe98; // PORT 1.9.7.20: probable 0x840 -> 0xe98
+} : 0x144c; // PORT 1.9.7.20: size 0xdf4 -> 0x144c (tail shift: the last field completionWidget moved +1624)

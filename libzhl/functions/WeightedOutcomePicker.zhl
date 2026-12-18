@@ -1,9 +1,12 @@
+// PORT 1.9.7.20: confirmed .12 0x495f70 -> .20 0x4a1180
 "558bec83ec0c8bc15356":
 __thiscall unsigned int WeightedOutcomePicker::PickOutcome(RNG rng);
 
-"558bec83ec0c807d??0056":
+// PORT 1.9.7.20: confirmed .12 0x495ee0 -> .20 0x4a10f0
+"558bec83e4f883ec08807d??00":
 __thiscall void WeightedOutcomePicker::AddOutcomeWeight(WeightedOutcomePicker_Outcome outcome, bool unk);
 
+// PORT 1.9.7.20: UNRESOLVED .12 0x49a310 -> .20 0x4a5660: unresolved
 "558bec83ec088b45??5356578bf98b0f2bc1c1f803":
 __thiscall void* WeightedOutcomePicker::InsertOutcomeToVec(WeightedOutcomePicker_Outcome* unk, WeightedOutcomePicker_Outcome* outcome);
 

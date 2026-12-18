@@ -1,22 +1,31 @@
+// PORT 1.9.7.20: confirmed .12 0x70f0e0 -> .20 0x71bb10
 "558bec8379??0075":
-__thiscall void GridEntity_Pit::MakeBridge(GridEntity* parent);
+__thiscall void GridEntity_Pit::MakeBridge(GridEntity* parent, int unk_v20); // PORT 1.9.7.20: signature changed: new argument; non-zero sets state 1 and +0x18 = arg + 10. Note the other bridge states moved up by one (1->2, 2->3)
 
+// PORT 1.9.7.20: confirmed .12 0x70eff0 -> .20 0x71ba20
 "a1????????568b90????????83ba????????20":
 __thiscall void GridEntity_Pit::UpdateCollision();
 
 struct GridEntity_Pit : public GridEntity {
+	{{
+		// PORT 1.9.7.20: pre-1.9.7.20 interface
+		inline void MakeBridge(GridEntity* parent) { this->MakeBridge(parent, 0); }
+	}}
 	__vtable {
 		skip; // Free
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70ed00 -> .20 0x71b730
 		"558bec83e4f883ec14a1????????53":
 		void PostInit();
 		
 		override
-		"558bec83e4f881ec14010000a1????????33c4898424????????538bd9":
+		// PORT 1.9.7.20: confirmed .12 0x70cd70 -> .20 0x719520
+		"558bec83e4f881ec????????a1????????33c4898424????????53568bf15789b424":
         void Update();
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70de30 -> .20 0x71a7e0
 		"558bec83e4f883ec3c5356578d4424":
         void Render(Vector& Offset);
 		
@@ -24,12 +33,12 @@ struct GridEntity_Pit : public GridEntity {
 		skip; // Destroy
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70f120 -> .20 0x71bb60
 		"558bec8b45??c70026000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects
-		skip; // BeginBatches
-		skip; // EndBatches
+		// PORT 1.9.7.20: BeginBatches / EndBatches (1.9.7.12 slots 8, 9) are gone from every GridEntity vtable; InitSubclass moved 10 -> 8
 		skip; // InitSubclass
     };
 } : 0x158;

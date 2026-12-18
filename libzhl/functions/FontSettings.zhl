@@ -1,4 +1,5 @@
-"c741??000000008bc1c70100000000c741??ffff0000":
+// PORT 1.9.7.20: confirmed .12 0x9e8b40 -> .20 0xa340b0
+"c74118000000008bc1":
 __thiscall void FontSettings::constructor();
 
 struct FontSettings  // aka FontRenderSettings

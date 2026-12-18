@@ -1,5 +1,6 @@
 // List contains mod references created by RegisterMod calls only.
-"a1(????????)83c40c8b30":
+// PORT 1.9.7.20: confirmed global .12 0xbe73c0 -> .20 0xc9f87c (site 0x878083)
+"8b15(????????)3bf275??e8":
 reference std_list_ModReference g_Mods;
 
 struct ModReference {

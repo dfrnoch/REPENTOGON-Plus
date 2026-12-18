@@ -1,4 +1,5 @@
-"558bec83ec245356578bf98b0d":
+// PORT 1.9.7.20: probable .12 0x8bc8c0 -> .20 0x8e6d30
+"558bec83ec3c5356578bf98b0d????????897d":
 __thiscall void Menu_OnlineOptions::Update();
 
 struct Menu_OnlineOptions {

@@ -1,38 +1,40 @@
-"558bec6aff68????????64a1????????5083ec24535657a1????????33c5508d45??64a3????????8bd980bb????????00":
+// PORT 1.9.7.20: confirmed .12 0x72a770 -> .20 0x737bd0
+"558bec83ec20a1????????33c58945??53":
 __thiscall bool ItemConfig_Item::IsAvailableEx(unsigned int flags);
 
-"558bec0fb645":
+// PORT 1.9.7.20: confirmed .12 0x6eb950 -> .20 0x6f5d00
+"558bec510fb645":
 __thiscall bool ItemConfig_Item::IsAvailable(unsigned int flags);
 
 struct ItemConfig_Item depends (ItemConfig_Costume)
 {
-    int type : 0x00;
-    int id : 0x04;
-    std_string name : 0x08;
+    int type : 0x0;
+    int id : 0x4;
+    std_string name : 0x8;
     std_string desc : 0x20;
     std_string gfxFilename : 0x38;
     int achievementId : 0x50;
     int cacheFlags : 0x54;
     int addMaxhearts : 0x58;
-    int addHearts : 0x5C;
+    int addHearts : 0x5c;
     int addSoulHearts : 0x60;
     int addBlackHearts : 0x64;
     int addBombs : 0x68;
-    int addKeys : 0x6C;
+    int addKeys : 0x6c;
     int addCoins : 0x70;
     unsigned int maxCharges : 0x74;
     unsigned int maxCooldown : 0x78;
-    short devilprice : 0x7C;
-    short shopPrice : 0x7E;
+    short devilprice : 0x7c;
+    short shopPrice : 0x7e;
     ItemConfig_Costume costume : 0x80;
-    unsigned int chargeType : 0xAC;
-    bool special : 0xB0;
-    bool passiveCache : 0xB1;
-    bool addCostumeOnPickup : 0xB2;
-    bool hidden : 0xB3;
-    bool persistentEffect : 0xB4;
-    bool clearEffectsOnRemove : 0xB5;
-    uint64_t tags : 0xB8;
-    int quality : 0xC0;
-    int craftingQuality : 0xC4;
+    unsigned int chargeType : 0xac;
+    bool special : 0xb0;
+    bool passiveCache : 0xb1;
+    bool addCostumeOnPickup : 0xb2;
+    bool hidden : 0xb3;
+    bool persistentEffect : 0xb4;
+    bool clearEffectsOnRemove : 0xb5;
+    uint64_t tags : 0xb8;
+    int quality : 0xc0;
+    int craftingQuality : 0xc4;
 } : 0xE0;

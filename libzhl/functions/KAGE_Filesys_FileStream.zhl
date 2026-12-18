@@ -1,4 +1,5 @@
-"c706(????????)c746??0200000085c0":
+// PORT 1.9.7.20: confirmed global .12 0xb334e4 -> .20 0xba79b4 (site 0xa3f178)
+"c706(????????)c746??????????85c074??50ba????????c745":
 reference void* KAGE_Filesys_FileStream_vftable;
 
 // Shared base class for File and SteamCloudFile.
@@ -17,11 +18,18 @@ struct KAGE_Filesys_FileStream : public KAGE_Filesys_IFile {
         //  uint32_t ReadLine(char* buffer, uint32_t maxSize);
         //  uint32_t Write(const void* buffer, uint32_t elementSize, uint32_t elementCount);
         //  void Flush();
-        pure bool OpenRead(const char* filePath);
-        pure bool OpenWrite(const char* filePath);
-        pure void CloseFile();
+        // PORT 1.9.7.20: slots reordered. 1.9.7.12: OpenRead 9, OpenWrite 10, CloseFile 11, IsOpen 12, Close 13, GetFilePath 14.
+        // 1.9.7.20 (FileStream vtable 0xba79b4, File 0xbc3274): IsOpen 0xa3f1e0, Close 0xa3f1f0, GetFilePath 0x427ce0, OpenRead 0xa3f260,
+        // OpenWrite 0xa3f290 (now ret 8, the 2nd argument is not read), CloseFile still pure.
         pure bool IsOpen();
         pure void Close();
         pure const char* GetFilePath();
+        pure bool OpenRead(const char* filePath);
+        pure bool OpenWrite(const char* filePath, int unused_v20);
+        pure void CloseFile();
     };
+    {{
+        // PORT 1.9.7.20: pre-1.9.7.20 interface
+        inline bool OpenWrite(const char* filePath) { return this->OpenWrite(filePath, 0); }
+    }}
 } : 0xC;

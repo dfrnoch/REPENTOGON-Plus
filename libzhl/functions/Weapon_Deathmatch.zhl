@@ -7,7 +7,8 @@ struct Weapon_Deathmatch : public Weapon { {{
 		skip; // Update
 
         override
-        "558bec83e4f883ec2c538b5d10568b7508":
+        // PORT 1.9.7.20: confirmed .12 0x9d4c50 -> .20 0xa1c410
+        "558bec83e4f883ec2c538b5d??56":
         void Fire(const Vector& pos, bool IsShooting, bool IsInterpolated);
 
 		skip; // Reset

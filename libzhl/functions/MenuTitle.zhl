@@ -1,7 +1,9 @@
+// PORT 1.9.7.20: UNRESOLVED .12 0x9c4720 -> .20 0xa07f40: unresolved
 "558bec6aff68????????64a1????????5081ec8400000053":
 __thiscall void Menu_Title::Update();
 
-"558bec83e4f081ecc8000000a1????????33c4898424????????a1": //this is just menu_fucking_game::Render !!
+// PORT 1.9.7.20: confirmed .12 0x959ec0 -> .20 0x998fb0
+"538bdc83ec0883e4f083c404558b6b??896c24??8bec81ec????????a1????????33c58945??a1????????56": //this is just menu_fucking_game::Render !!
 __thiscall void Menu_Title::Render();
 
 struct Menu_Title depends (ANM2) {
@@ -11,4 +13,4 @@ struct Menu_Title depends (ANM2) {
     float PositionX : 0x0;
     float PositionY : 0x4;
     ANM2 TitleScreenSprite : 0x8;
-} : 0x124;
+} : 0x120; // PORT 1.9.7.20: size 0x124 -> 0x120 (MenuManager::_menuSave, which follows the embedded Menu_Title, moved 0x2f8 -> 0x2f4 (2 aligned accesses) while the start of _menuTitle did not move; which Menu_Title field lost the 4 bytes is unknown)

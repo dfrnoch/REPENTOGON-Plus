@@ -20,7 +20,7 @@ struct History_HistoryItem
     int _time : 0x0;
 	bool _isTrinket : 0x4;
     int _itemID : 0x8;
-    int _levelStage : 0xC;
+    int _levelStage : 0xc;
     int _stageType : 0x10;
     int _roomType : 0x14;
     int _itemPoolType : 0x18;

@@ -1,9 +1,11 @@
-"558bec51568bf157807e??0075":
+// PORT 1.9.7.20: probable .12 0x9f1fe0 -> .20 0xa3edb0
+"558bec5156578bf98b47":
 __thiscall void* KAGE_Filesys_SaveManager::OpenSaveFileForReading(int param_1);
 
 
 struct KAGE_Filesys_SaveManager  {
 };
 
-"b9(????????)57e8????????8bd8":
+// PORT 1.9.7.20: confirmed global .12 0xbce42c -> .20 0xc83478 (site 0x91267a)
+"b9(????????)56ffd285f6":
 reference KAGE_Filesys_SaveManager g_SaveManager;

@@ -1,6 +1,8 @@
-"558bec56578bf9807f??00":
+// PORT 1.9.7.20: confirmed .12 0x71c160 -> .20 0x7290c0
+"558bec5156578bf9807f??0075":
 __thiscall bool History::RemoveHistoryItemByIndex(int index);
 
+// PORT 1.9.7.20: confirmed .12 0x71bfd0 -> .20 0x728f30
 "558bec83ec085356578bf9807f??00":
 __thiscall void History::AddHistoryItem(History_HistoryItem* historyItem);
 

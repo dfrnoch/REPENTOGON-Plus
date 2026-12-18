@@ -1,3 +1,4 @@
+// PORT 1.9.7.20: confirmed .12 0x419ad0 -> .20 0x41f9b0
 "558bec83ec10568bf1f30f1046":
 __thiscall void Point::UpdateNormal(Vector* unk);
 

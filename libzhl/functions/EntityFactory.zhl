@@ -1,4 +1,5 @@
-"558bec518b45??535657":
+// PORT 1.9.7.20: probable .12 0x6ec540 -> .20 0x6f69e0
+"558bec518b45??538bd956573d":
 __thiscall Entity* EntityFactory::Create(unsigned int type, bool force);
 
 struct EntityFactory depends(Entity, Entity_Familiar, Entity_Pickup){
