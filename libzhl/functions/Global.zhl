@@ -3443,8 +3443,11 @@ reference char* g_KAGEInputController; // This is very likely not correct, but I
 
 // The last thing that's run by this function is KAGE_engine_startup_base, which returns a bool.
 // The caller never makes use of the returned AL value, so it's unknown if this is meant to return a bool or void.
-// PORT 1.9.7.20: UNRESOLVED .12 0xa2ab60 -> .20 ?: unmatched; old pattern hit 1 place(s) in .20 and was made unmatchable
-"0f0b0f0b0f0b0f0b53576a00":
+// PORT 1.9.7.20: confirmed (integration) .12 0xa2ab60 -> .20 0xa7f3f0. Called from IsaacMain (.20 0x9467d5,
+// ecx=argc, edx=argv, as .12 0x90ad79); SteamAPI_Init("SteamUtils010"), srand, SetThreadExecutionState,
+// timeGetDevCaps/timeBeginPeriod, then the engine start-up proper (.20 call 0xa91b60(argc, argv), .12 tail jmp
+// 0xa39290). REPENTOGON's hook loads the OpenGL function pointers after it returns.
+"558bec83ec??5356576a0068????????8955f0894dec":
 cleanup void KAGE_EngineStartup(int numArgs<ecx>, const char** args<edx>);
 
 // PORT 1.9.7.20: confirmed .12 0x981ae0 -> .20 0x9c1760

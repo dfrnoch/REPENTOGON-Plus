@@ -110,9 +110,9 @@ __thiscall bool Manager::IsSteamCloudEnabled();
 "558bec6aff68????????64a1????????50535657a1????????33c5508d45??64a3????????8bd98d8b":
 __thiscall void Manager::destructor();
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x92df00 -> .20 0xaa4350: unresolved; old pattern hit 1 place(s) in .20 and was made unmatchable
-"0f0b0f0b0f0b0f0ba1????????8b80????????83f813":
-static char* Manager::GetLanguage();
+// PORT 1.9.7.20: Manager::GetLanguage (.12 0x92df00) is inlined everywhere in 1.9.7.20 (e.g. .20 0x96a443:
+// mov eax,[g_Manager]; mov eax,[eax+0x4abf0]; cmp eax,0x13; switch). The sig agent's candidate 0xaa4350 is GLFW's
+// EGL error string function. Re-implemented in IsaacRepentance_static.cpp (declared in the struct below).
 
 struct Manager depends (Seeds, GameState, StringTable, PersistentGameData, NightmareScene, UnknownGameStartStruct, ModManager, KAGE_SmartPointer_ImageBase, Cutscene, OptionsConfig, AchievementOverlay, SoundEffects, ItemConfig, EntityConfig, ANM2, Font, ChallengeParam, Music, NetplayManager, DailyChallenge) { {{
 	inline int GetState() { return this->_state; }
@@ -133,7 +133,9 @@ struct Manager depends (Seeds, GameState, StringTable, PersistentGameData, Night
 	inline NetplayManager* GetNetplayManager() { return &this->_netplayManager; }
 	// PORT 1.9.7.20: pre-1.9.7.20 interface; 1.9.7.20 no longer takes a vertex descriptor
 	static inline KAGE_SmartPointer_ImageBase* LoadImage(KAGE_SmartPointer_ImageBase* result, const char* path, KAGE_Graphics_ImageBase_VertexAttributeDescriptor* descriptor, bool unk) { return LoadImage(result, path); }
-}} 
+	// PORT 1.9.7.20: inlined in 1.9.7.20, re-implemented in IsaacRepentance_static.cpp
+	static LIBZHL_API char* GetLanguage();
+}}
 	
 	int _state : 0x8;
 	uint32_t _currentSaveSlot : 0x10;

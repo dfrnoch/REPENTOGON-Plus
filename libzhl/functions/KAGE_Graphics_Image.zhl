@@ -9,86 +9,85 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
     // the eight Render overloads and the GetWidth/GetHeight/GetPaddedWidth/GetPaddedHeight getters are no longer virtual
     // (no getters in the .20 ImagePng/ImagePcx/ImageRGBA vtables), and Free (scalar deleting destructor, ImagePng object size 0x68)
     // is slot 13 of ImagePng 0xbc5388. The slot list below is the 1.9.7.12 layout: pure calls through it are wrong in 1.9.7.20.
+    {{
+	// PORT 1.9.7.20 (integration): GetWidth/GetHeight/GetPaddedWidth/GetPaddedHeight are no longer virtual in 1.9.7.20.
+	// Width/height are the fields at +0x10/+0x14 (bounds checks of ImagePng GetTexel .20 0xa89a40); the padded size
+	// follows at +0x18/+0x1c (reset together with them, .20 0xa89bd0; same w,h,pw,ph order as the .12 getters).
+	inline int GetWidth() { return *(int*)((char*)this + 0x10); }
+	inline int GetHeight() { return *(int*)((char*)this + 0x14); }
+	inline int GetPaddedWidth() { return *(int*)((char*)this + 0x18); }
+	inline int GetPaddedHeight() { return *(int*)((char*)this + 0x1c); }
+    }}
+    // PORT 1.9.7.20 (integration): 1.9.7.20 ImageBase vtable (.20 0xba63ac / ImagePng 0xbc5388), 24 slots. Only Free is called
+    // through it (ReferenceCount_ImageBase::DecrementReference: .12 call [eax+0x60] -> .20 call [eax+0x34], slot 13).
+    // The unresolved signature members that used to sit in the .12 vtable list are declared below the struct.
     __vtable {
-		skip; // IsLoaded
-		skip; // IsProcedural
-
-		// Returns the (batched) vertex buffer for this specific render, so that shader specific attributes may be submitted.
-		// Position, Color and Texture Coordinates are already submitted by the function, if they are defined as such in the VertexAttributeDescriptor
-        // PORT 1.9.7.20: UNRESOLVED .12 0x9e2170 -> .20 ?: unmatched
-        "558bec83ec248b4508568bf10f1000":
-        float* Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& colTopLeft, const KColor& colTopRight, const KColor& colBottomLeft, const KColor& colBottomRight);
-		
-		// Returns the (batched) vertex buffer for this specific render, so that shader specific attributes may be submitted.
-		// Position, Color and Texture Coordinates are already submitted by the function, if they are defined as such in the VertexAttributeDescriptor
-        // PORT 1.9.7.20: UNRESOLVED .12 0x9e2150 -> .20 ?: unmatched
-        "558bec8b45108b1150505050ff750cff7508ff5208":
-        float* Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& color);
-		
-		skip; // Render
-		skip; // Render
-		skip; // Render
-		skip; // Render
-		skip; // Render
-		skip; // Render
-
-		pure int GetWidth();
-		pure int GetHeight();
-		pure int GetPaddedWidth();
-		pure int GetPaddedHeight();
-
-		skip; // GetBytesPerPixel
-	
-		// PORT 1.9.7.20: UNRESOLVED .12 0x9e2210 -> .20 ?: unmatched
-		"558bec83e4f883ec1c8b55":
-		void SetVertexFormat(const KAGE_Graphics_ImageBase_VertexAttributeDescriptor& vertexFormat);
-
-		skip; // SetFilterMode
-		skip; // SetWrapMode
-		skip; // IsPalleted
-		skip; // SetPalette
-		skip; // SetTexel
-		skip; // GetTexel
-
-		// PORT 1.9.7.20: UNRESOLVED .12 0xa4c840 -> .20 ?: unmatched
-		"558bec51a0":
-		void GetTexelRegion(int x, int y, uint32_t width, uint32_t height, void* buffer);
-
-		skip; // RenderTexturedTriangle
-		pure void Free(unsigned int flags);
-		skip; // Load
-		skip; // Load
-		skip; // Load
-		skip; // SwapBatches
-		skip; // FreeBatches
-		skip; // Unload
-		skip; // Reload
-		skip; // UnloadImageData
-		skip; // Bind
-		skip; // ApplyPallete
-
-		// PORT 1.9.7.20: UNRESOLVED .12 0x9e2d20 -> .20 0xa2c3e0: unresolved
-		"558bec83ec2c57":
-		void apply_image();
-
-		skip; // SetTexelData (exclusive to ImagePlatformBase)
+		skip; // 0 IsLoaded
+		skip; // 1 IsProcedural
+		skip; // 2
+		skip; // 3
+		skip; // 4
+		skip; // 5
+		skip; // 6
+		skip; // 7
+		skip; // 8
+		skip; // 9
+		skip; // 10
+		skip; // 11
+		skip; // 12
+		pure void Free(unsigned int flags); // 13
+		skip; // 14
+		skip; // 15
+		skip; // 16
+		skip; // 17
+		skip; // 18
+		skip; // 19
+		skip; // 20
+		skip; // 21
+		skip; // 22
+		skip; // 23
     };
 
-	uint64_t _flags : 0x10;
-	uint32_t _predefinedShader: 0x20;
-	uint32_t _minFilterMode : 0x24;
-	uint32_t _magFilterMode : 0x28;
-	uint32_t _wrapSMode : 0x2c;
-	uint32_t _wrapTMode : 0x30;
-	uint8_t* _vertexFormat : 0x34;
-	uint8_t _numVertexAttributes : 0x38;
-	uint16_t _vertexFormatStride : 0x3a;
-	char* _name : 0x3c;
-	vector_RenderBatchPtr _renderBatches : 0x40;
-	KAGE_Graphics_RenderBatch* _lastRenderBatch : 0x4c;
-	vector_RenderBatchPtr _reusableTransparentRenderBatches : 0x50;
-	KAGE_Graphics_RenderBatch* _lastTransparentRenderBatch : 0x5c;
+	// PORT 1.9.7.20 (integration): the image classes were rewritten. The flags moved to +0x8 (IsLoaded/IsProcedural, .12 0x9e1e40
+	// [ecx+0x10]&1 -> .20 0xa2bd50 [ecx+0x8]&1); width/height are at +0x10/+0x14 (see GetWidth above). The other fields keep
+	// their .12 offsets under a _v12 prefix (the generator needs the types declared); they are NOT valid in 1.9.7.20.
+	uint32_t _flags : 0x8;
+	uint32_t _v12_predefinedShader : 0x20;
+	uint32_t _v12_minFilterMode : 0x24;
+	uint32_t _v12_magFilterMode : 0x28;
+	uint32_t _v12_wrapSMode : 0x2c;
+	uint32_t _v12_wrapTMode : 0x30;
+	uint8_t* _v12_vertexFormat : 0x34;
+	uint8_t _v12_numVertexAttributes : 0x38;
+	uint16_t _v12_vertexFormatStride : 0x3a;
+	char* _v12_name : 0x3c;
+	vector_RenderBatchPtr _v12_renderBatches : 0x40;
+	KAGE_Graphics_RenderBatch* _v12_lastRenderBatch : 0x4c;
+	vector_RenderBatchPtr _v12_reusableTransparentRenderBatches : 0x50;
+	KAGE_Graphics_RenderBatch* _v12_lastTransparentRenderBatch : 0x5c;
 } : 0x80;
+
+// PORT 1.9.7.20 (integration): the .12 vtable members below are unresolved in 1.9.7.20 (calls are guarded, hooks skipped).
+// PORT 1.9.7.20: UNRESOLVED .12 0x9e2170 -> .20 ?: unmatched
+"558bec83ec248b4508568bf10f1000":
+__thiscall float* KAGE_Graphics_ImageBase::Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& colTopLeft, const KColor& colTopRight, const KColor& colBottomLeft, const KColor& colBottomRight);
+
+// PORT 1.9.7.20: UNRESOLVED .12 0x9e2150 -> .20 ?: unmatched
+"558bec8b45108b1150505050ff750cff7508ff5208":
+__thiscall float* KAGE_Graphics_ImageBase::Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& color);
+
+// PORT 1.9.7.20: UNRESOLVED .12 0x9e2210 -> .20 ?: unmatched
+"558bec83e4f883ec1c8b55":
+__thiscall void KAGE_Graphics_ImageBase::SetVertexFormat(const KAGE_Graphics_ImageBase_VertexAttributeDescriptor& vertexFormat);
+
+// PORT 1.9.7.20: UNRESOLVED .12 0xa4c840 -> .20 ?: unmatched
+"558bec51a0":
+__thiscall void KAGE_Graphics_ImageBase::GetTexelRegion(int x, int y, uint32_t width, uint32_t height, void* buffer);
+
+// PORT 1.9.7.20: UNRESOLVED .12 0x9e2d20 -> .20 0xa2c3e0: unresolved
+"558bec83ec2c57":
+__thiscall void KAGE_Graphics_ImageBase::apply_image();
+
 
 // PORT 1.9.7.20: UNRESOLVED .12 0x9e2ec0 -> .20 ?: unmatched; old pattern hit 2 place(s) in .20 and was made unmatchable
 "0f0b0f0b0f0b0f0b538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec385657a1????????33c5508d45??64a3????????8bf18975":

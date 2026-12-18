@@ -16,12 +16,12 @@ struct LayerState depends (KAGE_SmartPointer_ImageBase, LayerData, Vector, Color
     {
         this->_spriteSheet = image;
         auto* img = image.image;
-        if (img)
+        if (img) // PORT 1.9.7.20: the layer keeps its current filter/wrap modes
         {
-            this->_minFilterMode = img->_minFilterMode;
-            this->_magFilterMode = img->_magFilterMode;
-            this->_wrapSMode = img->_wrapSMode;
-            this->_wrapTMode = img->_wrapTMode;
+            // this->_minFilterMode = img->_minFilterMode; // PORT 1.9.7.20: no established image field offset
+            // this->_magFilterMode = img->_magFilterMode; // PORT 1.9.7.20: no established image field offset
+            // this->_wrapSMode = img->_wrapSMode; // PORT 1.9.7.20: no established image field offset
+            // this->_wrapTMode = img->_wrapTMode; // PORT 1.9.7.20: no established image field offset
         }
 
         this->_spriteSheetLoaded = img != nullptr;

@@ -1,7 +1,66 @@
 #include "IsaacRepentance.h"
 #include "Log.h"
+#include "SigScan.h"
+#include "HookSystem_private.h"
 #include <cmath>
 #include <regex>
+
+// PORT 1.9.7.20: Manager::GetLanguage is inlined in 1.9.7.20 (.20 0x96a443 and others). Same language id
+// (StringTable::language, Manager+0x4abf0) and same id -> code table as the 1.9.7.12 function (0x92df00);
+// 1.9.7.20's inlined copies spell Japanese "ja", the 1.9.7.12 function returned "jp", which is kept here
+// because REPENTOGON and mods compare against it.
+char* Manager::GetLanguage() {
+	static const char* const codes[] = {
+		"en", "en", "jp", "fr", "es", "de", "it", "nl", "pt", "pt",
+		"ru", "kr", "zh", "zh", "fi", "sv", "da", "nn", "pl", "tr"
+	};
+	if (!g_Manager)
+		return (char*)"en";
+	const uint32_t id = g_Manager->_stringTable.language;
+	return (char*)(id < sizeof(codes) / sizeof(codes[0]) ? codes[id] : "XX");
+}
+
+// PORT 1.9.7.20: InputManager queries. 1.9.7.20 replaced IsButtonPressed/IsButtonTriggered/IsActionPressed/
+// IsActionTriggered with InputManager::QueryDevices (vtable slot 29) + a predicate per query; see Input.zhl.
+// Patterns: the four predicates share one body and differ only in the device vtable slot (0x28/0x2c/0x30/0x34).
+void* InputManager::GetQueryPredicate(int kind) {
+	static void* predicates[NUM_QUERY_PREDICATES] = { nullptr };
+	static bool scanned = false;
+	if (!scanned) {
+		static const char* const sigs[NUM_QUERY_PREDICATES] = {
+			"558bec6aff68????????64a1????????5053a1????????33c5508d45??64a3????????c745fc000000008b4d088b018b50288b4510ff30ffd2", // .20 0xa3a910 button pressed
+			"558bec6aff68????????64a1????????5053a1????????33c5508d45??64a3????????c745fc000000008b4d088b018b502c8b4510ff30ffd2", // .20 0xa3a9b0 button triggered
+			"558bec6aff68????????64a1????????5053a1????????33c5508d45??64a3????????c745fc000000008b4d088b018b50308b4510ff30ffd2", // .20 0xa3ab10 action pressed
+			"558bec6aff68????????64a1????????5053a1????????33c5508d45??64a3????????c745fc000000008b4d088b018b50348b4510ff30ffd2", // .20 0xa3abb0 action triggered
+		};
+		for (int i = 0; i < NUM_QUERY_PREDICATES; ++i) {
+			SigScan scan(sigs[i]);
+			if (scan.Scan()) {
+				predicates[i] = scan.GetAddress<void*>();
+				ZHL::Log("[INFO] InputManager query predicate %d at %p\n", i, predicates[i]);
+			}
+			else {
+				ZHL::Log("[ERROR] InputManager query predicate %d not found, input queries of that kind return false\n", i);
+			}
+		}
+		scanned = true;
+	}
+	return kind >= 0 && kind < NUM_QUERY_PREDICATES ? predicates[kind] : nullptr;
+}
+
+static bool QueryInput(InputManager* input, int kind, int key, int controllerid, int unk) {
+	void* predicate = InputManager::GetQueryPredicate(kind);
+	if (!predicate || !Definition::IsResolved("InputManager::QueryDevices"))
+		return false;
+	int arg = key;
+	// .12 "unk" was an optional out pointer for the matching device; 1.9.7.20 writes the device id to the same slot.
+	return input->QueryDevices(controllerid, predicate, &arg, nullptr, (int*)unk);
+}
+
+bool InputManager::IsButtonPressed(int btn, int controllerid, int unk) { return QueryInput(this, BUTTON_PRESSED, btn, controllerid, unk); }
+bool InputManager::IsButtonTriggered(int btn, int controllerid, int unk) { return QueryInput(this, BUTTON_TRIGGERED, btn, controllerid, unk); }
+bool InputManager::IsActionPressed(int btn, int controllerid, int unk) { return QueryInput(this, ACTION_PRESSED, btn, controllerid, unk); }
+bool InputManager::IsActionTriggered(int btnaction, int controllerid, int unk) { return QueryInput(this, ACTION_TRIGGERED, btnaction, controllerid, unk); }
 
 bool Room::IsValidRailType(int rail) {
 	if (rail < 0 || rail > RailType::RAIL_NONE) {

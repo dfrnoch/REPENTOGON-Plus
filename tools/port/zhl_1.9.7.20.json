@@ -6,7 +6,8 @@
    "confirmed": "identity backed by >= 2 independent kinds of evidence (strings, call graph, Lua registration, vtable, .17 composition, locality, votes) and same calling interface",
    "probable": "one strong kind of evidence, or a manual review with the reason in evidence",
    "unresolved": "no trustworthy .20 identity; the entry is left to fail loudly at load"
-  }
+  },
+  "integration": "port-1.9.7.20: ANM2::destructor, KAGE_EngineStartup, InputManager::QueryDevices/GetActionValue resolved; Manager::GetLanguage and the four InputManager bool queries re-implemented in C++ (no signature)"
  },
  "entries": [
   {
@@ -745,14 +746,16 @@
    "index": 27,
    "name": "ANM2::destructor",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "probable",
    "va12": "0x403790",
-   "va20": null,
-   "evidence": [],
+   "va20": "0x4093f0",
+   "evidence": [
+    "manual (integration): out-of-line ANM2 destructor (122 callers): calls ANM2::Reset .20 0x409190 (= .12 0x403530) then the member destructors; 0x409110 is a copy-and-swap assignment"
+   ],
    "abi_diff": [
     "ret [0]->[276]"
    ],
-   "pattern20": null
+   "pattern20": "558bec6aff68????????64a1????????505156a1????????33c5508d45??64a3????????8bf1e8????????8d4e??e8????????8d4e??e8????????8d4e??e8????????8bcee8"
   },
   {
    "file": "ANM2.zhl",
@@ -13501,11 +13504,13 @@
    "index": 3,
    "name": "KAGE_EngineStartup",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "confirmed",
    "va12": "0xa2ab60",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "va20": "0xa7f3f0",
+   "evidence": [
+    "manual (integration): called from IsaacMain .20 0x9467d5 with ecx=argc/edx=argv as .12 0x90ad79; strings SteamUtils010; same sequence SteamAPI_Init/srand/timeBeginPeriod then engine start-up"
+   ],
+   "pattern20": "558bec83ec??5356576a0068????????8955f0894dec"
   },
   {
    "file": "Global.zhl",
@@ -15586,148 +15591,6 @@
     "locality"
    ],
    "pattern20": "568bf1807e??0074??837e??00"
-  },
-  {
-   "file": "Input.zhl",
-   "index": 0,
-   "name": "InputManager::IsActionTriggered",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ee200",
-   "va20": null,
-   "evidence": [
-    "manual: InputManager query functions were merged in .20 into the virtual query dispatcher 0xa3b180 (KAGE Input Manager vtable 0xbc3350 slot 29) taking a predicate callback (0xa3abb0 = triggered test); call sites now do `call [vtbl+0x74]`. Needs a code-level port, not a signature."
-   ],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 1,
-   "name": "InputManager::IsButtonTriggered",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9edf60",
-   "va20": null,
-   "evidence": [
-    "manual: InputManager query functions were merged in .20 into the virtual query dispatcher 0xa3b180 (KAGE Input Manager vtable 0xbc3350 slot 29) taking a predicate callback (0xa3abb0 = triggered test); call sites now do `call [vtbl+0x74]`. Needs a code-level port, not a signature."
-   ],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 2,
-   "name": "InputManager::IsActionPressed",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ee140",
-   "va20": null,
-   "evidence": [
-    "manual: InputManager query functions were merged in .20 into the virtual query dispatcher 0xa3b180 (KAGE Input Manager vtable 0xbc3350 slot 29) taking a predicate callback (0xa3abb0 = triggered test); call sites now do `call [vtbl+0x74]`. Needs a code-level port, not a signature."
-   ],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 3,
-   "name": "InputManager::IsButtonPressed",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9edea0",
-   "va20": null,
-   "evidence": [
-    "manual: InputManager query functions were merged in .20 into the virtual query dispatcher 0xa3b180 (KAGE Input Manager vtable 0xbc3350 slot 29) taking a predicate callback (0xa3abb0 = triggered test); call sites now do `call [vtbl+0x74]`. Needs a code-level port, not a signature."
-   ],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 4,
-   "name": "InputManager::GetActionValue",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ee2e0",
-   "va20": null,
-   "evidence": [
-    "manual: InputManager query functions were merged in .20 into the virtual query dispatcher 0xa3b180 (KAGE Input Manager vtable 0xbc3350 slot 29) taking a predicate callback (0xa3abb0 = triggered test); call sites now do `call [vtbl+0x74]`. Needs a code-level port, not a signature."
-   ],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 5,
-   "name": "InputManager::GetDeviceNameByIdx",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9edc10",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 6,
-   "name": "InputManager::GetFirstActionButton",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ee820",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 7,
-   "name": "InputManager::GetActionButtons",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ee850",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 8,
-   "name": "InputManager::GetControllerButtonFrame",
-   "kind": "function",
-   "grade": "confirmed",
-   "va12": "0x934130",
-   "va20": "0x971860",
-   "evidence": [
-    "locality"
-   ],
-   "pattern20": "558bec8b45??83f811"
-  },
-  {
-   "file": "Input.zhl",
-   "index": 9,
-   "name": "g_InputManagerBase",
-   "kind": "reference",
-   "grade": "confirmed",
-   "global12": "0xbce438",
-   "global20": "0xc80068",
-   "site20": "0x691e08",
-   "capture_is_address": true,
-   "evidence": [
-    "alignment votes 34/34 agree"
-   ],
-   "pattern20": "b9(????????)5068????????6afeffd2"
-  },
-  {
-   "file": "Input.zhl",
-   "index": 10,
-   "name": "InputDeviceBase::Initialize",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ec6a0",
-   "va20": null,
-   "evidence": [
-    "locality"
-   ],
-   "abi_diff": [
-    "ret [4]->[0]"
-   ],
-   "pattern20": null
   },
   {
    "file": "Isaac.zhl",
@@ -20567,20 +20430,6 @@
   {
    "file": "Manager.zhl",
    "index": 26,
-   "name": "Manager::GetLanguage",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x92df00",
-   "va20": null,
-   "evidence": [],
-   "abi_diff": [
-    "regs []->['ecx']"
-   ],
-   "pattern20": null
-  },
-  {
-   "file": "Manager.zhl",
-   "index": 27,
    "name": "g_Manager",
    "kind": "reference",
    "grade": "confirmed",
@@ -26578,6 +26427,109 @@
    "va20": null,
    "evidence": [
     "locality"
+   ],
+   "pattern20": null
+  },
+  {
+   "file": "Input.zhl",
+   "name": "InputManager::QueryDevices",
+   "kind": "function",
+   "grade": "confirmed",
+   "va12": null,
+   "va20": "0xa3b180",
+   "evidence": [
+    "manual (integration): KAGE Input Manager vtable 0xbc3350 slot 29 (call [vtbl+0x74] at the former IsActionTriggered/... call sites); predicates 0xa3a910/0xa3a9b0/0xa3ab10/0xa3abb0 call device slots 0x28/0x2c/0x30/0x34"
+   ],
+   "pattern20": "558bec6aff68????????64a1????????5083ec10535657a1????????33c5508d45??64a3????????8bd98b4d0883f9ff0f85",
+   "index": 0
+  },
+  {
+   "file": "Input.zhl",
+   "index": 1,
+   "name": "InputManager::GetActionValue",
+   "kind": "function",
+   "grade": "confirmed",
+   "va12": "0x9ee2e0",
+   "va20": "0xa3ac50",
+   "evidence": [
+    "manual (integration): same (action, controllerid, unk) -> float wrapper around QueryDevices with predicate 0xa3ac80 (device slot 0x38 = .12 slot 0x28)"
+   ],
+   "pattern20": "558bec51ff75108b018d55fc528d5508c745fc000000005268????????ff750cff5074d945fc8be55dc20c00cccccccc558bec6aff68????????64a1????????505153a1????????33c5508d45??64a3????????c745fc000000008b4d088b018b4038"
+  },
+  {
+   "file": "Input.zhl",
+   "index": 2,
+   "name": "InputManager::GetDeviceNameByIdx",
+   "kind": "function",
+   "grade": "unresolved",
+   "va12": "0x9edc10",
+   "va20": null,
+   "evidence": [],
+   "pattern20": null
+  },
+  {
+   "file": "Input.zhl",
+   "index": 3,
+   "name": "InputManager::GetFirstActionButton",
+   "kind": "function",
+   "grade": "unresolved",
+   "va12": "0x9ee820",
+   "va20": null,
+   "evidence": [],
+   "pattern20": null
+  },
+  {
+   "file": "Input.zhl",
+   "index": 4,
+   "name": "InputManager::GetActionButtons",
+   "kind": "function",
+   "grade": "unresolved",
+   "va12": "0x9ee850",
+   "va20": null,
+   "evidence": [],
+   "pattern20": null
+  },
+  {
+   "file": "Input.zhl",
+   "index": 5,
+   "name": "InputManager::GetControllerButtonFrame",
+   "kind": "function",
+   "grade": "confirmed",
+   "va12": "0x934130",
+   "va20": "0x971860",
+   "evidence": [
+    "locality"
+   ],
+   "pattern20": "558bec8b45??83f811"
+  },
+  {
+   "file": "Input.zhl",
+   "index": 6,
+   "name": "g_InputManagerBase",
+   "kind": "reference",
+   "grade": "confirmed",
+   "global12": "0xbce438",
+   "global20": "0xc80068",
+   "site20": "0x691e08",
+   "capture_is_address": true,
+   "evidence": [
+    "alignment votes 34/34 agree"
+   ],
+   "pattern20": "b9(????????)5068????????6afeffd2"
+  },
+  {
+   "file": "Input.zhl",
+   "index": 7,
+   "name": "InputDeviceBase::Initialize",
+   "kind": "function",
+   "grade": "unresolved",
+   "va12": "0x9ec6a0",
+   "va20": null,
+   "evidence": [
+    "locality"
+   ],
+   "abi_diff": [
+    "ret [4]->[0]"
    ],
    "pattern20": null
   }
