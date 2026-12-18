@@ -3,6 +3,7 @@
 #include "mologie_detours.h"
 #include "Log.h"
 #include "SigScan.h"
+#include "PortCompat.h"
 #include <unordered_map>
 #include <map>
 #include <string>
@@ -113,20 +114,70 @@ void FunctionDefinition::SetName(const char *name, const char *type)
 
 Definition::Definition(const char* sig) : _sig(sig) { }
 
+// 1.9.7.20 port: a few definitions have no trustworthy 1.9.7.20 counterpart (see the
+// "PORT 1.9.7.20: UNRESOLVED" comments in libzhl/functions). They are left null instead of
+// aborting the whole load: hooks on them are skipped (FunctionHook_private::Install) and
+// callers check Definition::IsResolved(). If many more definitions than that are missing
+// the game is most likely an unsupported version, so the load is still aborted then.
+static constexpr size_t MAX_TOLERATED_MISSING_DEFINITIONS = 64;
+
 bool Definition::Init()
 {
-	bool ok = true;
 	SigScan::Init();
+	g_missing.clear();
 
 	for(Definition* definition: Defs())
 	{
-		if (!definition->Load()) {
+		definition->_resolved = definition->Load() != 0;
+		if (!definition->_resolved) {
 			g_missing.push_back(std::make_tuple(definition->IsFunction(), definition->GetName()));
-			ok = false;
+			ZHL::Log("[WARN] Unresolved %s %s: %s\n", definition->IsFunction() ? "function" : "variable",
+				definition->GetName(), g_defLastError);
 		}
 	}
 
-	return ok;
+	if (!g_missing.empty()) {
+		FILE* f = nullptr;
+		if (fopen_s(&f, "zhl_unresolved.log", "w") == 0 && f) {
+			fprintf(f, "%u ZHL definition(s) could not be found in this game version:\n", (unsigned)g_missing.size());
+			for (auto const& [isFunction, name] : g_missing) {
+				fprintf(f, "%s (%s)\n", name, isFunction ? "function" : "variable");
+			}
+			fclose(f);
+		}
+	}
+
+	return g_missing.size() <= MAX_TOLERATED_MISSING_DEFINITIONS;
+}
+
+bool Definition::IsResolved(const char* shortName)
+{
+	bool found = false;
+	for (Definition* definition : Defs()) {
+		if (strcmp(definition->GetShortName(), shortName) == 0) {
+			if (!definition->_resolved)
+				return false;
+			found = true;
+		}
+	}
+	return found;
+}
+
+namespace PortCompat {
+	LIBZHL_API bool IsResolved(const char* name)
+	{
+		return Definition::IsResolved(name);
+	}
+
+	LIBZHL_API bool CheckResolved(const char* name, const char* feature, bool& logged)
+	{
+		const bool ok = Definition::IsResolved(name);
+		if (!ok && !logged) {
+			logged = true;
+			ZHL::Log("[WARN] 1.9.7.20: %s is not available in this game version; %s is disabled\n", name, feature);
+		}
+		return ok;
+	}
 }
 
 void Definition::OfflineInit(std::vector<SigScanEntry>& result)
@@ -616,12 +667,20 @@ int FunctionHook_private::Install()
 	FunctionDefinition* def = dynamic_cast<FunctionDefinition*>(Definition::Find(_name));
 	if (!def)
 	{
-		sprintf_s(g_hookLastError, "Failed to install hook for %s: function not found", _name);
-		return 0;
+		// 1.9.7.20 port: a hook whose name/type matches no definition used to abort the launch. Log it and skip the
+		// hook instead, so one stale hook cannot keep the whole port from loading.
+		ZHL::Log("[ERROR] Failed to install hook for %s: function not found (hook skipped)\n", _name);
+		return 1;
 	}
 
 	if (!def->CanHook())
 		return 1;
+
+	// 1.9.7.20 port: the function was not found in this game version; the hook is skipped.
+	if (!def->GetAddress()) {
+		ZHL::Log("[WARN] Skipping hook on unresolved function %s\n", _name);
+		return 1;
+	}
 
 	const HookSystem::ArgData* args = def->GetArgData();
 	int argc = def->GetArgCount();
@@ -823,8 +882,10 @@ int FunctionHook_private::Install()
 	FunctionDefinition *def = dynamic_cast<FunctionDefinition*>(Definition::Find(_name)); // function definition
 	if(!def)
 	{
-		sprintf_s(g_hookLastError, "Failed to install hook for %s: Function not found", _name);
-		return 0;
+		// 1.9.7.20 port: a hook whose name/type matches no definition used to abort the launch. Log it and skip the
+		// hook instead, so one stale hook cannot keep the whole port from loading.
+		ZHL::Log("[ERROR] Failed to install hook for %s: Function not found (hook skipped)\n", _name);
+		return 1;
 	}
 
 	struct ArgData
@@ -1105,12 +1166,20 @@ int FunctionHookCustom_private::Install() {
 	FunctionDefinition* def = dynamic_cast<FunctionDefinition*>(Definition::Find(_name)); // function definition
 	if (!def)
 	{
-		sprintf_s(g_hookLastError, "Failed to install hook for %s: Function not found", _name);
-		return 0;
+		// 1.9.7.20 port: a hook whose name/type matches no definition used to abort the launch. Log it and skip the
+		// hook instead, so one stale hook cannot keep the whole port from loading.
+		ZHL::Log("[ERROR] Failed to install hook for %s: Function not found (hook skipped)\n", _name);
+		return 1;
 	}
 
 	if (!def->CanHook())
 		return 1;
+
+	// 1.9.7.20 port: the function was not found in this game version; the hook is skipped.
+	if (!def->GetAddress()) {
+		ZHL::Log("[WARN] Skipping hook on unresolved function %s\n", _name);
+		return 1;
+	}
 
 	struct ArgData
 	{

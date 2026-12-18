@@ -76,6 +76,11 @@ public:
 	static const char *GetLastError();
 	static Definition *Find(const char *name);
 	static const std::vector<std::tuple<bool, const char*>>& GetMissing();
+	/* 1.9.7.20 port: true if the function ("Class::Name") or variable ("g_Name") with this
+	 * short name was found by its signature. Definitions that could not be found are left
+	 * null (see Definition::Init); code that uses one that may be missing must check this.
+	 */
+	static bool IsResolved(const char* shortName);
 
 	Definition(const char* sig);
 
@@ -83,11 +88,14 @@ protected:
 	static void Add(const char *name, char internalName[HookSystem::FUNCTION_INTERNAL_NAME_MAX_LEN],
 		Definition *def);
 	const char* _sig;
+	bool _resolved = false;
 
 public:
 	virtual int Load() = 0;
 	virtual const char* GetName() const = 0;
+	virtual const char* GetShortName() const { return GetName(); }
 	virtual bool IsFunction() const = 0;
+	inline bool Resolved() const { return _resolved; }
 	inline const char* GetSignature() const
 	{
 		return _sig;
@@ -126,6 +134,7 @@ public:
 
 	virtual int Load();
 	const char* GetName() const override;
+	const char* GetShortName() const override { return _shortName; }
 	bool IsFunction() const override;
 
 	bool IsThiscall() const {return (_flags & HookSystem::THISCALL) != 0;}
