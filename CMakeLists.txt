@@ -105,6 +105,16 @@ add_custom_command(TARGET Lua5.3.3r PRE_BUILD COMMAND buildvm -m recdef -o "${LU
 add_custom_command(TARGET Lua5.3.3r PRE_BUILD COMMAND buildvm -m vmdef -o "${LUAJIT_SOURCE_DIR}/lj_vmdef.h" ${ALL_LIB} WORKING_DIRECTORY "${LUAJIT_SOURCE_DIR}" DEPENDS buildvm)
 add_custom_command(TARGET Lua5.3.3r PRE_BUILD COMMAND buildvm -m folddef -o "${LUAJIT_SOURCE_DIR}/lj_folddef.h" "${LUAJIT_SOURCE_DIR}/lj_opt_fold.c" WORKING_DIRECTORY "${LUAJIT_SOURCE_DIR}" DEPENDS buildvm)
 
+# Drop-in autoloader: REPENTOGON's Lua5.3.3r.dll replaces the game's, and isaac-ng.exe imports it
+# statically, so it doubles as the entry point that loads zhlLoader.dll into the stock Steam exe.
+option(REPENTOGON_AUTOLOAD "Make Lua5.3.3r.dll load REPENTOGON by itself (no launcher needed)" ON)
+set(REPENTOGON_GAME_VERSION "v1.9.7.20.J514" CACHE STRING "Game version (as in 'Binding of Isaac: Repentance+ vX') this build targets")
+if (REPENTOGON_AUTOLOAD)
+    target_sources(Lua5.3.3r PRIVATE ${CMAKE_SOURCE_DIR}/autoload/autoload.cpp)
+    target_compile_definitions(Lua5.3.3r PRIVATE REPENTOGON_GAME_VERSION="${REPENTOGON_GAME_VERSION}")
+    target_link_libraries(Lua5.3.3r shell32)
+endif ()
+
 # IsaacRepentance.h/.cpp
 FILE(GLOB ZHL_FILES ${CMAKE_SOURCE_DIR}/libzhl/functions/*.zhl)
 LIST(APPEND ZHL_FILES ${CMAKE_SOURCE_DIR}/libzhl/functions/ExtraTypes)
