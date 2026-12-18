@@ -1,0 +1,88 @@
+file	name	purpose	.12 addr	.20 addr	status	note
+ASMHud.cpp	HistoryHudRecomputeGfx	HistoryHUD::Recompute image for Modeling Clay/ERROR	0x83006b	-	OBSOLETE	vanilla .20 Recompute (0x843bd0) handles 0x4b/0xa6 at 0x843d09/0x843d68; patch disabled, REMOVE proposed
+ASMHud.cpp	HistoryHudRecomputeGfx_Jump	jump-back target for above	0x8300bd	-	OBSOLETE	REMOVE proposed
+ASMHud.cpp	HistoryHudRecomputeGfx_RefreshCheck	force image refresh for Modeling Clay/ERROR	0x8301d9	(0x843ef2)	OBSOLETE	cache key now uses remapped id; patch disabled, REMOVE proposed
+ASMHud.cpp	PreRenderHistoryItem	HistoryHUD::Render per-item hook (hide items for MC_PRE_HISTORYHUD_RENDER, colors)	0x82fe36	0x8437d7	REWRITTEN	Render rewritten in .20; vanilla now does colorize/ERROR color/Monkey Paw crop; new patch only calls hide trampoline(ESI) and re-emits 13 bytes; new pattern
+ASMHud.cpp	PreRenderHistoryItemStackOffsets	stack offsets of KColor/SourceQuad	0x82fe41	-	OBSOLETE	no longer needed; REMOVE proposed
+ASMHud.cpp	PreRenderHistoryItemColorModOffset	stack offset of ColorMod	0x82fec5	-	OBSOLETE	no longer needed; REMOVE proposed
+ASMHud.cpp	PostRenderHistoryItem	loop continuation (skip render)	0x82fee3	0x843b5d	OK	unique; valdiff only in [esp+x] of the next insn (not re-emitted); XMM5-7 still live at that point as in .12
+CustomCallbacks.cpp	EntityPickup_GetLootList_SelectRNG	force dropRNG selection for loot callbacks	0x6d891e	0x6e2a32	REWRITTEN	new pattern; registers swapped (cmovne edi,esi) -> patch bytes 89 F7 90; zhl json .20 GetLootList addr 0x5899f0 is WRONG (real 0x6e2810) - other agent
+CustomCallbacks.cpp	EntityNPC_GetFireplaceLoot_SelectRNG	force dropRNG selection (fireplace)	0x6cd70f	0x6d8d8f	OK	same regs (cmovne esi,eax); valdiff only in following movups stack offset (not touched)
+CustomCallbacks.cpp	EntityNPC_GetShopkeeperLoot_SelectRNG	force dropRNG selection (shopkeeper)	0x6bddc2	0x6c93a2	OK	same regs (cmovne edi,esi)
+CustomCallbacks.cpp	EntityPlayer_RemoveCollectible_TriggerCollectibleRemoved	context for MC_POST_TRIGGER_COLLECTIBLE_REMOVED	0x788213	0x798860	OK	RemoveCollectible still EBP frame, RemoveFromPlayerForm at [ebp+0x14] (cmp byte [ebp+0x14],0 at 0x7989c9)
+CustomCallbacks.cpp	EntityPlayer_RecomputeWispCollectibles_TriggerCollectibleRemoved	wisp context (FlatPatch call)	0x7ce89a	0x7e01da	OK	identical
+CustomCallbacks.cpp	EntityPlayer_TriggerCollectibleRemoved_Stompy	nop Stompy playerform decrement (0xB bytes)	0x788631	0x798c84	OK	identical 0xB bytes
+CustomCallbacks.cpp	EntityPlayer_TriggerCollectibleRemoved_Heartbreak	nop Heartbreak broken-heart removal (0x11 bytes)	0x78863e	0x798c91	OK-NEWPATTERN	cmp edi->cmp esi; 0x11 bytes up to 0x798ca2 unchanged
+dllmain.cpp	SetupSaveDirectoryFinalFallback	replace "./" final save fallback with "../"	0x9814cd	0x9c10f9	OK	identical shape (push imm; 5 bytes replaced)
+dllmain.cpp	dllmain.cpp:187	FixLuaDump: start of Lua minidump fn (only used for VirtualProtect region)	0x90a950	0x9460c0	OK-NEWPATTERN	frame size 0x2a4->0x3ac; new pattern 558bec83e4f881ecac030000 unique
+dllmain.cpp	dllmain.cpp:194	FixLuaDump: lua_getinfo call replaced by OverrideGetInfo	0x90a9bf	0x94612f	OK	unique; lua_Debug usage after call identical ([esp+0x24]/[esp+0x38]/[esp+0x44]); valdiff only in log level arg
+ASMPatches.cpp	ASMPatches.cpp:67	KAGE::LogMessage hook -> ImGui log	0x9e0fbf	0xa2adb3	REWRITTEN	LogMessage recompiled (.20 0xa2ac20): strlen loop uses edx/esi + nop; new hook at "mov edx,<buf>" (5 bytes re-emitted), pushes EDX, regs preserved; new pattern unique
+ASMPatches.cpp	ASMPatches.cpp:96	Console::RunCommand skip player requirement (jne->jmp)	0x688165	0x6938d5	OK-NEWPATTERN	add ecx,0x1baa8 became lea ecx,[ecx+0x1baa8]; new pattern 75??8b0d????????578d89a8ba0100 unique
+ASMPatches.cpp	SetupSaveDirectoryModFolder	redirect mods/ folder	0x98173b	0x9c1374	OK	identical
+ASMPatches.cpp	SetupSaveDirectoryModSaveDataFolder	redirect mod data/ folder	0x9817eb	0x9c143b	OK	identical
+ASMPatches.cpp	PatchShowModCompletionMarksVanillaStyle	skip char id < 0x12 check in Menu_Character::Render	0x924b55	0x960881	OK	cmp eax,0x12/jge identical; valdiffs only later stack offsets
+ASMPatches.cpp	GetData_Entity_Destructor	clear Lua GetData table (EDI entity, ESI result)	0x6a3f2d	0x6af4ed	OK	same regs, +6 boundary
+ASMPatches.cpp	GetData_Entity_Remove	clear Lua GetData table (ESI entity, EDI result)	0x6a8022	0x6b3ab2	OK	same regs
+ASMPatches.cpp	GetData_EntityEffect_Remove	clear Lua GetData table (ESI/EDI)	0x5d1922	0x5d8792	OK	same regs
+ASMPatches.cpp	GetData_Entity_Init	clear Lua GetData table (ESI/EDI)	0x6a4eee	0x6b06ce	OK	same regs
+ASMEntityKnife.cpp	PostMeleeHitboxInit	link melee hitbox knife to weapon knife (EntityPlus)	0x9438d0	0x98180e	OK	ESI=weapon, EDI=hitbox unchanged; overwritten push [ebp-0xc0] (was -0xb0) is copied from the site, so the valdiff is handled
+ASMCamera.cpp	Camera_ClampOverride	disable camera clamping per room	0x91d3ad	0x958e6d	OK	identical (+0x14 / +0x2..+0x5)
+ASMCamera.cpp	Camera_SlowStopClampOverride	disable clamp in Camera::UpdateUltrasmooth	0x91e22e	0x959c3a	OK-NEWPATTERN	edi->esi; 9 bytes re-emitted via copy; new pattern unique
+ASMPlayerManager.cpp	ASMPlayerManager.cpp:9	spawn_selected_baby: pass selected player type to SpawnCoPlayer	0x994423	0x9d5485	OK-OFFSETS	pattern still unique; PlayerManager* local [ebp-0x34] -> [ebp-0x38] (MoveFromMemory fixed); [ebx+8] param unchanged
+ASMPlayerManager.cpp	ASMPlayerManager.cpp:25	init_special_baby_selection: hide locked modded chars in coop wheel	0x994fea	0x9d5f94	OK-NEWPATTERN	mov eax,[edi+4] became mov ecx,[ebp-0x24]; patched insn (cmp byte [eax+0x128],0 / jne at +7) identical
+ASMPlayerManager.cpp	AutoReassignControllers_Unassign	transitively unassign controllers	0x996511	0x9d7591	OK	identical (push 1; push -1; call SetControllerIndex)
+ASMPlayerManager.cpp	AutoReassignControllers_Reassign	transitively reassign controllers	0x9967c7	0x9d77b8	OK-NEWPATTERN	new pattern unique; push 1 / push idx / ecx=player unchanged
+ASMPlayerManager.cpp	ControllerDisconnected_Unassign	unassign in ControllerDisconnectHandling	0x934c6a	0x972531	OK-NEWPATTERN	old pattern first .20 match was FALSE (0x916455); handler function now .20 0x971fb0 (restructured, helper split out)
+ASMPlayerManager.cpp	ControllerDisconnected_Reassign	reassign in ControllerDisconnectHandling	0x935133	0x972959	OK-NEWPATTERN	push 1; push ebx(idx); ecx=player
+ASMPlayerManager.cpp	ControllerDisconnected_LoopEnd	break player loop after reassign	0x935212	0x972a29	OK-NEWPATTERN	eax->ecx; 6 copied bytes, +0xC exit target (test edx,edx) same layout
+Bosses/Patches.cpp	RoomTransition_StartBossInto_IsDoubleTroubleBossRoom	custom double-trouble boss rooms (StartBossIntro)	0x825323	0x8391b4	OK	identical incl. JNZ/JA rel32 layout (runtime validity check in code)
+Bosses/Patches.cpp	NightmareScene_Show_IsDoubleTroubleBossRoom	custom double-trouble boss rooms (NightmareScene)	0x8fcd03	0x937e92	OK	bytes +0..+0x15 identical; extra mov edi after the merge doesn't matter
+Bosses/Patches.cpp	Room_PlayMusic_GetRoomBossMusic	MC_GET_BOSS_MUSIC override	0x7e1869	0x7f360a	OK	identical 7 copied bytes; EBX=room, EDI=g_Manager at merge
+Bosses/Patches.cpp	Room_PlayMusic_PostGetRoomTypeMusic	merge point after music selection	0x7e1a7e	0x7f381a	OK-NEWPATTERN	esp->ebp frame; new pattern unique
+Bosses/Patches.cpp	Room_TriggerBossDeath_QueueBossOverMusic	boss clear music override	0x7f450a	0x80742a	OK-NEWPATTERN	ebx->edi; patch reloads g_Manager itself; uses offsetof(Manager,_musicmanager)+offsetof(Music,_queuedId) = 0x2a414 in .20 (Manager::_musicmanager must become 0x2a104 - zhl agent)
+LuaGridEntityPressurePlate.cpp	LuaGridEntityPressurePlate.cpp:13	timer plate ANM2 at plate+0x154	-	-	OK	.20 pressure plate code still uses lea ecx,[edi+0x154] for the timer sprite (0x99da78 / 0x99dac7, same as .12 0x95e61f)
+CutsceneSkip.cpp	CutsceneSkip.cpp:16	g_Manager+0x1ea834 (debug log)	-	-	OK	commented-out code only, nothing to port
+SaveImport.cpp	SaveImport.cpp:47	SteamCloudFile+0xf8c	-	-	OK	whole file is inside /* ... */ (lines 1-51), dead code
+ASMRender.cpp	ASMRender.cpp:11	StatHUD planetarium icon: allow index 8	0x83ca90	0x854e90	OK	icon loop identical (index in esi)
+ASMRender.cpp	ASMRender.cpp:14	icon loop continuation (inc esi)	0x83cb9b	0x854f9d	OK	unique; shape-diff only after the matched bytes
+ASMRender.cpp	ASMRender.cpp:37	StatHUD planetarium text: allow index 8	0x83cc07	0x855010	REWRITTEN	text loop index now EDI (was ESI): new pattern + cmp edi,8 byte; same patch layout (jne +0x19 unchanged)
+ASMRender.cpp	ASMRender.cpp:40	text loop continuation	0x83cf89	0x85544f	OK-NEWPATTERN	now targets vanilla skip target "mov dl,[ebp-0x2d]; inc edi" (was "inc esi", 1 insn later)
+ASMRender.cpp	ASMRender.cpp:112	text format: index 8 uses percent format	0x83cc98	0x8550c9	REWRITTEN	cmp edi; index 7 now has its own branch -> keeps original je target (read from site), 8 -> generic "%.1f%%" path
+ASMRender.cpp	ASMRender.cpp:112 (jmp)	generic percent format path	0x83ccca	0x8551e2	OK-NEWPATTERN	part of the index-6 branch after its special case; ESI=index*5 at that point
+ASMRender.cpp	ASMRender.cpp:113	text position: index 8 only for first player like 6/7	0x83cc2b	0x855037	REWRITTEN	cmp edi; same targets for 7 and 8
+ASMRender.cpp	ASMRender.cpp:113 (jmp)	"test ecx,ecx; jne" player-index check	0x83cc59	0x855068	OK-NEWPATTERN	unique
+ASMRender.cpp	ASMRender.cpp:90	StatHUD::RecomputeStats planetarium chance value	0x83d1cb	0x85568b	OK	identical (lea ecx,[esi+0x1b8] re-emitted literally, still correct)
+ASMMenu.cpp	ASMMenu.cpp:19	Menu_Mods::Render skip mod-name font draw (call -> add esp,0x24)	0x8c375c	0x8eeb1b	OK-NEWPATTERN	trailing mov ecx,[ebp-x] became mov edx,[ebp-x]; draw call still 0x24 bytes stack args (verified arg setup)
+ASMMenu.cpp	ASMMenu.cpp:20	Menu_Mods::Render skip font draw (2nd)	0x8c3407	0x8ee783	OK	old pattern still unique in .20 (shape-diff only after the matched bytes); 0x24 args verified
+ASMMenu.cpp	ASMMenu.cpp:21	Menu_CustomChallenge::Render skip font draw	0x8b4ba5	0x8d87f8	OK	identical; 0x24 args verified. NOTE zhl-1.9.7.20.json names 0x8d8260 "NPCAI_Pathfinder::FindGridPath" - it is Menu_CustomChallenge::Render (zhl agent)
+ASMMenu.cpp	ASMMenu.cpp:26	Menu_Options::Update language change -> GameRestart	0x989a00	0x9c9f49	REWRITTEN	lua reset is now a call (0x86a080) instead of inline code; patch at "je; mov ecx,[luaengine]" (call never returns); new pattern unique
+ASMMenu.cpp	ASMMenu.cpp:42	Menu_Online::Update force cursor to Daily Run	0x8c39ba	0x8eedca	REWRITTEN	input check is now a vcall on input manager; patch at its 5-byte mov eax,[imm]; [edi+0x22c]/[edi+0x230] and state 3 ("Daily Run") unchanged
+ASMMenu.cpp	ASMMenu.cpp:46	Menu_Online jump target (state text selection)	0x8c3aa8	0x8eeee2	OK	unique
+ASMMenu.cpp	ASMMenu.cpp:61	daily menu increment (skip multiplayer)	0x8b5954	0x8d9943	OK	identical
+ASMMenu.cpp	ASMMenu.cpp:65	daily menu increment jump target	0x8b5962	0x8d9951	OK	identical
+ASMMenu.cpp	ASMMenu.cpp:81	daily menu decrement	0x8b5900	0x8d98d3	OK	identical
+ASMMenu.cpp	ASMMenu.cpp:85	daily menu decrement target 1 (cmp [edi],2)	0x8b5909	0x8d98dc	OK-NEWPATTERN	old "833f0274" first .20 match 0x857b82 was FALSE; new pattern unique
+ASMMenu.cpp	ASMMenu.cpp:89	daily menu decrement target 2 (test eax,eax; jns)	0x8b5914	0x8d98e7	OK-NEWPATTERN	jns rel8 -> rel32
+ConsoleMega.h	repentogon/ImGuiFeatures/ConsoleMega.h:834	console autocomplete string "1000.1000" (not a signature)	0xaec97c	0xb6e91c	OK	false positive: plain AutocompleteEntry string literal, not a SigScan; nothing to port
+ImGui.cpp	repentogon/ImGuiFeatures/ImGui.cpp:744	HookImGui: inject RunImGui(HDC) before SwapBuffers (OBS/Discord capture compat)	0x92f5cf	0xaa175d	REWRITTEN	.20 Manager::Render no longer calls gdi32!SwapBuffers; presenting goes via embedded GLFW swapBuffersWGL (only SwapBuffers IAT ref, 0xb3b1d4). Hooked "push [edi+0x264] (wgl dc); call [SwapBuffers]" there; pattern ff15????????83ee0175f5ffb7????????ff15????????5f5e +0xB; jmp addr+6. Now runs on every GLFW present (one per frame) instead of one of three Manager::Render paths; needs in-game check
+LuaRender.cpp	repentogon/LuaInterfaces/LuaRender.cpp:2138	glDrawElements second loop (commented out)	-	-	OK	code is commented out; no action
+LuaRender.cpp	repentogon/LuaInterfaces/LuaRender.cpp:2140	glDrawElements apply_image (commented out)	-	-	OK	code is commented out; no action
+ASMDelirium.cpp	repentogon/Patches/ASMPatches/ASMDelirium.cpp:155	delirium::AddPreTransformationCallback	-	-	OK	pattern did not match .12 either; function is never called (not in PerformASMPatches) - dead code, left untouched
+ASMDelirium.cpp	repentogon/Patches/ASMPatches/ASMDelirium.cpp:200	delirium::AddTransformationCallback (boss type/variant store)	0x49fc20	0x4ab03f	OK	identical 12 bytes (mov [ebx+0xbc8],ecx; mov [ebx+0xbcc],edi), first match
+ASMDelirium.cpp	repentogon/Patches/ASMPatches/ASMDelirium.cpp:248	delirium::AddPostTransformationCallback	0x4a03c2	0x4ab7dc	OK	jmp rel32 target decoded at runtime; same shape (only stack disp differs later)
+ASMEntityNPC.cpp	repentogon/Patches/ASMPatches/ASMEntityNPC.cpp:23	PatchHushLaserSpeed (ai_hush movespeed getter call)	0x5e74d1	0x5f0c18	OK-NEWPATTERN	compiler reordered the Vector math (calls 0xa29e40); call to movespeed getter 0x5d3a20 ([ecx+0x1568]) with ECX=player. Uses offsetof(Entity_Player,_movespeed): zhl must be 0x1568 in .20 (was 0x155c) - other agent
+ASMEntityNPC.cpp	repentogon/Patches/ASMPatches/ASMEntityNPC.cpp:68	ASMPatchFireProjectiles (collect projectile vector)	0x6c8ac5	0x6d4286	OK-OFFSETS	new pattern 33c92b55??c1fa02894d??8955e4; vector moved [ebp-0x4c]->[ebp-0x54]; LEA updated; re-emitted bytes now copied from addr
+ASMEntityNPC.cpp	repentogon/Patches/ASMPatches/ASMEntityNPC.cpp:92	ASMPatchFireBossProjectiles	0x6c9170	0x6d493e	OK	identical incl. [esp+0x38]
+ASMEntityNPC.cpp	repentogon/Patches/ASMPatches/ASMEntityNPC.cpp:122	ASMPatchApplyFrozenEnemyDeathEffects (Entity_NPC::Update)	0x6c5d7c	0x6d1e6b	OK-NEWPATTERN	alignment nop after je; first 6 bytes (lea eax,[ebp-x]) copied; EDI=npc unchanged
+ASMLuaJIT.cpp	repentogon/Patches/ASMPatches/ASMLuaJIT.cpp:13	ASMPatchLuaGC (skip full lua_gc in Room::Init)	0x7ed81f	0x7ffe92	REWRITTEN	block reordered (g_LuaEngine spilled to [ebp-0x548] inside it; jmp past log would unbalance add esp,0x10). Now FlatPatches the imm8 of push 2 (LUA_GCCOLLECT) -> 3 (LUA_GCCOUNT) at 0x7ffe95
+ASMLuaJIT.cpp	repentogon/Patches/ASMPatches/ASMLuaJIT.cpp:33	ASMPatchLuaLoadMessage ("Loading <mod>..." progress)	0x8d0145	0x8fe8ef	REWRITTEN	ModManager::LoadConfigs .20 = 0x8fe890 (zhl json 0x4b5a70 is wrong). Loop restructured: ModEntry* in ECX; hook the following call rel32 (0x905370), re-issue it with decoded target
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:10	ASMPatchAmbushWaveCount	0x828db4	0x83ccb4	OK	identical through +0xB (shape diff is after the jump-back point)
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:57	PatchBossWaveDifficulty (override GetRandomRoom in spawn_wave)	0x82819a	0x83c095	OK-NEWPATTERN	new pattern e8????????8945??85c075??3945; same 12 stack args (ret 0x30), ECX=RoomConfig* (g_Manager+0x18910 via [ebp-0x44])
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:116	ASMPatchMegaSatanEnding (MC_PRE_MEGA_SATAN_ENDING)	0x7f1932	0x8046b6	OK-OFFSETS	first cmp now disp8 (4 bytes): copy 7->4, JNZ +0x17->+0x14, JZ +0x9F->+0x9C, continue +0xD->+0xA; added scan-failure guard
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:120	randomIntScanner (unused result)	0x7df4e0	0x7f1480	OK	result unused; scan harmless
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:141	ASMPatchWaterDisabler (Room::Init)	0x7e95c9	0x7fb678	OK	7 copied bytes are mov byte [ebp-0x57b],1 (disp only differs)
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:213	RoomClearDelay: Room::Update	0x7f97cc	0x80c8d7	OK	identical; EDI=Room, _roomClearDelay still 0x11ec
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:214	RoomClearDelay: Room::SaveState	0x7e5dc7	0x7f7e77	OK	identical through ja (+0xa); hardcoded 0x11ec still valid
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:215	RoomClearDelay: ai_deep_gaper	0x55f773	0x566f0f	OK	identical; Game+0x18300 room, +0x27/+0xf targets unchanged
+ASMRoom.cpp	repentogon/Patches/ASMPatches/ASMRoom.cpp:228	ASMPatchTrySpawnBlueWombDoor (_frameCount -> _timeCounter)	0x81557c	0x828c8c	OBSOLETE	vanilla .20 already compares Game+0x2650c (_timeCounter, as TrySpawnBossRushDoor/"Mom clear time"); _frameCount is 0x26508. +4 would hit Boss Rush par time 0x26510. Disabled with return + #if 0
+ASMStatusEffects.cpp	ASMStatusEffects.cpp:52	ASMPatchAddWeakness (pass real duration/source to ComputeStatusEffectDuration)	0x6b3895	0x6be675	OK	inline-only check: "576afd" unique in .20 (Entity::AddWeakness 0x6be650), same args (ret 8), edi=[ebp+8], [ebp+0xc]=duration

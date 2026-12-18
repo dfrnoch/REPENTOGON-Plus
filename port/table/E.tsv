@@ -1,0 +1,86 @@
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	DisableExitPrompt	skip the title-screen exit prompt (options.ini)	0x9c48fd	0x9a15e0	REWRITTEN	Menu_Title::Update inlined into MenuManager::Update (0x9a10c0, case 1); new def starts at the je that skips the prompt, patch at def+6 (mov eax,[g_Manager], 5 bytes re-emitted), skip target read from je rel32; ASM proposal
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	LeaderboardGoalPatch	Leaderboard::render_leaderboard goal sprite offset from daily challenge params	0x8404b8	0x862e0f	OK-NEWPATTERN	mov eax,7 became mov edx,[esi+X]; mov [ebp-X],7; patch still at cmp [esi+0x2d8],1 (ESI=leaderboard, result in EDI); ASM proposal; Leaderboard/_dailyChallenge._params fields via IsaacRepentance.h not checked here
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	GridEntity_PressurePlate_Render_GreedTimerZeroCheck	greed pressure plate timer zero check	0x95e377	0x99d7cb	OK	valdiffs only; values read dynamically
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_CricketsBody	MC_POST_FIRE_SPLIT_TEAR cricket body tear	0x66656e	0x6703f1	OK-NEWPATTERN	old pattern first-matched correct site but had 2 hits; stricter unique pattern proposed
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_LaserCricketsBody	split tear: laser cricket body	0x947611	0x98590d	OK-NEWPATTERN	EDI=laser, ESI=new tear unchanged; ASM proposal
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_KnifeCricketsBody	split tear: knife cricket body	0x944594	0x9824f7	OK	register roles preserved
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_KnifeParasite	split tear: knife parasite	0x9452b9	0x983235	OK	register roles preserved
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_Parasite	split tear: parasite	0x673b1c	0x67ddfb	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_Haemo	split tear: haemolacria	0x675565	0x67f8f8	OK	valdiffs not re-emitted
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_KnifeHaemo	split tear: knife haemolacria	0x944859	0x9827bb	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_Absorb	split tear: absorb	0x66bb44	0x675bde	OK	valdiffs not re-emitted
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_AbsorbNewTearOffset	offset of new tear slot for absorb	0x66bb32	0x675bcc	OK	offset read dynamically
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_Spore	split tear: spore (Lachryphagy)	0x66f647	0x679730	REWRITTEN	new pattern; original tear no longer in ESI: C++ pushes [ebp-0x87c] (Entity_Tear::Update this, verified in prologue 0x66dcc7); ASM proposal
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_LudoSticky	split tear: ludo sticky	0x670fab	0x67b0d7	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_LaserSticky	split tear: laser sticky	0x94b1be	0x9895d9	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_LaserStickyLaserOffset	laser stack offset for sticky	0x94b191	0x9895ac	OK	read dynamically
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_KnifeSticky	split tear: knife sticky	0x945a42	0x983a0e	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_LaserPop	split tear: laser pop	0x95027b	0x98e89e	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_LaserPopTearOffset	tear offset for laser pop	0x950200	0x98e823	OK	read dynamically
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_LaserPopJump	laser pop jump patch (74 21)	0x950258	0x98e87b	OK	jump still lands on LaserPop site 0x98e89e
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_Bone	split tear: bone	0x673eec	0x67e22d	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_KnifeBone	split tear: knife bone	0x9455bc	0x98353f	OK	
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_SwordBeam	split tear: sword beam	0x93b349	0x97931e	OK-NEWPATTERN	old pattern first-matches wrong site 0x6374cc; ASM proposal
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_AngelicPrism	split tear: angelic prism	0x61bae6	0x628d96	REWRITTEN	new pattern; new tear now in EDI (C++ pushes EDI instead of ESI); ASM proposal
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_PreAngelicPrism	angelic prism pre-loop	0x61b81e	0x628a9e	OK	shape-diff after the used bytes only
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_PostAngelicPrism	angelic prism post-loop	0x61bb02	0x628db8	OK-NEWPATTERN	first match was right but 2 hits; stricter unique pattern proposed
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	SplitTears_AngelicPrismOriginalTearOffset	original tear [ebp-X] slot for angelic prism	0x61baf6	0x628db2	OK-NEWPATTERN	mov esi,[ebp-0x110]; offset read dynamically; ASM proposal
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	Misc_FixOptionsMusicVolumeBoundCheck	options music volume bound check	0x87cef4	0x8a0374	OK	
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	LoadArchiveFile_DoWhileBegin	SkipArchiveChecksums loop begin	0x9e6790	0xa31920	OK	LoadArchiveFile_CheckFile belongs to another group
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	LoadArchiveFile_DoWhileEnd	SkipArchiveChecksums loop end	0x9e681b	0xa319ab	OK	valdiffs only
+repentogon/Patches/ASMPatches/ASMGridEntityCollision.cpp	ASMGridEntityCollision.cpp:105	MC_PRE_GRID_COLLISION bullet (PatchGridCollisionBullet)	0x6a575c	0x6b0fda	REWRITTEN	entity now ESI, room EDI; pattern starts at the je; skip target read from je rel32 (epilogue 0x6b21ce); jump back addr+7
+repentogon/Patches/ASMPatches/ASMGridEntityCollision.cpp	ASMGridEntityCollision.cpp:137	grid collision ground	0x6a5858	0x6b10e8	REWRITTEN	entity read from frame [esp+0x34] at patch time instead of [ebp-0x58] (upstream only worked when ebp%8==4)
+repentogon/Patches/ASMPatches/ASMGridEntityCollision.cpp	ASMGridEntityCollision.cpp:162	grid collision no-pits	0x6a5ab6	0x6b138f	REWRITTEN	addr=match+2, skip read from rel8 (0x6b13ce); fixes upstream mid-instruction target addr+0x35; column/row from esp frame; 0xA bytes re-emitted
+repentogon/Patches/ASMPatches/ASMGridEntityCollision.cpp	ASMGridEntityCollision.cpp:196	grid collision pits-only	0x6a5948	0x6b11f8	REWRITTEN	entity via [esp+0x34]
+repentogon/Patches/ASMPatches/ASMGridEntityCollision.cpp	ASMGridEntityCollision.cpp:227	grid collision walls	0x6a5e9c	0x6b1792	REWRITTEN	entity via [esp+0x34]; RISK: .20 adds a vanilla flag test [esp+0xe] after the site, so the gridcoll callback can fire in cases vanilla would not collide
+repentogon/Patches/ASMPatches/ASMGridEntityCollision.cpp	ASMGridEntityCollision.cpp:256	player grid index tracking	0x6a6d45	0x6b26fe	OK-NEWPATTERN	same 5-byte re-emit
+repentogon/Patches/ASMPatches/ASMGridEntityCollision.cpp	ASMGridEntityCollision.cpp:279	player grid collision callback	0x6a7517	0x6b2f34	REWRITTEN	pattern starts at je; addr=+6, skip from je rel32 (0x6b297e); 9 bytes re-emitted (was 0xA); EDI=player
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn.cpp	ASMGridEntitySpawn.cpp:132	Room::spawn_entity -> MC_PRE_GRID_ENTITY_SPAWN (RoomSpawnTrampoline)	0x7e49c7	0x7f699f	OK-OFFSETS	pattern unchanged; tele state [ebp-0x44]->[ebp-0x2c], seed [ebp-0x40]->[ebp-0x44], vardata EDI->[ebp-0x5c], variant ESI->EDI; return-false target read from je (addr-0x10f8, was -0xf70); +0x3a unchanged
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:180	PressurePlate::Reward gold poop	0x95cd8d	0x99bf33	OK-OFFSETS	new pattern (6a03->6a10, EH state 6->7); seed [ebp-0x18]->[ebp-0x2c]; idx EAX
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:186	PressurePlate gold poop jump sig	0x95ceb7	0x99c077	OK-NEWPATTERN	jmp to shared exit replaced by inlined epilogue; new unique sig on the epilogue (jumpOffset 0x144)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:189	PressurePlate::Reward poop	0x95cee7	0x99c0c2	OK-OFFSETS	new pattern (EH state 0x1c->0x1e); seed [ebp-0x2c]
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:195	PressurePlate poop jump sig	0x95ceb7	0x99c077	OK-NEWPATTERN	same epilogue sig; jumpOffset now negative (-0x4b)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:198	ai_mega_fatty red champion poop	0x45d0a6	0x465cec	OK-OFFSETS	patch now starts at the seed store (room load moved before it); jump 0x166->0x164
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:201	ai_larryjr poop	0x46698c	0x46fdd7	OK-OFFSETS	code reordered; patch at seed store; jump 0x186->0x10d (post-spawn room[idx] lookup)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:204	ai_chub poop	0x47552a	0x47f59c	OK-OFFSETS	patch at seed store; jump 0x172->0x16d (sound + state 4, vanilla continuation; .20 now plays the sound on success too)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:207	ai_dingle normal poop	0x47faa9	0x48a003	OK-OFFSETS	patch at seed store; jump 0x190->0x192
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:210	ai_dingle red champion poop	0x4807aa	0x48acfe	OK-OFFSETS	patch at seed store; jump 0x107->0x101
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:214	Gideon::SpawnLadder stairs	0x4a9e28	0x4b539a	OK-NEWPATTERN	idx still [ebx+0xba4] (read inline in .20); jump 0xa5->0xa8 (epilogue)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:217	Raglich::UpdateAI_Arm pit	0x57588f	0x57d052	REWRITTEN	idx now EDI (was ESI); jump 0xa5 unchanged
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:222	Singe::DoExplosiveFart pit	0x5895b3	0x590734	OK-OFFSETS	pattern unchanged but jump 0xcb->0xd7 (0xcb now lands mid-block with wrong regs)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:225	make_wall crawlspace ladder decoration	0x7e4be4	0x7f6bc4	REWRITTEN	idx EDI->ESI; jump 0x92->0x9e
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:228	make_wall crawlspace gravity	0x7e4cb2	0x7f6c9e	REWRITTEN	idx EDI->ESI; jump 0x9a->0xaa (upstream risk kept: cancelled spawn leaves room[idx] null before vcall)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:231	Card Against Humanity poop	0x7f4071	0x806f4d	REWRITTEN	sigOffset 5 (RNG state store must run); seed EDX->EAX (the value vanilla passes to Init); variant [ebp-0x14]; jump 0x152->0x195
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:235	TrySpawnSanguineBondSpikes	0x81cd9a	0x83086b	REWRITTEN	sigOffset 2; jump 0x98->0xa5; cond -0x16e->-0x16f (xor al,al; return false); trampoline test changed to test al,al (bool return)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:238	BombTearFlagEffects #1 pit	0x6fe470	0x70964d	OK-OFFSETS	idx [ebp-0x4c]->[ebp-0x74]; jump 0xb3->0xaf
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:241	BombTearFlagEffects #2 giga bomb pit	0x6fe738	0x709902	OK-NEWPATTERN	longer pattern (relaxed form hits unrelated 0x46fdd7 first); jump 0xb6->0xbb
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:245	BombDamage isaac room staircase	0x6fb596	0x706646	REWRITTEN	seed [ebp-0x20]->[ebp-0x24]; jump 0x19a->0x1b7 (vanilla fail path target)
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:248	BombDamage barren room trapdoor	0x6fb6ab	0x706767	REWRITTEN	seed [ebp-0x24]; jump 0x85->0x96
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:251	TrySpawnLadder stairs	0x715f49	0x722770	OK-NEWPATTERN	idx [esi+0x24]; jump 0xa2 unchanged
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:254	Room::Init random decorations	0x7ea5a7	0x7fc71c	REWRITTEN	old pattern hit 4 sites (first wrong); idx [ebp-0x518]->[ebp-0x558]; jump 0xd2->0xb2
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:257	Room::Init crawlspace gravity	0x7ea7de	0x7fc94e	OK-NEWPATTERN	6a03->6a10 only; jump 0xa9 unchanged
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:260	Room::Init random greed decorations	0x7eaac5	0x7fcc41	REWRITTEN	sigOffset 6 (seed store kept); idx EDX->ESI, seed ESI->EAX; jump 0xc0->0xa4
+repentogon/Patches/ASMPatches/ASMGridEntitySpawn_Definitions.cpp	ASMGridEntitySpawn_Definitions.cpp:263	TrySpawnSecretShop stairs	0x7ee2a0	0x800b31	REWRITTEN	old pattern hit 3 wrong sites; idx ESI->EDI; jump 0x93->0x9f
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	ASMSplitTears.cpp:451	(inside /* */ block, dead)	0x66505e	0x66edee	OK	dead code inside block comment; untouched
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	ASMSplitTears.cpp:471	(inside /* */ block, dead)	0x4c8ea0	0x4d5810	OK	dead code inside block comment; untouched
+repentogon/Patches/ASMPatches/ASMSplitTears.cpp	ASMSplitTears.cpp:476	(inside /* */ block, dead)	0x667e7e	0x671eb1	OK	dead code inside block comment; untouched
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:19	FixGodheadEntityPartition (push -1 -> push 8)	0x66b1ef	0x6752eb	OK-NEWPATTERN	still push -1 in .20 (not vanilla-fixed)
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:42	FixTearDetonatorEntityList	0x5bcc10	0x5c2770	OK	EAX is QueryType result
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:70	FixHushFXVeins part 1 (dead upstream)	0x96f331	0x9ae95d	OK-NEWPATTERN	not called upstream; untested
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:81	FixHushFXVeins part 2 (dead upstream)	0x96ea5c	0x9addf9	REWRITTEN	je now near: patch bytes EB 0B; not called upstream; untested
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:122	LeaderboarEntryCheckerUpdate (dead upstream)	0x840c64	-	DISABLED	not called upstream; no .20 match and 1.9.7.12-only ebp offsets; body wrapped in #if 0
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:153	AllowConsoleInOnline (dead upstream)	0x682351	0x68db42	OK	
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:162	PatchResourcePath call site	0x983331	0x9c3461	OK-NEWPATTERN	RebuildContentMountPoints 0x9c33b0
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:166	PatchResourcePath addFilepath	0x983060	0x9c30e0	OK-NEWPATTERN	frame size changed
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:191	FixGridDebugInfo font spot 1	0x81496c	0x828119	REWRITTEN	renderer 0x827c00; lea ecx,[ecx+0x4b30c] (LuaMiniOutlined; .12 [edi+0x4ac1c])
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:192	FixGridDebugInfo font spot 2	0x814ab4	0x8281c3	REWRITTEN	same as spot 1
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:193	FixGridDebugInfo x offset	0x81490b	0x828152	OK-NEWPATTERN	subss xmm0 unchanged
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:194	FixGridDebugInfo y offset	0x81492c	0x82815a	REWRITTEN	old pattern first-matches unrelated 0x8dee02; y now subtracted in xmm3 (patch bytes F3 0F 5C 1D)
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:227	PatchPushResourcePath part 1	0x983099	0x9c311f	OK-NEWPATTERN	EDI not used by .20 addFilepath
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:228	PatchPushResourcePath part 2	0x983109	0x9c31c0	OK-NEWPATTERN	
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:272	PatchGotInvaldParameterReadingChallengesXml	0x93165d	0x96e2b5	OK-NEWPATTERN	log level 3->0x10; +0x10 unchanged
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:293	SkipWombAchievementBlock	0x932926	0x96f624	OK-OFFSETS	pattern OK; jump back +0x31->+0x30 (+0x31 mid-instruction in .20); +0x27 unchanged
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:389	LeaderboardGoalPatch exit sig	0x840507	0x862e67	OK-NEWPATTERN	log level 1->4
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:425	ASMPatchSkipSoundPreload	0x907af5	0x943088	OK	
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:496	loadArchive sig (inside block comment, dead)	0x982238	-	OK	dead code; untouched
+repentogon/Patches/ASMPatches/ASMTweaks.cpp	ASMTweaks.cpp:ReEnableGameLanguageSettings (not in work list)	Manager::SetCurrentLanguage byte patch	?	0x96a380	REWRITTEN	pattern rewritten; Manager offsets 0x4a620/0x4a61c/0x4a638/0x4a634 -> 0x4abf4/0x4abf0/0x4ac0c/0x4ac08; ~~ slots in same positions

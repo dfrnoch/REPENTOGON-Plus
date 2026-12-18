@@ -1,0 +1,19 @@
+REMOVE HistoryHudRecomputeGfx // vanilla fixed in 1.9.7.13: HistoryHUD::Recompute (.20 0x843bd0) remaps ERROR/MODELING CLAY itself; patch disabled
+REMOVE HistoryHudRecomputeGfx_Jump // same as above
+REMOVE HistoryHudRecomputeGfx_RefreshCheck // same as above (cache key now built from the remapped id)
+asm PreRenderHistoryItem "8b06c78424a002000000000000"; // 0f294424??85c9 | .20 0x8437d7 HistoryHUD::Render (0x843570) per-item loop body after bounds check; patch rewritten (only hide logic left)
+REMOVE PreRenderHistoryItemStackOffsets // HistoryHUD::Render rewritten; patch only needs ESI now (vanilla does colorize/ERROR color/Monkey Paw)
+REMOVE PreRenderHistoryItemColorModOffset // same as above
+asm EntityPickup_GetLootList_SelectRNG "0f45fe0fb6c083f001"; // 0f45f783f001 | .20 0x6e2a32 in Entity_Pickup::GetLootList (.20 0x6e2810; NOTE zhl-1.9.7.20.json has it wrong at 0x5899f0). Registers swapped (cmovne edi, esi); C++ patch bytes updated to 89 F7 90
+asm EntityPlayer_TriggerCollectibleRemoved_Heartbreak "81feb60200007509"; // 81ffb6020000 | .20 0x798c91 in TriggerCollectibleRemoved (0x798bb0); id now in esi instead of edi, nop length 0x11 unchanged
+asm Camera_SlowStopClampOverride "894e??8b40??8946??a1"; // 894f??8b40??8947??a1 | .20 0x959c3a in Camera::UpdateUltrasmooth (.20 0x9592e0); camera ptr now in esi instead of edi; 9 re-emitted bytes copied from the site, no C++ change
+asm AutoReassignControllers_Reassign "e8????????836d??017509c745??00000000eb03"; // e8????????836d??018b4d | .20 0x9d77b8 SetControllerIndex(newIdx,true) call in PlayerManager::AutoReassignControllers (.20 0x9d7520); same call/arg layout
+asm ControllerDisconnected_Unassign "e8????????c645fc058d8d????????c785"; // e8????????c645??018d8d | old pattern's first .20 match (0x916455) is a FALSE match; real site .20 0x972531 SetControllerIndex(-1,true) in ControllerDisconnectHandling (.20 0x971fb0)
+asm ControllerDisconnected_Reassign "e8????????a1????????85f60f44c3a3"; // e8????????85ff75??8935 | .20 0x972959 SetControllerIndex(ebx,true) in ControllerDisconnectHandling; following "if idx==0 store" now cmove
+asm ControllerDisconnected_LoopEnd "894ddc3b4dd80f82????????85d2"; // 8945??3b45??0f82????????85d2 | .20 0x972a29 loop counter store/cmp/jb (eax->ecx); +6 jb, +0xC loop exit unchanged
+asm Room_PlayMusic_PostGetRoomTypeMusic "8b4dfc8b87????????83f802"; // 8b4c24??8b87????????83f802 | .20 0x7f381a merge point (ebx = music id) in Room::PlayMusic (.20 0x7f34b0); function now EBP frame ([esp+0x10] -> [ebp-4])
+asm Room_TriggerBossDeath_QueueBossOverMusic "c787????????250000008b45??8b400883f805"; // c783????????25000000 | .20 0x80742a mov [edi+0x2a414],0x25 (g_Manager now in edi); 10 bytes, patch is register independent. NOTE Manager::_musicmanager is 0x2a104 in .20 (was 0x29df8; struct offset owned by zhl agent), Music::_queuedId 0x310 unchanged
+// NOTES for zhl/struct owner (no ASM def changes needed for the remaining F2 inline patches):
+// Game::_frameCount is 0x26508 in .20 (was 0x25a70); _timeCounter 0x2650c, Boss Rush par time 0x26510, Blue Womb par time 0x26514
+// Entity_Player::_movespeed is 0x1568 in .20 (was 0x155c); getter .20 0x5d3a20 (used via offsetof in ASMEntityNPC PatchHushLaserSpeed)
+// ModManager::LoadConfigs .20 is 0x8fe890 (zhl-1.9.7.20.json 0x4b5a70 is wrong)

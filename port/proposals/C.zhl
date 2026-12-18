@@ -1,0 +1,74 @@
+asm RenderPocketItemPillIdentifiedCheck "3bc80f42c18a8438????????8b3d????????84c00f84"; // 3bc10f42c880bc??????????000f84????????5752 | operands swapped (cmp ecx,eax; cmovb eax,ecx; mov al,[eax+edi+0x7e0]; mov edi,[g_Manager]; test al,al; je), patch rewritten; .20 0x850762
+asm GameState_Read_Return "83c40c32c08b4d??64890d????????595f5e8b4d??33cde8????????8be55d8be35bc20800"; // 8b4d??64890d????????595f5e8b4d??33cde8????????8be55d8be35bc208008b8e | old tail no longer unique; def now starts 5 bytes earlier (add esp,0xc; xor al,al), C++ uses def+5; .20 0x9e6987 (+5 = 0x9e698c)
+asm MoveRandomlyAxisAligned_FamiliarCheckA "8b4c24??894424??e8????????f30f1088"; // f30f114424??e8????????f30f1088 | site is now "mov ecx,[esp+0x24]; mov [esp+0x18],eax; call"; C++ test bytes/size updated (8 bytes copied); .20 0x7ee17d (old pattern's 0x550416 is unrelated)
+asm MoveRandomlyAxisAligned_FamiliarCheckA_JumpTarget "8b5424??f30f105cfc??8d04b6"; // f30f100d????????8d04??c1e003 | else-path now starts with "mov edx,[esp+0xc]" reload (edx is clobbered before CheckA); .20 0x7ee224
+asm MoveRandomlyAxisAligned_FamiliarCheckB "83b8????????030f85????????8b4c24??85c9"; // 83b8????????030f85????????8b4424 | following load is now ecx; patched instruction (cmp [eax+0x184],3, 7 bytes) unchanged; .20 0x7ee3e7
+asm EntityPlayer_UseMomsBracelet_DeskullHost "b930000000c7463063000000"; // 6a30c746??63000000 | "push 0x30" became "mov ecx,0x30" (5 bytes), C++ offset +2 -> +5; still not vanilla-fixed; .20 0x5b7d9c
+asm Level_Reset_RoomReset "85ff74??8bcfe8????????68????000057e8????????83c408c786????????0000000068????0000e8"; // 85ff74??8bcfe8????????689878000057e8????????83c4086898780000 | Room size 0x7898 -> 0x78b0 and a "mov [esi+0x18300],0" was added; tail needed to skip the identical sequence in Level dtor (0x73fd5c); .20 0x73fe7f
+REMOVE TryRemoveSmeltedTrinketIdCheck // vanilla fixed in 1.9.7.13: TryRemoveSmeltedTrinket (.20 0x77a5f0) has no trinket ID range check
+REMOVE ForceAddPillEffectIdCheck // vanilla fixed in 1.9.7.13: ForceAddPillEffect (.20 0x73e7a0) has no cmp esi,0x31 check (old pattern's .20 hit 0x7cd770 is unrelated)
+REMOVE GridEntityDoor_Update_GetSecretExitType // vanilla fixed: GridEntity_Door::Update (.20 0x7137c4) only forces the secret exit door open if the room is clear
+REMOVE EntityPlayer_ControlActiveItem_BagOfCraftingQueueItemPool // vanilla fixed in 1.9.7.13: .20 0x79b193 calls GetFirstItemPoolForCollectible
+REMOVE Room_GetBossThematicItem_BossIdSwitch // vanilla fixed in 1.9.7.13: .20 0x8170d8 checks ROTGUT_CLEARED -> Yuck Heart
+REMOVE Room_GetBossThematicItem_BossIdSwitch_JumpTarget // used only by the Rotgut fix (obsolete)
+REMOVE EntityPlayer_RepositionFriendlyNPCs_Loop // vanilla fixed in 1.9.7.13: .20 0x7b0fc0 removes Blood Puppy while restoring Glowing Hourglass state
+REMOVE EntityPlayer_RepositionFriendlyNPCs_Loop_NextEntity // used only by the Blood Puppy fix (obsolete)
+REMOVE Room_ShouldSaveEntity_EffectVariantCheck // vanilla fixed in 1.9.7.13: .20 0x7f713d "cmp edx,0xc0; je save"
+REMOVE Room_TriggerBossDeath_AngelKeyPieceCheck // vanilla fixed in 1.9.7.13: .20 TriggerBossDeath checks Filigree Feather before the key piece flags (0x80878d+)
+REMOVE Level_InitDeathCertificateArea_CollectibleSpawn // vanilla fixed in 1.9.7.13: .20 0x75a10a sets the source pool via GetFirstItemPoolForCollectible
+REMOVE Game_StartRoomTransition_GlowingHourglassHomeCheck // vanilla fixed in 1.9.7.13: .20 0x7046bf calls Level::IsAltPath
+REMOVE Game_RestoreGlowingHourglassState_DetachPersistentEntity // vanilla fixed in 1.9.7.13: .20 0x70d178 calls ClearReferences ([vtable+0x44])
+REMOVE EntityPlayer_UseCard_SoulOfJacobEsauItemFlags // vanilla fixed in 1.9.7.13: .20 0x7c1409+ pushes flags 7
+REMOVE EntityPlayer_ControlFire_EpiphoraReset // vanilla fixed in 1.9.7.13: .20 0x7889e9 fires weapons after the Epiphora reset
+REMOVE EntityTear_Update_WallHitSpectralCheck // vanilla fixed in 1.9.7.13: .20 0x676d28 runs wall hit for Bob's Rotten Head (cmp [edi+0x2c],4)
+REMOVE EntityFamiliar_StarOfBethlehemUpdateSpeed_RoomIdx // vanilla fixed in 1.9.7.13: .20 0x653c2b "test ebx,ebx; js normal"
+REMOVE EntityPlayer_TakeDamage_BellyJellyFlagCheck // vanilla fixed in 1.9.7.13: .20 0x77b757 already "and eax,0x2200000"
+REMOVE EntityPlayer_TakeDamage_ConeHeadFlagCheck // vanilla fixed in 1.9.7.13: .20 0x77bf02 already "and eax,0x2200000"
+REMOVE EntityNPC_AiBlackMaw_ChargeRightBound // vanilla fixed in 1.9.7.13: .20 0x542108 uses room bottomRight.x + constant
+REMOVE Room_SpawnClearAward_LabyrinthStageCheck // vanilla fixed in 1.9.7.13: .20 0x8042d5 "cmp edi,8; jl"
+REMOVE Room_TriggerBossDeath_GreedKeeperItemRoll // vanilla fixed in 1.9.7.13: roll removed, .20 0x8080ec/0x8080f3 jump straight to 0x80812a
+REMOVE EntityNPC_AiGenericProp_DogmaSpawn // vanilla fixed in 1.9.7.13: .20 0x558795 kills all bombs after the Dogma spawn
+REMOVE EntityFamiliar_LilHaunt_SoundPlay // vanilla fixed in 1.9.7.13: .20 0x622334 site already pushes 450 frame delay
+REMOVE EntityFamiliar_BigChubby_SoundPlay // vanilla fixed in 1.9.7.13: .20 0x61f313 site already pushes 450 frame delay
+REMOVE EntityFamiliar_LittleChubby_SoundPlay // vanilla fixed in 1.9.7.13: .20 0x61f35f site already pushes 450 frame delay
+REMOVE HUD_ShowItemText_CoopPlayerCount // vanilla fixed in 1.9.7.13: .20 0x9ba99d uses the net peers check instead of player count
+REMOVE HUD_ShowItemTextCustomUTF8_CoopPlayerCount // vanilla fixed in 1.9.7.13: .20 ShowItemTextCustom (0x9bab50) uses the net peers check
+REMOVE EntityPlayer_UseActiveItem_SuplexCanUse // vanilla fixed in 1.9.7.13: .20 0x5ca43d checks HasCollectibleEffect(Mega Mush)
+REMOVE EntityPlayer_HandleCollision_SuplexGrab // vanilla fixed in 1.9.7.13: .20 0x797818 has the fireplace (0x21) branch
+REMOVE EntityPlayer_Update_CamoUndiesShootCheck // vanilla fixed in 1.9.7.13: .20 0x78e30c checks mouse shooting
+REMOVE EntityTear_Update_EyeOfTheOccultAimDirection // vanilla fixed in 1.9.7.13: .20 0x673dc9 calls GetMouseShootingDirection (old pattern's .20 hit 0x67185b is unrelated)
+REMOVE EntityNPC_HandleCollision_DarkEsauPlayerCheck // vanilla fixed in 1.9.7.13: .20 0x6d6642+ has the extra Dark Esau checks
+REMOVE EntityPlayer_TakeDamage_DarkEsauSourceCheck // vanilla fixed in 1.9.7.13: .20 0x77b0ec has the Dark Esau source checks
+REMOVE EntityNPC_AiTumor_CamilloJrShootEvent // vanilla fixed in 1.9.7.13: .20 0x520b57 checks Camera::IsPosVisible after the Shoot event
+REMOVE EntityNPC_UpdateFrozenEnemy_IceShardSpawn // vanilla fixed in 1.9.7.13: .20 0x6d26e9 sets the spawner type to 1
+REMOVE GridEntityPoop_Update_RedPoopHurtRadius // vanilla fixed in 1.9.7.13: .20 0x71be68 already uses 18.5 / 22.5
+REMOVE EntityPlayer_AddCollectible_ConsolationPrizeBombCount // vanilla fixed in 1.9.7.13: .20 0x769e2c handles Tainted ??? (poop mana)
+REMOVE NightmareScene_Show_MoreOptionsTreasureRoomStage // vanilla fixed in 1.9.7.13: .20 0x9375ba computes the alt path stage
+REMOVE EntityPlayer_InitPreLevelInitStats_TaintedBethanyBloodCharge // vanilla fixed in 1.9.7.13: .20 0x7c4b1e has the AddBloodCharge call and the Bookworm counter
+REMOVE EntityPlayer_GetHealthLimit_KeeperMothersKissLimit // vanilla fixed in 1.9.7.13: .20 0x7d3b35 cmovl with 0x18
+REMOVE EntityPlayer_UseCard_SoulOfCainDoorUnlock // vanilla fixed in 1.9.7.13: .20 0x7c0761 checks HasFlag(0x10)
+REMOVE Room_Init_CrawlSpaceRockTypeCheck // vanilla fixed in 1.9.7.13: .20 0x7fc3df rejects grid types 0xf/3/0x16/5
+REMOVE EntityPlayer_ControlPocketItem_UsePocketItem // vanilla fixed in 1.9.7.13: .20 0x7acbb9 stores Glowing Hourglass state with a guard flag (game+0x69460)
+REMOVE Room_CheckPlayerExits_DoorRoomTransition // used only by the Glowing Hourglass pocket item fix (obsolete); vanilla clears its flag at .20 0x7f8a2c
+REMOVE EntityPlayer_TriggerPlayerTypeChanged_MergeTwinsCheck // vanilla fixed in 1.9.7.13: .20 0x7d825f merges for old type 0x1d/0x26 (old pattern's .20 hit 0x7fe32a is unrelated)
+REMOVE EntityPlayer_MergeTwins_GetTwin // vanilla fixed in 1.9.7.13: .20 MergeTwins 0x7ac460 falls back to the backup player
+REMOVE EntityPlayer_MergeTwins_RemoveTwin // used only by the Tainted Lazarus fix (obsolete); .20 0x7ac71e
+REMOVE EntityPlayer_AddSoulHearts_AlabasterBoxChargeCheck // vanilla fixed in 1.9.7.13: .20 0x760f71 uses jg
+REMOVE EntityNPC_AiBloaty_CreepSplashDamage // vanilla fixed in 1.9.7.13: .20 0x56a849 no longer calls the explosion
+REMOVE EntitySlot_HandleCollision_BloodDonationTakeDamage // vanilla fixed in 1.9.7.13: .20 0x669865 re-checks the slot state after TakeDamage
+REMOVE EntityPickup_HandleCollision_CollectibleRemoveFromPools // vanilla fixed in 1.9.7.13: .20 0x6f1ff2 stores Glowing Hourglass state for Dad's Note
+REMOVE Game_StartStageTransition_StoreGlowingHourglassState // vanilla fixed in 1.9.7.13: .20 0x704a8a skips the store for this transition
+REMOVE EntityEffect_AiMrMe_GrabPickupStateCheck // vanilla fixed in 1.9.7.19: .20 0x5d997c checks dead/collision state
+REMOVE Room_SpawnGreedModeWave_GreedierChampion // vanilla fixed in 1.9.7.19: .20 0x81fff4 champion handling for Greedier
+REMOVE EntityEffect_GreedSpawnIndicator_SpawnNPC // vanilla fixed in 1.9.7.19: .20 0x5da418 calls MakeChampion
+REMOVE EntityNPC_AiSatan_StompPhaseHealthCheck // vanilla fixed in 1.9.7.19: .20 0x483a5a checks the dead flag instead of health
+REMOVE EntityNPC_Morph_SetTypeVariant // vanilla fixed in 1.9.7.19: .20 Morph 0x6c86e8 clears FLAG_NO_TARGET for Host/Floating Host
+REMOVE Level_ChangeRoom_CurseOfTheMazeRoomTypeCheck // vanilla fixed in 1.9.7.19: .20 0x7479f5 also rejects room type 0x1d (first .20 match 0x6b393a is a different function)
+REMOVE EntityPlayer_DischargeActiveItem_EsauJrSwapQuestItems // vanilla fixed in 1.9.7.19: .20 0x7b5b75 rebuilds Tainted Isaac's inventory
+REMOVE EntityBomb_Update_RemoteDetonatorEffectCheck // vanilla fixed in 1.9.7.19: .20 0x6aaf0e requires frameCount - spawnFrame > 1
+REMOVE EntityTear_Update_RerollRockWispBreakableCheck // vanilla fixed in 1.9.7.19: .20 0x676a1a checks GetCollisionClass()==3
+REMOVE EntityTear_Update_RerollRockWispTypeSwitch // vanilla fixed in 1.9.7.19: .20 0x676aeb switch no longer has the metal block case
+REMOVE Weapon_PlayItemAnim_FamiliarAnimSwitch // vanilla fixed in 1.9.7.20: .20 0xa0dabb plays Float anims below an aim threshold
+REMOVE KAGE_Sound_Manager_Initialize_OpenAL32_pre_alcCreateContext // obsolete: .20 0xaa04ff passes its own attribute list incl. ALC_OUTPUT_MODE_SOFT=ALC_STEREO_BASIC_SOFT
+REMOVE KAGE_Sound_Manager_Initialize_OpenAL32_call_alcCreateContext // used only by the OpenAL attributes fix (obsolete); .20 call at 0xaa0533
+REMOVE Misc_PushRenderTargetStackOverflow // obsolete: "PushRenderTarget: stack overflow" string no longer exists in .20
