@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Inspect one patch site in the old (1.9.7.12) and new (1.9.7.20) game builds.
 
   python site.py show  (--asm NAME | --pattern P | --va12 0x...) [--va20 0x...] [--before 0x20] [--len 0x60]
@@ -41,7 +41,8 @@ def zhl_names(tag):
     if p.is_file():
         for k, v in json.loads(p.read_text()).items():
             if v.get("va") is not None:
-                out.setdefault(v["va"], []).append(k)
+                # the json stores RAW FILE OFFSETS; .text raw 0x400 <-> rva 0x1000
+                out.setdefault(v["va"] + 0x400C00, []).append(k)
     return out
 
 
@@ -58,14 +59,30 @@ def site_from(args):
     return int(args.va12, 16) - o.base, None
 
 
-def func_desc(tag, va):
+def heuristic_entry(tag, va):
+    """Nearest preceding 16-aligned address that follows int3 padding (MSVC function layout)."""
     i = img(tag)
-    f = i.func_containing(va)
+    r = va - i.base
+    p = r & ~0xF
+    while p > i.text[0] and r - p < 0x20000:
+        if i.mem[p - 1] == 0xCC and i.mem[p] != 0xCC:
+            return i.va(p)
+        p -= 0x10
+    return None
+
+
+def func_entry(tag, va):
+    f = img(tag).func_containing(va)
+    return (f["entry"], f["name"]) if f else (heuristic_entry(tag, va), "heuristic")
+
+
+def func_desc(tag, va):
     names = zhl_names(tag)
-    if not f:
-        return "(no ghidra function data yet)"
-    zn = names.get(f["entry"], [])
-    return f"{f['name']} @ {f['entry']:#x} (+{va - f['entry']:#x}) {'zhl: ' + ', '.join(zn) if zn else ''}"
+    entry, name = func_entry(tag, va)
+    if entry is None:
+        return "(function unknown)"
+    zn = names.get(entry, [])
+    return f"{name} @ {entry:#x} (+{va - entry:#x}) {'zhl: ' + ', '.join(zn) if zn else ''}"
 
 
 def cmd_show(args):
@@ -141,13 +158,13 @@ def cmd_decomp(args):
     todo = []
     for v in args.vas.split(","):
         va = int(v, 16)
-        f = i.func_containing(va)
-        key = f"{args.tag}_{(f['entry'] if f else va):08x}.c"
+        entry, _ = func_entry(args.tag, va)
+        key = f"{args.tag}_{(entry or va):08x}.c"
         p = DECOMP_CACHE / key
         if p.is_file():
             outs.append(p)
         else:
-            todo.append((va, p))
+            todo.append((va, p, entry))
     if todo:
         lock = DECOMP_CACHE / "ghidra.lock"
         t0 = time.time()
@@ -166,11 +183,11 @@ def cmd_decomp(args):
             exe = "isaac-ng-1.9.7.12-rgon.exe.unpacked.exe" if args.tag == "12" else "isaac-ng-1.9.7.20.exe.unpacked.exe"
             subprocess.run([str(GHIDRA), str(GPROJ), proj, "-process", exe, "-noanalysis", "-readOnly",
                             "-scriptPath", str(Path(__file__).parent / "ghidra"), "-postScript", "Decompile.java",
-                            str(tmp), ",".join(hex(v) for v, _ in todo)],
+                            str(tmp), ",".join(hex(v) + (("@" + hex(e)) if e else "") for v, _, e in todo)],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
             text = tmp.read_text(errors="replace") if tmp.is_file() else ""
             chunks = re.split(r"(?m)^// ===== ", text)[1:]
-            for (va, p), ch in zip(todo, chunks):
+            for (va, p, _e), ch in zip(todo, chunks):
                 p.write_text("// ===== " + ch)
                 outs.append(p)
             if tmp.is_file():

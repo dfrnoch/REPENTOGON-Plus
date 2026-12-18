@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Locate the NEW-build counterpart of an OLD-build code site by fuzzy instruction matching.
 
   python locate.py --va 0x5a1234 [--before 0x60 --after 0x60] [--len N]

@@ -1,4 +1,4 @@
-﻿// Create functions at every 16-byte aligned .text address that follows int3 padding (MSVC layout)
+// Create functions at every 16-byte aligned .text address that follows int3 padding (MSVC layout)
 // and is not yet inside a function. Helps with code only reachable through vtables / tables.
 // @category REPENTOGON
 import ghidra.app.script.GhidraScript;
