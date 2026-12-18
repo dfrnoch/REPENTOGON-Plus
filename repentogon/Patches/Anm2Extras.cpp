@@ -1,3 +1,4 @@
+#include "PortCompat.h"
 #include <filesystem>
 #include <regex>
 
@@ -155,6 +156,10 @@ KAGE_Graphics_Shader* GetCustomShaderForLayer(LayerState* layer, const bool cham
 // Returns the custom shader corresponding to the relative path.
 // Initializes the shader if necessary.
 KAGE_Graphics_Shader* GetCustomShader(const std::string& input_path, const bool champion) {
+	// PORT 1.9.7.20: the color-offset vertex descriptors are unresolved (and custom shaders cannot be loaded, ShaderLoader).
+	if (!ZHL_RESOLVED("g_ColorOffset_VertexAttributes", "custom sprite shaders") || !ZHL_RESOLVED("g_ColorOffset_Champion_VertexAttributes", "custom sprite shaders")) {
+		return nullptr;
+	}
 	const KAGE_Graphics_VertexAttributeDescriptor* desc = champion ? &g_ColorOffset_Champion_VertexAttributes : &g_ColorOffset_VertexAttributes;
 	size_t numAttributes = champion ? ShaderUtils::ColorOffsetChampion::NUM_ATTRIBUTES : ShaderUtils::ColorOffset::NUM_ATTRIBUTES;
 	auto shader = ShaderLoader::LoadShader(input_path, desc);
@@ -345,5 +350,12 @@ static void RenderFrameEx(AnimationLayer& layer, const Vector& position, int fra
 // Low priority since this is a Reimplementation
 HOOK_METHOD_PRIORITY(AnimationLayer, RenderFrame, 9999, (Vector const& pos, int frameIndex, Vector const& top_left_clamp, Vector const& bottom_right_clamp, ANM2* anm2) -> void)
 {
+	// PORT 1.9.7.20: the reimplementation submits quads through ImageBase::Render and the .12 image fields (see
+	// ImageUtils::SubmitQuadForShader); both are unavailable in 1.9.7.20, so the vanilla RenderFrame draws the layer.
+	// Lost: custom ANM2 layer shaders (Sprite:SetCustomShader & co.); everything else renders as in vanilla.
+	if (!ZHL_RESOLVED("KAGE_Graphics_ImageBase::Render", "the ANM2 layer render reimplementation (custom sprite shaders)")) {
+		super(pos, frameIndex, top_left_clamp, bottom_right_clamp, anm2);
+		return;
+	}
 	RenderFrameEx(*this, pos, frameIndex, top_left_clamp, bottom_right_clamp, *anm2);
 }

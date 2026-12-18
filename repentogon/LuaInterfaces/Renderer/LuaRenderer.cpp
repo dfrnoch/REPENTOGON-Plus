@@ -1,6 +1,7 @@
 #include <filesystem>
 
 #include "IsaacRepentance.h"
+#include "PortCompat.h"
 #include "LuaCore.h"
 #include "../../ShaderLoader.h"
 #include "../../Utils/StringUtils.h"
@@ -39,6 +40,12 @@ MOD_EXPORT bool L_Renderer_IsProceduralImage(KAGE_SmartPointer_ImageBase* image)
 }
 
 MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image, BlendMode* previousBlendMode) {
+	// PORT 1.9.7.20: KAGE_Graphics_Manager::Present is unresolved; without it the batches cannot be flushed into the
+	// image, so render-to-image is a no-op.
+	if (!ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "Renderer.BeginRenderToImage / EndRenderToImage")) {
+		*previousBlendMode = g_KAGE_Graphics_Manager._blendMode;
+		return;
+	}
 	Rendering::PushCurrentRenderTarget();
 	g_KAGE_Graphics_Manager.SetCurrentRenderTarget(image->image, false);
 	*previousBlendMode = g_KAGE_Graphics_Manager._blendMode;
@@ -46,6 +53,7 @@ MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image
 
 MOD_EXPORT void L_Renderer_EndRenderToImage(BlendMode* previousBlendMode) {
 	g_KAGE_Graphics_Manager._blendMode = *previousBlendMode;
+	if (!ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "Renderer.BeginRenderToImage / EndRenderToImage")) return; // PORT 1.9.7.20, see BeginRenderToImage
 	g_KAGE_Graphics_Manager.Present();
 	Rendering::RestorePreviousRenderTarget();
 }

@@ -2,6 +2,7 @@
 #include "HookSystem.h"
 #include "Log.h"
 #include "LoadingScreen.h"
+#include "PortCompat.h"
 
 #include <chrono>
 #include <condition_variable>
@@ -79,6 +80,13 @@ namespace LoadingScreen {
 	}
 
 	static bool RunWithLoadingScreen(const std::function<void()>& work) {
+		// PORT 1.9.7.20: the animated loading screen pumps KAGE_EngineUpdate on the main thread while mods load on a
+		// worker GL context, and relies on the GetTexelRegion hook to keep texture reads on the main thread. Both are
+		// unresolved in 1.9.7.20, so mods load synchronously (as without the loading screen).
+		if (!ZHL_RESOLVED("KAGE_EngineUpdate", "the mod loading screen") ||
+			!ZHL_RESOLVED("KAGE_Graphics_ImageBase::GetTexelRegion", "the mod loading screen")) {
+			return false;
+		}
 		HDC dc = wglGetCurrentDC();
 		HGLRC mainContext = wglGetCurrentContext();
 		if (!dc || !mainContext) {

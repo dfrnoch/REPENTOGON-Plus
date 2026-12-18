@@ -1,3 +1,4 @@
+#include "PortCompat.h"
 #include "ASMDefinition.h"
 #include "ASMPatcher.hpp"
 #include "ASMTweaks.h"
@@ -322,7 +323,8 @@ namespace ASMPatches {
 	}
 
 	 static bool __stdcall __ExecuteGameExit() {
-		 if (repentogonOptions.disableExitPrompt) {
+		 // PORT 1.9.7.20: Isaac::ConfirmGameExit is unresolved; keep the vanilla exit prompt instead of calling it.
+		 if (repentogonOptions.disableExitPrompt && ZHL_RESOLVED("Isaac::ConfirmGameExit", "the 'disable exit prompt' option")) {
 			 printf("[REPENTOGON] Executing game exit\n");
 			 Isaac::ConfirmGameExit();
 

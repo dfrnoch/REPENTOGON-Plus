@@ -1,6 +1,7 @@
 #include <new>
 
 #include "IsaacRepentance.h"
+#include "PortCompat.h"
 #include "LuaCore.h"
 #include "../LuaRender.h"
 
@@ -37,6 +38,11 @@ MOD_EXPORT void L_Transformer_Render(LuaTransformer* transformer, KAGE_SmartPoin
 }
 
 MOD_EXPORT void L_Transformer_Apply(LuaTransformer* transformer) {
+	// PORT 1.9.7.20: ImageBase::Render and KAGE_Graphics_Manager::Present are unresolved; Transformer:Apply is disabled.
+	if (!ZHL_RESOLVED("KAGE_Graphics_ImageBase::Render", "Transformer:Apply") || !ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "Transformer:Apply")) {
+		transformer->_valid = false;
+		return;
+	}
 	Rendering::PushCurrentRenderTarget();
 	g_KAGE_Graphics_Manager.SetCurrentRenderTarget(transformer->_output.image, false);
 

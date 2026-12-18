@@ -1,5 +1,6 @@
 #include "SigScan.h"
 #include "IsaacRepentance.h"
+#include "PortCompat.h"
 #include "../ImGuiFeatures/ConsoleMega.h"
 #include "LuaCore.h"
 #include "HookSystem.h"
@@ -208,8 +209,17 @@ MOD_EXPORT void L_Isaac_RenderToWorld(Vector* out, Vector* pos) {
 	*out = worldLocalRenderPos / WORLD_TO_SCREEN_SCALE + WORLD_RENDER_ORIGIN;
 }
 
+// PORT 1.9.7.20: g_ShapeRenderer is gone; .20 callers of ShapeRenderer::RenderLine pass no object (RenderLine never reads
+// ecx, not even in .12). Use the global when it resolves, otherwise a dummy object.
+static ShapeRenderer* ShapeRendererInstance() {
+	if (PortCompat::IsResolved("g_ShapeRenderer") && __ptr_g_ShapeRenderer && g_ShapeRenderer)
+		return g_ShapeRenderer;
+	alignas(16) static char dummy[64] = {};
+	return reinterpret_cast<ShapeRenderer*>(dummy);
+}
+
 MOD_EXPORT void L_Isaac_DrawLine(Vector* pos1, Vector* pos2, KColor* col1, KColor* col2, float thickness) {
-	g_ShapeRenderer->RenderLine(pos1, pos2, col1, col2, thickness);
+	ShapeRendererInstance()->RenderLine(pos1, pos2, col1, col2, thickness);
 }
 
 MOD_EXPORT void L_Isaac_DrawQuad(Vector* postl, Vector* postr, Vector* posbl, Vector* posbr, KColor* col, float thickness) {
@@ -219,7 +229,7 @@ MOD_EXPORT void L_Isaac_DrawQuad(Vector* postl, Vector* postr, Vector* posbl, Ve
 	quad._bottomLeft = *posbl;
 	quad._bottomRight = *posbr;
 
-	g_ShapeRenderer->OutlineQuad(&quad, col, thickness);
+	ShapeRendererInstance()->OutlineQuad(&quad, col, thickness);
 }
 
 std::wstring mb_to_wide(const char* input,size_t len) {
@@ -408,7 +418,28 @@ MOD_EXPORT void L_Isaac_GetCollectibleSpawnPosition(Vector* out, Vector* pos) {
 
 MOD_EXPORT void L_Isaac_TriggerWindowResize()
 {
-	g_Manager->ResizeWindow(g_WindowSizeX, g_WindowSizeY);
+	// PORT 1.9.7.20: g_WindowSizeX/Y are gone (.20 asks GLFW, 0xa33010); use the game window's client size.
+	if (PortCompat::IsResolved("g_WindowSizeX") && PortCompat::IsResolved("g_WindowSizeY")) {
+		g_Manager->ResizeWindow(g_WindowSizeX, g_WindowSizeY);
+		return;
+	}
+	struct Finder { HWND hwnd = nullptr; } finder;
+	EnumWindows([](HWND hwnd, LPARAM lp) -> BOOL {
+		DWORD pid = 0;
+		GetWindowThreadProcessId(hwnd, &pid);
+		char cls[32] = {};
+		if (pid == GetCurrentProcessId() && IsWindowVisible(hwnd) && GetClassNameA(hwnd, cls, sizeof(cls)) && strncmp(cls, "GLFW", 4) == 0) {
+			reinterpret_cast<Finder*>(lp)->hwnd = hwnd;
+			return FALSE;
+		}
+		return TRUE;
+	}, (LPARAM)&finder);
+	RECT rc;
+	if (finder.hwnd && GetClientRect(finder.hwnd, &rc) && rc.right > 0 && rc.bottom > 0) {
+		g_Manager->ResizeWindow(rc.right - rc.left, rc.bottom - rc.top);
+	} else {
+		ZHL::Log("[WARN] 1.9.7.20: Isaac.TriggerWindowResize: game window not found\n");
+	}
 }
 
 MOD_EXPORT void L_Isaac_CenterCursor()

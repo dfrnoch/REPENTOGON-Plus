@@ -1,11 +1,13 @@
 #include "IsaacRepentance.h"
+#include "PortCompat.h"
 
 extern float WINMouseWheelMove_Vert;
 extern float WINMouseWheelMove_Hori;
 
 MOD_EXPORT void L_Input_GetActionButtons(int action, int controlleridx, int* out, int* out2) {
 	int buttons[2]{ -1, -1 };
-	g_InputManagerBase.GetActionButtons(action, controlleridx, buttons);
+	if (ZHL_RESOLVED("InputManager::GetActionButtons", "Input.GetActionButtons")) // PORT 1.9.7.20: unresolved -> {-1, -1}
+		g_InputManagerBase.GetActionButtons(action, controlleridx, buttons);
 	*out = buttons[0];
 	*out2 = buttons[1];
 }
@@ -27,6 +29,7 @@ MOD_EXPORT int L_Input_GetButtonFrame(int button, int controllerId) {
 }
 
 MOD_EXPORT char* L_Input_GetDeviceNameByIdx(int controllerId) {
+	if (!ZHL_RESOLVED("InputManager::GetDeviceNameByIdx", "Input.GetDeviceNameByIdx")) return nullptr; // PORT 1.9.7.20: unresolved
 	return g_InputManagerBase.GetDeviceNameByIdx(controllerId);
 }
 

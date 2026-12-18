@@ -1,4 +1,5 @@
 #include "ShaderLoader.h"
+#include "PortCompat.h"
 #include "Utils/StringUtils.h"
 #include "Utils/ShaderUtils.h"
 #include <numeric>
@@ -181,6 +182,12 @@ static REPENTOGON::Result<KAGE_Graphics_Shader*, std::string> load_shader(Shader
         return REPENTOGON::err(std::string("No shader exists for the specified path"));
     }
 
+    // PORT 1.9.7.20: Manager_GL::LoadShader is unresolved (the KAGE shader classes were reworked), so mod shaders cannot be loaded.
+    if (!ZHL_RESOLVED("KAGE_Graphics_Manager_GL::LoadShader", "custom (mod) shaders"))
+    {
+        return REPENTOGON::err(std::string("Custom shaders are not available on Repentance+ v1.9.7.20 (REPENTOGON port)"));
+    }
+
     assert(!shader.shader._initialized);
     KAGE_Graphics_Manager_GL::LoadShader(&shader.shader, vertexDesc, modPath.c_str());
     if (!shader.shader._initialized)
@@ -250,6 +257,10 @@ REPENTOGON::Result<KAGE_Graphics_Shader*, std::string> ShaderLoader::LoadShader(
 
 void ShaderLoader::detail::ReloadShaders()
 {
+    if (!ZHL_RESOLVED("KAGE_Graphics_Manager_GL::LoadShader", "custom (mod) shaders"))
+    {
+        return; // PORT 1.9.7.20: nothing can have been loaded
+    }
     for (auto& [key, value] : s_shaderMap)
     {
         auto& shader = value.shader;

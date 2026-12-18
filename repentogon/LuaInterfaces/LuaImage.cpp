@@ -3,6 +3,7 @@
 #include "LuaRender.h";
 #include "../Utils/ImageUtils.h"
 #include "../Utils/ShaderUtils.h"
+#include "PortCompat.h"
 
 //TODO: We might be able to move a lot of this Lua side at some point.
 extern "C" {
@@ -19,7 +20,9 @@ extern "C" {
 	}
 
 	__declspec(dllexport) const char* L_Image_GetName(KAGE_SmartPointer_ImageBase* imageBase) {
-		return imageBase->image->_name;
+		// PORT 1.9.7.20: the image name field has no established 1.9.7.20 offset (image classes rewritten).
+		ZHL_RESOLVED("KAGE_Graphics_ImageBase::_name", "Image:GetName");
+		return "";
 	}
 
 	__declspec(dllexport) int L_Image_GetPaddedHeight(KAGE_SmartPointer_ImageBase* imageBase) {
@@ -35,6 +38,10 @@ extern "C" {
 	}
 
 	__declspec(dllexport) void L_Image_GetTexelRegion(KAGE_SmartPointer_ImageBase* imageBase, int x, int y, uint32_t width, uint32_t height, void* buf) {
+		if (!ZHL_RESOLVED("KAGE_Graphics_ImageBase::GetTexelRegion", "Image:GetTexelRegion")) {
+			memset(buf, 0, (size_t)width * height * 4); // PORT 1.9.7.20: unresolved, return transparent texels
+			return;
+		}
 		imageBase->image->GetTexelRegion(x, y, width, height, buf);
 	}
 

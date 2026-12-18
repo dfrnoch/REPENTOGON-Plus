@@ -2,6 +2,7 @@
 
 #include "IsaacRepentance.h"
 #include "ShaderUtils.h"
+#include "PortCompat.h"
 #include <memory>
 
 namespace ImageUtils
@@ -66,33 +67,10 @@ inline ImageUtils::ShaderRenderData::ShaderRenderData(const KAGE_Graphics_Shader
 
 inline float* ImageUtils::SubmitQuadForShader(KAGE_Graphics_ImageBase &image, KAGE_Graphics_Shader& shader, const ImageUtils::ShaderRenderData& shaderData, const SourceQuad& sourceQuad, const DestinationQuad& destinationQuad, const ImageUtils::QuadColor& color)
 {
-    KAGE_Graphics_Manager& manager = g_KAGE_Graphics_Manager;
-
-    // supress predefined shader
-    uint32_t oldPredefinedShader = image._predefinedShader;
-    image._predefinedShader = ImageUtils::_detail::NO_PREDEFINED_SHADER;
-
-    // change vertex format so position, color and texture coordinates are properly set in the vertex buffer
-    uint8_t* oldVertexFormat = image._vertexFormat;
-    uint8_t oldNumVertexAttributes = image._numVertexAttributes;
-    image._vertexFormat = shaderData.imageVertexDescriptor.get();
-    image._numVertexAttributes = shader._numVertexAttributes;
-
-    // change the vertexStride so that the vertex buffer is allocated with the proper size, when creating a new RenderBatch.
-    uint16_t oldVertexStride = image._vertexFormatStride;
-    image._vertexFormatStride = shaderData.vertexStride;
-
-    KAGE_Graphics_Shader* oldShader = manager._shader;
-    manager._shader = &shader;
-
-    float* vertexBuffer = image.Render(sourceQuad, destinationQuad, color.topLeft, color.topRight, color.bottomLeft, color.bottomRight);
-
-    // restore changed fields
-    manager._shader = oldShader;
-    image._predefinedShader = oldPredefinedShader;
-    image._vertexFormat = oldVertexFormat;
-    image._numVertexAttributes = oldNumVertexAttributes;
-    image._vertexFormatStride = oldVertexStride;
-
-    return vertexBuffer;
+    // PORT 1.9.7.20: the KAGE image classes were rewritten. ImageBase::Render is unresolved and the image fields this
+    // function swapped (predefined shader, vertex format/stride) have no established 1.9.7.20 offset, so submitting a
+    // quad with a custom shader is disabled: report "culled" (nullptr), which every caller already handles.
+    (void)image; (void)shader; (void)shaderData; (void)sourceQuad; (void)destinationQuad; (void)color;
+    ZHL_RESOLVED("KAGE_Graphics_ImageBase::Render", "custom shader image rendering (Image:Render, Renderer, ANM2 shaders)");
+    return nullptr;
 }

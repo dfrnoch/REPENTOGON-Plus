@@ -1,6 +1,7 @@
 #include <algorithm>
 
 #include "IsaacRepentance.h"
+#include "PortCompat.h"
 #include "LuaCore.h"
 #include "../../LuaClasses.h"
 #include "HookSystem.h"
@@ -402,6 +403,7 @@ MOD_EXPORT void L_Entity_GetPredictedTargetPosition(Entity* entity, Entity* targ
 }
 
 MOD_EXPORT void L_Entity_SpawnWaterImpactEffects(Vector* position, Vector* velocity, float scale) {
+	if (!ZHL_RESOLVED("Entity::DoGroundImpactEffects", "Entity.SpawnWaterImpactEffects")) return; // PORT 1.9.7.20: unresolved
 	Entity::DoGroundImpactEffects(position, velocity, scale);
 }
 
