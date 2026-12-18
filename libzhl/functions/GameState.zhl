@@ -27,23 +27,23 @@ __thiscall void GameState::Delete();
 __thiscall void GameState::DeleteRerun();
 
 struct GameState depends (RoomDescriptor, GameStateRoomConfig, GameStatePlayer, GameStateItemPool, GameStateBossPool, Seeds, BackwardsStageDesc) {
-    uint32_t _roomCount : 0x19c;
-    RoomDescriptor _rooms[527] : 0x1a0;
-    GameStateRoomConfig _roomConfigs[527] : 0x17c68;
-    int _roomIdx : 0x19d1c;
-    int _lastRoomIdx : 0x19d20;
-    uint32_t _playerCount : 0x19d70;
-    GameStatePlayer _players[8] : 0x19d74;
-    GameStatePlayer _esauJrStates[4] : 0x1cb54;
-    GameStateItemPool _itemPool : 0x1e244;
-    GameStateBossPool _bossPool : 0x1e4f8;
-    Seeds _seeds : 0x1e59c;
-    BackwardsStageDesc _backwardsStages[7] : 0x1e62c;
-    uint32_t _checksum : 0x1fc1c;
-    uint32_t _rerunChecksum : 0x1fc20;
-    std_string _localGameStatePath : 0x1fc24;
-    std_string _localRerunStatePath : 0x1fc3c;
-    std_string _cloudGameStatePath : 0x1fc6c;
-    std_string _cloudRerunStatePath : 0x1fc84;
-    GameStateIO* _saveFile : 0x1fc9c;
+    uint32_t _roomCount : 0x19c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    RoomDescriptor _rooms[527] : 0x1a0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    GameStateRoomConfig _roomConfigs[527] : 0x17c68; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    int _roomIdx : 0x19d1c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    int _lastRoomIdx : 0x19d20; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    uint32_t _playerCount : 0x19d70; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    GameStatePlayer _players[8] : 0x19d74; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    GameStatePlayer _esauJrStates[4] : 0x1cb54; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    GameStateItemPool _itemPool : 0x1e244; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    GameStateBossPool _bossPool : 0x1e4f8; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    Seeds _seeds : 0x1e59c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    BackwardsStageDesc _backwardsStages[7] : 0x1e62c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    uint32_t _checksum : 0x1fc1c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    uint32_t _rerunChecksum : 0x1fc20; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    std_string _localGameStatePath : 0x1fc24; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    std_string _localRerunStatePath : 0x1fc3c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours - / 0x1fc6c+688)
+    std_string _cloudGameStatePath : 0x1ff1c; // PORT 1.9.7.20: confirmed 0x1fc6c -> 0x1ff1c
+    std_string _cloudRerunStatePath : 0x1ff34; // PORT 1.9.7.20: probable 0x1fc84 -> 0x1ff34
+    GameStateIO* _saveFile : 0x1ff4c; // PORT 1.9.7.20: probable 0x1fc9c -> 0x1ff4c
 } : 0x1fca0;

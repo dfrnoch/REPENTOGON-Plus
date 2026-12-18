@@ -31,8 +31,8 @@ struct KAGE_Graphics_Manager depends (BlendMode, _GLFWwindow){
     "568bf1c746??00000000e8????????e8????????8b068bcec705????????000080bfc746??00000000ff50":
     void Present();
 
-    // PORT 1.9.7.20: probable .12 0x9e4140 -> .20 0xa2cee0
-    "558bec8b4508898198000000":
+    // PORT 1.9.7.20: UNRESOLVED .12 0x9e4140 -> .20 ?: manual review: the vtable-slot candidate 0xa2cee0 is a one-field setter, not PresentWithoutSwap; KAGE Graphics Manager vtable was reordered (32 -> 33 slots)
+    "568bf1c746??00000000e8????????e8????????8b068bcec746??00000000":
     void PresentWithoutSwap();
 };
 

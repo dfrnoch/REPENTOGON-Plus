@@ -26,8 +26,10 @@ struct KAGE_Graphics_ShaderBase {
 
     __vtable {
         pure void Free(bool deletePtr);
-        skip; // Initialize
+        // PORT 1.9.7.20: Shutdown and Initialize swapped slots (Shader::Shutdown .12 0x9f1580 slot 2 -> .20 0xa3e510 slot 1;
+        // the shader-compiling Initialize .12 0x9f12f0 slot 1 -> .20 0xa3e530 slot 2)
         pure void Shutdown();
+        skip; // Initialize
     };
 
     void* _vtable : 0x0;

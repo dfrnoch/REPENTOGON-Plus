@@ -5,6 +5,10 @@ struct KAGE_Graphics_ImageBase_VertexAttributeDescriptor {
 
 // this is actually ImagePlatformBase, this is not a problem as every image in the game is an ImagePlatformBase
 struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
+    // PORT 1.9.7.20: UNRESOLVED. The KAGE image classes were rewritten: the ImageBase vtable has 24 slots (.20 0xba63ac, was 36),
+    // the eight Render overloads and the GetWidth/GetHeight/GetPaddedWidth/GetPaddedHeight getters are no longer virtual
+    // (no getters in the .20 ImagePng/ImagePcx/ImageRGBA vtables), and Free (scalar deleting destructor, ImagePng object size 0x68)
+    // is slot 13 of ImagePng 0xbc5388. The slot list below is the 1.9.7.12 layout: pure calls through it are wrong in 1.9.7.20.
     __vtable {
 		skip; // IsLoaded
 		skip; // IsProcedural

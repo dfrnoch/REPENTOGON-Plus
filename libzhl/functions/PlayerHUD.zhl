@@ -41,11 +41,11 @@ struct PlayerHUD depends (PlayerHUDHeart, PlayerHUDActiveItem, PlayerHUDTrinket)
 }} 
     Entity_Player* _player : 0x0;
     HUD* _HUD : 0x4;
-    short _playerHudIndex : 0x8;
-    int8_t _redHeartFlashCountdown : 0xc;
-    int8_t _soulHeartFlashCountdown : 0xd;
-    int8_t _goldHeartFlashCountdown : 0xe;
-    PlayerHUDHeart _heart[24] : 0x10;
-    PlayerHUDActiveItem _activeItem[4] : 0x190;
-    PlayerHUDTrinket _trinket[2] : 0x200;
+    short _playerHudIndex : 0x8; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x4+0 / 0x6a4-4)
+    int8_t _redHeartFlashCountdown : 0xc; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x4+0 / 0x6a4-4)
+    int8_t _soulHeartFlashCountdown : 0xd; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x4+0 / 0x6a4-4)
+    int8_t _goldHeartFlashCountdown : 0xe; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x4+0 / 0x6a4-4)
+    PlayerHUDHeart _heart[24] : 0x10; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x4+0 / 0x6a4-4)
+    PlayerHUDActiveItem _activeItem[4] : 0x190; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x4+0 / 0x6a4-4)
+    PlayerHUDTrinket _trinket[2] : 0x1fc; // PORT 1.9.7.20: confirmed 0x200 -> 0x1fc
 } : 0x6e0;

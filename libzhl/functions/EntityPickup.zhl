@@ -218,12 +218,12 @@ struct Entity_Pickup depends (ANM2, KAGE_SmartPointer_EntitySaveState) : public 
 	int _wait : 0x544;
 	int _dropDelay : 0x554;
 	Entity_Effect* _pickupGhost : 0x590;
-	Entity_Pickup * _megaChestCollectible[2]: 0x594;
-	int _varData : 0x59c;
-	unsigned int _cycleCollectibleList[8] : 0x5a0;
-	unsigned int _cycleCollectibleCount : 0x5c0;
+	Entity_Pickup * _megaChestCollectible[2]: 0x594; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x590+0 / 0x5c0+4)
+	int _varData : 0x59c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x590+0 / 0x5c0+4)
+	unsigned int _cycleCollectibleList[8] : 0x5a0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x590+0 / 0x5c0+4)
+	unsigned int _cycleCollectibleCount : 0x5c4; // PORT 1.9.7.20: confirmed 0x5c0 -> 0x5c4
 	KAGE_SmartPointer_EntitySaveState _flipSaveState : 0x5c8;
-	ANM2 _altPedestalANM2 : 0x5d0;
+	ANM2 _altPedestalANM2 : 0x5d4; // PORT 1.9.7.20: confirmed 0x5d0 -> 0x5d4
 
 } : 0x6f0;
 

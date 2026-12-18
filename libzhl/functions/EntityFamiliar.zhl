@@ -207,13 +207,13 @@ struct Entity_Familiar depends (ColorMod, ItemConfig_Item, NPCAI_Pathfinder, Vec
 	int _keys : 0xd84;
 	int _state : 0xd88;
 	int _roomClearCount : 0xd8c;
-	HitList _hitList : 0xd9c;
-	Weapon* _weapon : 0xdb0;
-	bool _isLilDelirium : 0xdb4;
-	void* _extraData : 0xecc;
-	ItemConfig_Item* _item : 0xed4;
-	ColorMod _dirtColor : 0xedc;
-	int _wispCollectibleType : 0xf0c;
+	HitList _hitList : 0xd9c; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(20, 3), (16, 1)])
+	Weapon* _weapon : 0xdc4; // PORT 1.9.7.20: confirmed 0xdb0 -> 0xdc4
+	bool _isLilDelirium : 0xdc8; // PORT 1.9.7.20: probable 0xdb4 -> 0xdc8
+	void* _extraData : 0xee0; // PORT 1.9.7.20: confirmed 0xecc -> 0xee0
+	ItemConfig_Item* _item : 0xee8; // PORT 1.9.7.20: probable 0xed4 -> 0xee8
+	ColorMod _dirtColor : 0xedc; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0xed4 (delta +20))
+	int _wispCollectibleType : 0xf0c; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0xed4 (delta +20))
 	
     __vtable {
 		override

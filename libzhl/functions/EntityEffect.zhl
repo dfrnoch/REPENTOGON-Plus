@@ -90,7 +90,7 @@ struct Entity_Effect depends (BitSet128, Vector) : public Entity {
 	float _rotation : 0x474;
 	unsigned int _indicatorSpawnType : 0x47c;
 	unsigned int _indicatorSpawnVariant : 0x480;
-	unsigned int _indicatorSpawnSubtype : 0x498;
+	unsigned int _indicatorSpawnSubtype : 0x49c; // PORT 1.9.7.20: confirmed 0x498 -> 0x49c
 
 } : 0x4c0;
 

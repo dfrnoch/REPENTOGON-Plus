@@ -143,6 +143,6 @@ struct PersistentGameData depends (PersistentGameData_Bestiary) { {{
 	bool itemsCollection[733] : 0xae8;
 	bool bosses[104] : 0xe07;
 	bool challenges[45] : 0xe6f;
-	bool fileLoadedSucessfully : 0xf8c;
-	PersistentGameData_Bestiary bestiary : 0xf64;
-} : 0xf90;
+	bool fileLoadedSucessfully : 0xfb4; // PORT 1.9.7.20: probable 0xf8c -> 0xfb4
+	PersistentGameData_Bestiary bestiary : 0xf8c; // PORT 1.9.7.20: confirmed 0xf64 -> 0xf8c
+} : 0xfb8; // PORT 1.9.7.20: size 0xf90 -> 0xfb8 (fields at the end and the allocation size, 0xfa8 -> 0xfd0, both grew by 0x28)

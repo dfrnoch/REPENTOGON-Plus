@@ -13,11 +13,11 @@ struct PauseScreen depends(ANM2, GenericPopup, Menu_Options, CompletionWidget) {
     int state : 0x0;
 	// bool notinfocus: 0x4;  // Possibly changed in rep+, uncertain
 	int selectedelement: 0x8;
-	ANM2 mainsprite : 0x2c;
-	ANM2 minisprite : 0x140;
-	ANM2 statssprite : 0x254;
-	ANM2 mystuffminispritebase : 0x368;
+	ANM2 mainsprite : 0x2c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	ANM2 minisprite : 0x140; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	ANM2 statssprite : 0x254; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	ANM2 mystuffminispritebase : 0x368; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
 	// GenericPopup _controllerconnectionpopup : 0x???;  // Went missing in REP+
-	Menu_Options menuoptions : 0x5b0;
-	CompletionWidget completionWidget : 0x840;
+	Menu_Options menuoptions : 0x5b0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	CompletionWidget completionWidget : 0xe98; // PORT 1.9.7.20: confirmed 0x840 -> 0xe98
 } : 0xdf4;

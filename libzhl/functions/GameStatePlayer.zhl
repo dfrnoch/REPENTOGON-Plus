@@ -3,15 +3,15 @@
 __thiscall void GameStatePlayer::Init();
 
 struct GameStatePlayer depends (History, BagOfCraftingOutput) {
-    int _playerType : 0x0;
-    vector_EntitySaveState _movingBoxContents : 0x1d4;
-    int _immaculateConceptionState : 0x340; // Hijacked by ESSM
-    int _cambionConceptionState : 0x344; // Hijacked by ESSM
-    int _imExcitedSpeedupCountdown : 0x360; // Vanilla doesn't use this, we're just using the storage
-    vector_FamiliarData _familiarData : 0x374;
-    History _history : 0x3b0;
-    BagOfCraftingOutput _bagOfCraftingOutput : 0x4c4;
-    int _controllerIndex : 0x518;
+    int _playerType : 0x0; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(8, 39), (0, 16), (12, 3)])
+    vector_EntitySaveState _movingBoxContents : 0x1d4; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(16, 2), (328, 2), (12, 1)])
+    int _immaculateConceptionState : 0x350; // Hijacked by ESSM // PORT 1.9.7.20: probable 0x340 -> 0x350
+    int _cambionConceptionState : 0x344; // Hijacked by ESSM // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(12, 4), (16, 2), (-312, 1)])
+    int _imExcitedSpeedupCountdown : 0x360; // Vanilla doesn't use this, we're just using the storage // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(12, 2), (-804, 1)])
+    vector_FamiliarData _familiarData : 0x374; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0x36c (delta +12))
+    History _history : 0x3b0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x36c+12 / -)
+    BagOfCraftingOutput _bagOfCraftingOutput : 0x4c4; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x36c+12 / -)
+    int _controllerIndex : 0x518; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x36c+12 / -)
 } : 0x5bc;
 
 struct FamiliarData {

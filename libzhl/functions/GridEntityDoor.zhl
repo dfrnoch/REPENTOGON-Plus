@@ -51,15 +51,15 @@ __thiscall void GridEntity_Door::SpawnDust();
 __thiscall int GridEntity_Door::GetSecretExitType();
 
 struct GridEntity_Door depends (ANM2, Entity, Entity_Player) : public GridEntity {
-    ANM2 _extraSprite : 0x168;
-	int _targetRoomIdx : 0x280;
-	uint32_t _previousState : 0x284;
-	uint32_t _previousVariant: 0x288;
-	uint32_t _doorFlags : 0x28c;
-    std_string _openAnimation : 0x290;
-    std_string _closeAnimation : 0x2a8;
-    std_string _lockedAnimation : 0x2c0;
-    std_string _openLockedAnimation : 0x2d8;
+    ANM2 _extraSprite : 0x27c; // PORT 1.9.7.20: confirmed 0x168 -> 0x27c
+	int _targetRoomIdx : 0x394; // PORT 1.9.7.20: confirmed 0x280 -> 0x394
+	uint32_t _previousState : 0x398; // PORT 1.9.7.20: probable 0x284 -> 0x398
+	uint32_t _previousVariant: 0x39c; // PORT 1.9.7.20: probable 0x288 -> 0x39c
+	uint32_t _doorFlags : 0x3a0; // PORT 1.9.7.20: confirmed 0x28c -> 0x3a0
+    std_string _openAnimation : 0x3a4; // PORT 1.9.7.20: confirmed 0x290 -> 0x3a4
+    std_string _closeAnimation : 0x3bc; // PORT 1.9.7.20: probable 0x2a8 -> 0x3bc
+    std_string _lockedAnimation : 0x2c0; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0x2a8 (delta +276))
+    std_string _openLockedAnimation : 0x2d8; // PORT 1.9.7.20: offset UNVERIFIED (after last observation 0x2a8 (delta +276))
 	
 	__vtable {
 		skip; // Free
@@ -88,8 +88,7 @@ struct GridEntity_Door depends (ANM2, Entity, Entity_Player) : public GridEntity
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects
-		skip; // BeginBatches
-		skip; // EndBatches
+		// PORT 1.9.7.20: BeginBatches / EndBatches (1.9.7.12 slots 8, 9) are gone from every GridEntity vtable; InitSubclass moved 10 -> 8
 		skip; // InitSubclass
     };
 } : 0x2f0;

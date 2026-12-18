@@ -10,14 +10,20 @@ struct KAGE_Filesys_ContentManager {
 		bool LIBZHL_API KAGE_Filesys_ContentManager::MountedFileExists(const char* filePath);
 	}}
     __vtable {
+        // PORT 1.9.7.20: vtable 6 -> 9 slots (0xba66ac). New slots 0 (0xa2f980), 3 (0x40d4c0) and 6 (0xa2fec0);
+        // Initialize 0 -> 1, Shutdown 1 -> 2, ApplicationMountPoint 2 -> 4, GetMountedFilePath_DeleteMe 3 -> 5,
+        // notify_mount_point_destroy 4 -> 7, get_directory_entries 5 -> 8
+        skip; // new in 1.9.7.20
         skip; // Initialize
         skip; // Shutdown
+        skip; // new in 1.9.7.20
         skip; // ApplicationMountPoint
 
         // PORT 1.9.7.20: confirmed .12 0x9e6c70 -> .20 0xa30d60
         "558bec6aff68????????64a1????????50535657a1????????33c5508d45??64a3????????8b75":
         const char* GetMountedFilePath_DeleteMe(const char* filePath);
 
+        skip; // new in 1.9.7.20
         skip; // notify_mount_point_destroy
         skip; // get_directory_entries
     };
