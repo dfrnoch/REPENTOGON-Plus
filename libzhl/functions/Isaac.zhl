@@ -1,67 +1,88 @@
 // Throwing anything from the global namespace here so ZHL doesn't throw a fit
 
-"558bec6aff68????????64a1????????5051535657a1????????33c5508d45??64a3????????8bda":
+// PORT 1.9.7.20: confirmed .12 0x706100 -> .20 0x712400
+"558bec6aff68????????64a1????????5051535657a1????????33c5508d45??64a3????????8bda8bf983ff1c":
 static cleanup GridEntity* Isaac::CreateGridEntity(int Type<ecx>, unsigned int Index<edx>);
 
-"568bf185f6750433c05ec3e8":
+// PORT 1.9.7.20: confirmed .12 0x67c6d0 -> .20 0x685ea0
+"568bf185f675??33c05ec3e8":
 static __fastcall int Isaac::Random(int Max);
 
-"558bec83ec0c53568b75??57803e23":
+// PORT 1.9.7.20: probable .12 0x9319d0 -> .20 0x96e640
+"558bec6aff68????????64a1????????5051535657a1????????33c5508d45??64a3????????8b5d":
 static const char* Isaac::GetString(StringTable* table, const char* key);
 
-"558bec83e4f883ec0ca1????????5356578b7018":
+// PORT 1.9.7.20: confirmed .12 0x856430 -> .20 0x879630
+"558bec6aff68????????64a1????????5083ec08535657a1????????33c5508d45??64a3????????a1????????6a00":
 static __cdecl void* Isaac::GetRoomEntities(void* unk);
 
+// PORT 1.9.7.20: confirmed .12 0x855de0 -> .20 0x878fc0
 "558bec8b55??83fa49":
 static __cdecl void Isaac::SetBuiltInCallbackState(int callbackid, bool enabled);
 
+// PORT 1.9.7.20: confirmed .12 0x855e20 -> .20 0x879000
 "558bec8b4d??83f949":
 static __cdecl bool Isaac::GetBuiltInCallbackState(int callbackid);
 
-"558becff75??ff15????????83c4045dc3??????????????????????????????558bec83e4c0":
+// PORT 1.9.7.20: probable .12 0x82b9c0 -> .20 0x83f980
+"558becff7508ff15????????83c4045dc3cccccccccccccccccccccccccccccc55":
 static __cdecl void Isaac::free(void *block);
 
-"558beceb":
+// PORT 1.9.7.20: probable .12 0xa86de5 -> .20 0xa28dd0
+"558bec83e4f86a006a00ff75":
 static __cdecl void* Isaac::operator_new(unsigned int size);
 
+// PORT 1.9.7.20: confirmed .12 0x9cadb0 -> .20 0xa12280
 "53578bf98bda":
 static cleanup Weapon* Isaac::CreateWeapon(WeaponType type<ecx>, Entity* ent<edx>);
 
-"568bf18b0e85c974??8b01ff50":
+// PORT 1.9.7.20: confirmed .12 0x9cade0 -> .20 0xa122b0
+"568bf18b0e85c974??8b01":
 static cleanup void Isaac::DestoryWeapon(Weapon** wep<ecx>);
 
 
-"558bec??????????????68????????64a1????????5081ec3c050000":
+// PORT 1.9.7.20: confirmed .12 0x90ac60 -> .20 0x9466d0
+"558bec6afe68????????68????????64a1????????5081ec":
 cleanup int IsaacMain(int argc, char** argv);
 
+// PORT 1.9.7.20: confirmed .12 0x5b4650 -> .20 0x5b9740
 "558bec6aff68????????64a1????????5083ec68a1????????33c58945??535657508d45??64a3????????8bf2":
 static cleanup void Isaac::SpawnLocust(Entity_Player* player<ecx>, int collectibleType<edx>, Vector* pos);
 
-"558bec6aff68????????64a1????????5081ec1c01000056":
+// PORT 1.9.7.20: confirmed .12 0x6eb4b0 -> .20 0x6f5910
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec81ec????????803d????????00":
 static __stdcall unsigned int Isaac::genrand_int32();
 
-"558bec83e4f883ec14f30f7e05????????53":
+// PORT 1.9.7.20: confirmed .12 0x67c790 -> .20 0x685f70
+"558bec83ec14f30f7e05":
 static __x86_64_output Vector Isaac::RandomUnitVector(unsigned int seed);
 
+// PORT 1.9.7.20: confirmed .12 0x982c90 -> .20 0x9c2e70
 "558bec6aff68????????64a1????????50515657a1????????33c5508d45??64a3????????68":
 static __cdecl void Isaac::Shutdown();
 
-"558BEC83EC08807D0800F30F1002F30F5C05????????F30F10":
+// PORT 1.9.7.20: confirmed .12 0x67c9e0 -> .20 0x6861b0
+"558bec83ec08807d??00":
 static __x86_64_output Vector Isaac::GetRenderPosition(Vector* source, bool scale);
 
+// PORT 1.9.7.20: confirmed .12 0x6eab70 -> .20 0x6f4e30
 "558bec83e4f883ec24f30f1005":
 static __fastcall void Isaac::GetRandomPickupVelocity(Vector * buffer, Vector * position, unsigned int ePickupVelType, RNG * rng);
 
 // this is under the Entity_Pickup namespace internally, but placing it here for more intuitive calling
+// PORT 1.9.7.20: confirmed .12 0x6eb050 -> .20 0x6f5460
 "558bec83e4f883ec148b02":
 static __x86_64_output Vector Isaac::GetCollectibleSpawnPosition(Vector* target);
 
+// PORT 1.9.7.20: confirmed .12 0x67c8a0 -> .20 0x686070
 "538bda578bf9":
 static __x86_64_output Vector Isaac::GetAxisAlignedUnitVectorFromDir(int eDir);
 
-"558bec83e4f883ec105657ba":
+// PORT 1.9.7.20: confirmed .12 0x9832b0 -> .20 0x9c33b0
+"558bec6aff68????????64a1????????5083ec145657a1????????33c5508d45??64a3????????ba":
 static void Isaac::RebuildContentMountPoints();
 
+// PORT 1.9.7.20: confirmed .12 0x403160 -> .20 0x408d60
 "558bec0f1002":
 static cleanup void Isaac::SwapANM2(ANM2* left<ecx>, ANM2* right<edx>);
 
@@ -69,6 +90,7 @@ static cleanup void Isaac::SwapANM2(ANM2* left<ecx>, ANM2* right<edx>);
 // static cleanup void Isaac::ConfirmGameExit(int* result);
 */
 
+// PORT 1.9.7.20: UNRESOLVED .12 0x9c4570 -> .20 ?: unmatched
 "803d????????00a1????????75??6a006801000100e8????????83c408c3":
 static void Isaac::ConfirmGameExit(); //better
 

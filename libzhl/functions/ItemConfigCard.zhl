@@ -1,3 +1,4 @@
+// PORT 1.9.7.20: confirmed .12 0x72b060 -> .20 0x7385f0
 "568b35????????578bf985f6":
 __thiscall bool ItemConfig_Card::IsAvailable();
 

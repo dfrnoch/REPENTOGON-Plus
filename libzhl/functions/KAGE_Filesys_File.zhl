@@ -1,4 +1,5 @@
-"c706(????????)c746??00000000e8????????84c075??8b068bce6a01ff1033f685ff":
+// PORT 1.9.7.20: confirmed global .12 0xb396ac -> .20 0xbc3274 (site 0xa6d008)
+"c706(????????)85c074??50ff15":
 reference void* KAGE_Filesys_File_vftable;
 
 struct KAGE_Filesys_File : public KAGE_Filesys_FileStream {

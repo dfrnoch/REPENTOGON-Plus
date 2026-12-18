@@ -1,10 +1,13 @@
-"558bec83ec1053568b75??8bd9":
+// PORT 1.9.7.20: confirmed .12 0x9848b0 -> .20 0x9c4a50
+"558bec83ec1053568b75??8bd9895d":
 __thiscall void ItemOverlay::Show(int eOverlayID, int delay, Entity_Player *player);
 
+// PORT 1.9.7.20: confirmed .12 0x984110 -> .20 0x9c42d0
 "558bec83ec085356578bf98b07":
 __thiscall void ItemOverlay::Update(bool unk);
 
-"558bec83e4f883ec48568bf1":
+// PORT 1.9.7.20: confirmed .12 0x984660 -> .20 0x9c4820
+"558bec83e4c081ec????????56":
 __thiscall void ItemOverlay::Render();
 
 struct ItemOverlay depends (ANM2) {

@@ -1,4 +1,5 @@
-"558bec83ec2ca1????????53568945":
+// PORT 1.9.7.20: confirmed .12 0x814e30 -> .20 0x828530
+"558bec83ec2ca1????????53":
 __thiscall XY * LRoomTileDesc::GetRandomTile(XY * ret, unsigned int seed);
 
 struct LRoomTileDesc depends (XY) {

@@ -1,3 +1,4 @@
+// PORT 1.9.7.20: confirmed .12 0x821f60 -> .20 0x835d00
 "558bec83e4c0f30f104d":
 __thiscall RoomEntry* RoomSpawn::PickEntry(float r);
 

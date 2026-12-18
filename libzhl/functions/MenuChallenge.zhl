@@ -1,4 +1,5 @@
-"558bec83e4f883ec5453568bf1":
+// PORT 1.9.7.20: confirmed .12 0x9200c0 -> .20 0x95bbc0
+"538bdc83ec0883e4f883c404558b6b??896c24??8beca1????????83ec50":
 __thiscall void Menu_Challenge::Render();
 
 struct Menu_Challenge depends (ANM2) { 

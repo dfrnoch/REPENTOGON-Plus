@@ -1,36 +1,48 @@
+// PORT 1.9.7.20: confirmed .12 0x908340 -> .20 0x9439a0
 "558bec83ec0c8bc133c9":
 __thiscall void SoundEffects::ClearVolumeModifier();
 
-"558bec6aff68????????64a1????????5083ec0c535657a1????????33c5508d45??64a3????????8bd964a1":
+// PORT 1.9.7.20: confirmed .12 0x907c60 -> .20 0x943210
+"558bec6aff68????????64a1????????5051535657a1????????33c5508d45??64a3????????8bd964a1":
 __thiscall void SoundEffects::Play(int ID,float Volume,int FrameDelay,bool Loop,float Pitch,float Pan);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b81c040100":
+// PORT 1.9.7.20: confirmed .12 0x9070a0 -> .20 0x942640
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b8????????e8????????a1????????33c58945??5657508d45??64a3????????8965??8bf189b5????????8b43??33c9":
 __thiscall void SoundEffects::LoadConfig(char* filename, bool ismod);
 
+// PORT 1.9.7.20: confirmed .12 0x906ef0 -> .20 0x942480
 "558bec6aff68????????64a1????????5083ec2ca1????????33c58945??535657508d45??64a3????????8bf18975":
 __thiscall void SoundEffect::Load();
 
+// PORT 1.9.7.20: confirmed .12 0x908070 -> .20 0x943600
 "558bec53568b75??5785f60f88????????8b39":
 __thiscall void SoundEffects::AdjustPitch(int id, float pitch);
 
+// PORT 1.9.7.20: confirmed .12 0x907f60 -> .20 0x9434f0
 "558bec5153568b75??8bc18945":
 __thiscall void SoundEffects::AdjustVolume(int id, float volume);
 
+// PORT 1.9.7.20: confirmed .12 0x9085f0 -> .20 0x943c50
 "558bec56578b7d??85ff":
 __thiscall float SoundEffects::GetAmbientSoundVolume(int id);
 
+// PORT 1.9.7.20: confirmed .12 0x908470 -> .20 0x943ad0
 "558bec515356578b7d??8bc1":
 __thiscall bool SoundEffects::IsPlaying(int id);
 
+// PORT 1.9.7.20: confirmed .12 0x906e80 -> .20 0x942410
 "558bec5356578b7d??8bd985ff":
 __thiscall void SoundEffects::Preload(int id);
 
+// PORT 1.9.7.20: confirmed .12 0x908530 -> .20 0x943b90
 "558bec51f30f1005????????0f2f45":
 __thiscall void SoundEffects::SetAmbientSound(int id, float volume, float pitch);
 
+// PORT 1.9.7.20: confirmed .12 0x908140 -> .20 0x9437c0
 "558bec53568b75??5785f60f88????????8b19":
 __thiscall void SoundEffects::Stop(int id);
 
+// PORT 1.9.7.20: confirmed .12 0x908210 -> .20 0x943890
 "558bec83ec0c8bc1538945":
 __thiscall void SoundEffects::StopLoopingSounds();
 

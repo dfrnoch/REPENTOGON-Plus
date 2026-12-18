@@ -1,6 +1,8 @@
+// PORT 1.9.7.20: confirmed .12 0x42d1b0 -> .20 0x435610
 "558bec568bf18b4d??e8????????50":
 __thiscall void HitList::AddEntityToHitList(Entity* entity);
 
+// PORT 1.9.7.20: confirmed .12 0x42d1d0 -> .20 0x435630
 "558bec53568bf18b4d??57e8":
 __thiscall bool HitList::IsEntityInHitList(Entity* entity);
 

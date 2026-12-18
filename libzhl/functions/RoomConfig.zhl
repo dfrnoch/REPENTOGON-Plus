@@ -1,39 +1,51 @@
-"558bec6aff68????????64a1????????5051b884000100e8????????a1????????33c58945??535657508d45??64a3????????8965??898d":
+// PORT 1.9.7.20: confirmed .12 0x820bc0 -> .20 0x8348e0
+"558bec6aff68????????64a1????????5051b8????????e8????????a1????????33c58945??535657508d45??64a3????????8965??898d????????807d??00":
 __thiscall void RoomConfig::LoadCurses(char* xmlpath,bool ismod);
 
+// PORT 1.9.7.20: confirmed .12 0x821d00 -> .20 0x835aa0
 "558bec8b45??83f8ff75??a1":
 static cleanup unsigned int RoomConfig::GetStageID(unsigned int LevelStage<ecx>, unsigned int StageType<edx>, unsigned int Mode);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b894010100":
+// PORT 1.9.7.20: confirmed .12 0x81ff60 -> .20 0x833c70
+"538bdc83ec0883e4f883c404558b6b04896c24??8bec6aff68????????64a1????????50515351b894010100":
 __thiscall void RoomConfig::LoadStages(char *xmlpath);
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec6ca1":
+// PORT 1.9.7.20: confirmed .12 0x81f740 -> .20 0x8333c0
+"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec6ca1????????33c58945??5657508d45??64a3????????8b53":
 __thiscall void RoomConfig::LoadStageBinary(unsigned int Stage, unsigned int Mode);
 
 // RoomConfigHolder
 
-"558bec518b55??5356578b7d":
+// PORT 1.9.7.20: confirmed .12 0x821420 -> .20 0x835190
+"558bec518b55??8b45":
 __thiscall RoomConfig_Room* RoomConfig::GetRoomByStageTypeAndVariant(uint32_t stage, uint32_t type, uint32_t variant, int32_t mode);
 
+// PORT 1.9.7.20: confirmed .12 0x8214c0 -> .20 0x835240
 "558bec6aff68????????64a1????????5083ec74a1????????33c58945??535657508d45??64a3????????894d":
 __thiscall RoomConfig_Room* RoomConfig::GetRandomRoom(unsigned int seed, bool reduceWeight, int stage, int roomType, int roomShape, unsigned int minVariant, int maxVariant, int minDifficulty, int maxDifficulty, unsigned int* requiredDoors, unsigned int roomSubtype, int mode);
 
-"558bec6aff68????????64a1000000005083ec18535657a1????????33c5508d45f464a3000000008b7d0c8b553069f7c4000000":
+// PORT 1.9.7.20: confirmed .12 0x821b20 -> .20 0x8358b0
+"558bec6aff68????????64a1????????5083ec18535657a1????????33c5508d45??64a3????????8b75??8b45":
 RoomConfigRoomPtrVector RoomConfig::GetRooms(int stage, int type, int shape, int minVariant, int maxVariant, int minDifficulty, int maxDifficulty, unsigned int* doors, unsigned int subtype, int mode);
 
+// PORT 1.9.7.20: confirmed .12 0x821ab0 -> .20 0x835840
 "558bec83e4f851566aff":
 __thiscall RoomConfig_Room* RoomConfig::GetRandomRoomFromOptionalStage(uint32_t seed, bool reduceWeight, int stage1, int stage2, int type, int shape, int unusedMinVariant, int unusedMaxVariant, int minDifficulty, int maxDifficulty, uint32_t* doors, int subtype, int unusedMode);
 
-"558bec83ec24f30f7e05????????53":
+// PORT 1.9.7.20: confirmed .12 0x733890 -> .20 0x740a00
+"558bec83ec24f30f7e05":
 static cleanup RoomConfig_Room* RoomConfig::GetRandomBossRoom(int bossId<ecx>, uint32_t seed<edx>);
 
+// PORT 1.9.7.20: confirmed .12 0x81e700 -> .20 0x8323a0
 "558bec83c8ff":
 static cleanup int RoomConfig::get_door_from_position(int16_t posX<ecx>, int16_t posY<edx>, int shape);
 
-"558bec83ec448b45??53566bf25c":
+// PORT 1.9.7.20: confirmed .12 0x81fb80 -> .20 0x833820
+"558bec6aff68????????64a1????????5083ec44535657a1????????33c5508d45??64a3????????8b5d":
 static cleanup void RoomConfig::read_room(RoomSet* set<ecx>, int idx<edx>, int stageId, KAGE_Filesys_IFile* file);
 
-"558bec518b55??8b45":
+// PORT 1.9.7.20: probable .12 0x81f6b0 -> .20 0x833340
+"558bec8b45??56578b7d??69d7":
 __thiscall void RoomConfig::ResetRoomWeights(unsigned int Stage, int Mode);
 
 struct RoomConfig depends (RoomConfig_Stage, RoomConfig_Curse, RoomConfig_Miniboss)

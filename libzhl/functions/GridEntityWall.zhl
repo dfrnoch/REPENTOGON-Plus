@@ -3,12 +3,14 @@ struct GridEntity_Wall : public GridEntity {
 		skip; // Free
 		
 		override
-		"558bec83e4f883ec2ca1????????33c4894424??a1????????5356578bb0":
+		// PORT 1.9.7.20: confirmed .12 0x71b870 -> .20 0x7287c0
+		"558bec83e4f883ec2ca1????????33c4894424??a1":
 		void PostInit();
 		
 		skip; // Update
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x71b4e0 -> .20 0x728490
 		"558bec83e4f8a1????????83ec3c":
 		void Render(Vector& Offset);
 		
@@ -16,6 +18,7 @@ struct GridEntity_Wall : public GridEntity {
 		skip; // Destroy
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x705250 -> .20 0x7110c0
 		"558bec8b45??c70039000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		

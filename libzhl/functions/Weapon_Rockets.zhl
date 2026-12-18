@@ -7,7 +7,8 @@ struct Weapon_Rockets : public Weapon { {{
 		skip; // Update
 
         override
-        "558bec6aff68????????64a1000000005083ec78535657a1????????":
+        // PORT 1.9.7.20: confirmed .12 0x9da710 -> .20 0xa21f60
+        "558bec6aff68????????64a1????????5083ec7453":
         void Fire(const Vector& pos, bool IsShooting, bool IsInterpolated);
 
 		skip; // Reset

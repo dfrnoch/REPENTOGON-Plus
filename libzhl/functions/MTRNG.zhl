@@ -1,7 +1,9 @@
-"558bec8b45??8901c781????????01000000":
+// PORT 1.9.7.20: confirmed .12 0x8da340 -> .20 0x908bd0
+"558bec8b45??8901c781":
 __thiscall void MTRNG::Init(uint32_t seed);
 
-"568bf18b86????????3d70020000":
+// PORT 1.9.7.20: confirmed .12 0x8da390 -> .20 0x908c20
+"568bf18b86????????3d":
 __thiscall uint32_t MTRNG::Next();
 
 struct MTRNG

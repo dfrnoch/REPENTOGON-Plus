@@ -1,3 +1,4 @@
+// PORT 1.9.7.20: confirmed .12 0x6900d0 -> .20 0x69b760
 "558bec83ec0c8379??0053565775??be":
 __thiscall std_string EntityConfig_Player::GetDisplayName(void* ptr);
 

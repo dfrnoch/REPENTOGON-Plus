@@ -1,4 +1,5 @@
-"558bec8b0133d28b49":
+// PORT 1.9.7.20: confirmed .12 0x8e7550 -> .20 0x91b530
+"558bec8b0133d2":
 __thiscall bool NetplayManager::IsIdxLocalPlayer(uint32_t idx);
 
 struct NetplayManager {};

@@ -1,10 +1,13 @@
+// PORT 1.9.7.20: confirmed .12 0x91f040 -> .20 0x95aa90
 "558bec83e4f883ec0cf30f1045":
 __thiscall void Capsule::constructor(Vector* Position, Vector* Multiplier, float Rotation, float size<xmm2>);
 
+// PORT 1.9.7.20: confirmed .12 0x91f190 -> .20 0x95abe0
 "558bec83e4f883ec0c8b55":
 __thiscall void Capsule::constructor2(Vector* Position, Vector* TargetPosition, float size<xmm3>);
 
-"558bec83e4f883ec58f30f103d":
+// PORT 1.9.7.20: confirmed .12 0x91f320 -> .20 0x95ad70
+"558bec83e4f883ec60f30f103d":
 static cleanup bool Capsule::Collide(Capsule* Cap1<ecx>, Capsule* Cap2<edx>, Vector* retHitLocation);
 
 struct Capsule depends (Vector) { {{

@@ -1,3 +1,4 @@
+// PORT 1.9.7.20: confirmed .12 0x90b780 -> .20 0x9472c0
 "558bec83e4f8515356578bf98b4f":
 __thiscall void AchievementOverlay::Update();
 

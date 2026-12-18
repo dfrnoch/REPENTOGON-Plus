@@ -1,4 +1,5 @@
-"558bec8b0183ec18":
+// PORT 1.9.7.20: probable .12 0x835a80 -> .20 0x84dd90
+"558bec83ec1cb8":
 void PlayerHUDActiveItem::RenderGfx(SourceQuad* sourceQuad, DestinationQuad* destQuad, const ColorMod& color);
 
 struct PlayerHUDActiveItem depends (KAGE_Graphics_ImageBase) {

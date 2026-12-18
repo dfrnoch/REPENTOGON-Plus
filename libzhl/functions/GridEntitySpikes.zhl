@@ -4,6 +4,7 @@ struct GridEntity_Spikes : public GridEntity {
 		skip; // PostInit
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x718ee0 -> .20 0x725e10
 		"558bec83e4f8568bf157837e??00":
         void Update();
 		
@@ -12,6 +13,7 @@ struct GridEntity_Spikes : public GridEntity {
 		skip; // Destroy
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x705250 -> .20 0x7110c0
 		"558bec8b45??c70039000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		

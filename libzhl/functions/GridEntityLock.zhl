@@ -4,10 +4,12 @@ struct GridEntity_Lock : public GridEntity {
 		skip; // PostInit
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70c590 -> .20 0x718cf0
 		"558bec83e4f8518bd153":
         void Update();
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x70cb80 -> .20 0x7192d0
 		"558bec83e4f883ec145356578d4424??8bf1":
         void Render(Vector& Offset);
 		
@@ -15,7 +17,8 @@ struct GridEntity_Lock : public GridEntity {
 		skip; // Destroy
 		
 		override
-		"558bec83ec088379??00b926000000":
+		// PORT 1.9.7.20: confirmed .12 0x70cce0 -> .20 0x719430
+		"558bec83ec088379??00b9":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects
@@ -25,5 +28,6 @@ struct GridEntity_Lock : public GridEntity {
     };
 } : 0x158;
 
-"558bec51538bd95657837b??00":
+// PORT 1.9.7.20: confirmed .12 0x70c730 -> .20 0x718e90
+"558bec83e4f851538bd95657837b??00":
 __thiscall void GridEntity_Lock::TryUnlock(Entity_Player* player, bool force);

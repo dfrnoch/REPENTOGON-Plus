@@ -9,6 +9,7 @@ struct Weapon_MonstrosLung : public Weapon { {{
 		skip; // Update
 		
         override
+        // PORT 1.9.7.20: confirmed .12 0x9d9740 -> .20 0xa20f90
         "558bec83e4f883ec585657ff75":
         void Fire(const Vector& shootPos, bool IsShooting, bool IsInterpolated);
 		

@@ -1,43 +1,57 @@
-"558bec83e4f883ec0c538b5d??b8398ee338":
+// PORT 1.9.7.20: confirmed .12 0x987990 -> .20 0x9c7cf0
+"558bec83e4f883ec0c538b5d??b8":
 __thiscall bool LevelGenerator::place_room(LevelGenerator_Room *room);
 
 // This appears to be used for "special" generation: Greed Mode, Blue Womb, Home, probably others
+// PORT 1.9.7.20: confirmed .12 0x9853b0 -> .20 0x9c55a0
 "558bec6aff68????????64a1????????5083ec50a1????????33c58945??5657508d45??64a3????????8bf98b45":
 __thiscall LevelGenerator_Room* LevelGenerator::CreateRoom(int x, int y, int shape, int connectX, int connectY, Direction connectDir);
 
+// PORT 1.9.7.20: confirmed .12 0x985230 -> .20 0x9c5420
 "558bec83ec088a45":
 __thiscall void LevelGenerator::Generate(int unk, bool unk2, bool unk3, bool unk4, const unsigned int &allowedShapes, uint32_t numDeadEnds, LevelGenerator_Room* startRoom);
 
+// PORT 1.9.7.20: confirmed .12 0x985760 -> .20 0x9c59d0
 "558bec83e4f8515356578bf98bb7":
 __thiscall LevelGenerator_Room* LevelGenerator::GetNewEndRoom(int roomShape, const unsigned int &possibleDoors);
 
-"558bec83e4f883ec245356578bf989":
+// PORT 1.9.7.20: confirmed .12 0x9863d0 -> .20 0x9c6720
+"558bec83e4f883ec245356578bf9897c24":
 __thiscall void LevelGenerator::DetermineBossRoom(int shape, const unsigned int &possibleDoors);
 
-"558bec6aff68????????64a1????????5081ec68010000a1????????33c58945??53":
+// PORT 1.9.7.20: confirmed .12 0x988160 -> .20 0x9c84c0
+"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??535657508d45??64a3????????8bf989bd????????8b75??b8":
 __thiscall void LevelGenerator::get_neighbor_candidates(vector_LevelGenRoom* neighbors, uint32_t generationIndex, bool unk);
 
-"558bec83e4f883ec0c5356578bf98b87700300008d9f70030000":
+// PORT 1.9.7.20: confirmed .12 0x9872f0 -> .20 0x9c7650
+"558bec83e4f883ec0c53568bf1578b86????????8986":
 __thiscall void LevelGenerator::calc_required_doors();
 
-"558bec83e4f85153568bf1578b86":
+// PORT 1.9.7.20: confirmed .12 0x9877e0 -> .20 0x9c7b40
+"558bec83e4f85153568bf1578b86????????3b86":
 __thiscall bool LevelGenerator::is_pos_free(const XY* position, uint32_t shape);
 
-"558bec83e4f883ec2453568b750c33db578b7d08894c240c":
+// PORT 1.9.7.20: confirmed .12 0x9878a0 -> .20 0x9c7c00
+"558bec83e4f883ec2453568b75??33db":
 __thiscall bool LevelGenerator::is_placement_valid(uint32_t* position, uint32_t shape);
 
-"558bec515356578bf9b8398ee33833db8b8f680300008bd18bb764030000":
+// PORT 1.9.7.20: confirmed .12 0x987190 -> .20 0x9c74f0
+"558bec515356578bf9b8????????33db":
 __thiscall void LevelGenerator::mark_dead_ends();
 
+// PORT 1.9.7.20: confirmed .12 0x987410 -> .20 0x9c7770
 "64a1????????56578bf9":
 static __fastcall int** LevelGenerator::get_room_placement_offsets(int shape);
 
-"558bec5156578bfa":
+// PORT 1.9.7.20: confirmed .12 0x986a70 -> .20 0x9c6dc0
+"558bec5156578bfa8bf18b55":
 static cleanup XY* LevelGenerator::get_door_source_position(XY* ret<ecx>, XY* position<edx>, int shape, int doorSlot);
 
-"558bec83e4f881ec54010000a1????????33c4898424????????8b45":
+// PORT 1.9.7.20: confirmed .12 0x986ca0 -> .20 0x9c7000
+"558bec83e4f881ec????????a1????????33c4898424????????8b45??53568bd9":
 static cleanup XY* LevelGenerator::get_door_target_position(XY* ret<ecx>, XY* position<edx>, int shape, int doorSlot, bool unk);
 
+// PORT 1.9.7.20: confirmed .12 0x9869f0 -> .20 0x9c6d40
 "558bec833ccd????????01":
 static cleanup bool LevelGenerator::has_shape_slot(int shape<ecx>, int doorSlot<edx>, bool ignoreThinShapesRestrictions);
 

@@ -11,11 +11,13 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
 
 		// Returns the (batched) vertex buffer for this specific render, so that shader specific attributes may be submitted.
 		// Position, Color and Texture Coordinates are already submitted by the function, if they are defined as such in the VertexAttributeDescriptor
+        // PORT 1.9.7.20: UNRESOLVED .12 0x9e2170 -> .20 ?: unmatched
         "558bec83ec248b4508568bf10f1000":
         float* Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& colTopLeft, const KColor& colTopRight, const KColor& colBottomLeft, const KColor& colBottomRight);
 		
 		// Returns the (batched) vertex buffer for this specific render, so that shader specific attributes may be submitted.
 		// Position, Color and Texture Coordinates are already submitted by the function, if they are defined as such in the VertexAttributeDescriptor
+        // PORT 1.9.7.20: UNRESOLVED .12 0x9e2150 -> .20 ?: unmatched
         "558bec8b45108b1150505050ff750cff7508ff5208":
         float* Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& color);
 		
@@ -33,6 +35,7 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
 
 		skip; // GetBytesPerPixel
 	
+		// PORT 1.9.7.20: UNRESOLVED .12 0x9e2210 -> .20 ?: unmatched
 		"558bec83e4f883ec1c8b55":
 		void SetVertexFormat(const KAGE_Graphics_ImageBase_VertexAttributeDescriptor& vertexFormat);
 
@@ -43,6 +46,7 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
 		skip; // SetTexel
 		skip; // GetTexel
 
+		// PORT 1.9.7.20: UNRESOLVED .12 0xa4c840 -> .20 ?: unmatched
 		"558bec51a0":
 		void GetTexelRegion(int x, int y, uint32_t width, uint32_t height, void* buffer);
 
@@ -59,6 +63,7 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
 		skip; // Bind
 		skip; // ApplyPallete
 
+		// PORT 1.9.7.20: UNRESOLVED .12 0x9e2d20 -> .20 0xa2c3e0: unresolved
 		"558bec83ec2c57":
 		void apply_image();
 
@@ -81,7 +86,8 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
 	KAGE_Graphics_RenderBatch* _lastTransparentRenderBatch : 0x5c;
 } : 0x80;
 
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec385657a1????????33c5508d45??64a3????????8bf18975":
+// PORT 1.9.7.20: UNRESOLVED .12 0x9e2ec0 -> .20 ?: unmatched; old pattern hit 2 place(s) in .20 and was made unmatchable
+"0f0b0f0b0f0b0f0b538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec385657a1????????33c5508d45??64a3????????8bf18975":
 __thiscall KAGE_Graphics_RenderBatch* KAGE_Graphics_ImageBase::get_batch(bool isTransparent);
 
 struct KAGE_Graphics_ImagePNG : public KAGE_Graphics_ImageBase {
@@ -96,7 +102,8 @@ struct KAGE_Graphics_ImagePCX : public KAGE_Graphics_ImageBase {
 
 };
 
-"8b098b8710010000c1e80924010fb6c05068(????????)518d45d850":
+// PORT 1.9.7.20: probable global .12 0xba47b0 -> .20 0xc37ad0 (site 0xa32aec)
+"68(????????)68????????c745d425010000":
 reference KAGE_Graphics_ImageBase_VertexAttributeDescriptor g_VertexAttributeDescriptor_Position;
 
 /* For convenience's sake:

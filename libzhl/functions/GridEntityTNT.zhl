@@ -4,20 +4,24 @@ struct GridEntity_TNT : public GridEntity {
 		skip; // PostInit
 		
 		override
-		"558bec83e4f881eca4000000a1????????33c4898424????????538bd9":
+		// PORT 1.9.7.20: confirmed .12 0x719550 -> .20 0x7264f0
+		"558bec83e4f883ec0833d2b8":
         void Update();
 		
 		skip; // Render
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x719ba0 -> .20 0x7266c0
 		"558bec56578bf9e8":
 		bool Hurt(int damage, EntityRef* source);
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x719c00 -> .20 0x726720
 		"558bec83e4f883ec34807d??00":
 		bool Destroy(bool Immediate, EntityRef* Source); 
 		
 		override
+		// PORT 1.9.7.20: confirmed .12 0x705250 -> .20 0x7110c0
 		"558bec8b45??c70039000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		

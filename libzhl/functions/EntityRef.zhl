@@ -1,4 +1,5 @@
-"558bec83e4f88b55??83ec0c53":
+// PORT 1.9.7.20: confirmed .12 0x42cea0 -> .20 0x435350
+"558bec83e4f88b55??83ec0c5356":
 __thiscall void EntityRef::constructor(Entity* entity);
 
 struct EntityRef depends (Vector)

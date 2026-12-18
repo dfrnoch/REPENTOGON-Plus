@@ -1,4 +1,5 @@
-"568bf18b0d????????85c9":
+// PORT 1.9.7.20: confirmed .12 0x72b0e0 -> .20 0x738670
+"568bf18b0d????????85c974??807e??00":
 __thiscall bool ItemConfig_Pill::IsAvailable();
 
 struct ItemConfig_Pill

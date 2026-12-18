@@ -1,7 +1,9 @@
-"558bec8b5508c6":
+// PORT 1.9.7.20: confirmed .12 0x412eb0 -> .20 0x418a20
+"558bec8b55??c60101":
 __thiscall void EntityList_EL::constructor(EntityList_EL *source);
 
-"8039007509ff7104":
+// PORT 1.9.7.20: probable .12 0x412f50 -> .20 0x418ac0
+"558bec6aff68????????64a1????????50a1????????33c5508d45??64a3????????803900":
 __thiscall void EntityList_EL::Destroy();
 
 struct EntityList_EL {

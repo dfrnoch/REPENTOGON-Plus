@@ -1,4 +1,5 @@
-"558bec83ec58a1????????33c58945??53568bf1":
+// PORT 1.9.7.20: confirmed .12 0x422400 -> .20 0x42acb0
+"558bec83ec58a1????????33c58945??538b5d??56":
 __thiscall void DailyChallenge::Init(unsigned int dailyDate);
 
 struct DailyChallenge depends (ChallengeParam) { 

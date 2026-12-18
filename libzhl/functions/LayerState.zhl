@@ -50,5 +50,6 @@ struct LayerState depends (KAGE_SmartPointer_ImageBase, LayerData, Vector, Color
 } : 0xA0;
 
 // Retrieves the sprite sheet, as a smart pointer while also performing a lazy sync of the filter and wrap modes
-"558bec568bf18b8e":
+// PORT 1.9.7.20: probable .12 0x403be0 -> .20 0x409810
+"558bec83ec0856578bf98bb7":
 __thiscall KAGE_SmartPointer_ImageBase LayerState::GetSpriteSheet();
