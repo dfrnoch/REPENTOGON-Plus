@@ -48,4 +48,6 @@ struct PlayerHUD depends (PlayerHUDHeart, PlayerHUDActiveItem, PlayerHUDTrinket)
     PlayerHUDHeart _heart[24] : 0x10;
     PlayerHUDActiveItem _activeItem[4] : 0x190;
     PlayerHUDTrinket _trinket[2] : 0x200;
-} : 0x6e0;
+} : 0x6dc; // PORT 1.9.7.20: confirmed size 0x6e0 -> 0x6dc (HUD ctor .20 0x6f89c0 builds the array with push 8; push 0x6dc,
+           // and every HUD index is imul 0x6dc). The fields above are unchanged; the .12 tail fields from 0x6a0 moved -4
+           // (PlayerHUD::RenderInventory .12 0x839370 / .20 0x8517d0).

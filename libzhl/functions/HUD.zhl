@@ -87,7 +87,7 @@ struct HUD depends (PlayerHUD, ANM2, StatHUD, HUD_Message, HistoryHUD) { {{
 	// Shows on the "stacked" messages only. The first boolean is unused (as in Rep+ v1.9.7.10).
 	LIBZHL_API void ShowStackedItemTextCustomUTF8(char* title, char* subtitle, bool unused, bool isCurseDisplay);
 }}
-    PlayerHUD _playerHUD[8] : 0x0; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(0, 9), (-4, 3), (-8, 2)])
+    PlayerHUD _playerHUD[8] : 0x0; // PORT 1.9.7.20: confirmed 0x0 -> 0x0. HUD ctor .12 0x6ee5f0 / .20 0x6f89c0 builds 8 elements at this; PlayerHUD shrank by 4 (0x6dc), hence the -0x20 shift of the fields after it
     ANM2 _chargeBarSprite : 0x3778; // PORT 1.9.7.20: probable 0x3798 -> 0x3778
     ANM2 _heartsSprite : 0x39a0; // PORT 1.9.7.20: probable 0x39c0 -> 0x39a0
     ANM2 _pickupHUDSprite : 0x3ab4; // PORT 1.9.7.20: probable 0x3ad4 -> 0x3ab4

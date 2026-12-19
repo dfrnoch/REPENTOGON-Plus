@@ -3,6 +3,6 @@
 __thiscall XY * LRoomTileDesc::GetRandomTile(XY * ret, unsigned int seed);
 
 struct LRoomTileDesc depends (XY) {
-	XY _high[2] : 0x0; // PORT 1.9.7.20: offset UNVERIFIED (the single vote (+4 at offset 0x8) contradicts _low, which stays at 0x10)
+	XY _high[2] : 0x0; // PORT 1.9.7.20: confirmed 0x0 -> 0x0. GetRandomTile (.12 0x814e30 / .20 0x828530) reads ints 0..3 as _high and 4..7 as _low in both builds; .20 only treats the ranges as inclusive (+1)
 	XY _low[2] : 0x10;
 } : 0x20;

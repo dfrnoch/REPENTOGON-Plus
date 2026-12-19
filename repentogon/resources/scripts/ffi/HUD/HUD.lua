@@ -1,6 +1,6 @@
 ffi.cdef [[
     struct HUD {
-        private struct PlayerHUD PlayerHUDs[8] : 0x0; // PORT 1.9.7.20 UNVERIFIED: before _chargeBarSprite (-0x20)
+        private struct PlayerHUD PlayerHUDs[8] : 0x0; // PORT 1.9.7.20: confirmed at 0x0; PlayerHUD is 0x6dc now, so the fields after it moved -0x20
         private struct Sprite ChargeBarSprite : 0x3778; // PORT 1.9.7.20: 0x3798 -> 0x3778 (exact:probable:_chargeBarSprite)
         private struct Sprite HeartsSprite : 0x39a0; // PORT 1.9.7.20: 0x39c0 -> 0x39a0 (exact:probable:_heartsSprite)
         private struct Sprite PickupHUDSprite : 0x3ab4; // PORT 1.9.7.20: 0x3ad4 -> 0x3ab4 (exact:probable:_pickupHUDSprite)
