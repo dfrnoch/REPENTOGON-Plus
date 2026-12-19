@@ -112,11 +112,43 @@ namespace REPENTOGONFileMap {
 	};
 
 
+	// PORT 1.9.7.20: mods write resources-repentogon for upstream REPENTOGON, which runs on v1.9.7.12. Assets whose
+	// layout changed in v1.9.7.20 (the pause screen gained the "MY STUFF!" entry) can't use those copies: a mod that
+	// ships both a resources and a resources-repentogon version of such a file made the plain one for the current
+	// game, so prefer it (e.g. "unintrusive pause menu" drew its 3-entry v1.9.7.12 sheet over the 4-entry menu).
+	static const wchar_t* const kVersionSensitivePrefixes[] = {
+		L"gfx/ui/pausescreen",
+		L"gfx/ui/completion_widget_pause",
+	};
+
+	static bool HasCurrentGameCopy(const fs::path& modRoot, const std::wstring& rel) {
+		std::wstring lowered;
+		format_path(rel, lowered);
+		lowered.resize(CharLowerBuffW(lowered.data(), lowered.size()));
+		bool sensitive = false;
+		for (const wchar_t* prefix : kVersionSensitivePrefixes) {
+			if (lowered.rfind(prefix, 0) == 0) {
+				sensitive = true;
+				break;
+			}
+		}
+		if (!sensitive) {
+			return false;
+		}
+		std::error_code ec;
+		return fs::exists(modRoot / _stringByFType[RESOURCES] / rel, ec) || fs::exists(modRoot / _stringByFType[RESOURCES_DLC3] / rel, ec);
+	}
+
 	void FindFiles(const fs::path& input, FolderType modfoldertype, size_t modid) {
 		for (const auto& file : fs::recursive_directory_iterator(input, fs::directory_options::skip_permission_denied)) {
 			if (!file.is_directory()) {
 				//                const char* relpath = file.path().string().c_str() + moddir.string().size() + 1;   //account for "\\"
 				relpath = std::wstring{ file.path().wstring() }.substr(moddir.wstring().size() + 1);
+				if (modfoldertype == RESOURCES_REPENTOGON && HasCurrentGameCopy(moddir.parent_path(), relpath)) {
+					ZHL::Log("[REPENTOGON] File map: using %s's resources copy of %S instead of its resources-repentogon one (made for v1.9.7.12)\n",
+						g_Manager->GetModManager()->_mods[modid]->_name.c_str(), relpath.c_str());
+					continue;
+				}
 				AddModEntry(relpath, modfoldertype, modid);
 			};
 		};
