@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Split scan.json (+ located.json) into per-agent work lists: port-work/groups/<G>.json"""
-import json, sys
+import json, os, sys
 from pathlib import Path
 
-W = Path(r"C:\IsaacBuild\rgon-port\port-work")
+W = Path(os.environ.get("PORT_WORK", "port-work"))  # scratch dir for the work lists
 GROUPS = {
     "A": ["Patches/ASMPatches/ASMVanillaFeatures.cpp@1"],
     "B": ["Patches/ASMPatches/ASMVanillaFeatures.cpp@2"],
@@ -33,8 +33,8 @@ VF = "repentogon/Patches/ASMPatches/ASMVanillaFeatures.cpp"
 def main():
     scan = json.loads((W / "scan.json").read_text())
     loc = json.loads((W / "located.json").read_text()) if (W / "located.json").is_file() else {}
-    vf_lines = len(Path(r"C:\IsaacBuild\rgon-port\wt-patches").joinpath(VF).read_text(encoding="utf8", errors="replace").splitlines())
-    lines = Path(r"C:\IsaacBuild\rgon-port\wt-patches").joinpath(VF).read_text(encoding="utf8", errors="replace").splitlines()
+    vf_lines = len(Path(__file__).resolve().parents[2].joinpath(VF).read_text(encoding="utf8", errors="replace").splitlines())
+    lines = Path(__file__).resolve().parents[2].joinpath(VF).read_text(encoding="utf8", errors="replace").splitlines()
     uses = sorted(int(u.split(":")[1]) for r in scan if r["kind"] == "asmdef" for u in r["uses"][:1] if u.startswith(VF))
     split = uses[len(uses) // 2]
     while split < len(lines) and not lines[split].startswith("}"):

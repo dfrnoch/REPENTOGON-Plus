@@ -14,7 +14,7 @@ import argparse, json, os, re, subprocess, sys, time, tempfile
 from pathlib import Path
 from p20lib import *
 
-GHIDRA = Path(r"C:\IsaacBuild\tools\ghidra_12.1.4_PUBLIC\support\analyzeHeadless.bat")
+GHIDRA = Path(os.environ.get("GHIDRA_HEADLESS", "analyzeHeadless.bat"))  # Ghidra supportnalyzeHeadless.bat
 GPROJ = PORT / "ghidra"
 DECOMP_CACHE = PORT / "port-work" / "decomp"
 _imgs = {}

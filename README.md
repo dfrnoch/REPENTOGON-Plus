@@ -1,4 +1,4 @@
-# REPENTOGON for Repentance+ v1.9.7.20
+# REPENTOGON+
 
 **REPENTOGON, running natively on the current Steam version of _The Binding of Isaac: Repentance+_ (v1.9.7.20.J514).**
 No launcher, no downgrade: install it once and start the game from Steam as usual.
@@ -68,8 +68,8 @@ Please report problems in [Issues](../../issues) and attach `repentogon.log`.
 Requires Windows, Git, CMake 3.13+ and Visual Studio 2022 (C++ desktop workload, x86).
 
 ```bat
-git clone --recursive https://github.com/dfrnoch/REPENTOGON-latest
-cd REPENTOGON-latest
+git clone --recursive https://github.com/dfrnoch/REPENTOGON-Plus
+cd REPENTOGON-Plus
 cmake -G "Visual Studio 17 2022" -A Win32 -B build
 cmake --build build --config Release -- /m
 powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir build\Release -Out dist\REPENTOGON-dropin

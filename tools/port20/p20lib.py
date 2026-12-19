@@ -6,7 +6,7 @@ import capstone
 from capstone import x86
 
 ROOT = Path(__file__).resolve().parents[2]
-PORT = ROOT.parent  # C:\IsaacBuild\rgon-port
+PORT = ROOT.parent  # the folder that holds the repo checkout
 OLD_EXE = PORT / "isaac-ng-1.9.7.12-rgon.exe.unpacked.exe"
 NEW_EXE = PORT / "isaac-ng-1.9.7.20.exe.unpacked.exe"
 

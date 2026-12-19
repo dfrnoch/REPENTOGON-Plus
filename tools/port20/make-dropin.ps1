@@ -1,5 +1,5 @@
 # Assemble a drop-in REPENTOGON package for the stock Steam game folder (v1.9.7.20.J514).
-#   powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir C:\IsaacBuild\rgon-port\build\Release -Out C:\IsaacBuild\rgon-port\dist\REPENTOGON-dropin
+#   powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir build\Release -Out dist\REPENTOGON-dropin
 # The package contains the files to copy into "...\steamapps\common\The Binding of Isaac Rebirth\"
 # plus install.ps1 / uninstall.ps1. This script never touches the game folder itself.
 param(

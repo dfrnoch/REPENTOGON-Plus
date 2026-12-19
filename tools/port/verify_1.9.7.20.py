@@ -24,7 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-DEFAULT_EXE = r'C:\IsaacBuild\rgon-port\isaac-ng-1.9.7.20.exe.unpacked.exe'
+DEFAULT_EXE = os.environ.get('ISAAC_EXE_1_9_7_20', 'isaac-ng-1.9.7.20.exe.unpacked.exe')  # Steamless-unpacked v1.9.7.20 exe
 
 
 def map_pe(path):
