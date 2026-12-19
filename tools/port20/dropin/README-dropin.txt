@@ -11,7 +11,8 @@ How it works
 
 Install
   1. Close the game.
-  2. Run:  powershell -ExecutionPolicy Bypass -File install.ps1 [-GameDir <folder>] [-Yes]
+  2. Double-click install.bat (it finds the Steam game folder by itself), or run:
+           powershell -ExecutionPolicy Bypass -File install.ps1 [-GameDir <folder>] [-Yes]
      (-Yes: don't ask for confirmation when the game version is not 1.9.7.20.J514; only warn)
      (or copy every file and folder of this package, except the .ps1/.txt files, into
       ...\steamapps\common\The Binding of Isaac Rebirth\  - keep a copy of the original Lua5.3.3r.dll)
@@ -48,4 +49,5 @@ Saves: REPENTOGON keeps its own save files next to the vanilla ones and syncs th
   with vanilla, as upstream does.
 
 Uninstall
-  powershell -ExecutionPolicy Bypass -File uninstall.ps1   (restores the original files)
+  Double-click uninstall.bat, or: powershell -ExecutionPolicy Bypass -File uninstall.ps1
+  (restores the original files)

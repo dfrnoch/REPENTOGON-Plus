@@ -1,64 +1,88 @@
-> [!IMPORTANT]
-> Remove this line to confirm you've reviewed this PR before submitting.
-[![Steam Downloads](https://img.shields.io/steam/downloads/3127536138?color=blue&label=Downloads&logo=steam&logoColor=white?label=Steam%20Downloads)](https://steamcommunity.com/sharedfiles/filedetails/?id=3127536138) 
-[![Github Downloads](https://img.shields.io/github/downloads/TeamREPENTOGON/REPENTOGON/total?logo=github&label=Github%20Downloads)](https://github.com/TeamREPENTOGON/REPENTOGON) 
-[![Github Latest Downloads](https://img.shields.io/github/downloads/TeamREPENTOGON/REPENTOGON/latest/total?logo=github&label=Latest%20Release%20Downloads)](https://github.com/TeamREPENTOGON/REPENTOGON) 
+# REPENTOGON for Repentance+ v1.9.7.20
 
-Language:English | [简体中文](README-ZH.md)
+**REPENTOGON, running natively on the current Steam version of _The Binding of Isaac: Repentance+_ (v1.9.7.20.J514).**
+No launcher, no downgrade: install it once and start the game from Steam as usual.
 
-![logo](assets/logo.gif)
-## A new era for Isaac modding begins now.
+![Title screen with REPENTOGON loaded](assets/port/title.png)
 
-REPENTOGON is a mod for *The Binding of Isaac: Repentance+* version v1.9.7.12.J273 *(installation can also be performed using the **current latest version of Repentance+ from Steam**)* that extends the Lua API with much-needed bug fixes, extra functionality, and performance enhancements.
+Upstream [REPENTOGON](https://github.com/TeamREPENTOGON/REPENTOGON) is built for game version v1.9.7.12. To use it on a newer Steam copy, its launcher converts the game back to v1.9.7.12, so you play an older game build. This fork moves REPENTOGON itself forward to v1.9.7.20 instead:
 
-Generally referred to as an "EXE mod" by the community, REPENTOGON works very differently than a traditional mod. Powered by *LibZHL*, the same framework used by *[Antibirth](https://antibirth.com/)*, REPENTOGON hooks directly into the game, allowing direct control over functionality which was previously impossible to replicate in mods, or would require significant  performance-intensive hacks or rewrites to replicate.
+- **Runs on the real 1.9.7.20 game.** Every game function, struct and code patch REPENTOGON relies on was re-located and checked against the 1.9.7.20 executable.
+- **Drop-in install.** Copy it into the game folder, start from Steam. No launcher, no separate game copy.
+- **Borderless fullscreen**, the same option as the original, so alt-tab is instant.
+- **Modded items in the pause menu.** The "MY STUFF!" page shows modded items' icons, names and descriptions instead of "Unknown".
+- **Separate saves.** It keeps its own save files, created from your current save on first start, so your normal saves are never touched.
 
-# LUA API Documentation
-REPENTOGON makes additions and modifications to the Lua API and adds tons of new features. You can find the documentation here: [https://repentogon.com/docs.html](https://repentogon.com/docs.html)
+## Install
 
-# Installing
-Refer to [our website](https://repentogon.com/install.html) for comprehensive installation instructions.
+1. Download **`REPENTOGON-1.9.7.20-dropin.zip`** from the [latest release](../../releases/latest).
+2. Close the game and extract the zip anywhere.
+3. Double-click **`install.bat`**. It finds your Steam copy of the game, checks the version and backs up every file it replaces.
+4. Start *The Binding of Isaac: Repentance+* from Steam.
 
-# Building
-(Unless you're a developer, we recommend following the installation instructions on [our website](https://repentogon.com/install.html) instead.)
-### Requirements
-The nature of this project requires that we use the same compiler as the game. As a result, a Windows system is explicitly required, along with the following:
-* CMake 3.13 or above
-* Git
-* Visual Studio 2019 or above
+You can tell it's running when the title screen says **REPENTOGON** and the **`** key opens the REPENTOGON console.
 
-### Steps
-We assume Git Bash for the duration of this tutorial, as well as CMake GUI.
-1. *Recursively* clone the repository: `git clone --recursive https://github.com/TeamREPENTOGON/REPENTOGON`
-2. Launch CMake.
-3. Under "Where is the source code", navigate to the root directory of the cloned repository (in most cases named REPENTOGON).
-4. Under "Where to put the binaries", choose any folder. This is where the generated files will live.
-![cmake1](assets/cmake1.png)
-5. At the bottom of the CMake GUI, hit "Configure".
-    * If this is the first build, you will be prompted for more information. 
-    * Compiler must match your Visual Studio version.
-    * Platform **MUST** be Win32.
-    * Leave all other options as default, and press Finish.
-    ![cmake2](assets/cmake2.png)
-6. Once configuration is done, hit "Generate". This will create a .sln in the folder you specified before.
-7. Open the generated .sln in Visual Studio.
-8. Build the project. Unless you're a developer, we recommend Release mode for performance.
-9. When the build is finished, copy `resources`, `resources-repentogon`, `dsound.dll`, `freetype.dll`, `libzhl.dll`, `Lua5.4.dll`, and `zhlREPENTOGON.dll` and to the game's folder.
-  * Optionally, the `ISAAC_DIRECTORY` setting can be set to the "Repentogon" folder within the game's root directory to automatically copy these files after a build.
+**To uninstall**, double-click `uninstall.bat` (it restores the backed-up files) or use Steam → *Properties* → *Installed Files* → *Verify integrity of game files*.
 
-# License
-REPENTOGON is licensed under the GNU General Public License version 2.
+> [!NOTE]
+> A Steam game update replaces REPENTOGON's files with vanilla ones. Run `install.bat` again after an update, once a matching release is available.
 
-LibZHL is licensed under the MIT license. All contents in the `libzhl` and `libzhlgen` folders are therefore licensed under MIT, with the exceptions of the following files and folders, which are components of REPENTOGON:
-* `libzhl/functions` and its contents
-* `libzhl/IsaacRepentance_static.cpp`
+### Options
 
-Folders in the `libs` folder are *external dependencies* and have their own licensing information. Check those folder (or, in the case of submodules, their respective dependencies) for further information.
+| | |
+|---|---|
+| Borderless fullscreen | ` (REPENTOGON menu) → **Tools → Game Options → Visuals → Borderless Fullscreen**. It takes effect when the game's *Fullscreen* option is on. |
+| Start without REPENTOGON | Add `-repentogonoff` to the game's Steam launch options. |
+| Debug console window | Add `-console` to the Steam launch options. |
+| Logs | `repentogon.log`, `repentogon_autoload.log` and `zhl.log` in the game folder. |
 
-# Sponsors
-[Signpath](https://signpath.io/?utm_source=foundation&utm_medium=github&utm_campaign=repentogon) is providing us with free code signing for our releases, thanks!
+## Screenshots
 
-[![signpath](https://user-images.githubusercontent.com/26871415/182468471-6ef4aac6-a4e2-4ae8-93ef-d638cd01627d.png)](https://signpath.io/?utm_source=foundation&utm_medium=github&utm_campaign=repentogon)
+| Pause menu, before | Pause menu, with this fork |
+|---|---|
+| ![Modded item shown as Unknown](assets/port/mystuff-before.png) | ![Modded items with icons and descriptions](assets/port/mystuff-after.png) |
 
-# Privacy Notice
-REPENTOGON does not collect or transmit any user data without explicit consent. We have an opt-in update mechanism that will transmit the user's IP address to GitHub on launch to determine if there is a new version available, but otherwise, absolutely zero data is processed or stored.
+![REPENTOGON console running Lua in a run](assets/port/console.png)
+
+## Compatibility and known limitations
+
+Mods written for REPENTOGON work as they do upstream. Fiend Folio and StageAPI were tested. Parts of the game that changed too much between v1.9.7.12 and v1.9.7.20 are switched off with a log message rather than left to crash:
+
+- Custom mod shaders, the custom loading screen and Lua image/shape drawing (the game's renderer was rewritten).
+- `Input.GetDeviceNameByIdx`, `GetFirstActionButton` and `GetActionButtons`. The rest of `Input.*` works.
+- A handful of Lua functions whose game code no longer exists raise a clear "not available on this version" error.
+- Modded cards and pills are not yet shown on the "MY STUFF!" page.
+- Some Lua functions take one extra argument in v1.9.7.20 (e.g. `ItemPool:GetCollectible`). REPENTOGON's signatures are kept.
+
+Please report problems in [Issues](../../issues) and attach `repentogon.log`.
+
+## How the port was done
+
+- [`tools/port/`](tools/port): the re-located function signatures for v1.9.7.20 and a verify script that checks every one is unique and in place (`python tools/port/verify_1.9.7.20.py --exe <unpacked isaac-ng.exe>`).
+- [`port/`](port): the patch-site inventory. `port/patch-table.tsv` lists all 745 hand-written patches and their v1.9.7.20 status.
+- [`tools/port20/`](tools/port20): Ghidra and analysis helpers, and the drop-in packaging.
+- [`autoload/`](autoload): the drop-in loader. It lives in REPENTOGON's own `Lua5.3.3r.dll`, which the game loads by itself, and starts REPENTOGON before the game initialises.
+
+## Building
+
+Requires Windows, Git, CMake 3.13+ and Visual Studio 2022 (C++ desktop workload, x86).
+
+```bat
+git clone --recursive https://github.com/dfrnoch/REPENTOGON-latest
+cd REPENTOGON-latest
+cmake -G "Visual Studio 17 2022" -A Win32 -B build
+cmake --build build --config Release -- /m
+powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir build\Release -Out dist\REPENTOGON-dropin
+```
+
+The platform **must** be Win32. `dist\REPENTOGON-dropin` is the same package as the release zip.
+
+## Credits and license
+
+REPENTOGON is the work of [TeamREPENTOGON](https://github.com/TeamREPENTOGON/REPENTOGON) and its contributors; this fork only ports it to a newer game version. Lua API documentation: [repentogon.com/docs](https://repentogon.com/docs.html). Please don't report issues with this fork upstream.
+
+REPENTOGON is licensed under the GNU General Public License version 2. LibZHL is licensed under the MIT license: everything in `libzhl` and `libzhlgen` is MIT, except `libzhl/functions` and `libzhl/IsaacRepentance_static.cpp`, which are part of REPENTOGON. Folders in `libs` are external dependencies with their own licenses.
+
+REPENTOGON does not collect or transmit any user data.
+
+*The Binding of Isaac* is © Edmund McMillen / Nicalis. This project is not affiliated with them or with TeamREPENTOGON.

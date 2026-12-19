@@ -33,10 +33,12 @@ Copy-Item -Recurse (Join-Path $src 'libs\lua-compat-5.3\compat53') (Join-Path $r
 Copy-Item (Join-Path $src 'changelog.txt') (Join-Path $Out 'rgon_changelog.txt')
 Copy-Item (Join-Path $PSScriptRoot 'dropin\install.ps1') $Out
 Copy-Item (Join-Path $PSScriptRoot 'dropin\uninstall.ps1') $Out
+Copy-Item (Join-Path $PSScriptRoot 'dropin\install.bat') $Out
+Copy-Item (Join-Path $PSScriptRoot 'dropin\uninstall.bat') $Out
 Copy-Item (Join-Path $PSScriptRoot 'dropin\README-dropin.txt') $Out
 
 # File list used by uninstall.ps1
 Get-ChildItem -Recurse -File $Out | ForEach-Object { $_.FullName.Substring($Out.Length + 1) } |
-    Where-Object { $_ -notin 'install.ps1', 'uninstall.ps1', 'README-dropin.txt', 'files.txt' } |
+    Where-Object { $_ -notin 'install.ps1', 'uninstall.ps1', 'install.bat', 'uninstall.bat', 'README-dropin.txt', 'files.txt' } |
     Set-Content -Encoding ascii (Join-Path $Out 'files.txt')
 Write-Host "Drop-in package written to $Out"

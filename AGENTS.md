@@ -1,1 +1,29 @@
-.rules
+# AGENTS.md
+
+Notes for coding agents and contributors working on this repository.
+
+## What this is
+A fork of [REPENTOGON](https://github.com/TeamREPENTOGON/REPENTOGON) ported to run natively on *The Binding of Isaac: Repentance+* **v1.9.7.20.J514** (the current Steam build), installed as a drop-in (no launcher, no downgraded exe).
+
+## Layout
+- `libzhl/functions/*.zhl`: signatures, struct layouts and vtables of the game, targeting v1.9.7.20. Each ported entry carries a `// PORT 1.9.7.20: <grade> .12 <addr> -> .20 <addr>` note; `ASM.zhl` holds the hand-written patch sites.
+- `repentogon/`: the REPENTOGON DLL (hooks, ASM patches, Lua API, ImGui). Port-specific code is in `repentogon/Patches/` (e.g. `BorderlessFullscreen.cpp`, `ModdedItemInfoDisplay.cpp`).
+- `autoload/`: the drop-in loader compiled into `Lua5.3.3r.dll`.
+- `tools/port/`: v1.9.7.20 signature data and `verify_1.9.7.20.py`.
+- `port/`: patch-site inventory (`patch-table.tsv`) and per-group tables.
+- `tools/port20/`: analysis helpers, `make-dropin.ps1` and the `dropin/` install scripts.
+
+## Build
+Windows, Visual Studio 2022 (x86), CMake. The platform must be Win32:
+```
+cmake -G "Visual Studio 17 2022" -A Win32 -B build
+cmake --build build --config Release -- /m
+powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir build\Release -Out dist\REPENTOGON-dropin
+```
+
+## Rules of thumb
+- **Addresses need evidence.** A signature matching exactly once is not proof: several upstream patterns match the wrong function in v1.9.7.20. Confirm a function by callers/callees, strings, vtable slot or Lua registration, and record the grade in the PORT note.
+- **Prefer degrading to crashing.** If a game definition can't be resolved, disable the dependent feature with a log line instead of guessing.
+- After changing any `.zhl` file, run `python tools/port/verify_1.9.7.20.py --exe <unpacked isaac-ng.exe>`; every ported entry must stay unique and in place.
+- Keep save compatibility: this build uses its own `rgon_v20_*` save files. Don't make it write the vanilla or v1.9.7.12 REPENTOGON saves.
+- Test in a copy of the game folder, never by editing a user's install directly.
