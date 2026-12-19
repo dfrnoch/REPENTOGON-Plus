@@ -1,40 +1,83 @@
 // this is the internal struct used by GLFW to represent the window.
 // we may want to use glfw methods directly instead of accessing this struct directly.
-// however it seems that the most recent version of glfw does not match with this structure
-
+// PORT 1.9.7.20: 1.9.7.20 links GLFW 3.4 (the window title pointer and more input fields were added). Offsets from
+// glfwGetWin32Window .20 0xa7f3a0 (mov eax,[ecx+0x2b4]), glfwGetMouseButton (mouseButtons +0x74, cursorMode +0x70),
+// the cursor position readers .20 0xa7c6fe/0xa7c73c (virtualCursorPos +0x1e0/+0x1e8) and the buffer swap in
+// KAGE_Graphics_Manager::Present .20 0xa32c60 (context.client +0x1f4, context.swapBuffers +0x230).
 struct _GLFWwindow {
-    double virtualCursorPosX : 0x48;
-    double virtualCursorPosY : 0x50;
-    char mouseButtons[8] : 0x5c;
-	void* HWND : 0x218;
-} : 0x258;
+    int cursorMode : 0x70;
+    char mouseButtons[8] : 0x74;
+    double virtualCursorPosX : 0x1e0;
+    double virtualCursorPosY : 0x1e8;
+	void* HWND : 0x2b4;
+} : 0x2b8;
 
 struct KAGE_Graphics_Manager depends (BlendMode, _GLFWwindow){
-    BlendMode _blendMode : 0x4;
-    KAGE_Graphics_Shader* _shader : 0x18;
-    KAGE_Graphics_ImageBase* currentRenderTarget : 0x1c;
-    bool renderTargetUsesScreenSize : 0x20;
-    KAGE_Graphics_ImageBase* _boundImage : 0xcc;
-    // uint32_t openGLFramebufferID : 0x??; // 0xC8 ?
-	//this struct pointer got shifted in rep+, be careful
-    _GLFWwindow* _window : 0xe0;
+    // PORT 1.9.7.20: KAGE_Graphics_Manager was rewritten (g_KAGE_Graphics_Manager .20 0xc9f950). Evidence:
+    //   +0x4 flags: bit 0x10 pixel snapping, 0x4 premultiplied alpha, 0x2 culling, 0x20 "render target uses screen
+    //        size" (RenderBatch::AddQuads .20 0xa871a0 and SetCurrentRenderTarget .20 0xa31f10 btr/bts eax,5);
+    //   +0x1c depth (Present resets it to -1.0f);
+    //   +0x20 BlendMode (5 ints; Present .20 0xa32c60 resets it to 0,1,0,1,0, and the batch compatibility check
+    //        .20 0xa870b0 compares batch+0x10.. with 0xc9f970..0xc9f980);
+    //   +0x48 image bound to each of the 8 texture units;
+    //   +0x68 current render target (SetCurrentRenderTarget writes [esi+0x68], PushCurrentRenderTarget reads 0xc9f9b8);
+    //   +0x80/+0x84 queued render batches (flushed by .20 0xa2d4f0);
+    //   +0xbc GLFW window (Present swaps [esi+0xbc]; .20 0xa32e20 reads the window size from it).
+    // The .12 _shader field became the global g_CurrentShader (.20 0xc5ff08).
+    uint32_t _flags : 0x4;
+    float _depth : 0x1c;
+    BlendMode _blendMode : 0x20;
+    KAGE_Graphics_ImageBase* _boundImages[8] : 0x48;
+    KAGE_Graphics_ImageBase* currentRenderTarget : 0x68;
+    void** _queuedBatchesBegin : 0x80;
+    void** _queuedBatchesEnd : 0x84;
+    _GLFWwindow* _window : 0xbc;
+
+    {{
+        // PORT 1.9.7.20: SetCurrentRenderTarget keeps this as flag 0x20 in _flags instead of a bool field.
+        inline bool RenderTargetUsesScreenSize() const { return (_flags & 0x20) != 0; }
+        // Present() and PresentWithoutSwap() keep their .12 meaning. Present(true) flushes, resets the per-frame
+        // state and swaps the window buffers (or clears the depth buffer when a render target is bound).
+        inline void Present() { this->PresentEx(true); }
+        // Forget the cached texture-unit bindings so the next draw binds its image again (used after another GL
+        // context changed the bindings).
+        inline void InvalidateBoundImages() { for (int i = 0; i < 8; ++i) _boundImages[i] = nullptr; }
+        // True when render batches are waiting for FlushBatches / Present.
+        inline bool HasQueuedBatches() const { return _queuedBatchesBegin != _queuedBatchesEnd; }
+    }}
 
     // PORT 1.9.7.20: probable .12 0x9e80f0 -> .20 0xa31f10
     "558bec568bf1578b7d??897e":
     void SetCurrentRenderTarget(KAGE_Graphics_ImageBase* target, bool usesScreenSize);
-    
+
     // PORT 1.9.7.20: probable .12 0x9e8290 -> .20 0xa31e50
     "568bf151c746??????????c746":
     void Clear();
 
-    // PORT 1.9.7.20: UNRESOLVED .12 0x9e4170 -> .20 0xa32e20: unresolved
-    "568bf1c746??00000000e8????????e8????????8b068bcec705????????000080bfc746??00000000ff50":
-    void Present();
+    // PORT 1.9.7.20: probable .12 0x9e4170 -> .20 0xa32c60: Present gained a bool "swap buffers" argument. It flushes the
+    // queued batches (.20 0xa2d4f0), resets depth and blend mode, releases the frame images, resets the shader
+    // (.20 0xa2dc60), then swaps the window buffers (or glClear(DEPTH) when a render target is bound) if the
+    // argument is set. HUD_Message::UpdateTextImage calls Present after drawing into its image in both
+    // versions (.12 0x831ad0 -> Present 0x9e4170, .20 0x849e40 -> 0xa32c60 with 1).
+    "538bdc83ec0883e4f883c404558b6b04896c24048bec83ec0856578bf1518975fce8????????c7461c000080bf":
+    void PresentEx(bool swapBuffers);
 
-    // PORT 1.9.7.20: UNRESOLVED .12 0x9e4140 -> .20 ?: manual review: the vtable-slot candidate 0xa2cee0 is a one-field setter, not PresentWithoutSwap; KAGE Graphics Manager vtable was reordered (32 -> 33 slots)
-    "568bf1c746??00000000e8????????e8????????8b068bcec746??00000000":
+    // PORT 1.9.7.20: probable .12 0x9e4140 -> .20 0xa2cbf0: vtable slot 5 of ManagerOpenGL (.20 0xba6e88+0x14, next to
+    // Clear in slot 4 and SetCurrentRenderTarget in slot 6). Same body as Present without the swap.
+    "5657518bf1e8????????c7461c000080bfc7462000000000":
     void PresentWithoutSwap();
+
+    // PORT 1.9.7.20: probable .20 0xa2d4f0 (new): draws and releases the queued render batches (manager+0x80..+0x84);
+    // the first call of both Present variants.
+    "558bec6aff68????????64a1000000005083ec30535657a1????????33c5508d45f464a3000000008bd9895ddc":
+    void FlushBatches();
 };
+
+// PORT 1.9.7.20: probable .20 0xa2dc60 (new): sets g_CurrentShader back to the engine default shader
+// ("KAGE_ColorTextureShader" from the shader manager). Called by both Present variants and at the end of
+// AnimationLayer::RenderFrame. The stack argument is unused (callers push ecx).
+"558bec83ec1056b9????????e8????????8bf0b9????????8d45fc8975fc50":
+static __stdcall bool KAGE_Graphics_Manager::ResetShader(int unused);
 
 struct Rendering {
 

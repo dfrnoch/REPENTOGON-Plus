@@ -918,11 +918,11 @@ repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private uint32_t GameStar
 repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private uint32_t StageSeeds[14]	0x18	0x18	exact:probable:_stageSeeds
 repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private uint32_t PlayerInitSeed	0x50	0x50	exact:confirmed:_playerInitSeed
 repentogon/resources/scripts/ffi/Seeds.lua	Seeds	Seeds	private int SeedEffectsCount	0x58	0x58	exact:probable:_seedEffectsCount
-repentogon/resources/scripts/ffi/Shader.lua	Shader	-	const bool Initialized	0x4	-	UNVERIFIED: no zhl struct
-repentogon/resources/scripts/ffi/Shader.lua	Shader	-	private const struct VertexDescriptor* VertexAttributes	0x8	-	UNVERIFIED: no zhl struct
-repentogon/resources/scripts/ffi/Shader.lua	Shader	-	private unsigned int NumVertexAttributes	0xc	-	UNVERIFIED: no zhl struct
-repentogon/resources/scripts/ffi/Shader.lua	VertexDescriptor	-	const char* Name	0x0	-	UNVERIFIED: no zhl struct
-repentogon/resources/scripts/ffi/Shader.lua	VertexDescriptor	-	unsigned int Format	0x4	-	UNVERIFIED: no zhl struct
+repentogon/resources/scripts/ffi/Shader.lua	Shader	KAGE_Graphics_ShaderBase	const bool Initialized	0x4	0x4	exact:probable:_initialized
+repentogon/resources/scripts/ffi/Shader.lua	Shader	KAGE_Graphics_ShaderBase	private const struct VertexDescriptor* VertexAttributes	0x8	0xc	exact:probable:_vertexAttributes
+repentogon/resources/scripts/ffi/Shader.lua	Shader	KAGE_Graphics_ShaderBase	private unsigned int NumVertexAttributes	0xc	0x10	exact:probable:_numVertexAttributes
+repentogon/resources/scripts/ffi/Shader.lua	VertexDescriptor	KAGE_Graphics_VertexAttributeDescriptor	const char* Name	0x0	0x0	exact:probable:name
+repentogon/resources/scripts/ffi/Shader.lua	VertexDescriptor	KAGE_Graphics_VertexAttributeDescriptor	unsigned int Format	0x4	0x4	exact:probable:format
 repentogon/resources/scripts/ffi/Shape.lua	Shape	-	private int Timeout	0x4	-	UNVERIFIED: no zhl struct
 repentogon/resources/scripts/ffi/StageTransition.lua	StageTransition	StageTransition	bool SameStage	0x10	0x10	same(no data)
 repentogon/resources/scripts/ffi/Weapon.lua	Weapon	Weapon	private struct Entity* Owner	0x4	0x4	exact:confirmed:_owner
