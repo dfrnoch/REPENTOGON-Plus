@@ -410,7 +410,7 @@ I(OPT_MISC_ENABLE_CTRL_HOTPLUG, u8"컨트롤러 핫플러그 활성화")
 I(OPT_MISC_USE_STEAM_CLOUD, u8"Steam 클라우드 사용")
 I(OPT_MISC_PAUSE_ON_FOCUS_LOST, u8"포커스를 잃을 때 일시정지")
 
-I(OPT_REPENTOGON, u8"REPENTOGON")
+I(OPT_REPENTOGON, u8"REPENTOGON+")
 I(OPT_REPENTOGON_SYNC_OPTIONS, u8"바닐라 게임 설정과 동기화")
 I(OPT_REPENTOGON_SYNC_OPTIONS_MARK, u8"바닐라와 REPENTOGON이 공유하는 게임 설정에 동일한 값을 사용합니다. REPENTOGON에서 별도의 설정을 사용하려면 이 옵션을 비활성화하세요.")
 I(OPT_REPENTOGON_SYNC_MODS_ENABLED, u8"'Mods Enabled' 설정 동기화")

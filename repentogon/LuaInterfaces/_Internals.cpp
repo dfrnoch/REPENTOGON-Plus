@@ -340,7 +340,7 @@ void LuaInternals::detail::RaiseInitError()
 		return;
 	}
 
-	ErrorDisplay::RaiseError("REPENTOGON failed to initialize!", ErrorDisplay::Priority::REPENTOGON_CRITICAL);
+	ErrorDisplay::RaiseError("REPENTOGON+ failed to initialize!", ErrorDisplay::Priority::REPENTOGON_CRITICAL);
 	
 	const char* consoleString = "REPENTOGON's Lua Internals failed to initialize!\n"
 		"Some core systems may not behave as expected.\n"

@@ -1,4 +1,4 @@
-REPENTOGON for The Binding of Isaac: Repentance+ v1.9.7.20.J514 - drop-in install
+REPENTOGON+ (REPENTOGON for The Binding of Isaac: Repentance+ v1.9.7.20.J514) - drop-in install
 ================================================================================
 
 No launcher, no downgrade: the stock Steam isaac-ng.exe loads REPENTOGON by itself.
@@ -26,7 +26,7 @@ Files placed in the game folder
   is backed up). The game's own enums.lua and json.lua are NOT replaced.
 
 Borderless fullscreen
-  REPENTOGON menu (` key) > Tools > Game Options > Visuals > "Borderless Fullscreen" (also
+  REPENTOGON+ menu (` key) > Tools > Game Options > Visuals > "Borderless Fullscreen" (also
   Options.UseBorderlessFullscreen in Lua). On: fullscreen is a borderless monitor-sized window that
   alt-tabs normally. Off: exclusive fullscreen. Stored in the game's options.ini as
   UseExclusiveFullscreen (inverted; 0 = borderless, the game's default).

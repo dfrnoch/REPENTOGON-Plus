@@ -100,7 +100,7 @@ static void CleanBestiary() {
 
 	const std::string prompt = REPENTOGON::StringFormat(LANG.CONSOLE_CLEAN_BESTIARY_PROMPT, currentSizeString.c_str());
 
-	if (MessageBoxA(0, prompt.c_str(), "REPENTOGON", MB_ICONINFORMATION | MB_YESNO) != IDYES) {
+	if (MessageBoxA(0, prompt.c_str(), "REPENTOGON+", MB_ICONINFORMATION | MB_YESNO) != IDYES) {
 		return;
 	}
 
@@ -150,7 +150,7 @@ HOOK_METHOD(Console, Print, (const std::string& text, unsigned int color, unsign
 
     // Change Repentance into REPENTOGON in the console
     if (text.rfind("Repentance+ Console\n", 0) == 0) {
-        super("REPENTOGON Console\n", color, fadeTime);
+        super("REPENTOGON+ Console\n", color, fadeTime);
         return;
     }
 

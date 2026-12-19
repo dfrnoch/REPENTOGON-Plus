@@ -221,7 +221,7 @@ void ASMPatchRemoteSaveFileName() {
 void __stdcall DifferentNumberOfAchievementsCheck(const int numAchievements) {
 	if (numAchievements > (int)eAchievement::NUM_ACHIEVEMENTS) {
 		ZHL::Log("[SaveSyncing] Fatal error: Attempt to load a save file with the wrong number of achievements! Throwing an exception to avoid save corruption...\n");
-		MessageBox(0, LANG.FATAL_SAVE_FILE_WRONG_ACHIEVEMENTS, "REPENTOGON", MB_ICONERROR);
+		MessageBox(0, LANG.FATAL_SAVE_FILE_WRONG_ACHIEVEMENTS, "REPENTOGON+", MB_ICONERROR);
 		throw std::runtime_error("Wrong number of achievements");
 	}
 }
@@ -647,7 +647,7 @@ bool PerformAutomaticVanillaSaveSynchronization(const bool isStartup) {
 	}
 
 	if (!PerformVanillaSaveSynchronization(isStartup)) {
-		MessageBox(0, LANG.ERROR_SAVE_SYNC_FAILED, "REPENTOGON", MB_ICONERROR);
+		MessageBox(0, LANG.ERROR_SAVE_SYNC_FAILED, "REPENTOGON+", MB_ICONERROR);
 		return false;
 	}
 
@@ -746,7 +746,7 @@ bool IsExpectedSaveFile(std::string_view path) {
 void VerifyExpectedSaveFileOrDie(std::string_view path) {
 	if (!IsExpectedSaveFile(path)) {
 		ZHL::Log("[SaveSyncing] Fatal error: Attempt to load unexpected save file `%s`\n", path);
-		MessageBox(0, LANG.FATAL_SAVE_FILE_WRONG_NAME, "REPENTOGON", MB_ICONERROR);
+		MessageBox(0, LANG.FATAL_SAVE_FILE_WRONG_NAME, "REPENTOGON+", MB_ICONERROR);
 		throw std::runtime_error("Unexpected save file load");
 	}
 }

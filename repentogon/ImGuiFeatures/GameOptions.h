@@ -16,7 +16,7 @@ extern bool WindowBeginEx(const char* name, bool* p_open, ImGuiWindowFlags flags
 extern bool requestFontReload;
 
 static bool PromptUserYesNo(const char* prompt) {
-    const int response = MessageBoxA(0, prompt, "REPENTOGON", MB_ICONINFORMATION | MB_YESNO);
+    const int response = MessageBoxA(0, prompt, "REPENTOGON+", MB_ICONINFORMATION | MB_YESNO);
     return response == IDOK || response == IDYES;
 }
 

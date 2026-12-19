@@ -56,7 +56,7 @@ void CheckReadOnlyFlag(const std::string& filePath) {
 			ZHL::Log("[OptionsSyncing::Save] ERROR: Failed to remove read-only flag from `%s`\n", filePath.c_str());
 			std::stringstream err;
 			err << LANG.ERROR_OPTIONS_FILE_READONLY << "\n" << filePath;
-			MessageBox(0, err.str().c_str(), "REPENTOGON", MB_ICONERROR);
+			MessageBox(0, err.str().c_str(), "REPENTOGON+", MB_ICONERROR);
 		}
 	}
 }

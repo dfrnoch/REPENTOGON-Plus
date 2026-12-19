@@ -1,4 +1,4 @@
-# Install the REPENTOGON drop-in package into the Steam game folder.
+# Install the REPENTOGON+ drop-in package into the Steam game folder.
 #   powershell -ExecutionPolicy Bypass -File install.ps1 [-GameDir "C:\Program Files (x86)\Steam\steamapps\common\The Binding of Isaac Rebirth"] [-Yes]
 # -Yes installs without asking when the game version is not the one this package targets.
 # Every game file that gets overwritten (Lua5.3.3r.dll, and anything else already present) is backed
@@ -47,5 +47,5 @@ foreach ($rel in Get-Content (Join-Path $pkg 'files.txt')) {
     Copy-Item (Join-Path $pkg $rel) $dst -Force
 }
 Copy-Item (Join-Path $pkg 'files.txt') (Join-Path $backup 'installed-files.txt') -Force
-Write-Host "REPENTOGON installed. Start the game from Steam as usual."
+Write-Host "REPENTOGON+ installed. Start the game from Steam as usual."
 Write-Host "Add -repentogonoff to the Steam launch options to skip loading it, or run uninstall.ps1 to remove it."

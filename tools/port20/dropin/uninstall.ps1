@@ -1,4 +1,4 @@
-# Remove the REPENTOGON drop-in files from the game folder and restore the backed-up originals.
+# Remove the REPENTOGON+ drop-in files from the game folder and restore the backed-up originals.
 #   powershell -ExecutionPolicy Bypass -File uninstall.ps1 [-GameDir "...\The Binding of Isaac Rebirth"]
 param([string]$GameDir = "")
 $ErrorActionPreference = 'Stop'
@@ -21,4 +21,4 @@ foreach ($d in 'resources-repentogon', 'resources\scripts\ffi', 'resources\scrip
     if ((Test-Path $p) -and -not (Get-ChildItem -Recurse -File $p)) { Remove-Item -Recurse -Force $p }
 }
 Remove-Item -Recurse -Force $backup
-Write-Host "REPENTOGON removed. (Steam > Verify integrity of game files also restores Lua5.3.3r.dll.)"
+Write-Host "REPENTOGON+ removed. (Steam > Verify integrity of game files also restores Lua5.3.3r.dll.)"

@@ -148,7 +148,7 @@ function ChangeLog.MenuRender()
     end
     Cl.NoteSprite:Render(Isaac.WorldToMenuPosition(_MainMenuType.TITLE, Cl.NoteOffset))
     local versionPosition = Isaac.WorldToMenuPosition(_MainMenuType.TITLE, Cl.VersionOffset)
-    local versionString = "REPENTOGON " .. REPENTOGON.Version
+    local versionString = "REPENTOGON+ " .. REPENTOGON.Version
 
     Cl.VersionFont:DrawStringUTF8(versionString, versionPosition.X + 1, versionPosition.Y + 1,
         KColor(0, 0, 0, 0.3), 200) -- shadow

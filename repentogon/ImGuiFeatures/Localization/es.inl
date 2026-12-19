@@ -402,7 +402,7 @@ I(OPT_MISC_ENABLE_CTRL_HOTPLUG, "Habilitar Conexión en Caliente(Hotplug)")
 I(OPT_MISC_USE_STEAM_CLOUD, u8"Usar Steam Cloud")
 I(OPT_MISC_PAUSE_ON_FOCUS_LOST, u8"Pausar al desenfocar la ventana")
 
-I(OPT_REPENTOGON, u8"REPENTOGON")
+I(OPT_REPENTOGON, u8"REPENTOGON+")
 I(OPT_REPENTOGON_BETTER_VOID_GEN, u8"Mejor Generación de Vacío")
 I(OPT_REPENTOGON_BETTER_VOID_GEN_MARK, u8"El Vacío ahora elige habitaciónes de todos los pisos desbloqueados, incluyendo las rutas alternas.")
 I(OPT_REPENTOGON_HUSH_LASER_FIX, u8"Solución velocidad de láseres de Hush")

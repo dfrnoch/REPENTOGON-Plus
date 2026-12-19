@@ -871,7 +871,7 @@ end
 local function imGuiError(errortext)
 	local windowId = "ErrorDisplayWindow"
 	if not ImGui.ElementExists("ErrorDisplayMenu") then
-		ImGui.CreateMenu("ErrorDisplayMenu", "REPENTOGON Error Display")
+		ImGui.CreateMenu("ErrorDisplayMenu", "REPENTOGON+ Error Display")
 		ImGui.AddElement("ErrorDisplayMenu", "ErrorDisplayMenuEntry", ImGuiElement.MenuItem, "Error Display")
 	
 		ImGui.CreateWindow(windowId, "Error Display")
