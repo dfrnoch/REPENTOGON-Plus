@@ -33,10 +33,11 @@ __thiscall void HUD::ShowItemTextCustomUTF8(Entity_Player* player, char* title, 
 "558bec5153565733c0":
 __thiscall void HUD::ShowStackedItemTextCustomUTF16(wchar_t* title, wchar_t* subtitle, bool unused1, bool unused2);
 
-// Shows on the "stacked" messages only. The first boolean is currently unused and ignored (as of Rep+ v1.9.7.10).
-// PORT 1.9.7.20: UNRESOLVED .12 0x97b790 -> .20 ?: unmatched
-"558bec5153565733c08d91????????90803a0074??4081c2f401000083f80672??5f5e5b595dc2100069c0f4010000":
-__thiscall void HUD::ShowStackedItemTextCustomUTF8(char* title, char* subtitle, bool unused, bool isCurseDisplay);
+// PORT 1.9.7.20: HUD::ShowStackedItemTextCustomUTF8 (.12 0x97b790) is inlined into all three of its .12 callers in
+// 1.9.7.20 (ShowItemTextCustomUTF8 .20 0x9babc0, the transformation popup in IncrementPlayerFormCounter .20 0x766a93,
+// and .20 0x868311): each picks the first _messageStack entry with _showing == 0 and calls
+// HUD_Message::Show(title, subtitle, autoHide = true, isCurseDisplay) on it (.20 0x849870), which is what the .12
+// function did inline. Re-implemented the same way in IsaacRepentance_static.cpp (declared in the struct below).
 
 // PORT 1.9.7.20: probable .12 0x97b980 -> .20 0x9baca0
 "5156578db1????????bf":
@@ -83,7 +84,9 @@ struct HUD depends (PlayerHUD, ANM2, StatHUD, HUD_Message, HistoryHUD) { {{
 		}
 		return &this->_playerHUD[index];
 	}
-}} 
+	// Shows on the "stacked" messages only. The first boolean is unused (as in Rep+ v1.9.7.10).
+	LIBZHL_API void ShowStackedItemTextCustomUTF8(char* title, char* subtitle, bool unused, bool isCurseDisplay);
+}}
     PlayerHUD _playerHUD[8] : 0x0; // PORT 1.9.7.20: offset UNVERIFIED (conflicting deltas [(0, 9), (-4, 3), (-8, 2)])
     ANM2 _chargeBarSprite : 0x3778; // PORT 1.9.7.20: probable 0x3798 -> 0x3778
     ANM2 _heartsSprite : 0x39a0; // PORT 1.9.7.20: probable 0x39c0 -> 0x39a0

@@ -115,6 +115,16 @@ void InputManager::GetActionButtons(int action, int controlleridx, int* out) {
 	}
 }
 
+// PORT 1.9.7.20: inlined at its call sites in 1.9.7.20, see HUD.zhl.
+void HUD::ShowStackedItemTextCustomUTF8(char* title, char* subtitle, bool unused, bool isCurseDisplay) {
+	for (HUD_Message& message : _messageStack) {
+		if (!message._showing) {
+			message.Show(title, subtitle, true, isCurseDisplay);
+			return;
+		}
+	}
+}
+
 bool Room::IsValidRailType(int rail) {
 	if (rail < 0 || rail > RailType::RAIL_NONE) {
 		return false;

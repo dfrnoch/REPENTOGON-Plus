@@ -1515,11 +1515,14 @@
    "index": 7,
    "name": "Console::RenderHistory",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "confirmed",
    "va12": "0x687190",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "va20": "0x6928e0",
+   "evidence": [
+    "callgraph: both .12 call sites in Console::Render map to calls of 0x6928e0",
+    "shape: same prologue and ret 0x10"
+   ],
+   "pattern20": "558bec6aff68????????64a1????????5083ec74a1????????33c58945??535657508d45??64a3????????f30f115dd40f28e2"
   },
   {
    "file": "Console.zhl",
@@ -1778,11 +1781,14 @@
    "index": 9,
    "name": "Entity::DoGroundImpactEffects",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "confirmed",
    "va12": "0x6b24e0",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "va20": "0x6bd760",
+   "evidence": [
+    "callgraph: all 4 .12 call sites map to calls of 0x6bd760",
+    "shape: same args (2 stack + xmm3, ret 8), same room water check"
+   ],
+   "pattern20": "558bec83e4f883ec24a1????????5356578b8000830100f30f115c2418"
   },
   {
    "file": "Entity.zhl",
@@ -4821,11 +4827,14 @@
    "index": 14,
    "name": "Entity_NPC::MakeBloodSplash",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "confirmed",
    "va12": "0x6d0c10",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "va20": "0x6dc820",
+   "evidence": [
+    "callgraph: both .12 call sites map to calls of 0x6dc820",
+    "shape: same body (thiscall, no args, +0x33c / +0x7c / type 0x38d)"
+   ],
+   "pattern20": "558bec83e4f883ec145356578bf9e8????????85c07e1af30f100d????????8d8f3c030000e8"
   },
   {
    "file": "EntityNPC.zhl",
@@ -4861,11 +4870,14 @@
    "index": 17,
    "name": "Entity_NPC::ThrowMaggotAtPos",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "confirmed",
    "va12": "0x4d22b0",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "va20": "0x4df1b0",
+   "evidence": [
+    "callgraph: 3 of 4 .12 call sites map to calls of 0x4df1b0",
+    "shape: same args (ecx, 1 cdecl stack arg, xmm2), spawns type 0x355, returns it"
+   ],
+   "pattern20": "558bec83ec20a1????????5356578bb0008301008bf9f30f1155f0897df4e8"
   },
   {
    "file": "EntityNPC.zhl",
@@ -15401,17 +15413,6 @@
   {
    "file": "HUD.zhl",
    "index": 8,
-   "name": "HUD::ShowStackedItemTextCustomUTF8",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x97b790",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "HUD.zhl",
-   "index": 9,
    "name": "HUD::ClearStackedItemText",
    "kind": "function",
    "grade": "probable",
@@ -15424,7 +15425,7 @@
   },
   {
    "file": "HUD.zhl",
-   "index": 10,
+   "index": 9,
    "name": "HUD::ShowFortuneText",
    "kind": "function",
    "grade": "confirmed",
@@ -15439,7 +15440,7 @@
   },
   {
    "file": "HUD.zhl",
-   "index": 11,
+   "index": 10,
    "name": "HUD::InvalidateCraftingItem",
    "kind": "function",
    "grade": "confirmed",
@@ -15455,7 +15456,7 @@
   },
   {
    "file": "HUD.zhl",
-   "index": 12,
+   "index": 11,
    "name": "HUD::InvalidateItemHistory",
    "kind": "function",
    "grade": "confirmed",
@@ -15470,7 +15471,7 @@
   },
   {
    "file": "HUD.zhl",
-   "index": 13,
+   "index": 12,
    "name": "HUD::FlashChargeBar",
    "kind": "function",
    "grade": "confirmed",
@@ -15486,7 +15487,7 @@
   },
   {
    "file": "HUD.zhl",
-   "index": 14,
+   "index": 13,
    "name": "HUD::InvalidateActiveItem",
    "kind": "function",
    "grade": "confirmed",
@@ -15501,7 +15502,7 @@
   },
   {
    "file": "HUD.zhl",
-   "index": 15,
+   "index": 14,
    "name": "HUD::AssignPlayerHUDs",
    "kind": "function",
    "grade": "confirmed",
@@ -15518,7 +15519,7 @@
   },
   {
    "file": "HUD.zhl",
-   "index": 16,
+   "index": 15,
    "name": "HUD::GetPlayerHUDLayout",
    "kind": "function",
    "grade": "confirmed",
@@ -15910,11 +15911,14 @@
    "index": 21,
    "name": "Isaac::ConfirmGameExit",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "confirmed",
    "va12": "0x9c4570",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "va20": "0xa07a20",
+   "evidence": [
+    "callgraph: pushed as the confirm callback of the title-screen exit prompt (.12 0x9c466d / .20 0xa07ea9)",
+    "strings/shape: same body (assert g_KAGEInputController, quit event 0x10001 or window close flag)"
+   ],
+   "pattern20": "568b35????????85f67518680202000068????????68????????ff15????????83c40c833d????????0075116a006801000100e8????????83c4085ec3c7461c01000000"
   },
   {
    "file": "ItemConfig.zhl",
@@ -26421,13 +26425,14 @@
    "index": 2,
    "name": "WeightedOutcomePicker::InsertOutcomeToVec",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "probable",
    "va12": "0x49a310",
-   "va20": null,
+   "va20": "0x4a5660",
    "evidence": [
-    "locality"
+    "callgraph: AddOutcomeWeight calls it at the same spot (.12 0x495f56 -> .20 0x4a116c)",
+    "shape: same vector reallocating insert, ret 8"
    ],
-   "pattern20": null
+   "pattern20": "558bec83ec0c53568bf1578b7d088b162bfa8b46042bc2c1ff03c1f8033dffffff1f0f84????????8b4e088d58012bca895df8c1f903b8ffffff1f8bd1d1ea2bc23bc87646"
   },
   {
    "file": "Input.zhl",
