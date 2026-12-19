@@ -1,6 +1,6 @@
 # REPENTOGON+
 
-**REPENTOGON, running natively on the current Steam version of _The Binding of Isaac: Repentance+_ (v1.9.7.20.J514).**
+**REPENTOGON, running natively on the current Steam version of _The Binding of Isaac: Repentance+_ (v1.9.7.20.J514), with fixes and speed-ups on top.**
 No launcher, no downgrade: install it once and start the game from Steam as usual.
 
 ![Title screen with REPENTOGON loaded](assets/port/title.png)
@@ -10,17 +10,19 @@ Upstream [REPENTOGON](https://github.com/TeamREPENTOGON/REPENTOGON) is built for
 - **Runs on the real 1.9.7.20 game.** Every game function, struct and code patch REPENTOGON relies on was re-located and checked against the 1.9.7.20 executable.
 - **Drop-in install.** Copy it into the game folder, start from Steam. No launcher, no separate game copy.
 - **Borderless fullscreen**, the same option as the original, so alt-tab is instant.
-- **Modded items in the pause menu.** The "MY STUFF!" page shows modded items' icons, names and descriptions instead of "Unknown".
+- **Modded items in the pause menu.** The "MY STUFF!" page shows modded collectibles, trinkets, cards, runes and pill effects with their real icons, names and descriptions instead of "Unknown".
+- **Faster with big mod packs.** With Fiend Folio, StageAPI, EID and friends loaded, frames take about 0.9 ms less than with 2.0 (idle −46%, busy rooms −17 to −34%).
+- **The full Lua API.** Rendering (`Renderer`, images, shapes, custom shaders), the mod loading screen, `Input`, and the new vanilla v1.9.7.20 arguments all work.
 - **Separate saves.** It keeps its own save files, created from your current save on first start, so your normal saves are never touched.
 
 ## Install
 
-1. Download **`REPENTOGON-1.9.7.20-dropin.zip`** from the [latest release](../../releases/latest).
+1. Download **`REPENTOGON-Plus-1.9.7.20-dropin.zip`** from the [latest release](../../releases/latest).
 2. Close the game and extract the zip anywhere.
 3. Double-click **`install.bat`**. It finds your Steam copy of the game, checks the version and backs up every file it replaces.
 4. Start *The Binding of Isaac: Repentance+* from Steam.
 
-You can tell it's running when the title screen says **REPENTOGON** and the **`** key opens the REPENTOGON console.
+You can tell it's running when the title screen says **REPENTOGON+** and the **`** key opens the REPENTOGON+ console. Upgrading from an older release: just run `install.bat` again.
 
 **To uninstall**, double-click `uninstall.bat` (it restores the backed-up files) or use Steam → *Properties* → *Installed Files* → *Verify integrity of game files*.
 
@@ -44,15 +46,24 @@ You can tell it's running when the title screen says **REPENTOGON** and the **`*
 
 ![REPENTOGON console running Lua in a run](assets/port/console.png)
 
+## What's new in 2.1.0
+
+- **Fixed a crash when unlocking an achievement.** The unlock popup now shows for vanilla and modded (e.g. Fiend Folio) achievements. Achievement 641, new in v1.9.7.20, counts as vanilla.
+- **Lua rendering is back:** `Renderer` images and render-to-image, `Transformer`, `Isaac.DrawLine`/`DrawQuad`, `Renderer.LoadShader` + `Image:RenderWithShader`, per-sprite custom shaders (`Sprite:SetCustomShader`) and the mod loading screen.
+- **Cards, runes and pills on "MY STUFF!"**, plus correct list icons for golden and modded smelted trinkets.
+- **`Input.GetDeviceNameByIdx`, `GetFirstActionButton`, `GetActionButtons`** and the remaining Lua functions that were unavailable in 2.0 now work. All struct fields used by the Lua API were checked against the game.
+- **Vanilla v1.9.7.20 arguments** are accepted, e.g. `ItemPool:GetCollectible`'s backup pool and `Game:Darken`'s instant flag.
+- **Boss wave difficulty patch** applies again.
+- **Performance:** game-function availability checks are a hash lookup instead of a list scan, and the overlay skips drawing when nothing is open.
+- **The REPENTOGON+ name in game:** title logo, window title and menus. The Lua API is still called `REPENTOGON`, so mods are unaffected.
+
 ## Compatibility and known limitations
 
-Mods written for REPENTOGON work as they do upstream. Fiend Folio and StageAPI were tested. Parts of the game that changed too much between v1.9.7.12 and v1.9.7.20 are switched off with a log message rather than left to crash:
+Mods written for REPENTOGON work as they do upstream. Fiend Folio, StageAPI, EID and Mod Config Menu were tested. Remaining differences from upstream:
 
-- Custom mod shaders, the custom loading screen and Lua image/shape drawing (the game's renderer was rewritten).
-- `Input.GetDeviceNameByIdx`, `GetFirstActionButton` and `GetActionButtons`. The rest of `Input.*` works.
-- A handful of Lua functions whose game code no longer exists raise a clear "not available on this version" error.
-- Modded cards and pills are not yet shown on the "MY STUFF!" page.
-- Some Lua functions take one extra argument in v1.9.7.20 (e.g. `ItemPool:GetCollectible`). REPENTOGON's signatures are kept.
+- In v1.9.7.20 the keyboard is controller id **-2** (`Input.GetKeyboardDeviceId()`), as in vanilla. `ItemPool:GetCollectible` without a backup pool falls back like vanilla v1.9.7.20 does.
+- The Mesa (Linux/Proton) gold-shader fix is still off: the v1.9.7.20 shader needs a rewrite.
+- A few internals have no v1.9.7.20 counterpart and are not used by the Lua API (`Menu_Title::Update` is inlined into its caller; the image cache release hook).
 
 Please report problems in [Issues](../../issues) and attach `repentogon.log`.
 
@@ -75,7 +86,7 @@ cmake --build build --config Release -- /m
 powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir build\Release -Out dist\REPENTOGON-dropin
 ```
 
-The platform **must** be Win32. `dist\REPENTOGON-dropin` is the same package as the release zip.
+The platform **must** be Win32. `dist\REPENTOGON-dropin` is the same package as the release zip. Set `REPENTOGON_PERF=1` to log frame and Lua timings (see AGENTS.md).
 
 ## Credits and license
 
