@@ -693,28 +693,47 @@ void __stdcall RunImGui(HDC hdc) {
 	ImGui::PopFont();
 	ImGui::Render();
 
+	// Most frames have no ImGui window open and nothing to draw. The GL2 backend would still save, set up and
+	// restore the whole fixed-function state (glPushAttrib, matrices, client arrays) for an empty draw list, so
+	// only call it when there is something to draw or a font texture request to serve (it handles those first);
+	// the resulting GL state is the same either way.
+	ImDrawData* drawData = ImGui::GetDrawData();
+	bool hasDrawData = drawData && drawData->TotalVtxCount > 0;
+	if (drawData && !hasDrawData && drawData->Textures) {
+		for (ImTextureData* tex : *drawData->Textures) {
+			if (tex->Status != ImTextureStatus_OK) {
+				hasDrawData = true;
+				break;
+			}
+		}
+	}
 
-	GLint last_program;
-	glGetIntegerv(GL_CURRENT_PROGRAM, &last_program);
-	glUseProgram(0);
-	// Draw the overlay
-	ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
+	GLint last_program = 0;
+	if (hasDrawData) {
+		glGetIntegerv(GL_CURRENT_PROGRAM, &last_program);
+		glUseProgram(0);
+		// Draw the overlay
+		ImGui_ImplOpenGL2_RenderDrawData(drawData);
+	}
 
-	
 	{
 		HDC hdc = wglGetCurrentDC();
 		HGLRC glrc = wglGetCurrentContext();
 		rgonImGuiMultiViewportConfig.mainGLContextForCreateImGuiWindow = glrc;
-		ImGui::UpdatePlatformWindows(); 
+		ImGui::UpdatePlatformWindows();
 		// update only, don't draw
-		wglMakeCurrent(hdc, glrc);
+		// Restore the game's context only if updating the platform windows changed it: wglMakeCurrent flushes
+		// the current context even when it is made current again, which costs a driver round trip every frame.
+		if (wglGetCurrentContext() != glrc || wglGetCurrentDC() != hdc)
+			wglMakeCurrent(hdc, glrc);
 
 		// obs compat: we'll draw these windows later
 		if (ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_ViewportsEnable)
 			drawImGuiAt = hdc;
 	}
 
-	glUseProgram(last_program);
+	if (hasDrawData)
+		glUseProgram(last_program);
 }
 
 void ImGuiDrawMultiViewports() {
