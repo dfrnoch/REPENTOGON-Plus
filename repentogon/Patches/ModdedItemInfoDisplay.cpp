@@ -47,6 +47,7 @@
 #include <vector>
 
 #include "IsaacRepentance.h"
+#include "ASMPatcher.hpp"
 #include "HookSystem.h"
 #include "SigScan.h"
 #include "Log.h"
@@ -285,10 +286,10 @@ namespace {
 		ANM2* sprite = nullptr;
 		std::string gfx;
 	};
-	std::unordered_map<int, ItemIcon> s_itemIcons;
+	std::unordered_map<ItemConfig_Item*, ItemIcon> s_itemIcons;  // collectible and trinket ids overlap
 
 	ANM2* GetItemIcon(ItemConfig_Item* item) {
-		ItemIcon& icon = s_itemIcons[item->id];
+		ItemIcon& icon = s_itemIcons[item];
 		const std::string gfx = item->gfxFilename;
 		if (icon.sprite && icon.gfx == gfx)
 			return icon.sprite;
@@ -381,7 +382,84 @@ HOOK_METHOD(ModManager, RenderCustomCollectionItem, (unsigned int itemID, Vector
 	sprite->RenderLayer(1, &at, &zero, &zero);
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Trinket list icons. Smelted trinkets in the item list are drawn as frame <id - 1> of the "Trinkets" layer of the
+// list's death screen sprite (gfx/ui/Death Screen.anm2 at list+0x420; .20 0x8dee6e: `cmp edi,1; jge; mov
+// [ebp-0x50],0xbe; jmp; lea eax,[edi-1]; mov [ebp-0x50],eax`, then 0x8deeff sets the frame and 0x8def04.. draws
+// it at origin + (110, 29)). The id is the raw one, so a golden trinket (id | 0x8000) and a modded one (> 189, past
+// the layer's last frame 188) both end up on the clamped last frame, the "?" sketch. Replace that computation:
+// golden trinkets use their base trinket's frame; modded trinkets hide the layer for that slot (the draw,
+// .20 0x40a3f0, skips layers whose LayerState+0x74 is clear; the list sets it again for every entry,
+// 0x8dee61 trinket / 0x8df083 collectible) and get the trinket's own gfx drawn where a modded collectible's
+// icon goes.
+namespace {
+	constexpr int kLastVanillaTrinket = 189;        // .20 0x858050 trinket loop `cmp 0xbe`; Trinkets frames 0..188
+	constexpr int kTrinketIdMask = 0x7fff;          // .20 0x8deb67 `and ecx,0x7fff` (the list's trinket config lookup)
+	constexpr int kUnknownTrinketFrame = 0xbe;      // what the list uses for ids < 1
+	constexpr size_t kListDeathSprite = 0x420;      // .20 0x8dee5b `lea ecx,[esi+0x420]; GetLayer("Trinkets")`
+	constexpr float kCustomItemOffsetX = -36.0f;    // RenderCustomCollectionItem gets origin - (36, 15), scale 1
+	constexpr float kCustomItemOffsetY = -15.0f;    //   (.20 0x8dedd9 [0xbcfae4], 0x8dee06 [0xbcfa48])
+
+	// args: the list render's argument pointer (its aligned-stack ebx; [ebx+8] = the Vector* position argument).
+	int __stdcall MyStuffTrinketFrame(int rawId, char* listSection, char* frame, char* args) {
+		const int id = rawId & kTrinketIdMask;
+		if (id < 1)
+			return kUnknownTrinketFrame;
+		if (id <= kLastVanillaTrinket)
+			return id - 1;
+
+		ItemConfig_Item* item = g_Manager->GetItemConfig()->GetTrinket(id);
+		if (!item || item->gfxFilename.empty())
+			return kUnknownTrinketFrame;
+		ANM2* list = (ANM2*)(listSection + kListDeathSprite);
+		LayerState* layer = list->GetLayer("Trinkets");
+		if (!layer)
+			return kUnknownTrinketFrame;
+		layer->_visible = false;
+
+		// Slot origin = list position (render argument, [ebx+8]) + slot offset ([ebp-0x58], [ebp-0x5c]),
+		// as in .20 0x8def0b.. `movss xmm0,[ebp-0x58]; addss [0xbcfbe4]; addss [edx]`.
+		const Vector* origin = *(Vector**)(args + 0x8);
+		const float x = *(float*)(frame - 0x58) + origin->x + kCustomItemOffsetX + kSlotOffsetX;
+		const float y = *(float*)(frame - 0x5c) + origin->y + kCustomItemOffsetY + kSlotOffsetY + kItemGfxPivotY;
+		ANM2* sprite = GetItemIcon(item);
+		Vector at(x, y);
+		Vector zero(0.0f, 0.0f);
+		sprite->_scale = Vector(kItemGfxScale, kItemGfxScale);
+		sprite->RenderLayer(1, &at, &zero, &zero);
+		return kUnknownTrinketFrame;
+	}
+
+	void PatchTrinketListFrame() {
+		static bool done = false;
+		if (done)
+			return;
+		done = true;
+		// .20 0x8dee6a (unique): `mov byte [eax+0x74],0` (hide "Items"), then the 20-byte frame computation.
+		SigScan scanner("c640740083ff017d09c745b0be000000eb068d47ff8945b0");
+		if (!scanner.Scan()) {
+			ZHL::Log("[REPENTOGON] ModdedItemInfoDisplay: trinket list frame code not found, golden and modded trinkets keep the \"?\" sketch in My Stuff\n");
+			return;
+		}
+		char* addr = (char*)scanner.GetAddress() + 4;
+		// Registers here: edi = raw trinket id, esi = list section, ebx = argument pointer, ebp = frame.
+		ASMPatch::SavedRegisters saved(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS & ~ASMPatch::SavedRegisters::Registers::EAX, true);
+		ASMPatch patch;
+		patch.PreserveRegisters(saved)
+			.Push(ASMPatch::Registers::EBX)
+			.Push(ASMPatch::Registers::EBP)
+			.Push(ASMPatch::Registers::ESI)
+			.Push(ASMPatch::Registers::EDI)
+			.AddInternalCall(MyStuffTrinketFrame)
+			.RestoreRegisters(saved)
+			.AddBytes("\x89\x45\xb0")  // mov [ebp-0x50], eax
+			.AddRelativeJump(addr + 20);
+		sASMPatcher.PatchAt(addr, &patch);
+	}
+}
+
 HOOK_METHOD(ModManager, LoadConfigs, () -> void) {
 	super();
 	AddMissingInfo(true);
+	PatchTrinketListFrame();
 }
