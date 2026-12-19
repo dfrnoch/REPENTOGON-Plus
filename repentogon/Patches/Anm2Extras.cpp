@@ -156,12 +156,9 @@ KAGE_Graphics_Shader* GetCustomShaderForLayer(LayerState* layer, const bool cham
 // Returns the custom shader corresponding to the relative path.
 // Initializes the shader if necessary.
 KAGE_Graphics_Shader* GetCustomShader(const std::string& input_path, const bool champion) {
-	// PORT 1.9.7.20: the color-offset vertex descriptors are unresolved (and custom shaders cannot be loaded, ShaderLoader).
-	if (!ZHL_RESOLVED("g_ColorOffset_VertexAttributes", "custom sprite shaders") || !ZHL_RESOLVED("g_ColorOffset_Champion_VertexAttributes", "custom sprite shaders")) {
-		return nullptr;
-	}
-	const KAGE_Graphics_VertexAttributeDescriptor* desc = champion ? &g_ColorOffset_Champion_VertexAttributes : &g_ColorOffset_VertexAttributes;
-	size_t numAttributes = champion ? ShaderUtils::ColorOffsetChampion::NUM_ATTRIBUTES : ShaderUtils::ColorOffset::NUM_ATTRIBUTES;
+	// PORT 1.9.7.20: the game no longer has the .12 ColorOffset vertex descriptors (its sprite shaders use uniforms);
+	// custom sprite shaders keep the .12 attribute layout, so REPENTOGON supplies the descriptors itself.
+	const KAGE_Graphics_VertexAttributeDescriptor* desc = champion ? ShaderUtils::ColorOffsetChampion::GetVertexDescriptor() : ShaderUtils::ColorOffset::GetVertexDescriptor();
 	auto shader = ShaderLoader::LoadShader(input_path, desc);
 
 	if (shader.is_err())
@@ -239,57 +236,60 @@ bool HasCustomShader(LayerState* layer, const std::string& path, const bool cham
 	return false;
 }
 
-static KAGE_Graphics_Shader* get_color_offset_shader(LayerState* layerState, const bool champion)
+// PORT 1.9.7.20: the vanilla AnimationLayer::RenderFrame (.20 0x40a3f0) draws every layer without a custom shader: it
+// sets the 1.9.7.20 shader uniforms itself (.20 0x689ec0) and handles the new Repentance+ cases. The reimplementation
+// below only runs for layers that use a custom shader (Sprite:SetCustomShader & co.). The quads are submitted with the
+// custom shader made current and its extra per-vertex attributes are filled in the .12 ColorOffset layout.
+// Returns false when the layer has no custom shader (the vanilla function must draw it).
+static bool RenderFrameCustomShader(AnimationLayer& layer, const Vector& position, int frameIndex, const Vector& topLeftClamp, const Vector& bottomRightClamp, ANM2& anm2)
 {
-	KAGE_Graphics_Shader* shader = GetCustomShaderForLayer(layerState, champion);
-	if (shader) {
-		// Use the custom shader.
-		return shader;
+	LayerState& state = anm2._layerState[layer._layerID];
+	uint32_t flags = anm2._bitflags | state._bitflags;
+	if ((flags & ((uint32_t)eAnimationFlag::USE_DOGMA_SHADER | (uint32_t)eAnimationFlag::USE_GOLD_SHADER | (uint32_t)eAnimationFlag::PROCEDURAL)) != 0)
+	{
+		return false; // these never used the custom shader
 	}
-	// Use the normal shader.
-	return __ptr_g_AllShaders[champion ? SHADER_COLOR_OFFSET_CHAMPION : SHADER_COLOR_OFFSET];
-}
 
-static void RenderFrameEx(AnimationLayer& layer, const Vector& position, int frameIndex, const Vector& topLeftClamp, const Vector& bottomRightClamp, ANM2& anm2)
-{
+	const bool champion = (flags & (uint32_t)eAnimationFlag::USE_CHAMPION_SHADER) != 0;
+	KAGE_Graphics_Shader* shader = GetCustomShaderForLayer(&state, champion);
+	if (!shader)
+	{
+		return false;
+	}
+
 	if (!layer._visible)
 	{
-		return;
+		return true;
 	}
 
 	int frameCount = layer._numFrames; // dont change the order of these checks, it prevents being Nicalis'd - Guantol
 	if (!(0 <= frameIndex && frameIndex < frameCount))
 	{
-		return;
+		return true;
 	}
 
-	LayerState& state = anm2._layerState[layer._layerID];
 	if (!state._visible)
 	{
-		return;
+		return true;
 	}
 
 	AnimationFrame& frame = layer._animFrames[frameIndex];
 	if (!frame.visible)
 	{
-		return;
+		return true;
 	}
 
-	uint32_t flags = anm2._bitflags | state._bitflags;
 	if ((flags & (uint32_t)eAnimationFlag::IS_LIGHT) && !g_ANM2_LightRendering)
 	{
-		return;
+		return true;
 	}
 
 	KAGE_SmartPointer_ImageBase spriteSheet = state.GetSpriteSheet();
 	KAGE_Graphics_ImageBase* image = spriteSheet.image;
 	if (!image)
 	{
-		return;
+		return true;
 	}
-
-	static ImageUtils::ShaderRenderData colorOffsetRenderData(*__ptr_g_AllShaders[ShaderType::SHADER_COLOR_OFFSET]);
-	static ImageUtils::ShaderRenderData colorOffsetChampionRenderData(*__ptr_g_AllShaders[ShaderType::SHADER_COLOR_OFFSET_CHAMPION]);
 
 	BlendMode blendMode = ANM2Utils::GetFrameBlendMode(state);
 	ColorMod color = ANM2Utils::GetFrameColor(anm2, state, frame, flags);
@@ -301,61 +301,30 @@ static void RenderFrameEx(AnimationLayer& layer, const Vector& position, int fra
 	manager._blendMode = blendMode;
 	KAGE_Graphics_Color kColor = KAGE_Graphics_Color(color._tint[0], color._tint[1], color._tint[2], color._tint[3]);
 
-	if ((flags & (uint32_t)eAnimationFlag::USE_CHAMPION_SHADER) != 0) // use champion shader
+	float* vertexBuffer = ImageUtils::SubmitQuadForShader(*image, *shader, sourceQuad, destQuad, ImageUtils::QuadColor(kColor));
+	if (vertexBuffer)
 	{
-		constexpr bool IS_CHAMPION = true;
-		KAGE_Graphics_Shader* shader = get_color_offset_shader(&state, IS_CHAMPION);
-
-		float* vertexBuffer = ImageUtils::SubmitQuadForShader(*image, *shader, colorOffsetChampionRenderData, sourceQuad, destQuad, ImageUtils::QuadColor(kColor));
-		if (vertexBuffer)
+		if (champion)
 		{
 			ShaderUtils::ColorOffsetChampion::FillVertices(vertexBuffer, *image, color, anm2._championColor);
 		}
-	}
-	else if ((flags & ((uint32_t)eAnimationFlag::USE_DOGMA_SHADER | (uint32_t)eAnimationFlag::USE_GOLD_SHADER)) != 0) // use special shader
-	{
-		size_t shaderType = (flags & (uint32_t)eAnimationFlag::USE_DOGMA_SHADER) ? ShaderType::SHADER_COLOR_OFFSET_DOGMA : ShaderType::SHADER_COLOR_OFFSET_GOLD;
-		KAGE_Graphics_Shader* shader = __ptr_g_AllShaders[shaderType];
-
-		bool affectedByPause = (flags & (uint32_t)eAnimationFlag::IGNORE_GAME_TIME) == 0;
-		int time = affectedByPause ? g_Game->_frameCount : (g_Manager->_framecount / 2);
-		float progression = (float)(time % 256) / 256;
-		color._colorize[3] = progression;
-
-		float* vertexBuffer = ImageUtils::SubmitQuadForShader(*image, *shader, colorOffsetRenderData, sourceQuad, destQuad, ImageUtils::QuadColor(kColor));
-		if (vertexBuffer)
-		{
-			ShaderUtils::ColorOffset::FillVertices(vertexBuffer, *image, color);
-		}
-	}
-	else if ((flags & (uint32_t)eAnimationFlag::PROCEDURAL) != 0) // let the graphics manager handle the render
-	{
-		image->Render(sourceQuad, destQuad, kColor, kColor, kColor, kColor);
-	}
-	else // use color offset shader
-	{
-		constexpr bool IS_CHAMPION = false;
-		KAGE_Graphics_Shader* shader = get_color_offset_shader(&state, IS_CHAMPION);
-
-		float* vertexBuffer = ImageUtils::SubmitQuadForShader(*image, *shader, colorOffsetRenderData, sourceQuad, destQuad, ImageUtils::QuadColor(kColor));
-		if (vertexBuffer)
+		else
 		{
 			ShaderUtils::ColorOffset::FillVertices(vertexBuffer, *image, color);
 		}
 	}
 
 	manager._blendMode = previousBlendMode;
+	return true;
 }
 
 // Low priority since this is a Reimplementation
 HOOK_METHOD_PRIORITY(AnimationLayer, RenderFrame, 9999, (Vector const& pos, int frameIndex, Vector const& top_left_clamp, Vector const& bottom_right_clamp, ANM2* anm2) -> void)
 {
-	// PORT 1.9.7.20: the reimplementation submits quads through ImageBase::Render and the .12 image fields (see
-	// ImageUtils::SubmitQuadForShader); both are unavailable in 1.9.7.20, so the vanilla RenderFrame draws the layer.
-	// Lost: custom ANM2 layer shaders (Sprite:SetCustomShader & co.); everything else renders as in vanilla.
-	if (!ZHL_RESOLVED("KAGE_Graphics_ImageBase::Render", "the ANM2 layer render reimplementation (custom sprite shaders)")) {
-		super(pos, frameIndex, top_left_clamp, bottom_right_clamp, anm2);
+	if (anm2 && !anm2_extras.empty() && anm2_extras.find(anm2) != anm2_extras.end() &&
+		RenderFrameCustomShader(*this, pos, frameIndex, top_left_clamp, bottom_right_clamp, *anm2))
+	{
 		return;
 	}
-	RenderFrameEx(*this, pos, frameIndex, top_left_clamp, bottom_right_clamp, *anm2);
+	super(pos, frameIndex, top_left_clamp, bottom_right_clamp, anm2);
 }
