@@ -147,7 +147,7 @@ struct Manager depends (Seeds, GameState, StringTable, PersistentGameData, Night
 	GameState _gamestate : 0xfcc; // PORT 1.9.7.20: probable 0xfa4 -> 0xfcc (directly after _persistentGameData (0x14 + 0xfb8); the 4-byte gap before _cutsceneManager is the same in both builds; the +728 votes are +40 plus the +688 shift inside GameState)
 	Cutscene _cutsceneManager : 0x20f20; // PORT 1.9.7.20: confirmed 0x20c48 -> 0x20f20
 	NightmareScene _nightmareScene : 0x21770; // PORT 1.9.7.20: confirmed 0x21498 -> 0x21770
-	AchievementOverlay _achievementOverlay : 0x21d98; // PORT 1.9.7.20: confirmed 0x21a8c -> 0x21d98
+	AchievementOverlay _achievementOverlay : 0x21d64; // PORT 1.9.7.20: confirmed 0x21a8c -> 0x21d64: the only Manager-side call of AchievementOverlay::Update (.12 0x92e832 lea ecx,[edi+0x21a8c] -> .20 0x96aea0 lea ecx,[edi+0x21d64]); 0x21d64 and its ANM2 at +0x21d84 are used across Manager code, 0x21d98 (the old value) never appears as an offset
 	Music _musicmanager : 0x2a104; // PORT 1.9.7.20: confirmed 0x29df8 -> 0x2a104
 	SoundEffects _sfxManager : 0x2a5f4; // PORT 1.9.7.20: confirmed 0x2a160 -> 0x2a5f4
 	OptionsConfig _optionsConfig : 0x2a60c; // PORT 1.9.7.20: probable 0x2a178 -> 0x2a60c
