@@ -24,7 +24,7 @@ ffi.cdef [[
     bool L_ItemPool_IsPoolValid(int);
     int L_ItemPool_GetPillEffect(struct ItemPool*, unsigned int, struct EntityPlayer*);
     int L_ItemPool_GetNumItemPools();
-    bool L_ItemPool_GetCollectible(struct ItemPool*, int, bool, uint32_t, int, uint32_t, int*);
+    int L_ItemPool_GetCollectible(struct ItemPool*, int, bool, uint32_t, int, uint32_t, int, int*);
     int L_ItemPool_GetTrinket(struct ItemPool*, bool);
     int L_ItemPool_GetCardEx(struct ItemPool*, unsigned int, int, int, int, bool);
     void L_ItemPool_AddRoomBlacklist(unsigned int);
@@ -284,7 +284,9 @@ ItemPoolMT = {
         allowNonCards = ffichecks.checkboolean(5, allowNonCards)
         local result = repentogon.L_ItemPool_GetCardEx(self, seed, specialChance, runeChance, suitChance, allowNonCards) return result
     end,
-    GetCollectible = function(self, poolType, decrease, seed, defaultItem, flags)
+    -- 1.9.7.20: vanilla takes backupPool as the 5th argument, but REPENTOGON already uses the 5th for flags.
+    -- backupPool is the 6th argument here. Like vanilla it defaults to -1 (Breakfast when the pool is exhausted).
+    GetCollectible = function(self, poolType, decrease, seed, defaultItem, flags, backupPool)
         poolType = ffichecks.checkinteger(1, poolType)
         decrease = ffichecks.optboolean(decrease, false)
         if seed == nil then
@@ -302,9 +304,17 @@ ItemPoolMT = {
         else
             flags = ffichecks.checkinteger(5, flags)
         end
+        if backupPool == nil then
+            backupPool = -1
+        else
+            backupPool = ffichecks.checkinteger(6, backupPool)
+        end
 
-        if not repentogon.L_ItemPool_GetCollectible(self, poolType, decrease, seed, defaultItem, flags, intOut) then
+        local err = repentogon.L_ItemPool_GetCollectible(self, poolType, decrease, seed, defaultItem, flags, backupPool, intOut)
+        if err == 1 then
             ffichecks.argerror(1, "Invalid ItemPoolType")
+        elseif err == 2 then
+            ffichecks.argerror(6, "Invalid ItemPoolType")
         end
         return intOut[0]
     end,
