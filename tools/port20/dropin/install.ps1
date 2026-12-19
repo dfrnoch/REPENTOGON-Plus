@@ -35,17 +35,54 @@ if ($ver -ne 'v1.9.7.20.J514') {
 }
 
 $backup = Join-Path $GameDir 'repentogon-backup'
-New-Item -ItemType Directory -Force $backup | Out-Null
-foreach ($rel in Get-Content (Join-Path $pkg 'files.txt')) {
+$record = Join-Path $backup 'installed-files.txt'
+$files = @(Get-Content (Join-Path $pkg 'files.txt'))
+
+# Upgrade / reinstall: the files listed in the previous install record were put there by REPENTOGON+,
+# they are not game files. They must not be backed up, or uninstall would put them back.
+$previous = @()
+if (Test-Path -LiteralPath $record) { $previous = @(Get-Content -LiteralPath $record) }
+$ours = @{}
+foreach ($rel in $previous) { $ours[$rel.ToLowerInvariant()] = $true }
+
+# Installers up to 2.0.0 did back them up when run over an existing install. The only game files the
+# package overwrites are these two; drop every other previously installed file from the backup.
+$gameFiles = @('lua5.3.3r.dll', 'resources\scripts\main.lua')
+if (Test-Path -LiteralPath $backup) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $backup -Recurse -File)) {
+        $rel = $f.FullName.Substring($backup.Length + 1).ToLowerInvariant()
+        if ($ours.ContainsKey($rel) -and $gameFiles -notcontains $rel) { Remove-Item -LiteralPath $f.FullName -Force }
+    }
+    $luaBak = Join-Path $backup 'Lua5.3.3r.dll'
+    if ((Test-Path -LiteralPath $luaBak) -and
+        [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($luaBak)).Contains('zhlLoader')) {
+        Write-Warning ("The backed-up Lua5.3.3r.dll is a REPENTOGON build, not the game's. After uninstalling, " +
+            "use Steam > Properties > Installed Files > Verify integrity to get the original back.")
+    }
+}
+
+# Files the previous version installed that this one no longer ships
+$new = @{}
+foreach ($rel in $files) { $new[$rel.ToLowerInvariant()] = $true }
+foreach ($rel in $previous) {
+    if ($new.ContainsKey($rel.ToLowerInvariant())) { continue }
     $dst = Join-Path $GameDir $rel
     $bak = Join-Path $backup $rel
-    if ((Test-Path $dst) -and -not (Test-Path $bak)) {
+    if (Test-Path -LiteralPath $bak) { Copy-Item -LiteralPath $bak $dst -Force; Remove-Item -LiteralPath $bak -Force }
+    elseif (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Force }
+}
+
+New-Item -ItemType Directory -Force $backup | Out-Null
+foreach ($rel in $files) {
+    $dst = Join-Path $GameDir $rel
+    $bak = Join-Path $backup $rel
+    if ((Test-Path -LiteralPath $dst) -and -not (Test-Path -LiteralPath $bak) -and -not $ours.ContainsKey($rel.ToLowerInvariant())) {
         New-Item -ItemType Directory -Force (Split-Path $bak) | Out-Null
-        Copy-Item $dst $bak
+        Copy-Item -LiteralPath $dst $bak
     }
     New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
-    Copy-Item (Join-Path $pkg $rel) $dst -Force
+    Copy-Item -LiteralPath (Join-Path $pkg $rel) $dst -Force
 }
-Copy-Item (Join-Path $pkg 'files.txt') (Join-Path $backup 'installed-files.txt') -Force
+Copy-Item (Join-Path $pkg 'files.txt') $record -Force
 Write-Host "REPENTOGON+ installed. Start the game from Steam as usual."
 Write-Host "Add -repentogonoff to the Steam launch options to skip loading it, or run uninstall.ps1 to remove it."
