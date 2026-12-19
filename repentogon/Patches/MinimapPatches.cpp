@@ -17,12 +17,11 @@
  * besides queuing render operations, this causes issues if the shader does not end up being ColorOffset.
  */
 
-// 1.9.7.20: DISABLED, unported: KAGE's graphics state/batching was rewritten after 1.9.7.12. The "current shader"
-// global this patch writes (g_KAGE_Graphics_Manager._shader, .12 0xbae1a8) is no longer used that way in .20
-// (e.g. EntityList::Render's `mov [shader], 0; call apply_frame_images` became `push 1; mov ecx, 0xc9f950; call 0xa32c60`,
-// and shader/blend state now lives in the new RenderBatch objects). The .20 call site would be 0x9a5ddb
-// (`e8????????807c24??0074??8bbf`, border render right before the minimap image `call esi`), but writing the old
-// field could corrupt the new layout. Re-evaluate together with the AnimationLayer::RenderFrame changes.
+// PORT 1.9.7.20: not needed. The 1.9.7.20 AnimationLayer::RenderFrame (.20 0x40a3f0) is side effect free itself: it ends
+// with ResetShader (.20 0xa2dc60, g_CurrentShader = the engine's default "KAGE_ColorTextureShader"), and REPENTOGON
+// now only replaces it for layers with a custom shader (restoring g_CurrentShader afterwards). The minimap image is
+// therefore drawn with the same shader as in vanilla 1.9.7.20. The .12 field this patch wrote (manager._shader) is the
+// global g_CurrentShader in 1.9.7.20; the .20 site would be 0x9a5ddb.
 #if 0
 static void patch_set_shader_pre_render_image()
 {
@@ -45,9 +44,9 @@ static void patch_set_shader_pre_render_image()
 
     sASMPatcher.PatchAt((void*)addr, &patch);
 }
-#endif // 1.9.7.20: DISABLED
+#endif // 1.9.7.20: not needed, see above
 
 void MinimapPatches::ApplyPatches()
 {
-    // patch_set_shader_pre_render_image(); // 1.9.7.20: DISABLED, see above
+    // patch_set_shader_pre_render_image(); // 1.9.7.20: not needed, see above
 }
