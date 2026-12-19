@@ -30,6 +30,21 @@ Copy-Item -Recurse (Join-Path $src 'repentogon\resources') $res
 Remove-Item -Force (Join-Path $res 'scripts\json.lua') -ErrorAction SilentlyContinue
 Copy-Item -Recurse (Join-Path $src 'libs\lua-compat-5.3\compat53') (Join-Path $res 'scripts\compat53')
 
+# REPENTOGON.Version (shown on the title screen) is "dev build" in the sources; release packages put the
+# version in, as upstream's CI does. It is taken from the build's CMAKE_REPENTOGON_VERSION (CMakeCache.txt),
+# the version the window title shows.
+$cache = Join-Path (Split-Path -Parent (Resolve-Path $BuildDir)) 'CMakeCache.txt'
+$m = if (Test-Path $cache) { Select-String -Path $cache -Pattern '^CMAKE_REPENTOGON_VERSION:[A-Z]+=(.+)$' } else { $null }
+if ($m) {
+    $version = $m.Matches[0].Groups[1].Value.Trim()
+    if ($version -and $version -ne 'dev') {
+        $mainEx = Join-Path $res 'scripts\main_ex.lua'
+        $text = [System.IO.File]::ReadAllText($mainEx)
+        [System.IO.File]::WriteAllText($mainEx, $text.Replace('["Version"] = "dev build"', "[`"Version`"] = `"$version`""))
+        Write-Host "REPENTOGON.Version: $version"
+    }
+}
+
 Copy-Item (Join-Path $src 'changelog.txt') (Join-Path $Out 'rgon_changelog.txt')
 Copy-Item (Join-Path $PSScriptRoot 'dropin\install.ps1') $Out
 Copy-Item (Join-Path $PSScriptRoot 'dropin\uninstall.ps1') $Out

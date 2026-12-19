@@ -9,11 +9,17 @@ struct GameStateIO {
         pure uint32_t ReadLine(char* buffer, uint32_t maxSize);
         pure uint32_t Write(const void* buffer, uint32_t elementSize, uint32_t elementCount);
         pure void Flush();
-        pure bool OpenRB(const char* filePath);
-        pure bool OpenWB(const char* filePath);
-        pure void CloseFile();
+        // PORT 1.9.7.20: confirmed, slots 9-14 reordered as in KAGE_Filesys_FileStream (the objects are SteamCloudFile
+        // or File). 1.9.7.12: OpenRB 9, OpenWB 10, CloseFile 11, IsOpen 12, Close 13, GetFilePath 14.
+        // 1.9.7.20 SteamCloudFile vtable 0xb89a7c / File 0xbc3274: IsOpen 0xa3f1e0, Close 0x68a840 / 0xa6d080,
+        // GetFilePath 0x427ce0 ("mov eax,[ecx+8]; ret"), OpenRB 0x68a6a0 / 0xa6d2b0, OpenWB 0xa3f290 / 0xa6d380,
+        // CloseFile 0x40d4c0 ("ret", SteamCloudFile) / 0xa6d440 (File). With the old order GetFilePath() called
+        // CloseFile, so the GameState read/write hooks never found the save slot and skipped REPENTOGON's save data.
         pure bool IsOpen();
         pure void Close();
         pure const char* GetFilePath();
+        pure bool OpenRB(const char* filePath);
+        pure bool OpenWB(const char* filePath, int unused_v20);
+        pure void CloseFile();
     };
 };
