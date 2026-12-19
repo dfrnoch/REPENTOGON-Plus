@@ -1,6 +1,7 @@
 #pragma once
 #include "../REPENTOGONOptions.h"
 #include "../Patches/VanillaFeatures.h"
+#include "../Patches/BorderlessFullscreen.h"
 #include "../SaveSyncing/SaveSyncing.h"
 #include "IconsFontAwesome6.h"
 #include "ImGuiEx.h"
@@ -324,11 +325,18 @@ struct GameOptionsWindow : ImGuiWindowObject {
                         ImGui::Checkbox(LANG.OPT_VIS_VSYNC, &g_Manager->GetOptions()->_enableVSync);
                         AddResetButton(++resetCounter, g_Manager->GetOptions()->_enableVSync, true);
                         AddNewTableRow();
-                        // PORT 1.9.7.20: the "borderless fullscreen" option was replaced by "UseExclusiveFullscreen"
-                        // (OptionsConfig 0x66, the game's own menu exposes it), so the old checkbox is hidden.
-                        //ImGui::Checkbox(LANG.OPT_VIS_BORDERLESS_FULLSCREEN, &g_Manager->GetOptions()->_enableBorderlessFullscreen);
-                        //AddResetButton(++resetCounter, g_Manager->GetOptions()->_enableBorderlessFullscreen, false);
-                        //AddNewTableRow();
+                        {
+                            // PORT 1.9.7.20: the game's UseBorderlessFullscreen flag became UseExclusiveFullscreen
+                            // (inverted, options.ini "UseExclusiveFullscreen"); see Patches/BorderlessFullscreen.cpp.
+                            bool borderless = BorderlessFullscreen::IsEnabled();
+                            if (ImGui::Checkbox(LANG.OPT_VIS_BORDERLESS_FULLSCREEN, &borderless)) {
+                                BorderlessFullscreen::SetEnabled(borderless);
+                            }
+                            if (AddResetButton(++resetCounter, borderless, true)) { // game default: not exclusive
+                                BorderlessFullscreen::SetEnabled(true);
+                            }
+                            AddNewTableRow();
+                        }
 //                        ImGui::SeparatorText(LANG.OPT_VIS_EFFECTS);
                         ImGui::SeparatorTextEx(0, LANG.OPT_VIS_EFFECTS, ImGui::FindRenderedTextEnd(LANG.OPT_VIS_EFFECTS), 24.0f*ImGui::GetCurrentWindow()->FontWindowScale);
                         //     ^ separatortextex is used to apply an offset for the help marker icon

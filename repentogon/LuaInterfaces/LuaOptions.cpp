@@ -5,6 +5,7 @@
 #include "IsaacRepentance.h"
 
 #include "../REPENTOGONOptions.h"
+#include "../Patches/BorderlessFullscreen.h"
 
 #ifdef min
 #undef min
@@ -24,6 +25,15 @@ MOD_EXPORT const char* L_Options_GetLanguage() {
 
 MOD_EXPORT void L_Options_SetFullscreen(bool value) {
 	g_Manager->GetOptions()->SetFullScreen(value);
+}
+
+// PORT 1.9.7.20: Options.UseBorderlessFullscreen is !UseExclusiveFullscreen (see Patches/BorderlessFullscreen.cpp).
+MOD_EXPORT bool L_Options_GetBorderlessFullscreen() {
+	return BorderlessFullscreen::IsEnabled();
+}
+
+MOD_EXPORT void L_Options_SetBorderlessFullscreen(bool value) {
+	BorderlessFullscreen::SetEnabled(value);
 }
 
 MOD_EXPORT void L_Options_SetVSync(bool value) {

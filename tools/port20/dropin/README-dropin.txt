@@ -11,7 +11,8 @@ How it works
 
 Install
   1. Close the game.
-  2. Run:  powershell -ExecutionPolicy Bypass -File install.ps1
+  2. Run:  powershell -ExecutionPolicy Bypass -File install.ps1 [-GameDir <folder>] [-Yes]
+     (-Yes: don't ask for confirmation when the game version is not 1.9.7.20.J514; only warn)
      (or copy every file and folder of this package, except the .ps1/.txt files, into
       ...\steamapps\common\The Binding of Isaac Rebirth\  - keep a copy of the original Lua5.3.3r.dll)
   3. Start the game from Steam.
@@ -20,7 +21,14 @@ Files placed in the game folder
   Lua5.3.3r.dll (replaces the game's), zhlLoader.dll, libzhl.dll, zhlREPENTOGON.dll, freetype.dll,
   resources-repentogon\ (REPENTOGON data), resources\scripts\{enums_ex,main_ex}.lua + ffi\,
   repentogon_*\, compat53\ and a few resources\rooms / resources\shaders files.
-  The game's own resources\scripts\main.lua, enums.lua and json.lua are NOT replaced.
+  resources\scripts\main.lua is replaced by REPENTOGON's copy (as in upstream releases; the original
+  is backed up). The game's own enums.lua and json.lua are NOT replaced.
+
+Borderless fullscreen
+  REPENTOGON menu (` key) > Tools > Game Options > Visuals > "Borderless Fullscreen" (also
+  Options.UseBorderlessFullscreen in Lua). On: fullscreen is a borderless monitor-sized window that
+  alt-tabs normally. Off: exclusive fullscreen. Stored in the game's options.ini as
+  UseExclusiveFullscreen (inverted; 0 = borderless, the game's default).
 
 Options
   -repentogonoff        (Steam launch option) start without REPENTOGON. Note that the LuaJIT

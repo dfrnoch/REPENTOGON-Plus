@@ -32,7 +32,7 @@ ffi.cdef [[
         uint32_t ConsoleFont : 0x60; // PORT 1.9.7.20: was 0x7c (options.ini loader .20 0x9396c0)
         bool FadedConsoleDisplay : 0x64; // PORT 1.9.7.20: was 0x80 (options.ini loader .20 0x9396c0)
         bool SaveCommandHistory : 0x65; // PORT 1.9.7.20: was 0x81 (options.ini loader .20 0x9396c0)
-        bool UseBorderlessFullscreen : 0x66; // PORT 1.9.7.20: was 0x82; .20 replaced it with UseExclusiveFullscreen (meaning inverted)
+        private bool UseExclusiveFullscreen : 0x66; // PORT 1.9.7.20: replaces UseBorderlessFullscreen (0x82) with the inverted meaning; Options.UseBorderlessFullscreen goes through L_Options_*BorderlessFullscreen
         bool BossHPOnBottom : 0x90; // PORT 1.9.7.20: was 0x8e (options.ini loader .20 0x9396c0)
         int AnnouncerVoiceMode : 0x94; // PORT 1.9.7.20: was 0x90 (options.ini loader .20 0x9396c0)
         int JacobEsauControls : 0x98; // PORT 1.9.7.20: was 0x94 (options.ini loader .20 0x9396c0)
@@ -50,6 +50,8 @@ ffi.cdef [[
     struct OptionsConfig* L_Options_Get();
     const char* L_Options_GetLanguage();
     void L_Options_SetFullscreen(bool);
+    bool L_Options_GetBorderlessFullscreen();
+    void L_Options_SetBorderlessFullscreen(bool);
     void L_Options_SetVSync(bool);
     void L_Options_SetMusicVolume(float);
     void L_Options_ClearSFXVolumeModifier();
@@ -145,7 +147,6 @@ end
 
 Integer("JacobEsauControls", true, 0, 1)
 CheckedBool("DebugConsoleEnabled", true)
-CheckedBool("UseBorderlessFullscreen", true)
 CheckedBool("SaveCommandHistory", true)
 CheckedBool("FadedConsoleDisplay", true)
 Unsigned("ConsoleFont", 0, 2)
@@ -169,6 +170,13 @@ getters.VSync = function()
 end
 setters.VSync = function(value)
     repentogon.L_Options_SetVSync(not not value)
+end
+
+getters.UseBorderlessFullscreen = function()
+    return repentogon.L_Options_GetBorderlessFullscreen()
+end
+setters.UseBorderlessFullscreen = function(value)
+    repentogon.L_Options_SetBorderlessFullscreen(ffichecks.checkboolean(1, value))
 end
 
 getters.Fullscreen = function()

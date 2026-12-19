@@ -1,8 +1,9 @@
 # Install the REPENTOGON drop-in package into the Steam game folder.
-#   powershell -ExecutionPolicy Bypass -File install.ps1 [-GameDir "C:\Program Files (x86)\Steam\steamapps\common\The Binding of Isaac Rebirth"]
+#   powershell -ExecutionPolicy Bypass -File install.ps1 [-GameDir "C:\Program Files (x86)\Steam\steamapps\common\The Binding of Isaac Rebirth"] [-Yes]
+# -Yes installs without asking when the game version is not the one this package targets.
 # Every game file that gets overwritten (Lua5.3.3r.dll, and anything else already present) is backed
 # up to <GameDir>\repentogon-backup first; uninstall.ps1 puts it back.
-param([string]$GameDir = "")
+param([string]$GameDir = "", [switch]$Yes)
 $ErrorActionPreference = 'Stop'
 $pkg = $PSScriptRoot
 
@@ -28,7 +29,8 @@ $m = [regex]::Match($text, 'Binding of Isaac: Repentance\+ (v[0-9A-Za-z.]+)')
 $ver = if ($m.Success) { $m.Groups[1].Value } else { '<unknown>' }
 Write-Host "Game version: $ver"
 if ($ver -ne 'v1.9.7.20.J514') {
-    $a = Read-Host "This package targets v1.9.7.20.J514. Install anyway? (y/N)"
+    if ($Yes) { Write-Warning "This package targets v1.9.7.20.J514; installing anyway (-Yes)." ; $a = 'y' }
+    else { $a = Read-Host "This package targets v1.9.7.20.J514. Install anyway? (y/N)" }
     if ($a -ne 'y') { exit 1 }
 }
 
