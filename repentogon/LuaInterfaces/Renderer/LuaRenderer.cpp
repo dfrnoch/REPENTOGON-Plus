@@ -41,9 +41,8 @@ MOD_EXPORT bool L_Renderer_IsProceduralImage(KAGE_SmartPointer_ImageBase* image)
 }
 
 MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image, BlendMode* previousBlendMode) {
-	// PORT 1.9.7.20: same sequence as the game's own render-to-image (HUD_Message::UpdateTextImage .20 0x849e40:
-	// push the render target, set the image, draw, Present, pop). Present now takes a "swap buffers" bool; with a
-	// render target bound it only flushes the batches into it.
+	// PORT 1.9.7.20: push the render target, set the image, draw, flush, pop (like HUD_Message::UpdateTextImage .20
+	// 0x849e40, which flushes with Present instead, see L_Renderer_EndRenderToImage).
 	Rendering::PushCurrentRenderTarget();
 	g_KAGE_Graphics_Manager.SetCurrentRenderTarget(image->image, false);
 	*previousBlendMode = g_KAGE_Graphics_Manager._blendMode;
@@ -51,7 +50,11 @@ MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image
 
 MOD_EXPORT void L_Renderer_EndRenderToImage(BlendMode* previousBlendMode) {
 	g_KAGE_Graphics_Manager._blendMode = *previousBlendMode;
-	g_KAGE_Graphics_Manager.Present();
+	// PORT 1.9.7.20: only draw the queued batches into the image (FlushBatches .20 0xa2d4f0). Present (.20 0xa32c60)
+	// flushes too but also ends the frame for every shader used so far (shader vfunc +0x18 .20 0xa2ed70 on the set at
+	// .20 0xc5ff14, then clears the shader stack and resets the shader); called from a render callback that made
+	// everything drawn afterwards in the same frame disappear (seen in game with Renderer.RenderToImage every frame).
+	g_KAGE_Graphics_Manager.Flush();
 	Rendering::RestorePreviousRenderTarget();
 }
 

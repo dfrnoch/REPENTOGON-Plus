@@ -107,7 +107,7 @@ HOOK_STATIC(Rendering, PushCurrentRenderTarget, () -> void, __stdcall)
 	KAGE_Graphics_Manager& manager = g_KAGE_Graphics_Manager;
 	if (manager.HasQueuedBatches())
 	{
-		manager.FlushBatches();
+		manager.Flush();
 	}
 
 	super();

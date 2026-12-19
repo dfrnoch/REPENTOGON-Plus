@@ -39,10 +39,11 @@ struct KAGE_Graphics_Manager depends (BlendMode, _GLFWwindow){
         // Present() and PresentWithoutSwap() keep their .12 meaning. Present(true) flushes, resets the per-frame
         // state and swaps the window buffers (or clears the depth buffer when a render target is bound).
         inline void Present() { this->PresentEx(true); }
+        inline void Flush() { this->FlushBatches(this); }
         // Forget the cached texture-unit bindings so the next draw binds its image again (used after another GL
         // context changed the bindings).
         inline void InvalidateBoundImages() { for (int i = 0; i < 8; ++i) _boundImages[i] = nullptr; }
-        // True when render batches are waiting for FlushBatches / Present.
+        // True when render batches are waiting for Flush / Present.
         inline bool HasQueuedBatches() const { return _queuedBatchesBegin != _queuedBatchesEnd; }
     }}
 
@@ -63,14 +64,16 @@ struct KAGE_Graphics_Manager depends (BlendMode, _GLFWwindow){
     void PresentEx(bool swapBuffers);
 
     // PORT 1.9.7.20: probable .12 0x9e4140 -> .20 0xa2cbf0: vtable slot 5 of ManagerOpenGL (.20 0xba6e88+0x14, next to
-    // Clear in slot 4 and SetCurrentRenderTarget in slot 6). Same body as Present without the swap.
+    // Clear in slot 4 and SetCurrentRenderTarget in slot 6). Same body as Present without the swap. It returns with
+    // ret 8 but never reads its two stack arguments.
     "5657518bf1e8????????c7461c000080bfc7462000000000":
-    void PresentWithoutSwap();
+    void PresentWithoutSwap(int unused1, int unused2);
 
     // PORT 1.9.7.20: probable .20 0xa2d4f0 (new): draws and releases the queued render batches (manager+0x80..+0x84);
-    // the first call of both Present variants.
+    // the first call of both Present variants. It returns with ret 4 and never reads that stack argument (both
+    // callers push ecx); use Flush().
     "558bec6aff68????????64a1000000005083ec30535657a1????????33c5508d45f464a3000000008bd9895ddc":
-    void FlushBatches();
+    void FlushBatches(void* unused);
 };
 
 // PORT 1.9.7.20: probable .20 0xa2dc60 (new): sets g_CurrentShader back to the engine default shader
