@@ -234,10 +234,111 @@ static void FixLuaDump()
 char REPENTOGON::stocktitle[256]="";
 char REPENTOGON::moddedtitle[256] = "";
 
+// PORT 1.9.7.20 diagnostics: with RGON_PORT_HEAPCHECK=1 in the environment, a watchdog thread validates the process
+// heaps continuously and, on the first failure, logs the main thread's registers and a stack scan (module+offset).
+// Used to locate heap corruption during start-up (the game terminates with 0xC0000374 without raising an exception).
+static DWORD s_mainThreadId = 0;
+static void PortHeapWatchdogReport() {
+	HANDLE th = OpenThread(THREAD_ALL_ACCESS, FALSE, s_mainThreadId);
+	if (!th) return;
+	SuspendThread(th);
+	CONTEXT ctx{}; ctx.ContextFlags = CONTEXT_FULL;
+	if (GetThreadContext(th, &ctx)) {
+		auto where = [](DWORD a, char* out, size_t n) {
+			HMODULE m = nullptr; char name[MAX_PATH] = "?";
+			if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)a, &m) && m) {
+				GetModuleFileNameA(m, name, MAX_PATH);
+				const char* b = strrchr(name, '\\');
+				snprintf(out, n, "%s+0x%x", b ? b + 1 : name, a - (DWORD)m);
+				return true;
+			}
+			return false;
+		};
+		char w[300];
+		where(ctx.Eip, w, sizeof(w));
+		ZHL::Log("[HEAPCHECK] heap corrupted; main thread eip=%08x (%s) esp=%08x\n", ctx.Eip, w, ctx.Esp);
+		DWORD* sp = (DWORD*)ctx.Esp;
+		for (int i = 0; i < 0x800; ++i) {
+			DWORD v;
+			__try { v = sp[i]; } __except (EXCEPTION_EXECUTE_HANDLER) { break; }
+			if (where(v, w, sizeof(w)) && !strstr(w, "ntdll") && !strstr(w, "KERNEL") && !strstr(w, "ucrtbase") && !strstr(w, "MSVCP") && !strstr(w, "VCRUNTIME"))
+				ZHL::Log("[HEAPCHECK]   esp+%04x: %08x %s\n", i * 4, v, w);
+		}
+	}
+	ResumeThread(th);
+	CloseHandle(th);
+}
+static void PortStackScanHere(const char* what, DWORD status) {
+	auto where = [](DWORD a, char* out, size_t n) {
+		HMODULE m = nullptr; char name[MAX_PATH] = "?";
+		if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)a, &m) && m) {
+			GetModuleFileNameA(m, name, MAX_PATH);
+			const char* b = strrchr(name, '\\');
+			snprintf(out, n, "%s+0x%x", b ? b + 1 : name, a - (DWORD)m);
+			return true;
+		}
+		return false;
+	};
+	char w[300];
+	DWORD* sp = (DWORD*)_AddressOfReturnAddress();
+	ZHL::Log("[HEAPCHECK] %s status=%08x thread=%u (main=%u)\n", what, status, GetCurrentThreadId(), s_mainThreadId);
+	for (int i = 0; i < 0x1000; ++i) {
+		DWORD v;
+		__try { v = sp[i]; } __except (EXCEPTION_EXECUTE_HANDLER) { break; }
+		if (where(v, w, sizeof(w)) && !strstr(w, "KERNEL") && !strstr(w, "ucrtbase") && !strstr(w, "VCRUNTIME"))
+			ZHL::Log("[HEAPCHECK]   +%04x: %08x %s\n", i * 4, v, w);
+	}
+}
+static BYTE s_ntTermOrig[8];
+static void* s_ntTerm = nullptr;
+typedef LONG(NTAPI* NtTerminateProcess_t)(HANDLE, LONG);
+static LONG NTAPI PortNtTerminateProcessHook(HANDLE h, LONG status) {
+	DWORD old;
+	VirtualProtect(s_ntTerm, 8, PAGE_EXECUTE_READWRITE, &old);
+	memcpy(s_ntTerm, s_ntTermOrig, 8);
+	VirtualProtect(s_ntTerm, 8, old, &old);
+	FlushInstructionCache(GetCurrentProcess(), s_ntTerm, 8);
+	if ((DWORD)status != 0 && (DWORD)status != 1)
+		PortStackScanHere("NtTerminateProcess", (DWORD)status);
+	return ((NtTerminateProcess_t)s_ntTerm)(h, status);
+}
+static void PortInstallTerminateHook() {
+	s_ntTerm = (void*)GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtTerminateProcess");
+	if (!s_ntTerm) return;
+	DWORD old;
+	memcpy(s_ntTermOrig, s_ntTerm, 8);
+	VirtualProtect(s_ntTerm, 8, PAGE_EXECUTE_READWRITE, &old);
+	BYTE* p = (BYTE*)s_ntTerm;
+	p[0] = 0xE9;
+	*(DWORD*)(p + 1) = (DWORD)PortNtTerminateProcessHook - ((DWORD)p + 5);
+	VirtualProtect(s_ntTerm, 8, old, &old);
+	FlushInstructionCache(GetCurrentProcess(), s_ntTerm, 8);
+}
+static DWORD WINAPI PortHeapWatchdog(LPVOID) {
+	for (;;) {
+		HANDLE heaps[64];
+		DWORD n = GetProcessHeaps(64, heaps);
+		for (DWORD i = 0; i < n && i < 64; ++i) {
+			if (!HeapValidate(heaps[i], 0, nullptr)) {
+				ZHL::Log("[HEAPCHECK] HeapValidate failed for heap %u (%p)\n", i, heaps[i]);
+				PortHeapWatchdogReport();
+				return 0;
+			}
+		}
+		Sleep(1);
+	}
+}
+
 MOD_EXPORT int InitRepentogon(void* poisonAddr, char poisonedValue)
 {
 	ZHL::Logger logger(true);
 	logger.Log("REPENTOGON: ModInit\n");
+	s_mainThreadId = GetCurrentThreadId();
+	if (getenv("RGON_PORT_HEAPCHECK")) {
+		logger.Log("REPENTOGON: heap watchdog enabled (RGON_PORT_HEAPCHECK)\n");
+		PortInstallTerminateHook();
+		CloseHandle(CreateThread(nullptr, 0, PortHeapWatchdog, nullptr, 0, nullptr));
+	}
 
 	logger.Log("REPENTOGON: Initializing options\n");
 	repentogonOptions.Init();

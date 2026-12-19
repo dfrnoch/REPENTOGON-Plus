@@ -4,6 +4,7 @@
 #include "Log.h"
 #include "SigScan.h"
 #include "PortCompat.h"
+#include "PortAllocator.h"
 #include <unordered_map>
 #include <map>
 #include <string>
@@ -125,6 +126,14 @@ bool Definition::Init()
 {
 	SigScan::Init();
 	g_missing.clear();
+
+	// 1.9.7.20 port: see PortAllocator.h.
+	if (PortCompat::RescanGameAllocator()) {
+		ZHL::Log("[INFO] Using the game's allocator for operator new/delete\n");
+	}
+	else {
+		ZHL::Log("[WARN] Game allocator not found, using the compatible fallback for operator new/delete\n");
+	}
 
 	for(Definition* definition: Defs())
 	{

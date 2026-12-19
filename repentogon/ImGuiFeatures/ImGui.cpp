@@ -304,6 +304,11 @@ LRESULT CALLBACK windowProc_hook(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 	if (ret.has_value())
 		return ret.value();
 
+	// PORT 1.9.7.20: the game already presents frames (so RunImGui installs this hook) before Manager::Init creates
+	// the Game object; until then just forward the messages to the game.
+	if (!g_Game)
+		return CallWindowProc(windowProc, hWnd, uMsg, wParam, lParam);
+
 	if (menuShown && g_Game->GetConsole()->_state != 2) {
 		// Release keys we've tracked as being pressed. Call the game's wndProc to accomplish this
 		std::vector keys = pressedKeys;
@@ -556,6 +561,12 @@ void ImGuiDrawMultiViewports();
 std::optional<HDC> drawImGuiAt = std::nullopt;
 void __stdcall RunImGui(HDC hdc) {
 	if (LoadingScreen::IsActive()) {
+		return;
+	}
+
+	// PORT 1.9.7.20: frames are presented before Manager::Init creates the Game object; the ImGui features (console,
+	// menus, window hook) all assume it exists, so start ImGui with the first frame that has one.
+	if (!g_Game) {
 		return;
 	}
 
