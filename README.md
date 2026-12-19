@@ -3,7 +3,7 @@
 **REPENTOGON, running natively on the current Steam version of _The Binding of Isaac: Repentance+_ (v1.9.7.20.J514), with fixes and speed-ups on top.**
 No launcher, no downgrade: install it once and start the game from Steam as usual.
 
-![Title screen with REPENTOGON loaded](assets/port/title.png)
+![Title screen with REPENTOGON+ loaded](assets/port/title-plus.png)
 
 Upstream [REPENTOGON](https://github.com/TeamREPENTOGON/REPENTOGON) is built for game version v1.9.7.12. To use it on a newer Steam copy, its launcher converts the game back to v1.9.7.12, so you play an older game build. This fork moves REPENTOGON itself forward to v1.9.7.20 instead:
 
@@ -42,12 +42,15 @@ You can tell it's running when the title screen says **REPENTOGON+** and the **`
 
 | Pause menu, before | Pause menu, with this fork |
 |---|---|
-| ![Modded item shown as Unknown](assets/port/mystuff-before.png) | ![Modded items with icons and descriptions](assets/port/mystuff-after.png) |
+| ![Modded item shown as Unknown](assets/port/mystuff-before.png) | ![Modded items, trinket and card with icons and descriptions](assets/port/mystuff-cards.png) |
+
+![Lua rendering API: images, shapes and a custom shader drawn by a mod](assets/port/render-api.png)
 
 ![REPENTOGON console running Lua in a run](assets/port/console.png)
 
 ## What's new in 2.1.0
 
+- **Fixed save & continue.** After *Save & Exit*, *Continue* was greyed out because the save-file functions were mapped in the old game's order.
 - **Fixed a crash when unlocking an achievement.** The unlock popup now shows for vanilla and modded (e.g. Fiend Folio) achievements. Achievement 641, new in v1.9.7.20, counts as vanilla.
 - **Lua rendering is back:** `Renderer` images and render-to-image, `Transformer`, `Isaac.DrawLine`/`DrawQuad`, `Renderer.LoadShader` + `Image:RenderWithShader`, per-sprite custom shaders (`Sprite:SetCustomShader`) and the mod loading screen.
 - **Cards, runes and pills on "MY STUFF!"**, plus correct list icons for golden and modded smelted trinkets.
@@ -55,6 +58,7 @@ You can tell it's running when the title screen says **REPENTOGON+** and the **`
 - **Vanilla v1.9.7.20 arguments** are accepted, e.g. `ItemPool:GetCollectible`'s backup pool and `Game:Darken`'s instant flag.
 - **Boss wave difficulty patch** applies again.
 - **Performance:** game-function availability checks are a hash lookup instead of a list scan, and the overlay skips drawing when nothing is open.
+- **Installer:** upgrading over an older release keeps the backup of your original game files, and uninstalling restores the folder exactly.
 - **The REPENTOGON+ name in game:** title logo, window title and menus. The Lua API is still called `REPENTOGON`, so mods are unaffected.
 
 ## Compatibility and known limitations
