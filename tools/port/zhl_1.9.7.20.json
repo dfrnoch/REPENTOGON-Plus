@@ -26458,39 +26458,6 @@
   {
    "file": "Input.zhl",
    "index": 2,
-   "name": "InputManager::GetDeviceNameByIdx",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9edc10",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 3,
-   "name": "InputManager::GetFirstActionButton",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ee820",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 4,
-   "name": "InputManager::GetActionButtons",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9ee850",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "Input.zhl",
-   "index": 5,
    "name": "InputManager::GetControllerButtonFrame",
    "kind": "function",
    "grade": "confirmed",
@@ -26503,7 +26470,7 @@
   },
   {
    "file": "Input.zhl",
-   "index": 6,
+   "index": 3,
    "name": "g_InputManagerBase",
    "kind": "reference",
    "grade": "confirmed",
@@ -26518,19 +26485,17 @@
   },
   {
    "file": "Input.zhl",
-   "index": 7,
+   "index": 4,
    "name": "InputDeviceBase::Initialize",
    "kind": "function",
-   "grade": "unresolved",
+   "grade": "confirmed",
    "va12": "0x9ec6a0",
-   "va20": null,
+   "va20": "0xa38060",
    "evidence": [
-    "locality"
+    "vtable: InputDeviceBase@Input@KAGE slot 1 in both builds (.12 0xb32f04, .20 0xba70e8)",
+    "callgraph: called at the end of the gamepad Initialize (.20 0xa3bfe0, after 'Gamepad identified as') and the keyboard Initialize (.20 0xa467b0), ret 4"
    ],
-   "abi_diff": [
-    "ret [4]->[0]"
-   ],
-   "pattern20": null
+   "pattern20": "558bec83e4f8568bf1578b06ff50188b461433c92b4610bf04000000c1f804f7e7"
   }
  ]
 }

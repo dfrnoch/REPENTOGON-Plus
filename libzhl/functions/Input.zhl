@@ -21,17 +21,19 @@ __thiscall bool InputManager::QueryDevices(int controllerId, void* predicate, vo
 "558bec51ff75108b018d55fc528d5508c745fc000000005268????????ff750cff5074d945fc8be55dc20c00cccccccc558bec6aff68????????64a1????????505153a1????????33c5508d45??64a3????????c745fc000000008b4d088b018b4038":
 __thiscall float InputManager::GetActionValue(int action, int controllerid, int unk);
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x9edc10 -> .20 ?: unmatched
-"558becff75??e8????????85c074??8b108bc8ff52??5dc2040033c05dc20400558becff75??e8????????85c074??8b10":
-__thiscall char* InputManager::GetDeviceNameByIdx(int cidx);
-
-// PORT 1.9.7.20: UNRESOLVED .12 0x9ee820 -> .20 ?: unmatched
-"558becff75??e8????????85c074??8b108bc8ff75??ff52??5dc2080083c8ff":
-__thiscall int InputManager::GetFirstActionButton(int action, int controlleridx);
-
-// PORT 1.9.7.20: UNRESOLVED .12 0x9ee850 -> .20 ?: unmatched
-"558becff75??e8????????85c074??ff75??8b108bc8ff75??ff92????????5dc20c00??????????????????????????558becff75":
-__thiscall void InputManager::GetActionButtons(int action, int controlleridx, int* out);  // out is int[2]
+// PORT 1.9.7.20: InputManager::GetDeviceNameByIdx (.12 0x9edc10), GetFirstActionButton (.12 0x9ee820) and
+// GetActionButtons (.12 0x9ee850) no longer exist out of line in 1.9.7.20; they are re-implemented in
+// IsaacRepentance_static.cpp (declared in the struct below). Evidence:
+//  - .12 looked devices up with InputManager::GetDevice(id) (.12 0x9eec40, compares device+8 with the id, returns a
+//    raw pointer). 1.9.7.20 keeps devices as smart pointers {device, counter} in a vector at InputManager+8 and looks
+//    them up with the virtual GetDeviceById(out smartptr, id) (.20 0xa3a570, vtable 0xbc3350 slot 10, compares
+//    device+0xc). QueryDevices (.20 0xa3b180) uses that slot for a specific controller id.
+//  - Console::RunCommand's device listing called GetDeviceNameByIdx in .12 (0x68d25f); the same spot in .20 (0x6989ef)
+//    calls 0xa3a570 and then device vtable slot 3 (+0xc), which is the device name getter in both builds
+//    (InputDeviceBase vtable slot 3 is _purecall in both; gamepad .12 0xa32f60 / .20 0xa3c2e0 return the name).
+//  - The per-action button table changed from int[2]* per action at device+0x1c (count at +0x18; .12 device slots
+//    0x7c/0x80) to a std::vector<int[4]> at device+0x10/+0x14 (.20 action pressed 0xa386a0 and action triggered
+//    0xa38740 walk the four entries, -1 = unbound).
 
 // PORT 1.9.7.20: confirmed .12 0x934130 -> .20 0x971860
 "558bec8b45??83f811":
@@ -46,6 +48,10 @@ struct InputManager { {{
 	LIBZHL_API bool IsButtonTriggered(int btn, int controllerid, int unk);
 	LIBZHL_API bool IsActionPressed(int btn, int controllerid, int unk);
 	LIBZHL_API bool IsButtonPressed(int btn, int controllerid, int unk);
+	// PORT 1.9.7.20: re-implemented with GetDeviceById (vtable slot 10), see above.
+	LIBZHL_API char* GetDeviceNameByIdx(int cidx);
+	LIBZHL_API int GetFirstActionButton(int action, int controlleridx);
+	LIBZHL_API void GetActionButtons(int action, int controlleridx, int* out);  // out is int[2]
 }}
 };
 
@@ -54,10 +60,19 @@ struct InputManager { {{
 reference InputManager g_InputManagerBase;
 
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x9ec6a0 -> .20 0xa382a0: unresolved
-"53568bf133d2":
+// PORT 1.9.7.20: confirmed .12 0x9ec6a0 -> .20 0xa38060. InputDeviceBase vtable slot 1 in both builds (.12 0xb32f04,
+// .20 0xba70e8, RTTI InputDeviceBase@Input@KAGE); the gamepad Initialize (.12 0xa32bb0 / .20 0xa3bfe0) ends by
+// calling it with its own argument after identifying the device ("Gamepad identified as ..."), ret 4 in both.
+// The .12 signature "53568bf133d2" matched an unrelated function (.20 0xa382a0, the action table copy, slot 6).
+"558bec83e4f8568bf1578b06ff50188b461433c92b4610bf04000000c1f804f7e7":
 __thiscall bool InputDeviceBase::Initialize(void* unk);
 
 struct InputDeviceBase {
-	char* _deviceName : 0x3fc;
+	// PORT 1.9.7.20: .12 kept the identified gamepad name at +0x3fc; .20 gamepads keep it at +0x378 (the hardware
+	// descriptor copy, returned by the name getter .20 0xa3c2e0). Only valid for gamepads; use GetDeviceName().
+	char* _deviceName : 0x378;
+	{{
+	// Virtual name getter, vtable slot 3 in both builds (valid for every device type).
+	inline const char* GetDeviceName() { return ((const char* (__thiscall*)(InputDeviceBase*))((*(void***)this)[3]))(this); }
+	}}
 };
