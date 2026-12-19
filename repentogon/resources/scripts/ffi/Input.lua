@@ -57,6 +57,11 @@ Input = setmetatable({
 
         local result = ffi.string(deviceName) return result
     end,
+    -- 1.9.7.20: new in vanilla (0x879b50 returns -2). The keyboard device is created with id -2
+    -- (InputManager setup at 0xa39950); it is no longer controller 0.
+    GetKeyboardDeviceId = function()
+        return -2
+    end,
     GetMousePosition = function(gameCoords)
         local position = Vector()
         repentogon.L_Input_GetMousePosition(gameCoords, position)
