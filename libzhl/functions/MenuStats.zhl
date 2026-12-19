@@ -24,22 +24,27 @@ struct Menu_Stats depends (ANM2, AchievementOverlay_Entry) { {{
     float _achievementScrollInPosition : 0x134;
     float _achievementScrollThruListPosition : 0x138;
     int _selectedAchievmentId : 0x13c;
-    int _IconIDtoUseForAchievementID[641] : 0x140;
-    ANM2 _achievementsSprite : 0xb44;
-    ANM2 _achievementMiniSprite1 : 0xc58;
-    ANM2 _achievementMiniSprite2 : 0xd6c;
-    ANM2 _achievementMiniSprite3 : 0xe80;
-    ANM2 _achievementMiniSprite4 : 0xf94;
-    ANM2 _achievementMiniSprite5 : 0x10a8;
-    ANM2 _achievementMiniSprite6 : 0x11bc;
-    ANM2 _achievementMiniSprite7 : 0x12d0;
-    ANM2 _achievementMiniSprite8 : 0x13e4;
-    ANM2 _achievementMiniSprite9 : 0x14f8;
-    ANM2 _cursorLeftSprite : 0x160c;
-    ANM2 _cursorRightSprite : 0x1720;
-    AchievementOverlay_Entry _achievementOverlayEntries[641] : 0x1834;
-    int _achievementIDList[641] : 0x9a68;
-    int _maxAchievementID : 0xa46c;
-    int _holdInputTimer : 0xa470;
-    float _scrollSpeed : 0xa474;
-} : 0xa478;
+    // PORT 1.9.7.20: confirmed - the achievement arrays hold 642 entries (NUM_ACHIEVEMENTS 641 -> 642), so every
+    // field from _achievementsSprite on moved: +4 up to _achievementOverlayEntries, +0x38 for _achievementIDList, +0x3c
+    // after it. Checked against the .12 / .20 Menu_Stats::UpdateSecrets, Render and Update offsets (e.g. sprite fields
+    // 0xb78 -> 0xb7c, 0x10ec -> 0x10f0, 0x9a68 -> 0x9aa0, 0xa46c..0xa474 -> 0xa4a8..0xa4b0) and against
+    // MenuManager: _menuOptions - _menuStats = 0xcecc - 0x2a18 = 0xa4b4.
+    int _IconIDtoUseForAchievementID[642] : 0x140;
+    ANM2 _achievementsSprite : 0xb48; // .12 0xb44
+    ANM2 _achievementMiniSprite1 : 0xc5c; // .12 0xc58
+    ANM2 _achievementMiniSprite2 : 0xd70; // .12 0xd6c
+    ANM2 _achievementMiniSprite3 : 0xe84; // .12 0xe80
+    ANM2 _achievementMiniSprite4 : 0xf98; // .12 0xf94
+    ANM2 _achievementMiniSprite5 : 0x10ac; // .12 0x10a8
+    ANM2 _achievementMiniSprite6 : 0x11c0; // .12 0x11bc
+    ANM2 _achievementMiniSprite7 : 0x12d4; // .12 0x12d0
+    ANM2 _achievementMiniSprite8 : 0x13e8; // .12 0x13e4
+    ANM2 _achievementMiniSprite9 : 0x14fc; // .12 0x14f8
+    ANM2 _cursorLeftSprite : 0x1610; // .12 0x160c
+    ANM2 _cursorRightSprite : 0x1724; // .12 0x1720
+    AchievementOverlay_Entry _achievementOverlayEntries[642] : 0x1838; // .12 0x1834
+    int _achievementIDList[642] : 0x9aa0; // .12 0x9a68
+    int _maxAchievementID : 0xa4a8; // .12 0xa46c
+    int _holdInputTimer : 0xa4ac; // .12 0xa470
+    float _scrollSpeed : 0xa4b0; // .12 0xa474
+} : 0xa4b4; // PORT 1.9.7.20: size 0xa478 -> 0xa4b4
