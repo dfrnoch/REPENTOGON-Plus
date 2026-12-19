@@ -101,16 +101,13 @@ HOOK_METHOD(ItemPool, IsPillIdentified, (uint32_t pillColor) -> bool) {
 // Fixes rendering bugs caused by starting a new render operation before presenting the previous one.
 HOOK_STATIC(Rendering, PushCurrentRenderTarget, () -> void, __stdcall)
 {
-	// 1.9.7.20: the image manager global (restructured) and KAGE_Graphics_Manager::Present are unresolved;
-	// this fix is skipped then.
-	if (ZHL_RESOLVED("g_KAGE_Graphics_ImageManager", "the pre-render-target present fix") &&
-		ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "the pre-render-target present fix"))
+	// PORT 1.9.7.20: the queued work is the manager's batch list (+0x80..+0x84) instead of the image manager's frame
+	// images. Draw it into the current target before switching (the game itself does not, e.g. HUD_Message::UpdateTextImage
+	// .20 0x849e40 pushes the target with batches still queued).
+	KAGE_Graphics_Manager& manager = g_KAGE_Graphics_Manager;
+	if (manager.HasQueuedBatches())
 	{
-		KAGE_Graphics_ImageManager& imageManager = g_KAGE_Graphics_ImageManager;
-		if (!(imageManager._frameImages.empty() && imageManager._transparentBatches.empty()))
-		{
-			g_KAGE_Graphics_Manager.Present();
-		}
+		manager.FlushBatches();
 	}
 
 	super();
