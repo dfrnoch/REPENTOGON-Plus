@@ -2169,17 +2169,13 @@ bool RunPreItemTextDisplayCallbackUTF16(wchar_t* title, wchar_t* subtitle, bool 
 
 // Only called for the stage name popup, and cards/pills/etc in co-op (as of Rep+ v1.9.7.10).
 // Seems to be some inlining involved in other cases.
+// 1.9.7.20: HUD::ShowStackedItemTextCustomUTF8 (custom lua text, transformations, cards/pills outside of co-op) is
+// inlined and now ends in this function with autoHide = true, so this hook also covers what used to be the separate
+// ShowStackedItemTextCustomUTF8 hook (same isSticky = false).
 HOOK_METHOD(HUD_Message, Show, (const char* title, const char* subtitle, bool autoHide, bool isCurseDisplay) -> void) {
 	const bool isSticky = !autoHide;  // What was once the "isSticky" boolean now has the opposite meaning in REP+
 	if (RunPreItemTextDisplayCallback(title, subtitle, isSticky, isCurseDisplay)) {
 		super(title, subtitle, autoHide, isCurseDisplay);
-	}
-}
-
-// Called for custom lua text, transformations, and cards/pills outside of co-op.
-HOOK_METHOD(HUD, ShowStackedItemTextCustomUTF8, (char* title, char* subtitle, bool unused, bool isCurseDisplay) -> void) {
-	if (RunPreItemTextDisplayCallback(title, subtitle, false, isCurseDisplay)) {
-		super(title, subtitle, unused, isCurseDisplay);
 	}
 }
 

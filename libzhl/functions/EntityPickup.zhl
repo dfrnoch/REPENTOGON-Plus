@@ -218,9 +218,9 @@ struct Entity_Pickup depends (ANM2, KAGE_SmartPointer_EntitySaveState) : public 
 	int _wait : 0x544;
 	int _dropDelay : 0x554;
 	Entity_Effect* _pickupGhost : 0x590;
-	Entity_Pickup * _megaChestCollectible[2]: 0x594; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x590+0 / 0x5c0+4)
-	int _varData : 0x59c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x590+0 / 0x5c0+4)
-	unsigned int _cycleCollectibleList[8] : 0x5a0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x590+0 / 0x5c0+4)
+	Entity_Pickup * _megaChestCollectible[2]: 0x598; // PORT 1.9.7.20: confirmed 0x594 -> 0x598 (SetAlternatePedestal .12 0x6ded90 / .20 0x6e7d20, ClearReferences; a new field sits at .20 0x594)
+	int _varData : 0x5a0; // PORT 1.9.7.20: confirmed 0x59c -> 0x5a0 (HandleCollision .12 0x6e5690 / .20 0x6ef2a0, Room::save_entity, Entity_Player::DropCollectible)
+	unsigned int _cycleCollectibleList[8] : 0x5a4; // PORT 1.9.7.20: confirmed 0x5a0 -> 0x5a4 (UpdateCollectibleCycle .12 0x6ea710 / .20 0x6f4910, Init, TryFlip, Room::restore_entity)
 	unsigned int _cycleCollectibleCount : 0x5c4; // PORT 1.9.7.20: confirmed 0x5c0 -> 0x5c4
 	KAGE_SmartPointer_EntitySaveState _flipSaveState : 0x5c8;
 	ANM2 _altPedestalANM2 : 0x5d4; // PORT 1.9.7.20: confirmed 0x5d0 -> 0x5d4

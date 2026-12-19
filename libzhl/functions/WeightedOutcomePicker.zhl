@@ -6,8 +6,10 @@ __thiscall unsigned int WeightedOutcomePicker::PickOutcome(RNG rng);
 "558bec83e4f883ec08807d??00":
 __thiscall void WeightedOutcomePicker::AddOutcomeWeight(WeightedOutcomePicker_Outcome outcome, bool unk);
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x49a310 -> .20 0x4a5660: unresolved
-"558bec83ec088b45??5356578bf98b0f2bc1c1f803":
+// PORT 1.9.7.20: probable .12 0x49a310 -> .20 0x4a5660. The vector<Outcome> reallocating insert: AddOutcomeWeight calls it
+// at the same spot in both builds (.12 0x495f56 -> .20 0x4a116c), same shape, ret 8 in both. It is a generic
+// std::vector<8-byte>::_Emplace_reallocate; another instantiation (.20 0xa31220) differs only in a branch offset.
+"558bec83ec0c53568bf1578b7d088b162bfa8b46042bc2c1ff03c1f8033dffffff1f0f84????????8b4e088d58012bca895df8c1f903b8ffffff1f8bd1d1ea2bc23bc87646":
 __thiscall void* WeightedOutcomePicker::InsertOutcomeToVec(WeightedOutcomePicker_Outcome* unk, WeightedOutcomePicker_Outcome* outcome);
 
 struct WeightedOutcomePicker depends (WeightedOutcomePicker_Outcome) {

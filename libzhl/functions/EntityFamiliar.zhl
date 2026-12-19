@@ -212,8 +212,8 @@ struct Entity_Familiar depends (ColorMod, ItemConfig_Item, NPCAI_Pathfinder, Vec
 	bool _isLilDelirium : 0xdc8; // PORT 1.9.7.20: probable 0xdb4 -> 0xdc8
 	void* _extraData : 0xee0; // PORT 1.9.7.20: confirmed 0xecc -> 0xee0
 	ItemConfig_Item* _item : 0xee8; // PORT 1.9.7.20: probable 0xed4 -> 0xee8
-	ColorMod _dirtColor : 0xef0; // PORT 1.9.7.20: offset UNVERIFIED, assumed 0xedc -> 0xef0 (after the last observation (+20); unverified, shifted with it so it does not overlap the moved fields before it)
-	int _wispCollectibleType : 0xf20; // PORT 1.9.7.20: offset UNVERIFIED, assumed 0xf0c -> 0xf20 (after the last observation (+20); unverified, shifted with it so it does not overlap the moved fields before it)
+	ColorMod _dirtColor : 0xef0; // PORT 1.9.7.20: confirmed 0xedc -> 0xef0 (Constructor .12 0x606f00 / .20 0x613840, Update, Entity_Player::TakeDamage, UpdateDirtColor +4: 0xee0 -> 0xef4)
+	int _wispCollectibleType : 0xf20; // PORT 1.9.7.20: confirmed 0xf0c -> 0xf20 (WispInit .12 0x4319e0 / .20 0x43a490, wisp_kill, AddWisp, AddItemWisp, TriggerRoomClear)
 	
     __vtable {
 		override

@@ -90,8 +90,11 @@ static cleanup void Isaac::SwapANM2(ANM2* left<ecx>, ANM2* right<edx>);
 // static cleanup void Isaac::ConfirmGameExit(int* result);
 */
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x9c4570 -> .20 ?: unmatched
-"803d????????00a1????????75??6a006801000100e8????????83c408c3":
+// PORT 1.9.7.20: confirmed .12 0x9c4570 -> .20 0xa07a20. Same role: the confirm callback the title screen passes to the
+// exit prompt (pushed at .12 0x9c466d / .20 0xa07ea9 right before the prompt constructor), same body: assert the KAGE
+// window (g_KAGEInputController) exists, then push the 0x10001 quit event or set the window's close flag
+// (byte +8 in .12, dword +0x1c in .20).
+"568b35????????85f67518680202000068????????68????????ff15????????83c40c833d????????0075116a006801000100e8????????83c4085ec3c7461c01000000":
 static void Isaac::ConfirmGameExit(); //better
 
 struct Isaac {

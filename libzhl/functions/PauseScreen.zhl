@@ -13,11 +13,11 @@ struct PauseScreen depends(ANM2, GenericPopup, Menu_Options, CompletionWidget) {
     int state : 0x0;
 	// bool notinfocus: 0x4;  // Possibly changed in rep+, uncertain
 	int selectedelement: 0x8;
-	ANM2 mainsprite : 0x2c; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
-	ANM2 minisprite : 0x140; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
-	ANM2 statssprite : 0x254; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
-	ANM2 mystuffminispritebase : 0x368; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	ANM2 mainsprite : 0x2c; // PORT 1.9.7.20: confirmed 0x2c -> 0x2c (PauseScreen::Render .20 0x9ceca0 picks this+0x2c or this+0x140 for the Menu Title layer)
+	ANM2 minisprite : 0x140; // PORT 1.9.7.20: confirmed 0x140 -> 0x140 (same site as mainsprite)
+	ANM2 statssprite : 0x254; // PORT 1.9.7.20: confirmed 0x254 -> 0x254 (PauseScreen::Render .12 0x98dda0 / .20 0x9ceca0, same lea/cmp pattern)
+	ANM2 mystuffminispritebase : 0x368; // PORT 1.9.7.20: confirmed 0x368 -> 0x368 (moved out of Render into the .20 helper 0x9cfeb0, same offsets 0x368/0x398)
 	// GenericPopup _controllerconnectionpopup : 0x???;  // Went missing in REP+
-	Menu_Options menuoptions : 0x5b0; // PORT 1.9.7.20: offset UNVERIFIED (no access observed; neighbours 0x24+0 / 0x840+1624)
+	Menu_Options menuoptions : 0x5b0; // PORT 1.9.7.20: confirmed 0x5b0 -> 0x5b0 (.20 0x9cef78 lea ecx,[esi+0x5b0] then Menu_Options::Render 0x9cacf0, which MenuManager::Render also calls on _menuOptions); the 0x658 new bytes come after it
 	CompletionWidget completionWidget : 0xe98; // PORT 1.9.7.20: probable 0x840 -> 0xe98
 } : 0x144c; // PORT 1.9.7.20: size 0xdf4 -> 0x144c (tail shift: the last field completionWidget moved +1624)

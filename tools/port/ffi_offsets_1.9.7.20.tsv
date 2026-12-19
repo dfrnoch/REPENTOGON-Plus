@@ -121,7 +121,7 @@ repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity
 repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct Weapon* Weapon	0xdb0	0xdc4	exact:confirmed:_weapon
 repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private bool IsLilDelirium	0xdb4	0xdc8	exact:probable:_isLilDelirium
 repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct ItemConfigItem* Item	0xed4	0xee8	exact:probable:_item
-repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct Color DirtColor	0xedc	-	UNVERIFIED: after _item (+0x14), size 3888->3912
+repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	Entity_Familiar	private struct Color DirtColor	0xef0	-	confirmed: _dirtColor 0xedc -> 0xef0
 repentogon/resources/scripts/ffi/Entity/EntityFamiliar.lua	EntityFamiliar	-	(size)	0xf30	0xf48	size
 repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	private struct BitSet128 TearFlags	0x410	0x410	exact:confirmed:_tearFlags
 repentogon/resources/scripts/ffi/Entity/EntityKnife.lua	EntityKnife	Entity_Knife	float Scale	0x430	0x430	bracket:_tearFlags.._knifeDistance:+0x0
@@ -181,10 +181,10 @@ repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pic
 repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private int DropDelay	0x554	0x554	exact:probable:_dropDelay
 repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	unsigned int State	0x584	0x584	bracket:_dropDelay.._pickupGhost:+0x0
 repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityEffect* PickupGhost	0x590	0x590	exact:confirmed:_pickupGhost
-repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityPickup* MegaChestLeft	0x594	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
-repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityPickup* MegaChestRight	0x598	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
-repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private int VarData	0x59c	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
-repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private uint32_t CycleCollectibleList[8]	0x5a0	-	UNVERIFIED: between _pickupGhost (+0x0) and _cycleCollectibleCount (+0x4)
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityPickup* MegaChestLeft	0x598	-	confirmed: _megaChestCollectible 0x594 -> 0x598
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private struct EntityPickup* MegaChestRight	0x59c	-	confirmed: _megaChestCollectible 0x598 -> 0x59c
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private int VarData	0x5a0	-	confirmed: _varData 0x59c -> 0x5a0
+repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private uint32_t CycleCollectibleList[8]	0x5a4	-	confirmed: _cycleCollectibleList 0x5a0 -> 0x5a4
 repentogon/resources/scripts/ffi/Entity/EntityPickup.lua	EntityPickup	Entity_Pickup	private uint32_t CycleCollectibleCount	0x5c0	0x5c4	exact:confirmed:_cycleCollectibleCount
 repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	private bool ControlsEnabled	0x410	0x410	head:_bodySprite:+0
 repentogon/resources/scripts/ffi/Entity/EntityPlayer.lua	EntityPlayer	Entity_Player	int ControlsCooldown	0x414	0x414	head:_bodySprite:+0
@@ -574,7 +574,7 @@ repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUDPlayer	HistoryHUD_
 repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUDPlayer	HistoryHUD_Player	private struct HistoryHUDItemData* ItemsFirst	0x8	0x8	same(no data)
 repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUDPlayer	HistoryHUD_Player	private struct HistoryHUDItemData* ItemsLast	0xc	0xc	same(no data)
 repentogon/resources/scripts/ffi/HUD/HistoryHUD.lua	HistoryHUD	HistoryHUD	private struct HistoryHUDPlayer Players[2]	0x0	0x0	exact:probable:_playerHistoryHuds
-repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct PlayerHUD PlayerHUDs[8]	0x0	-	UNVERIFIED: before _chargeBarSprite (-0x20)
+repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct PlayerHUD PlayerHUDs[8]	0x0	-	confirmed: _playerHUD at 0x0, PlayerHUD size 0x6dc
 repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite ChargeBarSprite	0x3798	0x3778	exact:probable:_chargeBarSprite
 repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite HeartsSprite	0x39c0	0x39a0	exact:probable:_heartsSprite
 repentogon/resources/scripts/ffi/HUD/HUD.lua	HUD	HUD	private struct Sprite PickupHUDSprite	0x3ad4	0x3ab4	exact:probable:_pickupHUDSprite
@@ -831,8 +831,8 @@ repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private struct Backdrop
 repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int ShopLevel	0x7068	0x7068	bracket:_backdrop.._shopItemDeque:+0x0
 repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool HasTriggerPressurePlates	0x7229	0x7241	bracket:_slowdownDuration.._greedWaveTimer:+0x18
 repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private bool FirstEnemyDead	0x72a0	0x72b8	bracket:_waterLerpColorCountdown.._pacifist:+0x18
-repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int WallBloodDuration	0x7214	-	UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
-repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int WallBloodCount	0x7218	-	UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int WallBloodDuration	0x722c	-	confirmed: 0x7214 -> 0x722c (Room::Update, Room::Init)
+repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int WallBloodCount	0x7230	-	confirmed: 0x7218 -> 0x7230 (Room::Update, Room::Init)
 repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int SlowDownDuration	0x722c	0x7244	bracket:_slowdownDuration.._greedWaveTimer:+0x18
 repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private int GreedWaveTimer	0x723c	0x7254	exact:confirmed:_greedWaveTimer
 repentogon/resources/scripts/ffi/Room/Room.lua	Room	Room	private float WaterAmount	0x7240	0x7258	exact:confirmed:_waterAmount

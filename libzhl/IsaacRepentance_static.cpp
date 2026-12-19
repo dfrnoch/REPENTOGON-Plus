@@ -62,6 +62,69 @@ bool InputManager::IsButtonTriggered(int btn, int controllerid, int unk) { retur
 bool InputManager::IsActionPressed(int btn, int controllerid, int unk) { return QueryInput(this, ACTION_PRESSED, btn, controllerid, unk); }
 bool InputManager::IsActionTriggered(int btnaction, int controllerid, int unk) { return QueryInput(this, ACTION_TRIGGERED, btnaction, controllerid, unk); }
 
+// PORT 1.9.7.20: device lookups (see Input.zhl). The game hands devices out as KAGE smart pointers
+// {device, reference counter}; GetDeviceById is InputManager vtable slot 10 (.20 0xa3a570).
+namespace {
+	struct InputDeviceRef {
+		InputDeviceBase* device = nullptr;
+		void* counter = nullptr;
+
+		InputDeviceRef(InputManager* input, int deviceId) {
+			typedef void* (__thiscall* GetDeviceByIdFn)(InputManager*, InputDeviceRef*, int);
+			((GetDeviceByIdFn)((*(void***)input)[10]))(input, this, deviceId);
+		}
+		~InputDeviceRef() {
+			// Same release path as every KAGE smart pointer (counter vtable slot 3 + the global deleter).
+			if (counter)
+				((KAGE_SmartPointer_ImageBase*)this)->DecrRef();
+		}
+		InputDeviceRef(const InputDeviceRef&) = delete;
+		InputDeviceRef& operator=(const InputDeviceRef&) = delete;
+
+		// Button ids bound to an action: std::vector<int[4]> at device+0x10/+0x14 (-1 = unbound).
+		const int* GetActionBinding(int action) const {
+			if (!device || action < 0)
+				return nullptr;
+			const int* begin = *(const int**)((char*)device + 0x10);
+			const int* end = *(const int**)((char*)device + 0x14);
+			if (!begin || action >= (end - begin) / 4)
+				return nullptr;
+			return begin + action * 4;
+		}
+	};
+}
+
+char* InputManager::GetDeviceNameByIdx(int cidx) {
+	InputDeviceRef ref(this, cidx);
+	// The name is owned by the device, which stays alive in the manager's device list.
+	return ref.device ? (char*)ref.device->GetDeviceName() : nullptr;
+}
+
+int InputManager::GetFirstActionButton(int action, int controlleridx) {
+	InputDeviceRef ref(this, controlleridx);
+	const int* binding = ref.GetActionBinding(action);
+	return binding ? binding[0] : -1;
+}
+
+void InputManager::GetActionButtons(int action, int controlleridx, int* out) {
+	InputDeviceRef ref(this, controlleridx);
+	const int* binding = ref.GetActionBinding(action);
+	if (binding) {
+		out[0] = binding[0];
+		out[1] = binding[1];
+	}
+}
+
+// PORT 1.9.7.20: inlined at its call sites in 1.9.7.20, see HUD.zhl.
+void HUD::ShowStackedItemTextCustomUTF8(char* title, char* subtitle, bool unused, bool isCurseDisplay) {
+	for (HUD_Message& message : _messageStack) {
+		if (!message._showing) {
+			message.Show(title, subtitle, true, isCurseDisplay);
+			return;
+		}
+	}
+}
+
 bool Room::IsValidRailType(int rail) {
 	if (rail < 0 || rail > RailType::RAIL_NONE) {
 		return false;

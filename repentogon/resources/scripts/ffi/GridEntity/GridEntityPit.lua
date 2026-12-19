@@ -11,7 +11,7 @@ ffi.cdef[[
     };
     typedef struct GridEntityPit* GridEntityPitPtr;
     
-    void L_GridEntityPit_MakeBridge(struct GridEntityPit*, struct GridEntity*);
+    void L_GridEntityPit_MakeBridge(struct GridEntityPit*, struct GridEntity*, int);
     void L_GridEntityPit_PostInit(struct GridEntityPit*);
     void L_GridEntityPit_Render(struct GridEntityPit*, struct Vector);
     void L_GridEntityPit_Update(struct GridEntityPit*);
@@ -32,7 +32,14 @@ local GRID_ENTITY_TYPES = {
 local GridEntityPitMT
 GridEntityPitMT = {
     __type = "GridEntityPit",
-    MakeBridge = function(self, parent)
+    -- 1.9.7.20: vanilla takes an optional int as the 2nd argument. When it is non-zero, the pit goes to
+    -- state 1 with VarData = delay + 10 instead of becoming a bridge at once.
+    MakeBridge = function(self, parent, delay)
+        if delay == nil then
+            delay = 0
+        else
+            delay = ffichecks.checkinteger(2, delay)
+        end
         -- Like vanilla: nil, or any grid entity.
         if parent ~= nil then
             local valid = false
@@ -44,7 +51,7 @@ GridEntityPitMT = {
             end
             parent = ffi.cast("struct GridEntity*", parent)
         end
-        repentogon.L_GridEntityPit_MakeBridge(self, parent)
+        repentogon.L_GridEntityPit_MakeBridge(self, parent, delay)
     end,
     PostInit = function(self)
         repentogon.L_GridEntityPit_PostInit(self)

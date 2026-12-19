@@ -364,11 +364,17 @@ GameMT = {
     ClearErasedEnemies = VoidMethod(repentogon.L_Game_ClearErasedEnemies),
     ClearStagesWithoutDamage = Resetter("StagesWithoutDamage"),
     ClearStagesWithoutHeartsPicked = Resetter("StagesWithoutHeartsPicked"),
-    Darken = function(self, amount, duration)
+    -- 1.9.7.20: vanilla Game::Darken (0x445100) takes a third bool. When it is set, the darkness
+    -- modifier is set to 1.0 at once instead of fading in.
+    Darken = function(self, amount, duration, instant)
         amount = ffichecks.checknumber(1, amount)
         duration = ffichecks.checkinteger(2, duration)
+        instant = ffichecks.optboolean(instant, false)
         ffi.setprivate(self, "TargetDarkness", amount)
         ffi.setprivate(self, "DarknessDuration", duration)
+        if instant then
+            ffi.setprivate(self, "DarknessModifier", 1.0)
+        end
     end,
     DevolveEnemy = function(self, entity)
         repentogon.L_Game_DevolveEnemy(self, EntityToPointer(entity))

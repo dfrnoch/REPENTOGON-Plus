@@ -7,7 +7,7 @@ ffi.cdef [[
         private int8_t SoulHeartFlashCountdown : 0xd;
         private int8_t GoldHeartFlashCountdown : 0xe;
         private struct PlayerHUDHeart Hearts[24] : 0x10;
-    } : 0x6e0;
+    } : 0x6dc; // PORT 1.9.7.20: 0x6e0 -> 0x6dc (confirmed, see libzhl/functions/PlayerHUD.zhl)
     typedef struct PlayerHUD* PlayerHUDPtr;
 
     int L_PlayerHUD_GetLayout(struct PlayerHUD*);

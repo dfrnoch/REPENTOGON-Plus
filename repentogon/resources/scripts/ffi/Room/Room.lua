@@ -37,8 +37,8 @@ ffi.cdef [[
         private int ShopLevel : 0x7068;
         private bool HasTriggerPressurePlates : 0x7241; // PORT 1.9.7.20: 0x7229 -> 0x7241 (bracket:_slowdownDuration.._greedWaveTimer:+0x18)
         private bool FirstEnemyDead : 0x72b8; // PORT 1.9.7.20: 0x72a0 -> 0x72b8 (bracket:_waterLerpColorCountdown.._pacifist:+0x18)
-        private int WallBloodDuration : 0x7214; // PORT 1.9.7.20 UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
-	    private int WallBloodCount : 0x7218; // PORT 1.9.7.20 UNVERIFIED: between _shopItemDeque (+0x0) and _slowdownDuration (+0x18)
+        private int WallBloodDuration : 0x722c; // PORT 1.9.7.20: 0x7214 -> 0x722c (Room::Update .12 0x7f7f60 / .20 0x80b030 and Room::Init, +0x18 like SlowDownDuration)
+	    private int WallBloodCount : 0x7230; // PORT 1.9.7.20: 0x7218 -> 0x7230 (same sites)
         private int SlowDownDuration : 0x7244; // PORT 1.9.7.20: 0x722c -> 0x7244 (bracket:_slowdownDuration.._greedWaveTimer:+0x18)
         private int GreedWaveTimer : 0x7254; // PORT 1.9.7.20: 0x723c -> 0x7254 (exact:confirmed:_greedWaveTimer)
         private float WaterAmount : 0x7258; // PORT 1.9.7.20: 0x7240 -> 0x7258 (exact:confirmed:_waterAmount)

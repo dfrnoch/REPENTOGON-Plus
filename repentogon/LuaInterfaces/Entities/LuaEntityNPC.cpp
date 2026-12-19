@@ -145,7 +145,6 @@ MOD_EXPORT Entity_Effect* L_EntityNPC_MakeBloodCloud(Entity_NPC* npc, Vector* po
 }
 
 MOD_EXPORT void L_EntityNPC_MakeBloodSplash(Entity_NPC* npc) {
-	if (!ZHL_RESOLVED("Entity_NPC::MakeBloodSplash", "EntityNPC:MakeBloodSplash")) return; // PORT 1.9.7.20: unresolved
 	npc->MakeBloodSplash();
 }
 
@@ -255,7 +254,6 @@ MOD_EXPORT Entity_NPC* L_EntityNPC_ThrowMaggot(Vector* origin, Vector* target, f
 }
 
 MOD_EXPORT Entity_NPC* L_EntityNPC_ThrowMaggotAtPos(Vector* origin, Vector* target, float yOffset) {
-	if (!ZHL_RESOLVED("Entity_NPC::ThrowMaggotAtPos", "EntityNPC.ThrowMaggotAtPos")) return nullptr; // PORT 1.9.7.20: unresolved
 	return Entity_NPC::ThrowMaggotAtPos(origin, target, yOffset);
 }
 

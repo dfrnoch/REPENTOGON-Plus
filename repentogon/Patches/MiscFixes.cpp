@@ -414,7 +414,9 @@ HOOK_METHOD(ModEntry, WriteMetadata, () -> void) {
 
 // Allow anything that would register as an "Unknown Device" to get blocked from being registered as a controller.
 HOOK_METHOD(InputDeviceBase, Initialize, (void* unk) -> bool) {
-	if (repentogonOptions.blockUnknownDevices && this->_deviceName && std::string(this->_deviceName) == "Unknown Device") {
+	// 1.9.7.20: read the name through the virtual getter; the raw field moved and is only valid for gamepads.
+	const char* deviceName = repentogonOptions.blockUnknownDevices ? this->GetDeviceName() : nullptr;
+	if (deviceName && std::string(deviceName) == "Unknown Device") {
 		return false;
 	}
 	return super(unk);

@@ -32,19 +32,7 @@ MOD_EXPORT void L_HUD_ShowFortuneText(HUD* hud, const char** lines, int count) {
 MOD_EXPORT void L_HUD_ShowStackedItemText(HUD* hud, const char* mainString, const char* secondaryString, bool isCurseDisplay, bool stackUpText) {
 	if (stackUpText)
 		hud->ClearStackedItemText();
-	if (!ZHL_RESOLVED("HUD::ShowStackedItemTextCustomUTF8", "the UTF-8 path of HUD:ShowItemText (falls back to UTF-16)")) {
-		// PORT 1.9.7.20: the UTF-8 entry point is unresolved; convert and use the UTF-16 one (resolved, .20 0x9babe0).
-		auto widen = [](const char* s) {
-			std::wstring w;
-			if (!s) return w;
-			int n = MultiByteToWideChar(CP_UTF8, 0, s, -1, nullptr, 0);
-			if (n > 0) { w.resize(n - 1); MultiByteToWideChar(CP_UTF8, 0, s, -1, w.data(), n); }
-			return w;
-		};
-		std::wstring title = widen(mainString), subtitle = widen(secondaryString);
-		hud->ShowStackedItemTextCustomUTF16(title.data(), subtitle.data(), false, isCurseDisplay);
-		return;
-	}
+	// PORT 1.9.7.20: re-implemented in libzhl (inlined in the game); keeps isCurseDisplay.
 	hud->ShowStackedItemTextCustomUTF8(const_cast<char*>(mainString), const_cast<char*>(secondaryString), false, isCurseDisplay);
 }
 

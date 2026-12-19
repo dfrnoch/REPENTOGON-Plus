@@ -54,8 +54,10 @@ __thiscall void Entity_NPC::CreateGoldParticles(unsigned int count);
 "558bec5156f30f1155":
 __thiscall Entity_Effect* Entity_NPC::MakeBloodCloud(Vector* pos, ColorMod * color);
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x6d0c10 -> .20 ?: unmatched
-"558bec83e4f881ec84000000a1????????33c4898424????????53568bd9":
+// PORT 1.9.7.20: confirmed .12 0x6d0c10 -> .20 0x6dc820. Both .12 call sites (0x4f5e7b, 0x6c3cd3) map to calls of
+// 0x6dc820 (.20 0x501174, 0x6cfd1f); same body: if (blood count > 0) splat on the +0x33c sprite, else the
+// [+0x7c] / type 0x38d variant checks, thiscall without arguments.
+"558bec83e4f883ec145356578bf9e8????????85c07e1af30f100d????????8d8f3c030000e8":
 __thiscall void Entity_NPC::MakeBloodSplash();
 
 // PORT 1.9.7.20: confirmed .12 0x6d3040 -> .20 0x6de000
@@ -66,8 +68,10 @@ __thiscall void Entity_NPC::SetScale(float scale);
 "558bec83ec14a1????????5356578bb8????????8bf1f30f1155":
 static cleanup Entity_NPC* Entity_NPC::ThrowMaggot(Vector * origin<ecx>, float yOffset<xmm2>, Vector* velocity, float fallingSpeed);
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x4d22b0 -> .20 ?: unmatched
-"558bec83e4f883ec74a1????????33c4894424??8b45":
+// PORT 1.9.7.20: confirmed .12 0x4d22b0 -> .20 0x4df1b0. .12 call sites 0x4d890f, 0x584f54, 0x651bae map to calls of
+// 0x4df1b0 (.20 0x4e51fe, 0x58bf44, 0x65be88); same interface (pos in ecx, target on the stack popped by the caller,
+// yOffset in xmm2, returns the spawned entity), spawns type 0x355 (ENTITY_SMALL_MAGGOT) like the .12 function.
+"558bec83ec20a1????????5356578bb0008301008bf9f30f1155f0897df4e8":
 static cleanup Entity_NPC* Entity_NPC::ThrowMaggotAtPos(Vector * pos<ecx>, Vector* targetPos, float yOffset<xmm2>);
 
 // PORT 1.9.7.20: confirmed .12 0x4d2fc0 -> .20 0x4df5b0

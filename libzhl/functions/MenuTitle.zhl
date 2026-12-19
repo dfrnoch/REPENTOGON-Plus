@@ -1,4 +1,6 @@
-// PORT 1.9.7.20: UNRESOLVED .12 0x9c4720 -> .20 0xa07f40: unresolved
+// PORT 1.9.7.20: UNRESOLVED .12 0x9c4720: inlined. Its only .12 call (MenuManager::Update 0x962126) maps to .20 0x9a1567,
+// which is inline title-menu code (DisableExitPrompt, .20 0x9a15e0, patches it there); the former candidate .20 0xa07f40
+// is only called from 0x9a075a, outside MenuManager::Update. Nothing in REPENTOGON calls or hooks it.
 "558bec6aff68????????64a1????????5081ec8400000053":
 __thiscall void Menu_Title::Update();
 

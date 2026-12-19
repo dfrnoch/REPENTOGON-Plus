@@ -1,3 +1,4 @@
+#include "ASMDefinition.h"
 #include "ASMPatcher.hpp"
 #include "../ASMPatches.h"
 #include "../../LuaInterfaces/Room/Room.h"
@@ -54,15 +55,23 @@ RoomConfig_Room* __stdcall OverrideGetRandomRoom(RoomConfig* config, unsigned in
 }
 
 void PatchBossWaveDifficulty() {
-	// 1.9.7.20: result now stored to [ebp-0x44]; ECX = RoomConfig* (loaded from [ebp-0x44]) at the call, same 12 stack args
-	const char* signature = "e8????????8945??85c075??3945"; // call GetRandomRoom // 1.9.7.12: e8????????8bf08975??85f60f85
-	SigScan scanner(signature);
-	if (!scanner.Scan()) {
-		ZHL::Log("[ERROR] Unable to find signature to patch boss wave difficulty\n");
+	// PORT 1.9.7.20: REWRITTEN. The call to RoomConfig::GetRandomRoom in Ambush::SpawnWave (.20 0x83c095) sits right before
+	// Ambush_SpawnWave_PostGetRandomRoom (0x83c09a). The MC_PRE_SELECT_AMBUSH_WAVE patch (ASMCallbacks) has already
+	// replaced the bytes after the call by the time this runs, so a byte scan that includes them cannot match
+	// (the 1.9.7.12 pattern had the same overlap). Take the call from the definition instead and check that it is a call to the same function as
+	// the GetRandomRoom call in Room::SpawnGreedModeWave.
+	// At the call: ECX = RoomConfig* (from [ebp-0x44]), same 12 stack args as 1.9.7.12, roomSubtype 11 for boss waves.
+	unsigned char* patchAddr = (unsigned char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::Ambush_SpawnWave_PostGetRandomRoom) - 5;
+	unsigned char* greedCall = (unsigned char*)sASMDefinitionHolder->GetDefinition(&AsmDefinitions::Room_SpawnGreedModeWave_PostGetRandomRoom) - 5;
+	auto callTarget = [](unsigned char* call) -> uintptr_t {
+		int32_t rel;
+		memcpy(&rel, call + 1, sizeof(rel));
+		return (uintptr_t)call + 5 + rel;
+	};
+	if (patchAddr[0] != 0xE8 || greedCall[0] != 0xE8 || callTarget(patchAddr) != callTarget(greedCall)) {
+		ZHL::Log("[ERROR] Unable to find the GetRandomRoom call to patch boss wave difficulty\n");
 		return;
 	}
-
-	void* patchAddr = scanner.GetAddress();
 
 	ZHL::Log("[REPENTOGON] Patching spawn_wave at %p\n", patchAddr);
 	ASMPatch patch;

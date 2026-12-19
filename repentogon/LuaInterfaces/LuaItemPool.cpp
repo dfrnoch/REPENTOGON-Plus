@@ -78,16 +78,23 @@ MOD_EXPORT int L_ItemPool_GetNumItemPools() {
 	return (int)ItemPoolManager::GetNumItemPools();
 }
 
-MOD_EXPORT bool L_ItemPool_GetCollectible(ItemPool* itemPool, int poolType, bool decrease, uint32_t seed, int defaultItem, uint32_t flags, int* result) {
+// 1.9.7.20: backupPool is the vanilla 5th Lua argument. With defaultItem 0 and an exhausted pool,
+// -1 yields Breakfast and a valid pool type rolls from that pool. The vanilla wrapper defaults it to -1.
+// Returns 0 on success, 1 for an invalid poolType, 2 for an invalid backupPool.
+MOD_EXPORT int L_ItemPool_GetCollectible(ItemPool* itemPool, int poolType, bool decrease, uint32_t seed, int defaultItem, uint32_t flags, int backupPool, int* result) {
 	EnsureValidSeed(seed);
 
 	if (poolType == POOL_NULL) {
 		*result = COLLECTIBLE_NULL;
-		return true;
+		return 0;
 	}
 
 	if (!ItemPoolManager::GetItemPool(poolType)) {
-		return false;
+		return 1;
+	}
+
+	if (backupPool != POOL_NULL && !ItemPoolManager::GetItemPool(backupPool)) {
+		return 2;
 	}
 
 	flags = flags << 1;
@@ -95,8 +102,8 @@ MOD_EXPORT bool L_ItemPool_GetCollectible(ItemPool* itemPool, int poolType, bool
 		flags |= 1;
 	}
 
-	*result = itemPool->GetCollectible(poolType, seed, flags, defaultItem);
-	return true;
+	*result = itemPool->GetCollectible(poolType, seed, flags, defaultItem, backupPool);
+	return 0;
 }
 
 MOD_EXPORT int L_ItemPool_GetTrinket(ItemPool* itemPool, bool dontAdvanceRNG) {
