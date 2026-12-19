@@ -20,9 +20,7 @@ extern "C" {
 	}
 
 	__declspec(dllexport) const char* L_Image_GetName(KAGE_SmartPointer_ImageBase* imageBase) {
-		// PORT 1.9.7.20: the image name field has no established 1.9.7.20 offset (image classes rewritten).
-		ZHL_RESOLVED("KAGE_Graphics_ImageBase::_name", "Image:GetName");
-		return "";
+		return imageBase->image->GetName();
 	}
 
 	__declspec(dllexport) int L_Image_GetPaddedHeight(KAGE_SmartPointer_ImageBase* imageBase) {
@@ -39,7 +37,7 @@ extern "C" {
 
 	__declspec(dllexport) void L_Image_GetTexelRegion(KAGE_SmartPointer_ImageBase* imageBase, int x, int y, uint32_t width, uint32_t height, void* buf) {
 		if (!ZHL_RESOLVED("KAGE_Graphics_ImageBase::GetTexelRegion", "Image:GetTexelRegion")) {
-			memset(buf, 0, (size_t)width * height * 4); // PORT 1.9.7.20: unresolved, return transparent texels
+			memset(buf, 0, (size_t)width * height * 4); // return transparent texels when the signature is missing
 			return;
 		}
 		imageBase->image->GetTexelRegion(x, y, width, height, buf);
@@ -48,11 +46,15 @@ extern "C" {
 	__declspec(dllexport) void L_Image_Render(KAGE_SmartPointer_ImageBase* imageBase, SourceQuad* sourceQuad, DestinationQuad* destinationQuad, KColor* color, ColorMod* colorMod) {
 		auto& image = *imageBase->image;
 
-		auto& shader = *__ptr_g_AllShaders[ShaderType::SHADER_COLOR_OFFSET];
-		float* vertexBuffer = ImageUtils::SubmitQuadForShader(image, shader, *sourceQuad, *destinationQuad, ImageUtils::QuadColor(*color));
-		if (vertexBuffer) {
-			ShaderUtils::ColorOffset::FillVertices(vertexBuffer, image, *colorMod);
+		// PORT 1.9.7.20: the vanilla ColorOffset shader takes the color modifier as uniforms; set them as the game does
+		// for sprites (.20 0x689ec0) and submit the quad with that shader. The batch keeps the uniform values.
+		KAGE_Graphics_Shader* shader = ShaderUtils::GetVanillaShader(ShaderType::SHADER_COLOR_OFFSET);
+		if (!shader || !shader->_initialized) {
+			image.Render(*sourceQuad, *destinationQuad, *color);
+			return;
 		}
+		ShaderUtils::SetColorOffsetUniforms(*shader, image, *colorMod);
+		ImageUtils::SubmitQuadForShader(image, *shader, *sourceQuad, *destinationQuad, ImageUtils::QuadColor(*color));
 	}
 
 	__declspec(dllexport) float* L_Image_SubmitQuadForShader(KAGE_SmartPointer_ImageBase* imageBase, SourceQuad* sourceQuad, DestinationQuad* destinationQuad, KColor* color, KAGE_Graphics_Shader* shader) {

@@ -62,6 +62,10 @@ inline SourceQuad ANM2Utils::GetFrameSourceQuad(const AnimationFrame& frame, Lay
 {
     SourceQuad sourceQuad;
     AnimationLayer::GetSourceQuad(&sourceQuad, nullptr, frame, layerState, topLeftClamp, bottomRightClamp, anm2);
+    // PORT 1.9.7.20: the game's source quad has a byte flag at +0x20 that is 1 for pixel coordinates
+    // (.20 0x40ab70: mov byte ptr [esi+0x20],1; .12 0x404f60 wrote the int 0 = PIXEL). Convert it to SourceQuad's
+    // REPENTOGON coordinate space, which ImageBase::Render converts back.
+    sourceQuad._coordinateSpace = (*(uint8_t*)&sourceQuad._coordinateSpace != 0) ? SourceQuad::PIXEL : SourceQuad::NORMALIZED_UV;
 
     if (g_ANM2_GlitchRendering)
     {
@@ -88,7 +92,11 @@ inline SourceQuad ANM2Utils::GetFrameSourceQuad(const AnimationFrame& frame, Lay
 
 inline DestinationQuad ANM2Utils::GetFrameDestinationQuad(const AnimationFrame& frame, const Vector& position, LayerState& layerState, const Vector& topLeftClamp, const Vector& bottomRightClamp, const ANM2& anm2)
 {
+    // PORT 1.9.7.20: GetDestQuad (.20 0x40af70) builds a 0x70-byte quad (the 4 corners followed by one KColor per corner,
+    // .20 0xa2a660; RenderFrame passes a 112-byte local). Only the corners are a DestinationQuad.
+    alignas(16) uint8_t buffer[0x70];
+    AnimationLayer::GetDestQuad(reinterpret_cast<DestinationQuad*>(buffer), position, frame, layerState, topLeftClamp, bottomRightClamp, anm2);
     DestinationQuad destinationQuad;
-    AnimationLayer::GetDestQuad(&destinationQuad, position, frame, layerState, topLeftClamp, bottomRightClamp, anm2);
+    std::memcpy(&destinationQuad, buffer, sizeof(DestinationQuad));
     return destinationQuad;
 }

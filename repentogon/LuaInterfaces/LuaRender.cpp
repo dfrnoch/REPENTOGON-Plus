@@ -2046,6 +2046,9 @@ LUA_FUNCTION(Lua_Renderer_RenderSet) {
 // ============================================================================
 // Hooks
 
+// PORT 1.9.7.20: GraphicsBufferObject::Allocate no longer exists (render batches own a different buffer object, see
+// KAGE_Graphics_Vertex.zhl). This hook only fed the disabled custom rendering (EnableCustomRendering is false).
+#if 0
 HOOK_METHOD(KAGE_Graphics_GraphicsBufferObject, Allocate, (uint32_t n) -> void*) {
 	void* result = super(n);
 	if (!EnableCustomRendering) {
@@ -2078,6 +2081,7 @@ HOOK_METHOD(KAGE_Graphics_GraphicsBufferObject, Allocate, (uint32_t n) -> void*)
 	}
 	return result;
 }
+#endif
 
 HOOK_METHOD(GridEntity_Rock, Render, (Vector& offset) -> void) {
 	if constexpr (EnableCustomRendering) {

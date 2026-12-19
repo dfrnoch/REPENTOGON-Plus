@@ -5,6 +5,7 @@
 #include "LuaCore.h"
 #include "../../ShaderLoader.h"
 #include "../../Utils/StringUtils.h"
+#include "../../Utils/ShaderUtils.h"
 
 MOD_EXPORT bool L_Renderer_LoadImage(const char* path, KAGE_SmartPointer_ImageBase* out) {
 	if (!std::filesystem::path(path).is_relative()) {
@@ -40,12 +41,9 @@ MOD_EXPORT bool L_Renderer_IsProceduralImage(KAGE_SmartPointer_ImageBase* image)
 }
 
 MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image, BlendMode* previousBlendMode) {
-	// PORT 1.9.7.20: KAGE_Graphics_Manager::Present is unresolved; without it the batches cannot be flushed into the
-	// image, so render-to-image is a no-op.
-	if (!ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "Renderer.BeginRenderToImage / EndRenderToImage")) {
-		*previousBlendMode = g_KAGE_Graphics_Manager._blendMode;
-		return;
-	}
+	// PORT 1.9.7.20: same sequence as the game's own render-to-image (HUD_Message::UpdateTextImage .20 0x849e40:
+	// push the render target, set the image, draw, Present, pop). Present now takes a "swap buffers" bool; with a
+	// render target bound it only flushes the batches into it.
 	Rendering::PushCurrentRenderTarget();
 	g_KAGE_Graphics_Manager.SetCurrentRenderTarget(image->image, false);
 	*previousBlendMode = g_KAGE_Graphics_Manager._blendMode;
@@ -53,13 +51,12 @@ MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image
 
 MOD_EXPORT void L_Renderer_EndRenderToImage(BlendMode* previousBlendMode) {
 	g_KAGE_Graphics_Manager._blendMode = *previousBlendMode;
-	if (!ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "Renderer.BeginRenderToImage / EndRenderToImage")) return; // PORT 1.9.7.20, see BeginRenderToImage
 	g_KAGE_Graphics_Manager.Present();
 	Rendering::RestorePreviousRenderTarget();
 }
 
 MOD_EXPORT KAGE_Graphics_Shader* L_Renderer_GetShaderByType(int shaderType) {
-	return __ptr_g_AllShaders[shaderType];
+	return ShaderUtils::GetVanillaShader(shaderType);
 }
 
 static std::string s_loadShaderError;

@@ -43,10 +43,7 @@ namespace ImageUtils
     /// regarding POSITION, COLOR and TEXTURE COORDINATES have already been assigned, and should not be reassigned.
     /// @return Vertex buffer (4 vertices long) in which to submit shader specific quad data, the caller is responsible for filling the buffer with data.
     /// Can return nullptr if the engine chooses to cull this specific image render.
-    inline float* SubmitQuadForShader(KAGE_Graphics_ImageBase& image, KAGE_Graphics_Shader& shader, const SourceQuad& sourceQuad, const DestinationQuad& destinationQuad, const QuadColor& color)
-    {
-        return ImageUtils::SubmitQuadForShader(image, shader, ShaderRenderData(shader), sourceQuad, destinationQuad, color);
-    }
+    float* SubmitQuadForShader(KAGE_Graphics_ImageBase& image, KAGE_Graphics_Shader& shader, const SourceQuad& sourceQuad, const DestinationQuad& destinationQuad, const QuadColor& color);
 }
 
 namespace ImageUtils
@@ -67,10 +64,24 @@ inline ImageUtils::ShaderRenderData::ShaderRenderData(const KAGE_Graphics_Shader
 
 inline float* ImageUtils::SubmitQuadForShader(KAGE_Graphics_ImageBase &image, KAGE_Graphics_Shader& shader, const ImageUtils::ShaderRenderData& shaderData, const SourceQuad& sourceQuad, const DestinationQuad& destinationQuad, const ImageUtils::QuadColor& color)
 {
-    // PORT 1.9.7.20: the KAGE image classes were rewritten. ImageBase::Render is unresolved and the image fields this
-    // function swapped (predefined shader, vertex format/stride) have no established 1.9.7.20 offset, so submitting a
-    // quad with a custom shader is disabled: report "culled" (nullptr), which every caller already handles.
-    (void)image; (void)shader; (void)shaderData; (void)sourceQuad; (void)destinationQuad; (void)color;
-    ZHL_RESOLVED("KAGE_Graphics_ImageBase::Render", "custom shader image rendering (Image:Render, Renderer, ANM2 shaders)");
-    return nullptr;
+    // PORT 1.9.7.20: shaderData is not needed any more (the engine computes the vertex stride itself).
+    (void)shaderData;
+    return ImageUtils::SubmitQuadForShader(image, shader, sourceQuad, destinationQuad, color);
+}
+
+inline float* ImageUtils::SubmitQuadForShader(KAGE_Graphics_ImageBase &image, KAGE_Graphics_Shader& shader, const SourceQuad& sourceQuad, const DestinationQuad& destinationQuad, const ImageUtils::QuadColor& color)
+{
+    // PORT 1.9.7.20: 1.9.7.20 picks the render batch from g_CurrentShader (batch compatibility check .20 0xa870b0 compares
+    // batch+0x24 with it) and sizes the vertices from that shader's descriptor, so the image no longer has to carry a
+    // vertex format: make the shader current, submit the quad (ImageBase::RenderQuads, vtable slot 4) and restore it.
+    if (!shader._initialized)
+    {
+        return nullptr;
+    }
+
+    KAGE_Graphics_Shader* previousShader = g_CurrentShader;
+    g_CurrentShader = &shader;
+    float* vertexBuffer = image.Render(sourceQuad, destinationQuad, color.topLeft, color.topRight, color.bottomLeft, color.bottomRight);
+    g_CurrentShader = previousShader;
+    return vertexBuffer;
 }
