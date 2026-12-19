@@ -10,7 +10,7 @@ struct AchievementOverlay depends (ANM2) { {{
 	uint32_t frame : 0x18; //update frames elapsed while the pop up is still
 	uint32_t status : 0x1c; //1: sliding-in 2:still 3:sliding-out 0:done
     ANM2 anm2 : 0x20;
-} : 0x836c;
+} : 0x83a0; // PORT 1.9.7.20: size 0x836c -> 0x83a0 (Update .20 0x9472c0 checks +0x839c where .12 0x90b780 checks +0x8368; fields up to +0x150 unchanged)
 
 struct AchievementOverlay_Entry {
 	uint32_t id: 0x0;

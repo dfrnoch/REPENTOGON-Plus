@@ -206,7 +206,7 @@ HOOK_METHOD(AchievementOverlay, Update, () -> void) {
 	super();
 	if ((this->status) == 1 && (!achievdone)) {
 		achievdone = true;
-		ANM2* AchievPop = g_Manager->GetAchievementOverlay()->GetANM2();
+		ANM2* AchievPop = this->GetANM2();  // the overlay being updated, same object as g_Manager->GetAchievementOverlay()
 		if (this->displayedachievement == dummyachiev) {
 			lastdummyachievframe = this->frame;
 			int achieveemntid = pendingachievs.front();
