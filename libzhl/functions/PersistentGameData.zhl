@@ -138,7 +138,7 @@ struct PersistentGameData depends (PersistentGameData_Bestiary) { {{
 	KAGE_Filesys_FileStream* file : 0x4;
 	std_string filepath : 0x8;
 	std_string steamcloudfilepath : 0x20;
-	bool achievements[641] : 0x38;
+	bool achievements[642] : 0x38; // PORT 1.9.7.20: 641 -> 642 entries (PersistentGameData::Unlocked .20 0x93ef30 `cmp 0x282`, .12 0x9039b0 `cmp 0x281`; 0x38 + 642 still ends before eventCounter at 0x2bc)
 	int eventCounter[523] : 0x2bc;
 	bool itemsCollection[733] : 0xae8;
 	bool bosses[104] : 0xe07;

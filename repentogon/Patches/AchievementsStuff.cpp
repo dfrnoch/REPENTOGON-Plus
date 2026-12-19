@@ -107,7 +107,7 @@ HOOK_METHOD(PersistentGameData, TryUnlock, (int achieveemntid) -> bool) {
 		//AccomplishCondition(achieveemntid);
 		//return false;
 	//}
-	if ((achieveemntid >= 0) && (achieveemntid < 641)) {
+	if ((achieveemntid >= 0) && (achieveemntid < static_cast<int>(eAchievement::NUM_ACHIEVEMENTS))) {
 		if (forceunlock) {
 			bool auxreadonly = this->readonly;
 			this->readonly = false;
@@ -133,7 +133,7 @@ HOOK_METHOD(PersistentGameData, TryUnlock, (int achieveemntid) -> bool) {
 			pendingachievs.push(achieveemntid);
 			if (dummyachiev < 0) {
 				dummyachiev = 2;
-				for (int x = 2; x < 641; x++) {
+				for (int x = 2; x < static_cast<int>(eAchievement::NUM_ACHIEVEMENTS); x++) {
 					if (this->achievements[x]) {
 						dummyachiev = x;
 						break;
@@ -237,7 +237,7 @@ HOOK_METHOD(AchievementOverlay, Update, () -> void) {
 }
 
 HOOK_METHOD(PersistentGameData, Unlocked, (int achieveemntid) -> bool) {
-	if (achieveemntid < 641) {
+	if (achieveemntid < static_cast<int>(eAchievement::NUM_ACHIEVEMENTS)) {
 		return super(achieveemntid);
 	}
 	XMLAttributes modachiev = XMLStuff.AchievementData->GetNodeById(achieveemntid);
@@ -269,7 +269,7 @@ HOOK_METHOD(Manager, SetSaveSlot, (unsigned int slot) -> void) {
 
 bool LockAchievement(int achievementid) {
 	if (!achset || achievementid <= 0) { return false; }
-	if (achievementid < 641) {
+	if (achievementid < static_cast<int>(eAchievement::NUM_ACHIEVEMENTS)) {
 		PersistentGameData* ps = g_Manager->GetPersistentGameData();
 		bool had = ps->achievements[achievementid];
 		ps->achievements[achievementid] = 0;
@@ -532,7 +532,7 @@ HOOK_METHOD(Menu_Stats, UpdateSecrets, () -> void) {
             bool isUnlocked = g_Manager->GetPersistentGameData()->Unlocked(achievementID);
             // This array holds a random assortment of 1s 2s and 3s to determine which of the 3 different mini icon shapes to use.
             // Offset it for each mod to make things look a little more varied.
-            int icon = this->_IconIDtoUseForAchievementID[(achievementID + 100) % 641];
+            int icon = this->_IconIDtoUseForAchievementID[(achievementID + 100) % static_cast<int>(eAchievement::NUM_ACHIEVEMENTS)];
             bool isSelected = i == 0 && !scrolling;
             string anim = "Icon" + std::to_string(icon) + (isUnlocked ? "Unlocked" : "Locked") + (isSelected ? "Selected" : "");
             ANM2& sprite = (&this->_achievementMiniSprite5)[i];  // its fine
