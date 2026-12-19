@@ -5,6 +5,7 @@
 #include "LuaCore.h"
 #include "../../ShaderLoader.h"
 #include "../../Utils/StringUtils.h"
+#include "../../Utils/ShaderUtils.h"
 
 MOD_EXPORT bool L_Renderer_LoadImage(const char* path, KAGE_SmartPointer_ImageBase* out) {
 	if (!std::filesystem::path(path).is_relative()) {
@@ -40,12 +41,8 @@ MOD_EXPORT bool L_Renderer_IsProceduralImage(KAGE_SmartPointer_ImageBase* image)
 }
 
 MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image, BlendMode* previousBlendMode) {
-	// PORT 1.9.7.20: KAGE_Graphics_Manager::Present is unresolved; without it the batches cannot be flushed into the
-	// image, so render-to-image is a no-op.
-	if (!ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "Renderer.BeginRenderToImage / EndRenderToImage")) {
-		*previousBlendMode = g_KAGE_Graphics_Manager._blendMode;
-		return;
-	}
+	// PORT 1.9.7.20: push the render target, set the image, draw, flush, pop (like HUD_Message::UpdateTextImage .20
+	// 0x849e40, which flushes with Present instead, see L_Renderer_EndRenderToImage).
 	Rendering::PushCurrentRenderTarget();
 	g_KAGE_Graphics_Manager.SetCurrentRenderTarget(image->image, false);
 	*previousBlendMode = g_KAGE_Graphics_Manager._blendMode;
@@ -53,13 +50,16 @@ MOD_EXPORT void L_Renderer_BeginRenderToImage(KAGE_SmartPointer_ImageBase* image
 
 MOD_EXPORT void L_Renderer_EndRenderToImage(BlendMode* previousBlendMode) {
 	g_KAGE_Graphics_Manager._blendMode = *previousBlendMode;
-	if (!ZHL_RESOLVED("KAGE_Graphics_Manager::Present", "Renderer.BeginRenderToImage / EndRenderToImage")) return; // PORT 1.9.7.20, see BeginRenderToImage
-	g_KAGE_Graphics_Manager.Present();
+	// PORT 1.9.7.20: only draw the queued batches into the image (FlushBatches .20 0xa2d4f0). Present (.20 0xa32c60)
+	// flushes too but also ends the frame for every shader used so far (shader vfunc +0x18 .20 0xa2ed70 on the set at
+	// .20 0xc5ff14, then clears the shader stack and resets the shader); called from a render callback that made
+	// everything drawn afterwards in the same frame disappear (seen in game with Renderer.RenderToImage every frame).
+	g_KAGE_Graphics_Manager.Flush();
 	Rendering::RestorePreviousRenderTarget();
 }
 
 MOD_EXPORT KAGE_Graphics_Shader* L_Renderer_GetShaderByType(int shaderType) {
-	return __ptr_g_AllShaders[shaderType];
+	return ShaderUtils::GetVanillaShader(shaderType);
 }
 
 static std::string s_loadShaderError;

@@ -1,5 +1,5 @@
 struct KAGE_Graphics_Manager_GL depends (KAGE_Graphics_VertexAttributeDescriptor, KAGE_Graphics_Shader) {};
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x67d3d0 -> .20 ?: unmatched
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec80000000a1????????33c58945??5657508d45??64a3????????8995":
-static cleanup void KAGE_Graphics_Manager_GL::LoadShader(KAGE_Graphics_Shader *shader<ecx>, const KAGE_Graphics_VertexAttributeDescriptor *descriptor<edx>, const char* shaderPath);
+// PORT 1.9.7.20: Manager_GL::LoadShader (.12 0x67d3d0: shader<ecx>, descriptor<edx>, path without extension) no longer
+// exists. Shaders are loaded with KAGE_Graphics_ShaderBase::LoadFromFiles (.20 0xa2e3d0), which takes the name, the
+// descriptor and both file paths; see KAGE_Graphics_Shader.zhl.

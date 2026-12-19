@@ -6,8 +6,11 @@ static void Manager::Init();
 "558bec83e4f081ec????????a1????????33c4898424????????56578b3d????????897c24":
 static void Manager::Update(bool unk);
 
-// PORT 1.9.7.20: UNRESOLVED .12 0xa2ac40 -> .20 ?: unmatched
-"558bec6aff68????????64a1????????5083ec0c535657a1????????33c5508d45??64a3????????8ad9":
+// PORT 1.9.7.20: probable .12 0xa2ac40 -> .20 0xa92040: same body (bool in cl: pump the input devices, then the sound
+// manager loop under its critical section). The mod-loading loop calls it with cl=1 in both versions (.12 caller
+// 0x8d91f3, .20 caller 0x9079a7 in the ModManager update loop); in .20 the SteamAPI_RunCallbacks call that came with it
+// is inlined into the callers, so callers have to pump Steam callbacks themselves.
+"558bec6aff68????????64a1000000005083ec185657a1????????33c5508d45f464a30000000084c9740ab9":
 __fastcall void KAGE_EngineUpdate(bool processInput);
 
 // PORT 1.9.7.20: confirmed .12 0x6b2090 -> .20 0x6bd310
@@ -90,7 +93,8 @@ __thiscall void Manager::ResizeWindow(int windowWidth,int windowHeight);
 "558bec83e4f8515356578b7d??85ff":
 __thiscall void Manager::ResizeWindowCallback(int windowWidth,int windowHeight);
 
-// PORT 1.9.7.20: UNRESOLVED .12 0x9e4500 -> .20 ?: unmatched
+// PORT 1.9.7.20: UNRESOLVED .12 0x9e4500 -> .20 ?: gone; 1.9.7.20 switches fullscreen through OptionsConfig::SetFullScreen
+// (.20 0x93af10 -> 0xa331a0). Nothing calls this; Patches/BorderlessFullscreen.cpp re-implements the borderless mode.
 "558bec83ec48a1????????33c58945??538a5d":
 __thiscall void Manager::SetFullscreenRendering(bool value);
 

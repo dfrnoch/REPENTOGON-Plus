@@ -16934,78 +16934,22 @@
    "pattern20": "b9(????????)56ffd285f6"
   },
   {
+   "grade": "probable",
+   "va12": "0xa4c840",
+   "va20": "0xa89aa0",
+   "evidence": [
+    "vtable slot 12 of every concrete image class (ImagePng 0xbc5388, ImageJpg 0xbc53ec, ImageBmp 0xbc5534, ImagePcx 0xbc5600, ImagePlatform 0xbc5664, ImageRGBA 0xbc56c8, PlatformImage, PlatformRenderTarget, RenderTargetBase)",
+    "glReadPixels(x, y, w, h, GL_RGBA, GL_UNSIGNED_BYTE, buffer), ret 0x14"
+   ],
+   "pattern20": "558bec6aff68????????64a1000000005083ec085356a1????????33c5508d45f464a3000000008b514485d2750d8b4140",
    "file": "KAGE_Graphics_Image.zhl",
    "index": 0,
-   "name": "KAGE_Graphics_ImageBase::Render",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e2170",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "name": "KAGE_Graphics_ImageBase::GetTexelRegion",
+   "kind": "function"
   },
   {
    "file": "KAGE_Graphics_Image.zhl",
    "index": 1,
-   "name": "KAGE_Graphics_ImageBase::Render",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e2150",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "KAGE_Graphics_Image.zhl",
-   "index": 2,
-   "name": "KAGE_Graphics_ImageBase::SetVertexFormat",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e2210",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "KAGE_Graphics_Image.zhl",
-   "index": 3,
-   "name": "KAGE_Graphics_ImageBase::GetTexelRegion",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0xa4c840",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "KAGE_Graphics_Image.zhl",
-   "index": 4,
-   "name": "KAGE_Graphics_ImageBase::apply_image",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e2d20",
-   "va20": null,
-   "evidence": [],
-   "abi_diff": [
-    "ret [0]->[20]",
-    "regs ['ecx']->[]"
-   ],
-   "pattern20": null
-  },
-  {
-   "file": "KAGE_Graphics_Image.zhl",
-   "index": 5,
-   "name": "KAGE_Graphics_ImageBase::get_batch",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e2ec0",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
-  },
-  {
-   "file": "KAGE_Graphics_Image.zhl",
-   "index": 6,
    "name": "g_VertexAttributeDescriptor_Position",
    "kind": "reference",
    "grade": "probable",
@@ -17100,34 +17044,65 @@
    "pattern20": "568bf151c746??????????c746"
   },
   {
+   "grade": "probable",
+   "va12": "0x9e4170",
+   "va20": "0xa32c60",
+   "evidence": [
+    "callgraph: HUD_Message::UpdateTextImage .12 0x831ad0 -> Present 0x9e4170, .20 0x849e40 -> 0xa32c60(1)",
+    "body: flush 0xa2d4f0, reset depth/blend, glfw swap of manager+0xbc"
+   ],
+   "abi_diff": [
+    "ret [0]->[4] (new bool swapBuffers)"
+   ],
+   "pattern20": "538bdc83ec0883e4f883c404558b6b04896c24048bec83ec0856578bf1518975fce8????????c7461c000080bf",
    "file": "KAGE_Graphics_Manager.zhl",
    "index": 2,
-   "name": "KAGE_Graphics_Manager::Present",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e4170",
-   "va20": null,
-   "evidence": [
-    "locality"
-   ],
-   "pattern20": null
+   "name": "KAGE_Graphics_Manager::PresentEx",
+   "kind": "function"
   },
   {
+   "grade": "probable",
+   "va12": "0x9e4140",
+   "va20": "0xa2cbf0",
+   "evidence": [
+    "vtable: ManagerOpenGL 0xba6e88 slot 5, between Clear (slot 4) and SetCurrentRenderTarget (slot 6)",
+    "body: same as Present without the swap"
+   ],
+   "pattern20": "5657518bf1e8????????c7461c000080bfc7462000000000",
    "file": "KAGE_Graphics_Manager.zhl",
    "index": 3,
    "name": "KAGE_Graphics_Manager::PresentWithoutSwap",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e4140",
-   "va20": null,
+   "kind": "function"
+  },
+  {
+   "grade": "probable",
+   "va12": null,
+   "va20": "0xa2d4f0",
    "evidence": [
-    "manual: manual review: the vtable-slot candidate 0xa2cee0 is a one-field setter, not PresentWithoutSwap; KAGE Graphics Manager vtable was reordered (32 -> 33 slots)"
+    "new in .20: first call of both Present variants; walks manager+0x80..+0x84"
    ],
-   "pattern20": null
+   "pattern20": "558bec6aff68????????64a1000000005083ec30535657a1????????33c5508d45f464a3000000008bd9895ddc",
+   "file": "KAGE_Graphics_Manager.zhl",
+   "index": 4,
+   "name": "KAGE_Graphics_Manager::FlushBatches",
+   "kind": "function"
+  },
+  {
+   "grade": "probable",
+   "va12": null,
+   "va20": "0xa2dc60",
+   "evidence": [
+    "new in .20: g_CurrentShader = shader manager lookup of \"KAGE_ColorTextureShader\"; called by both Present variants and AnimationLayer::RenderFrame"
+   ],
+   "pattern20": "558bec83ec1056b9????????e8????????8bf0b9????????8d45fc8975fc50",
+   "file": "KAGE_Graphics_Manager.zhl",
+   "index": 5,
+   "name": "KAGE_Graphics_Manager::ResetShader",
+   "kind": "function"
   },
   {
    "file": "KAGE_Graphics_Manager.zhl",
-   "index": 4,
+   "index": 6,
    "name": "Rendering::PushCurrentRenderTarget",
    "kind": "function",
    "grade": "probable",
@@ -17140,7 +17115,7 @@
   },
   {
    "file": "KAGE_Graphics_Manager.zhl",
-   "index": 5,
+   "index": 7,
    "name": "Rendering::RestorePreviousRenderTarget",
    "kind": "function",
    "grade": "probable",
@@ -17153,7 +17128,7 @@
   },
   {
    "file": "KAGE_Graphics_Manager.zhl",
-   "index": 6,
+   "index": 8,
    "name": "g_KAGE_Graphics_Manager",
    "kind": "reference",
    "grade": "confirmed",
@@ -17168,7 +17143,7 @@
   },
   {
    "file": "KAGE_Graphics_Manager.zhl",
-   "index": 7,
+   "index": 9,
    "name": "g_OrthographicWidth",
    "kind": "reference",
    "grade": "confirmed",
@@ -17183,7 +17158,7 @@
   },
   {
    "file": "KAGE_Graphics_Manager.zhl",
-   "index": 8,
+   "index": 10,
    "name": "g_OrthographicHeight",
    "kind": "reference",
    "grade": "confirmed",
@@ -17195,17 +17170,6 @@
     "votes 3/3"
    ],
    "pattern20": "f30f1035(????????)0f28ea"
-  },
-  {
-   "file": "KAGE_Graphics_Manager_GL.zhl",
-   "index": 0,
-   "name": "KAGE_Graphics_Manager_GL::LoadShader",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x67d3d0",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
   },
   {
    "file": "KAGE_Graphics_Shader.zhl",
@@ -17223,19 +17187,20 @@
    "pattern20": "a3(????????)660f5ac057"
   },
   {
-   "file": "KAGE_Graphics_Shader.zhl",
-   "index": 1,
-   "name": "g_AllShaders",
-   "kind": "reference",
    "grade": "confirmed",
    "global12": "0xaacab0",
-   "global20": "0xc9f0ec",
-   "site20": "0x84dd9b",
+   "global20": "0xc9f0e8",
+   "site20": "0x6890b0",
    "capture_is_address": true,
    "evidence": [
-    "votes 2/2"
+    "shader selector 0x6890b0: imul ecx,0x54; add ecx,0xc9f0e8",
+    "shader set-up 0x686eb0 initializes 20 Shader objects at 0xc9f0e8 + i*0x54 (old site 0x84dd9b tested shader 0's flags at 0xc9f0ec)"
    ],
-   "pattern20": "f605(????????)010f4405"
+   "pattern20": "6bc95481c1(????????)7411f6410401",
+   "file": "KAGE_Graphics_Shader.zhl",
+   "index": 1,
+   "name": "g_VanillaShaders",
+   "kind": "reference"
   },
   {
    "file": "KAGE_Graphics_Shader.zhl",
@@ -17253,45 +17218,32 @@
    "pattern20": "c701(????????)c741??????????c3cccccccccccccc"
   },
   {
-   "file": "KAGE_Graphics_Vertex.zhl",
-   "index": 0,
-   "name": "g_ColorOffset_VertexAttributes",
-   "kind": "reference",
-   "grade": "unresolved",
-   "global12": "0xb88760",
-   "global20": null,
-   "site20": null,
-   "capture_is_address": true,
+   "grade": "probable",
+   "va12": null,
+   "va20": "0xa2e3d0",
    "evidence": [
-    "no .20 array with ColorizeIn/ColorOffsetIn/PixelationAmount/ClipPlane; nearest is 0xc213e8 {Position, Color, TexCoord, Colorize, ColorOffset}, a different layout"
+    "new in .20 (replaces Manager_GL::LoadShader): strings \"Failed to load vertex shader '%s'\" / \"Failed to load pixel shader '%s'\", calls Initialize 0xa2e230",
+    "shader set-up 0x686eb0 calls it with ecx=0xc9f0e8 and the coloroffset paths"
    ],
-   "pattern20": null
+   "pattern20": "558bec6aff68????????64a1000000005083ec1c535657a1????????33c5508d45f464a300000000894de88b5d10",
+   "file": "KAGE_Graphics_Shader.zhl",
+   "index": 3,
+   "name": "KAGE_Graphics_ShaderBase::LoadFromFiles",
+   "kind": "function"
   },
   {
-   "file": "KAGE_Graphics_Vertex.zhl",
-   "index": 1,
-   "name": "g_ColorOffset_Champion_VertexAttributes",
-   "kind": "reference",
-   "grade": "unresolved",
-   "global12": "0xb88620",
-   "global20": null,
-   "site20": null,
-   "capture_is_address": true,
+   "grade": "probable",
+   "va12": null,
+   "va20": "0xa2e7c0",
    "evidence": [
-    "no .20 array with ChampionColorIn; shader inputs were reworked"
+    "new in .20: .20 0x689ec0 sets Colorize/ColorOffset/TextureSize/PixelationAmount/ClipPlane on g_CurrentShader through it",
+    "strings \"Unknown shader uniform type '%d' specified\""
    ],
-   "pattern20": null
-  },
-  {
-   "file": "KAGE_Graphics_Vertex.zhl",
-   "index": 2,
-   "name": "KAGE_Graphics_GraphicsBufferObject::Allocate",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0x9e19c0",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "pattern20": "538bdc83ec0883e4f883c404558b6b04896c24048bec6aff68????????64a100000000505383ec285657a1????????33c5508d45f464a3000000008bf9897dec51ff7308e8",
+   "file": "KAGE_Graphics_Shader.zhl",
+   "index": 4,
+   "name": "KAGE_Graphics_ShaderBase::SetUniform",
+   "kind": "function"
   },
   {
    "file": "LayerState.zhl",
@@ -20072,15 +20024,18 @@
    "pattern20": "558bec83e4f081ec????????a1????????33c4898424????????56578b3d????????897c24"
   },
   {
+   "grade": "probable",
+   "va12": "0xa2ac40",
+   "va20": "0xa92040",
+   "evidence": [
+    "callgraph: mod-manager update loop calls it with cl=1 (.12 0x8d91f3, .20 0x9079a7)",
+    "body: input pump then sound manager loop under a critical section, as in .12"
+   ],
+   "pattern20": "558bec6aff68????????64a1000000005083ec185657a1????????33c5508d45f464a30000000084c9740ab9",
    "file": "Manager.zhl",
    "index": 2,
    "name": "KAGE_EngineUpdate",
-   "kind": "function",
-   "grade": "unresolved",
-   "va12": "0xa2ac40",
-   "va20": null,
-   "evidence": [],
-   "pattern20": null
+   "kind": "function"
   },
   {
    "file": "Manager.zhl",
@@ -26533,4 +26488,4 @@
    "pattern20": null
   }
  ]
-}
+}

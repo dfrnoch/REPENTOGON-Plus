@@ -5,10 +5,6 @@ struct KAGE_Graphics_ImageBase_VertexAttributeDescriptor {
 
 // this is actually ImagePlatformBase, this is not a problem as every image in the game is an ImagePlatformBase
 struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
-    // PORT 1.9.7.20: UNRESOLVED. The KAGE image classes were rewritten: the ImageBase vtable has 24 slots (.20 0xba63ac, was 36),
-    // the eight Render overloads and the GetWidth/GetHeight/GetPaddedWidth/GetPaddedHeight getters are no longer virtual
-    // (no getters in the .20 ImagePng/ImagePcx/ImageRGBA vtables), and Free (scalar deleting destructor, ImagePng object size 0x68)
-    // is slot 13 of ImagePng 0xbc5388. The slot list below is the 1.9.7.12 layout: pure calls through it are wrong in 1.9.7.20.
     {{
 	// PORT 1.9.7.20 (integration): GetWidth/GetHeight/GetPaddedWidth/GetPaddedHeight are no longer virtual in 1.9.7.20.
 	// Width/height are the fields at +0x10/+0x14 (bounds checks of ImagePng GetTexel .20 0xa89a40); the padded size
@@ -17,16 +13,56 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
 	inline int GetHeight() { return *(int*)((char*)this + 0x14); }
 	inline int GetPaddedWidth() { return *(int*)((char*)this + 0x18); }
 	inline int GetPaddedHeight() { return *(int*)((char*)this + 0x1c); }
+
+	// PORT 1.9.7.20: the name is a plain char* at +0x40 (CreateProceduralImage_Internal .20 0xa2b8b0 stores the name
+	// there); +0x44 is an optional override. GetTexelRegion .20 0xa89aa0 logs [+0x44] ?: [+0x40] ?: "unknown".
+	inline const char* GetName() {
+		const char* alt = *(const char**)((char*)this + 0x44);
+		const char* name = *(const char**)((char*)this + 0x40);
+		return alt ? alt : (name ? name : "");
+	}
+
+	// PORT 1.9.7.20: quads are submitted with RenderQuads (vtable slot 4). Its inputs are 1.9.7.20 structs:
+	//   source quad 0x24 bytes: the 4 corners + a byte at +0x20 that is 1 when the corners are in pixels
+	//     (RenderBatch::AddQuads .20 0xa871a0 then divides them by the image width/height);
+	//   destination quad 0x70 bytes: the 4 corners + one KColor (0x14) per corner, copied as 0x1c dwords by
+	//     .20 0xa2a900; corner order top-left, top-right, bottom-left, bottom-right.
+	// The render batch is chosen from the image, the blend mode and g_CurrentShader; only POSITION/COLOR/TEX_COORD
+	// are written, the returned vertex data (4 vertices per quad, stride of the shader's vertex descriptor) is for
+	// the caller to fill the other attributes. nullptr when the quad was culled.
+	struct Quad20Source { Vector corners[4]; uint8_t inPixels; uint8_t pad[3]; };
+	struct Quad20Dest { Vector corners[4]; KColor colors[4]; };
+
+	inline float* Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& colTopLeft, const KColor& colTopRight, const KColor& colBottomLeft, const KColor& colBottomRight) {
+		static_assert(sizeof(Quad20Source) == 0x24 && sizeof(Quad20Dest) == 0x70, "1.9.7.20 quad layout");
+		Quad20Source src;
+		src.corners[0] = source._topLeft; src.corners[1] = source._topRight;
+		src.corners[2] = source._bottomLeft; src.corners[3] = source._bottomRight;
+		src.inPixels = source._coordinateSpace == 0 ? 1 : 0; // SourceQuad::PIXEL == 0
+		src.pad[0] = src.pad[1] = src.pad[2] = 0;
+		Quad20Dest dst;
+		dst.corners[0] = dest._topLeft; dst.corners[1] = dest._topRight;
+		dst.corners[2] = dest._bottomLeft; dst.corners[3] = dest._bottomRight;
+		dst.colors[0] = colTopLeft; dst.colors[1] = colTopRight;
+		dst.colors[2] = colBottomLeft; dst.colors[3] = colBottomRight;
+		return this->RenderQuads(&src, &dst, 1);
+	}
+
+	inline float* Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& color) {
+		return this->Render(source, dest, color, color, color, color);
+	}
     }}
-    // PORT 1.9.7.20 (integration): 1.9.7.20 ImageBase vtable (.20 0xba63ac / ImagePng 0xbc5388), 24 slots. Only Free is called
-    // through it (ReferenceCount_ImageBase::DecrementReference: .12 call [eax+0x60] -> .20 call [eax+0x34], slot 13).
-    // The unresolved signature members that used to sit in the .12 vtable list are declared below the struct.
+    // PORT 1.9.7.20 (integration): 1.9.7.20 ImageBase vtable (.20 0xba63ac / ImagePng 0xbc5388), 24 slots.
+    // Free (slot 13): ReferenceCount_ImageBase::DecrementReference .12 call [eax+0x60] -> .20 call [eax+0x34].
+    // RenderQuads (slot 4, .20 0xa2c340, ret 0xc): calls the batch getter .20 0xa2d250 and RenderBatch::AddQuads
+    // .20 0xa871a0 (sources stride 0x24, destinations stride 0x70, count); slots 5-8 (the Render overloads) build
+    // one destination quad and call slot 4 with count 1 (e.g. .20 0xa2c290: call [eax+0x10] with 1).
     __vtable {
 		skip; // 0 IsLoaded
 		skip; // 1 IsProcedural
 		skip; // 2
 		skip; // 3
-		skip; // 4
+		pure float* RenderQuads(const void* sources, const void* destinations, unsigned int count); // 4
 		skip; // 5
 		skip; // 6
 		skip; // 7
@@ -34,7 +70,7 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
 		skip; // 9
 		skip; // 10
 		skip; // 11
-		skip; // 12
+		skip; // 12 GetTexelRegion (see the signature below)
 		pure void Free(unsigned int flags); // 13
 		skip; // 14
 		skip; // 15
@@ -49,49 +85,21 @@ struct KAGE_Graphics_ImageBase depends (SourceQuad, DestinationQuad, KColor) {
     };
 
 	// PORT 1.9.7.20 (integration): the image classes were rewritten. The flags moved to +0x8 (IsLoaded/IsProcedural, .12 0x9e1e40
-	// [ecx+0x10]&1 -> .20 0xa2bd50 [ecx+0x8]&1); width/height are at +0x10/+0x14 (see GetWidth above). The other fields keep
-	// their .12 offsets under a _v12 prefix (the generator needs the types declared); they are NOT valid in 1.9.7.20.
+	// [ecx+0x10]&1 -> .20 0xa2bd50 [ecx+0x8]&1); width/height are at +0x10/+0x14 (see GetWidth above). The .12 vertex format,
+	// batch and filter fields have no 1.9.7.20 counterpart (batches are chosen per draw from g_CurrentShader).
 	uint32_t _flags : 0x8;
-	uint32_t _v12_predefinedShader : 0x20;
-	uint32_t _v12_minFilterMode : 0x24;
-	uint32_t _v12_magFilterMode : 0x28;
-	uint32_t _v12_wrapSMode : 0x2c;
-	uint32_t _v12_wrapTMode : 0x30;
-	uint8_t* _v12_vertexFormat : 0x34;
-	uint8_t _v12_numVertexAttributes : 0x38;
-	uint16_t _v12_vertexFormatStride : 0x3a;
-	char* _v12_name : 0x3c;
-	vector_RenderBatchPtr _v12_renderBatches : 0x40;
-	KAGE_Graphics_RenderBatch* _v12_lastRenderBatch : 0x4c;
-	vector_RenderBatchPtr _v12_reusableTransparentRenderBatches : 0x50;
-	KAGE_Graphics_RenderBatch* _v12_lastTransparentRenderBatch : 0x5c;
-} : 0x80;
+	char* _name : 0x40;
+	// PORT 1.9.7.20: the batches holding this image's queued quads (RenderQuads .20 0xa2c340 appends to [ebx+0x4c..0x54],
+	// FlushBatches .20 0xa2d4f0 empties it). The batches use the 1.9.7.20 RenderBatch layout, not KAGE_Graphics_RenderBatch.
+	vector_RenderBatchPtr _renderBatches : 0x4c;
+} : 0x68;
 
-// PORT 1.9.7.20 (integration): the .12 vtable members below are unresolved in 1.9.7.20 (calls are guarded, hooks skipped).
-// PORT 1.9.7.20: UNRESOLVED .12 0x9e2170 -> .20 ?: unmatched
-"558bec83ec248b4508568bf10f1000":
-__thiscall float* KAGE_Graphics_ImageBase::Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& colTopLeft, const KColor& colTopRight, const KColor& colBottomLeft, const KColor& colBottomRight);
-
-// PORT 1.9.7.20: UNRESOLVED .12 0x9e2150 -> .20 ?: unmatched
-"558bec8b45108b1150505050ff750cff7508ff5208":
-__thiscall float* KAGE_Graphics_ImageBase::Render(const SourceQuad& source, const DestinationQuad& dest, const KColor& color);
-
-// PORT 1.9.7.20: UNRESOLVED .12 0x9e2210 -> .20 ?: unmatched
-"558bec83e4f883ec1c8b55":
-__thiscall void KAGE_Graphics_ImageBase::SetVertexFormat(const KAGE_Graphics_ImageBase_VertexAttributeDescriptor& vertexFormat);
-
-// PORT 1.9.7.20: UNRESOLVED .12 0xa4c840 -> .20 ?: unmatched
-"558bec51a0":
+// PORT 1.9.7.20: probable .12 0xa4c840 -> .20 0xa89aa0: GetTexelRegion of every concrete image class (vtable slot 12 of
+// ImagePng 0xbc5388, ImageJpg, ImageBmp, ImagePcx, ImagePlatform, ImageRGBA, PlatformImage, PlatformRenderTarget and
+// RenderTargetBase; the ImageBase slot only logs "GetTexelRegion not implemented."). Binds the image and reads it with
+// glReadPixels(x, y, w, h, GL_RGBA, GL_UNSIGNED_BYTE, buffer); ret 0x14. Called directly, so it can be hooked.
+"558bec6aff68????????64a1000000005083ec085356a1????????33c5508d45f464a3000000008b514485d2750d8b4140":
 __thiscall void KAGE_Graphics_ImageBase::GetTexelRegion(int x, int y, uint32_t width, uint32_t height, void* buffer);
-
-// PORT 1.9.7.20: UNRESOLVED .12 0x9e2d20 -> .20 0xa2c3e0: unresolved
-"558bec83ec2c57":
-__thiscall void KAGE_Graphics_ImageBase::apply_image();
-
-
-// PORT 1.9.7.20: UNRESOLVED .12 0x9e2ec0 -> .20 ?: unmatched; old pattern hit 2 place(s) in .20 and was made unmatchable
-"0f0b0f0b0f0b0f0b538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec385657a1????????33c5508d45??64a3????????8bf18975":
-__thiscall KAGE_Graphics_RenderBatch* KAGE_Graphics_ImageBase::get_batch(bool isTransparent);
 
 struct KAGE_Graphics_ImagePNG : public KAGE_Graphics_ImageBase {
 
@@ -109,7 +117,7 @@ struct KAGE_Graphics_ImagePCX : public KAGE_Graphics_ImageBase {
 "68(????????)68????????c745d425010000":
 reference KAGE_Graphics_ImageBase_VertexAttributeDescriptor g_VertexAttributeDescriptor_Position;
 
-/* For convenience's sake:
+/* The 1.9.7.12 vtable (36 slots), for reference:
 		skip; // IsLoaded
 		skip; // IsProcedural
 		skip; // Render

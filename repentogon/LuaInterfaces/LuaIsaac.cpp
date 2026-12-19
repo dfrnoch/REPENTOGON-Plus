@@ -424,7 +424,10 @@ MOD_EXPORT void L_Isaac_TriggerWindowResize()
 		return;
 	}
 	struct Finder { HWND hwnd = nullptr; } finder;
-	EnumWindows([](HWND hwnd, LPARAM lp) -> BOOL {
+	if (_GLFWwindow* window = g_KAGE_Graphics_Manager._window) {
+		finder.hwnd = (HWND)window->HWND; // GLFW window at manager+0xbc, see KAGE_Graphics_Manager.zhl
+	}
+	if (!finder.hwnd) EnumWindows([](HWND hwnd, LPARAM lp) -> BOOL {
 		DWORD pid = 0;
 		GetWindowThreadProcessId(hwnd, &pid);
 		char cls[32] = {};

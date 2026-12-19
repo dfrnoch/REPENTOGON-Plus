@@ -2,14 +2,26 @@
 "a3(????????)660f5ac057":
 reference KAGE_Graphics_Shader* g_CurrentShader;
 
-// PORT 1.9.7.20: confirmed global .12 0xaacab0 -> .20 0xc9f0ec (site 0x84dd9b)
-"f605(????????)010f4405":
-reference KAGE_Graphics_Shader* g_AllShaders;
- 
+// PORT 1.9.7.20: confirmed global .12 0xaacab0 -> .20 0xc9f0e8 (site 0x6890b0): the .12 table of shader pointers became
+// an array of 20 Shader objects (stride 0x54) in a new order. The shader selector .20 0x6890b0 does
+// imul ecx,ecx,0x54; add ecx,0xc9f0e8 and sets g_CurrentShader when the shader is initialized; the shader set-up
+// .20 0x686eb0 loads them in order: coloroffset, coloroffset_attr, coloroffset_dogma, coloroffset_gold,
+// coloroffset_champion, pixelation, bloom, colormod, colorcorrection, hq4x, oldtv, shockwave, hallucination,
+// background, water_overlay, dizzy, heat_wave, mirror, water, water_v2. Use ShaderUtils::GetVanillaShader to index
+// it with a (1.9.7.12 ordered) ShaderType.
+"6bc95481c1(????????)7411f6410401":
+reference KAGE_Graphics_Shader g_VanillaShaders;
+
 // PORT 1.9.7.20: confirmed global .12 0xb33410 -> .20 0xba7930 (site 0xa3e49a)
 "c701(????????)c741??????????c3cccccccccccccc":
 reference void* KAGE_Graphics_Shader_vftable;
 
+// PORT 1.9.7.20: KAGE::Graphics::Shader is 0x54 bytes in 1.9.7.20 (constructor .20 0xa3e440, deleting destructor
+// .20 0xa3e4b0 frees 0x54). Fields: +0x4 flags (bit 0 = initialized, set by Initialize .20 0xa2e230), +0x8 name (copied),
+// +0xc vertex attribute descriptor (copied) and +0x10 its length, +0x14 name of the projection matrix uniform
+// (null: "ProjectionMatrix", vtable slot 4; ModManager::LoadShaders .20 0x900120 sets "Transform" for mod shaders),
+// +0x18 eight texture uniform names (null: "Texture%d", slot 5), +0x38 uniform list, +0x44 uniform state,
+// +0x50 GL program (-1 until compiled; Shader::Shutdown .20 0xa3e510 deletes it).
 struct KAGE_Graphics_ShaderBase {
     {{
     // ShaderBase has pure methods and so it should not be instantiable
@@ -34,9 +46,25 @@ struct KAGE_Graphics_ShaderBase {
 
     void* _vtable : 0x0;
     bool _initialized : 0x4;
-    KAGE_Graphics_VertexAttributeDescriptor* _vertexAttributes : 0x8;
-    uint32_t _numVertexAttributes : 0xc;
-} : 0x28;
+    char* _name : 0x8;
+    KAGE_Graphics_VertexAttributeDescriptor* _vertexAttributes : 0xc;
+    uint32_t _numVertexAttributes : 0x10;
+    const char* _projectionUniformName : 0x14;
+
+    // PORT 1.9.7.20: probable .20 0xa2e3d0 (new; replaces Manager_GL::LoadShader .12 0x67d3d0, which took one path and
+    // appended .vs/.fs): reads both files through the file manager (.20 0xc5ff60) and calls Initialize. Returns false
+    // after logging "Failed to load vertex/pixel shader" or when compiling fails. The shader set-up .20 0x686eb0 calls it
+    // with ecx = &g_VanillaShaders[0] and (name, descriptor, "resources/shaders/basic_colored_textured.vs", "...coloroffset.fs").
+    "558bec6aff68????????64a1000000005083ec1c535657a1????????33c5508d45f464a300000000894de88b5d10":
+    bool LoadFromFiles(const char* name, const KAGE_Graphics_VertexAttributeDescriptor* descriptor, const char* vertexPath, const char* fragmentPath);
+
+    // PORT 1.9.7.20: probable .20 0xa2e7c0 (new): stores a uniform value in the shader's uniform state; batches keep the
+    // state they were created with, so uniforms work per draw like the .12 per-vertex attributes did. Type 8 float,
+    // 9 vec2, 10 vec3, 11 vec4, 0x1c mat4. The 4th argument is unused (callers push ecx). The ColorOffset uniforms are set
+    // this way by .20 0x689ec0 (Colorize 11, ColorOffset 10, TextureSize 9, PixelationAmount 8, ClipPlane 10).
+    "538bdc83ec0883e4f883c404558b6b04896c24048bec6aff68????????64a100000000505383ec285657a1????????33c5508d45f464a3000000008bf9897dec51ff7308e8":
+    void SetUniform(const char* name, int type, const void* value, int unused);
+} : 0x50;
 
 struct KAGE_Graphics_Shader : public KAGE_Graphics_ShaderBase {
     {{
@@ -65,5 +93,5 @@ struct KAGE_Graphics_Shader : public KAGE_Graphics_ShaderBase {
 
         inline int GetShaderId() { return this->_glProgram; }
     }}
-    unsigned int _glProgram : 0x28;
-} : 0x2c;
+    unsigned int _glProgram : 0x50;
+} : 0x54;

@@ -68,6 +68,19 @@ namespace LoadingScreen {
 		}
 	}
 
+	// PORT 1.9.7.20: KAGE_EngineUpdate no longer runs the Steam callbacks; the game's own loop calls
+	// SteamAPI_RunCallbacks next to it (.20 0x90799f), so do the same.
+	static void PumpSteamCallbacks() {
+		using RunCallbacks = void(__cdecl*)();
+		static RunCallbacks runCallbacks = []() -> RunCallbacks {
+			HMODULE steam = GetModuleHandleA("steam_api.dll");
+			return steam ? (RunCallbacks)GetProcAddress(steam, "SteamAPI_RunCallbacks") : nullptr;
+		}();
+		if (runCallbacks) {
+			runCallbacks();
+		}
+	}
+
 	static void StartAnimation(ModManager* modManager) {
 		ANM2* sprite = &modManager->_updateSprite;
 		if (!sprite->_loaded) {
@@ -80,9 +93,9 @@ namespace LoadingScreen {
 	}
 
 	static bool RunWithLoadingScreen(const std::function<void()>& work) {
-		// PORT 1.9.7.20: the animated loading screen pumps KAGE_EngineUpdate on the main thread while mods load on a
-		// worker GL context, and relies on the GetTexelRegion hook to keep texture reads on the main thread. Both are
-		// unresolved in 1.9.7.20, so mods load synchronously (as without the loading screen).
+		// The animated loading screen pumps KAGE_EngineUpdate on the main thread while mods load on a worker GL context,
+		// and relies on the GetTexelRegion hook to keep texture reads on the main thread. Without either, mods load
+		// synchronously (as without the loading screen).
 		if (!ZHL_RESOLVED("KAGE_EngineUpdate", "the mod loading screen") ||
 			!ZHL_RESOLVED("KAGE_Graphics_ImageBase::GetTexelRegion", "the mod loading screen")) {
 			return false;
@@ -123,6 +136,7 @@ namespace LoadingScreen {
 			const Clock::time_point frameStart = Clock::now();
 
 			KAGE_EngineUpdate(true);
+			PumpSteamCallbacks();
 			if ((++frame & 1) == 0) {
 				modManager->_updateSprite.Update();
 			}
@@ -138,8 +152,11 @@ namespace LoadingScreen {
 		modManager->_updatingMods = false;
 		active = false;
 
-		g_KAGE_Graphics_Manager._boundImage = nullptr;
-		g_KAGE_Graphics_Manager._shader = nullptr;
+		// The worker context bound textures and shaders through the shared engine state; make the main context bind
+		// them again. PORT 1.9.7.20: the bound-image cache is per texture unit (manager+0x48) and the .12 manager
+		// shader field became g_CurrentShader, which ResetShader (.20 0xa2dc60) sets back to the default shader.
+		g_KAGE_Graphics_Manager.InvalidateBoundImages();
+		KAGE_Graphics_Manager::ResetShader(0);
 		return true;
 	}
 

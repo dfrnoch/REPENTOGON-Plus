@@ -28,10 +28,16 @@
  *  invalidating the last batch.
 */
 
-// 1.9.7.20: DISABLED, unported: KAGE's image batching was rewritten after 1.9.7.12 (new KAGE::Graphics::RenderBatch
-// class with a vtable, batches tracked in a global pool/tree + a per-image batch list; see the batch getter @ 0xa2d250).
-// ImageBase::begin_quad_batch / get_batch, the per-image _lastTransparentRenderBatch invalidation and the
-// _reusableTransparentRenderBatches pop_back that these two patches fix no longer exist in that form.
+// PORT 1.9.7.20: both batch fixes are obsolete. 1.9.7.20 rewrote image batching (KAGE::Graphics::RenderBatch, vtable
+// .20 0xbc5868, 0x44 bytes):
+//  - there is no per-image last transparent batch any more. The batch getter (.20 0xa2d250) reuses only the single
+//    global current batch (.20 0xc9f9e4) and only when the compatibility check (.20 0xa870b0) matches the image, the
+//    blend mode, g_CurrentShader and its uniform state; otherwise it takes a batch from the pool and re-initializes it
+//    (.20 0xa86e90) for the current shader. The wrong-invalidation case this file patched cannot happen.
+//  - vertex memory is requested in bytes from the batch's buffer object (RenderBatch::AddQuads .20 0xa871a0 asks for
+//    quads * stride * 4, the stride coming from the batch's shader), so a reused batch can no longer have an element
+//    size that does not match the shader's vertex stride (the heap corruption the second patch fixed).
+// The .12 patch code is kept below for reference.
 #if 0
 static void patch_invalidate_last_transparent_render_batch()
 {
@@ -119,7 +125,7 @@ static void patch_try_find_reusable_transparent_batch()
 
     sASMPatcher.PatchAt((void*)addr, &patch);
 }
-#endif // 1.9.7.20: DISABLED (see above)
+#endif // 1.9.7.20: obsolete (see above)
 
 #pragma endregion
 
@@ -232,7 +238,7 @@ HOOK_METHOD(KAGE_ReferenceCount_ImageBase, DecrementReference, () -> bool) {
 
 void ImagePatches::ApplyPatches()
 {
-    // 1.9.7.20: DISABLED, unported (image batching rewritten, see above)
+    // 1.9.7.20: obsolete, the 1.9.7.20 batching has neither problem (see above)
     // patch_invalidate_last_transparent_render_batch();
     // patch_try_find_reusable_transparent_batch();
 }
