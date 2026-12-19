@@ -174,6 +174,19 @@ def main():
                 addr = e.get('va20') or e.get('global20') or '-'
                 print('%-10s %-10s %-4s %-60s %-12s %s' % (e['kind'], grade, 'ok' if ok else 'FAIL', e['name'], addr,
                                                           '; '.join(map(str, e.get('evidence', [])))[:120]))
+    # Two different .12 functions ported to the same .20 address: one of them is wrong (aliases, i.e. names that
+    # already shared one .12 address, are fine). Found the hard way: PostFamiliarRender had been mapped onto
+    # PostKnifeRender, so MC_POST_FAMILIAR_RENDER received knives.
+    by20 = collections.defaultdict(set)
+    for e in data['entries']:
+        if e['kind'] == 'function' and e.get('va20') and e.get('va12') and e['grade'] != 'unresolved':
+            by20[e['va20']].add((e['va12'], e['name']))
+    collisions = 0
+    for va20, s in sorted(by20.items()):
+        if len({v12 for v12, _ in s}) > 1:
+            collisions += 1
+            problems.append('%s is the port target of different .12 functions: %s'
+                            % (va20, ', '.join('%s (.12 %s)' % (n, v) for v, n in sorted(s))))
     nsig = sum(len(v) for v in sigs.values())
     asm = asm_patterns(os.path.join(a.zhl, 'ASM.zhl'))
     asm_count = collections.Counter()
@@ -196,6 +209,7 @@ def main():
     ported = sum(v for (k, g, o), v in tally.items() if g != 'unresolved')
     ported_ok = sum(v for (k, g, o), v in tally.items() if g != 'unresolved' and o)
     print('ported entries unique and in place: %d / %d' % (ported_ok, ported))
+    print('.20 addresses shared by different .12 functions: %d' % collisions)
     print('ASM.zhl patterns (informational, owned by the patch port): %d unique, %d missing, %d ambiguous'
           % (asm_count['unique'], asm_count['missing'], asm_count['ambiguous']))
     for p in asm_bad:

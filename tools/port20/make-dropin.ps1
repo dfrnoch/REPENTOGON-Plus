@@ -19,12 +19,15 @@ foreach ($p in 'zhlREPENTOGON.pdb', 'libzhl.pdb') { if (Test-Path (Join-Path $Bu
 # REPENTOGON's own data folder
 Copy-Item -Recurse (Join-Path $src 'repentogon\resources-repentogon') (Join-Path $Out 'resources-repentogon')
 
-# Overlay for the game's resources folder. The game's own resources\scripts\main.lua, json.lua and
-# enums.lua must stay the v1.9.7.20 originals (the upstream launcher also keeps the vanilla ones,
-# patched down to .12), so REPENTOGON's legacy copies of main.lua / json.lua are left out.
+# Overlay for the game's resources folder (install.ps1 backs up every game file it overwrites).
+# scripts\main.lua: REPENTOGON's copy replaces the game's, as in upstream releases. It is the vanilla
+#   header (RegisterMod, _RunCallback, ...; identical to v1.9.7.20's) without the vanilla class wrappers,
+#   which REPENTOGON re-implements. With the vanilla v1.9.7.20 main.lua the wrappers run against
+#   REPENTOGON's classes and abort at "BeginClass(HUD)" (main.lua:382: attempt to index local 'META0').
+# scripts\json.lua: the game's v1.9.7.20 copy is kept (REPENTOGON's older copy decodes numbers with load()).
 $res = Join-Path $Out 'resources'
 Copy-Item -Recurse (Join-Path $src 'repentogon\resources') $res
-Remove-Item -Force (Join-Path $res 'scripts\main.lua'), (Join-Path $res 'scripts\json.lua') -ErrorAction SilentlyContinue
+Remove-Item -Force (Join-Path $res 'scripts\json.lua') -ErrorAction SilentlyContinue
 Copy-Item -Recurse (Join-Path $src 'libs\lua-compat-5.3\compat53') (Join-Path $res 'scripts\compat53')
 
 Copy-Item (Join-Path $src 'changelog.txt') (Join-Path $Out 'rgon_changelog.txt')

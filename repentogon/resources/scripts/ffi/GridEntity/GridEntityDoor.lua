@@ -12,20 +12,21 @@ ffi.cdef[[
         int CurrentRoomType;
         int TargetRoomType;
         int Direction;
-        private struct Sprite ExtraSprite;
-        bool ExtraVisible;
-        bool Busted;
-        private bool CanOpenChallengeRoom;
-        padding char;
-        int TargetRoomIndex;
-        int PreviousState;
-        int PreviousVariant;
-        private int BehaviorFlags;
-        private struct StdString OpenAnimationString;
-        private struct StdString CloseAnimationString;
-        private struct StdString LockedAnimationString;
-        private struct StdString OpenLockedAnimationString;
-    };
+        // PORT 1.9.7.20: 0x114 bytes (one more Sprite) were inserted after Direction (0x164); everything from
+        // ExtraSprite on moved by +0x114 (GridEntity_Door::Open reads the flags at 0x3a0, was 0x28c)
+        private struct Sprite ExtraSprite : 0x27c;
+        bool ExtraVisible : 0x390;
+        bool Busted : 0x391;
+        private bool CanOpenChallengeRoom : 0x392;
+        int TargetRoomIndex : 0x394;
+        int PreviousState : 0x398;
+        int PreviousVariant : 0x39c;
+        private int BehaviorFlags : 0x3a0;
+        private struct StdString OpenAnimationString : 0x3a4;
+        private struct StdString CloseAnimationString : 0x3bc;
+        private struct StdString LockedAnimationString : 0x3d4;
+        private struct StdString OpenLockedAnimationString : 0x3ec;
+    } : 0x408;
     typedef struct GridEntityDoor* GridEntityDoorPtr;
 
     void L_GridEntityDoor_Bar(struct GridEntityDoor*);

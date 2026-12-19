@@ -458,7 +458,7 @@ struct Game depends (Level, RoomDescriptor, RoomConfig, BossPool, PlayerManager,
 	ItemOverlay _itemOverlay : 0x1c034;
 	GameOver _gameOver : 0x1d520; // PORT 1.9.7.20: confirmed 0x1d4c8 -> 0x1d520
 	Leaderboard _leaderboard : 0x1d650; // PORT 1.9.7.20: confirmed 0x1d5f8 -> 0x1d650
-	HUD _hud : 0x1da04; // PORT 1.9.7.20: probable 0x1d9ac -> 0x1da04 (directly after _leaderboard, which moved +88; the HUD-internal votes +64 / +56 are +88 plus the -24 / -32 shifts inside HUD)
+	HUD _hud : 0x1da04; // PORT 1.9.7.20: confirmed 0x1d9ac -> 0x1da04 (lea ecx,[game+0x1da04] before HUD::Render / LoadGraphics / ShowFortuneText; directly after _leaderboard, which moved +88; the HUD-internal votes +64 / +56 are +88 plus the -24 / -32 shifts inside HUD)
 	PauseScreen _pauseScreen : 0x23a7c; // PORT 1.9.7.20: confirmed 0x2363c -> 0x23a7c
 	Minimap _minimap : 0x25edc; // PORT 1.9.7.20: confirmed 0x25444 -> 0x25edc
 	int _frameCount : 0x26508; // PORT 1.9.7.20: confirmed 0x25a70 -> 0x26508

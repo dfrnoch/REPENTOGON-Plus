@@ -3,7 +3,7 @@ ffi.cdef [[
         private struct Room* CurrentRoom : 0x18300;
         private struct ItemPool ItemPool : 0x1a740;
         private struct Seeds Seeds : 0x1bb84;
-        private struct HUD HUD : 0x1d9ac; // PORT 1.9.7.20 UNVERIFIED: between _leaderboard (+0x58) and _pauseScreen (+0x440)
+        private struct HUD HUD : 0x1da04; // PORT 1.9.7.20: 0x1d9ac -> 0x1da04 (confirmed: lea ecx,[game+0x1da04] before HUD::Render / LoadGraphics / ShowFortuneText calls)
         int FrameCount : 0x26508; // PORT 1.9.7.20: 0x25a70 -> 0x26508 (exact:confirmed:_frameCount)
         private int TimeCounter : 0x2650c; // PORT 1.9.7.20: 0x25a74 -> 0x2650c (bracket:_frameCount.._screenShakeOffset:+0xa98)
         private int BossRushParTime : 0x26510; // PORT 1.9.7.20: 0x25a78 -> 0x26510 (bracket:_frameCount.._screenShakeOffset:+0xa98)
