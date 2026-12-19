@@ -122,6 +122,23 @@ Definition::Definition(const char* sig) : _sig(sig) { }
 // the game is most likely an unsupported version, so the load is still aborted then.
 static constexpr size_t MAX_TOLERATED_MISSING_DEFINITIONS = 64;
 
+// Short name -> "every definition with that short name resolved". Built once Definition::Init has
+// resolved everything, so Definition::IsResolved is a hash lookup instead of a strcmp over every
+// definition: it sits on hot paths (InputManager queries run it for every Input.Is* call from Lua).
+static std::unordered_map<std::string, bool> s_resolvedByShortName;
+static bool s_resolvedIndexBuilt = false;
+
+static void BuildResolvedIndex(const std::vector<Definition*>& defs)
+{
+	s_resolvedByShortName.clear();
+	for (Definition* definition : defs) {
+		auto [it, inserted] = s_resolvedByShortName.try_emplace(definition->GetShortName(), definition->Resolved());
+		if (!inserted && !definition->Resolved())
+			it->second = false;
+	}
+	s_resolvedIndexBuilt = true;
+}
+
 bool Definition::Init()
 {
 	SigScan::Init();
@@ -156,11 +173,18 @@ bool Definition::Init()
 		}
 	}
 
+	BuildResolvedIndex(Defs());
+
 	return g_missing.size() <= MAX_TOLERATED_MISSING_DEFINITIONS;
 }
 
 bool Definition::IsResolved(const char* shortName)
 {
+	if (s_resolvedIndexBuilt) {
+		auto it = s_resolvedByShortName.find(shortName);
+		return it != s_resolvedByShortName.end() && it->second;
+	}
+
 	bool found = false;
 	for (Definition* definition : Defs()) {
 		if (strcmp(definition->GetShortName(), shortName) == 0) {

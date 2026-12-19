@@ -27,3 +27,12 @@ powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir 
 - After changing any `.zhl` file, run `python tools/port/verify_1.9.7.20.py --exe <unpacked isaac-ng.exe>`; every ported entry must stay unique and in place.
 - Keep save compatibility: this build uses its own `rgon_v20_*` save files. Don't make it write the vanilla or v1.9.7.12 REPENTOGON saves.
 - Test in a copy of the game folder, never by editing a user's install directly.
+- `Definition::IsResolved` / `ZHL_RESOLVED` are fine on hot paths (hash lookup after `Definition::Init`), but prefer caching the result at the call site.
+
+## Profiling
+`repentogon/Patches/PerfMetrics.cpp` is inert unless environment variables are set when the game starts (files are written to the game folder):
+- `REPENTOGON_PERF=1`: `perf_frames.csv` (per frame: `Manager::Update`/`Render` time, gap to the next frame, time in the outermost Lua call) and `perf_callbacks.csv` (cumulative Lua time and calls per callback id, every 300 frames).
+- `REPENTOGON_PERF_SAMPLE=1`: 1 ms main-thread sampler (EIP plus return addresses found on the stack) in `perf_samples.bin`, module bases in `perf_modules.txt`; symbolise with the PDBs.
+- `REPENTOGON_PERF_LUAPROF=1`: LuaJIT's sampling profiler, aggregated stacks per 300 frames in `perf_luaprof.txt`. Ticks that fire in native code are delivered at the next Lua entry, so one-frame stacks there are not Lua time.
+
+To measure frame cost rather than the 60 fps cap, the frame limiter in IsaacMain (v1.9.7.20: `push [ebp-0x524]; call [Sleep]` at 0x946a4e and the spin `ja 0x946ae7` at 0x946b00) can be NOPed in a test process; the game then runs faster than real time and menu input becomes unreliable, so patch it only once a run has started.
