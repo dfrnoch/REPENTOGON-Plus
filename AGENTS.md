@@ -20,6 +20,7 @@ cmake -G "Visual Studio 17 2022" -A Win32 -B build
 cmake --build build --config Release -- /m
 powershell -ExecutionPolicy Bypass -File tools\port20\make-dropin.ps1 -BuildDir build\Release -Out dist\REPENTOGON-dropin
 ```
+For a release, configure with the version, quoted: `cmake ... "-DCMAKE_REPENTOGON_VERSION=2.1.0"`. Unquoted, PowerShell passes `-DCMAKE_REPENTOGON_VERSION=2` and `.1.0` as two arguments and the build gets version "2". The version appears in the window title, and `make-dropin.ps1` writes it into the package's `REPENTOGON.Version` (the title screen label).
 
 ## Rules of thumb
 - **Addresses need evidence.** A signature matching exactly once is not proof: several upstream patterns match the wrong function in v1.9.7.20. Confirm a function by callers/callees, strings, vtable slot or Lua registration, and record the grade in the PORT note.
