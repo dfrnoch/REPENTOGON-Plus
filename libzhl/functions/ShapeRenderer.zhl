@@ -1,6 +1,8 @@
-// PORT 1.9.7.20: probable .12 0x9e88a0 -> .20 0xa37550
+// PORT 1.9.7.20: probable .12 0x9e88a0 -> .20 0xa37550. The .20 function takes the thickness by value: it reads it with
+// movss [ebp+0x18] and its callers push the float itself (e.g. .20 0x431fba: mov [esp], 0x3f800000 before the call at
+// 0x431fea); .12 0x9e88a0 took a pointer. Passing a pointer here drew zero-width (invisible) lines.
 "558bec83e4f88b45??81ec":
-__thiscall int ShapeRenderer::RenderLine(Vector* pos1, Vector* pos2, KColor* col1, KColor* col2, const float &thickness);
+__thiscall int ShapeRenderer::RenderLine(Vector* pos1, Vector* pos2, KColor* col1, KColor* col2, float thickness);
 
 // PORT 1.9.7.20: UNRESOLVED global .12 0xbe743c -> .20 ?: gone: .20 callers of ShapeRenderer::RenderLine no longer load any object into ecx (RenderLine never read ecx even in .12)
 "8b0d(????????)8b55??52f30f101d":
