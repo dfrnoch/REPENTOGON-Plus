@@ -1,3 +1,4 @@
+#include <new>
 #include "IsaacRepentance.h"
 #include "Log.h"
 #include "SigScan.h"
@@ -802,7 +803,10 @@ void EntityList_EL::Untie() {
 		return;
 	}
 
-	Entity** entities = (Entity**)calloc(_size, sizeof(Entity*));
+	// The game frees this buffer with its own allocator (EntityList_EL::Destroy), so it must not come from the CRT heap:
+	// calloc here corrupted the heap whenever Tear Detonator was used. operator new uses the game's allocator (PortAllocator.h).
+	const unsigned int capacity = _size ? _size : 1;
+	Entity** entities = (Entity**)operator new(capacity * sizeof(Entity*), std::nothrow);
 	if (!entities) {
 		ZHL::Log("[CRITICAL] Unable to allocate memory to untie sublist, ignoring\n");
 		return;
@@ -811,6 +815,7 @@ void EntityList_EL::Untie() {
 	_sublist = false;
 	memcpy(entities, _data, _size * sizeof(Entity*));
 	_data = entities;
+	_capacity = capacity;
 }
 
 bool Music::ValidateMusicID(int id, int& max) {
