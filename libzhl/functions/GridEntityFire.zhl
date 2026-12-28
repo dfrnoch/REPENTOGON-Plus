@@ -4,24 +4,24 @@ struct GridEntity_Fire : public GridEntity {
 		skip; // PostInit
 		
 		override
-		// PORT 1.9.7.20: probable .12 0x67aa20 -> .20 0x684f80
+		// PORT 1.9.7.22: probable .12 0x67aa20 -> .20 0x684f80 -> .22 0x689c40
 		"558bec83e4f883ec4856578bf9897c24":
         void Update();
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x67b620 -> .20 0x685710
+		// PORT 1.9.7.22: confirmed .12 0x67b620 -> .20 0x685710 -> .22 0x68a3d0
 		"558bec83e4f883ec145356578d4424??8bf9":
         void Render(Vector& Offset);
 		
 		override
-		// PORT 1.9.7.20: probable .12 0x67b800 -> .20 0x6858f0
+		// PORT 1.9.7.22: probable .12 0x67b800 -> .20 0x6858f0 -> .22 0x68a5b0
 		"558bec83e4f883ec44a1????????33c4894424??8b45":
 		bool Hurt(int damage, EntityRef* source);
 		
 		skip; // Destroy
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x705250 -> .20 0x7110c0
+		// PORT 1.9.7.22: confirmed .12 0x705250 -> .20 0x7110c0 -> .22 0x716710
 		"558bec8b45??c70039000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		

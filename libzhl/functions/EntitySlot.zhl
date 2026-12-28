@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed .12 0x6602a0 -> .20 0x66a6a0
+// PORT 1.9.7.22: confirmed .12 0x6602a0 -> .20 0x66a6a0 -> .22 0x66f250
 "558bec81ec????????a1????????33c58945??53568bd9c745":
 __thiscall void Entity_Slot::CreateDropsFromExplosion();
 
-// PORT 1.9.7.20: confirmed .12 0x6626f0 -> .20 0x66c120
+// PORT 1.9.7.22: confirmed .12 0x6626f0 -> .20 0x66c120 -> .22 0x670cd0
 "558bec83e4f8518b45??535657":
 __thiscall void Entity_Slot::SetPrizeCollectible(int CollectibleType);
 
@@ -17,26 +17,26 @@ struct Entity_Slot depends (ANM2) : public Entity { {{
 }}
     __vtable {
 		override
-		// PORT 1.9.7.20: probable .12 0x659a30 -> .20 0x663cc0
+		// PORT 1.9.7.22: probable .12 0x659a30 -> .20 0x663cc0 -> .22 0x668830
 		"558bec568bf1e8????????f645??0174??6850050000":
 		void Free(unsigned int flags);
 		
         override
-        // PORT 1.9.7.20: confirmed .12 0x659aa0 -> .20 0x663d90
+        // PORT 1.9.7.22: confirmed .12 0x659aa0 -> .20 0x663d90 -> .22 0x668900
         "558beca1????????5356578b80":
         void Init(unsigned int Type, unsigned int Variant, unsigned int SubType, unsigned int Seed);
 		
 		skip; // PreUpdate
 		
         override
-        // PORT 1.9.7.20: confirmed .12 0x65a210 -> .20 0x6644e0
+        // PORT 1.9.7.22: confirmed .12 0x65a210 -> .20 0x6644e0 -> .22 0x669050
         "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????33c08985????????8985":
         void Update();
 		
 		skip; // Interpolate
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6620e0 -> .20 0x66bf90
+		// PORT 1.9.7.22: confirmed .12 0x6620e0 -> .20 0x66bf90 -> .22 0x670b40
 		"558bec56ff75??8bf1e8":
 		void Render(Vector* offset);
 		
@@ -44,7 +44,7 @@ struct Entity_Slot depends (ANM2) : public Entity { {{
 		skip; // PostRender
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x660db0 -> .20 0x66b160
+		// PORT 1.9.7.22: confirmed .12 0x660db0 -> .20 0x66b160 -> .22 0x66fd10
 		"558bec83e4f881ec????????a1????????33c4898424????????538bd95657895c24??8b4b":
 		bool TakeDamage(float Damage, unsigned long long DamageFlags, EntityRef *Source, int DamageCountdown);
 		
@@ -64,7 +64,7 @@ struct Entity_Slot depends (ANM2) : public Entity { {{
 		skip; // GetForwardVector
 
 		override
-        // PORT 1.9.7.20: confirmed .12 0x65f340 -> .20 0x6693a0
+        // PORT 1.9.7.22: confirmed .12 0x65f340 -> .20 0x6693a0 -> .22 0x66df10
         "558bec6aff68????????64a1????????5083ec50535657a1????????33c5508d45??64a3????????8bf9897d":
         bool HandleCollision(Entity *Collider, bool Low);
 		

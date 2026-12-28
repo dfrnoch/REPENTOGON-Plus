@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: probable .12 0x9e5bc0 -> .20 0xa29b70
+// PORT 1.9.7.22: probable .12 0x9e5bc0 -> .20 0xa29b70 -> .22 0xa317d0
 "558bec807d??00f30f1065":
 __thiscall void Vector::Lerp(Vector* other, float t, bool clamp); // PORT 1.9.7.20: signature changed: new bool; when set t is clamped (maxss/minss) before interpolating
 

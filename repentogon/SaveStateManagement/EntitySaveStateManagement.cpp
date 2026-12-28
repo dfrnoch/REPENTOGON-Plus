@@ -2632,13 +2632,13 @@ HOOK_METHOD(GameState, Clear, () -> void)
     super();
 }
 
-HOOK_METHOD(Game, SaveState, (GameState* state) -> void)
+HOOK_METHOD(Game, SaveState, (GameState* state, int unused) -> void)
 {
     ScopedDebugContext context("Game::SaveState");
 
     // ASSUMPTION: It is assumed that the state has already been cleared.
     // This is because SaveState always calls GameState::Clear before saving
-	super(state);
+	super(state, unused);
     
     CollectedStates collection;
     collection.reserve(DEFAULT_COLLECT_RESERVE);

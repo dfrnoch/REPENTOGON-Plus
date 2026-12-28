@@ -1,48 +1,48 @@
-// PORT 1.9.7.20: confirmed .12 0x406620 -> .20 0x40bfa0
+// PORT 1.9.7.22: confirmed .12 0x406620 -> .20 0x40bfa0 -> .22 0x40bfe0
 "558bec83ec085356578bf9897d":
 __thiscall NullFrame* AnimationState::GetNullFrame(const char* nullLayerName);
 
-// PORT 1.9.7.20: confirmed .12 0x4065b0 -> .20 0x40bf30
+// PORT 1.9.7.22: confirmed .12 0x4065b0 -> .20 0x40bf30 -> .22 0x40bf70
 "558bec53568bf1578b4e??85c975??68????????6a10":
 __thiscall NullFrame* AnimationState::GetNullFrameByID(int nullLayerID);
 
-// PORT 1.9.7.20: confirmed .12 0x406710 -> .20 0x40c090
+// PORT 1.9.7.22: confirmed .12 0x406710 -> .20 0x40c090 -> .22 0x40c0d0
 "558bec51538bd95657895dfc837b040075??68????????6a10e8????????83c4088b3333ff8b9e9000000085db74??8bb68c000000837e14108bc672??8b068b4d088a103a1175??84d274??8a50013a510175??83c00283c10284d275??33c0eb??1bc083c80185c074??4783c6183bfb72??32c05f5e5b8be55dc2040085ff78??8bcfb801000000d3e08b4dfc5f5e5b854118":
 __thiscall bool AnimationState::IsEventTriggered(const char* eventName);
 
-// PORT 1.9.7.20: confirmed .12 0x4067b0 -> .20 0x40c130
+// PORT 1.9.7.22: confirmed .12 0x4067b0 -> .20 0x40c130 -> .22 0x40c170
 "558bec51538bd95657895dfc837b040075??68????????6a10e8????????83c4088b3333ff8b9e9000000085db74??8bb68c000000837e14108bc672??8b068b4d088a103a1175??84d274??8a50013a510175??83c00283c10284d275??33c0eb??1bc083c80185c074??4783c6183bfb72??32c05f5e5b8be55dc2040085ff78??8bcfb801000000d3e08b4dfc5f5e5b85411c":
 __thiscall bool AnimationState::WasEventTriggered(const char* eventName);
 
-// PORT 1.9.7.20: confirmed .12 0x406850 -> .20 0x40c1d0
+// PORT 1.9.7.22: confirmed .12 0x406850 -> .20 0x40c1d0 -> .22 0x40c210
 "558bec83ec0c53568bf1578975??837e??00":
 __thiscall int AnimationState::NextEventTrigger(const char* eventName);
 
-// PORT 1.9.7.20: confirmed .12 0x4041a0 -> .20 0x409fd0
+// PORT 1.9.7.22: confirmed .12 0x4041a0 -> .20 0x409fd0 -> .22 0x409fe0
 "558bec83ec0c568bf15783ec08":
 __thiscall void AnimationState::AdvancePosition(int targetFrame);
 
-// PORT 1.9.7.20: confirmed .12 0x404030 -> .20 0x409e60
+// PORT 1.9.7.22: confirmed .12 0x404030 -> .20 0x409e60 -> .22 0x409e70
 "558bec51568b75??0f28ca578bf9f30f114d??8b570485d274??85f678??3b721c":
 __thiscall void AnimationState::AdvanceLayerPosition(int layerID, float targetFrame<xmm2>);
 
-// PORT 1.9.7.20: confirmed .12 0x4040b0 -> .20 0x409ee0
+// PORT 1.9.7.22: confirmed .12 0x4040b0 -> .20 0x409ee0 -> .22 0x409ef0
 "558bec51568b75??0f28ca578bf9f30f114d??8b570485d274??85f678??3b7224":
 __thiscall void AnimationState::AdvanceNullLayerPosition(int nullLayerID, float targetFrame<xmm2>);
 
-// PORT 1.9.7.20: confirmed .12 0x405b30 -> .20 0x40b470
+// PORT 1.9.7.22: confirmed .12 0x405b30 -> .20 0x40b470 -> .22 0x40b4b0
 "568bf1c746??????????c746??????????c746??????????e8":
 __thiscall void AnimationState::Rewind();
 
-// PORT 1.9.7.20: confirmed .12 0x403de0 -> .20 0x409ae0
+// PORT 1.9.7.22: confirmed .12 0x403de0 -> .20 0x409ae0 -> .22 0x409af0
 "558bec6aff68????????64a1????????505657a1????????33c5508d45??64a3????????8bf18b45":
 __thiscall void AnimationState::Reset(AnimationState* right);
 
-// PORT 1.9.7.20: confirmed .12 0x404390 -> .20 0x40a1c0
+// PORT 1.9.7.22: confirmed .12 0x404390 -> .20 0x40a1c0 -> .22 0x40a1d0
 "558bec568b7508578bf985f678??8b073bb0800000007c??68????????6a10e8????????83c40885f678??8b073bb0800000007d??8b47048b74b038":
 __thiscall void AnimationState::SetLayerFrame(int layerID, int frame);
 
-// PORT 1.9.7.20: confirmed .12 0x4042a0 -> .20 0x40a0d0
+// PORT 1.9.7.22: confirmed .12 0x4042a0 -> .20 0x40a0d0 -> .22 0x40a0e0
 "558bec83ec0856578bf9f30f114d":
 __thiscall void AnimationState::SetPosition(float pos<xmm1>);
 
@@ -61,7 +61,7 @@ struct AnimationState depends (AnimationData) { {{
     inline void Stop() { if (this->_animData != nullptr) this->_isPlaying = false; }
 }}
     
-    // PORT 1.9.7.20: confirmed .12 0x405990 -> .20 0x40b2f0
+    // PORT 1.9.7.22: confirmed .12 0x405990 -> .20 0x40b2f0 -> .22 0x40b330
     "558bec83e4f8515356578bf98b57":
     void Render(const Vector& position, const Vector& topLeftClamp, const Vector& bottomRightClamp);
 

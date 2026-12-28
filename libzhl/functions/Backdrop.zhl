@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: confirmed .12 0x917870 -> .20 0x9532b0
+// PORT 1.9.7.22: confirmed .12 0x917870 -> .20 0x9532b0 -> .22 0x95a2e0
 "558bec83e4f88b45??8bd1":
 __thiscall void Backdrop::Init(uint32_t backdropId, bool LoadGraphics);
 
@@ -22,22 +22,22 @@ struct Backdrop depends (KAGE_SmartPointer_ImageBase, BackdropConfig, RNG, Vecto
     ANM2 _controlsButtonsANM2 : 0x5164;
 } : 0x5278;
 
-// PORT 1.9.7.20: confirmed .12 0x90c3d0 -> .20 0x947f30
+// PORT 1.9.7.22: confirmed .12 0x90c3d0 -> .20 0x947f30 -> .22 0x94e720
 "538bdc83ec0883e4f883c404558b6b04896c24??8bec6aff68????????64a1????????50515351b86c030100":
 __thiscall void Backdrop::LoadConfig(char *xmlpath);
 
-// PORT 1.9.7.20: probable .12 0x91ac70 -> .20 0x956640
+// PORT 1.9.7.22: probable .12 0x91ac70 -> .20 0x956640 -> .22 0x95d7b0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec81ec????????0f1005":
 void Backdrop::RenderWater(Vector const& offset);
 
-// PORT 1.9.7.20: probable .12 0x9191f0 -> .20 0x954ae0
+// PORT 1.9.7.22: probable .12 0x9191f0 -> .20 0x954ae0 -> .22 0x95bc50
 "558bec83e4f081ec????????568bf1578b7d":
 void Backdrop::RenderWalls(Vector const& renderOffset, ColorMod color);
 
-// PORT 1.9.7.20: confirmed .12 0x918a60 -> .20 0x954320
+// PORT 1.9.7.22: confirmed .12 0x918a60 -> .20 0x954320 -> .22 0x95b490
 "558bec83e4f081ec????????a1????????33c4898424????????0f2805":
 void Backdrop::RenderFloor(Vector const& renderOffset, ColorMod color);
 
-// PORT 1.9.7.20: probable .12 0x911310 -> .20 0x94cd10
+// PORT 1.9.7.22: probable .12 0x911310 -> .20 0x94cd10 -> .22 0x9536a0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????6987":
 void Backdrop::pre_render_walls();

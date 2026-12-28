@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed global .12 0xbae1a8 -> .20 0xc5ff08 (site 0x41b06e)
+// PORT 1.9.7.20: confirmed global .12 0xbae1a8 -> .20 0xc5ff08 (site 0x41b06e) ; .222 0x41b0ce
 "a3(????????)660f5ac057":
 reference KAGE_Graphics_Shader* g_CurrentShader;
 
-// PORT 1.9.7.20: confirmed global .12 0xaacab0 -> .20 0xc9f0e8 (site 0x6890b0): the .12 table of shader pointers became
+// PORT 1.9.7.20: confirmed global .12 0xaacab0 -> .20 0xc9f0e8 (site 0x6890b0): the .12 table of shader pointers became ; .222 0x68dcd0
 // an array of 20 Shader objects (stride 0x54) in a new order. The shader selector .20 0x6890b0 does
 // imul ecx,ecx,0x54; add ecx,0xc9f0e8 and sets g_CurrentShader when the shader is initialized; the shader set-up
 // .20 0x686eb0 loads them in order: coloroffset, coloroffset_attr, coloroffset_dogma, coloroffset_gold,
@@ -12,7 +12,7 @@ reference KAGE_Graphics_Shader* g_CurrentShader;
 "6bc95481c1(????????)7411f6410401":
 reference KAGE_Graphics_Shader g_VanillaShaders;
 
-// PORT 1.9.7.20: confirmed global .12 0xb33410 -> .20 0xba7930 (site 0xa3e49a)
+// PORT 1.9.7.20: confirmed global .12 0xb33410 -> .20 0xba7930 (site 0xa3e49a) ; .222 0xa4628a
 "c701(????????)c741??????????c3cccccccccccccc":
 reference void* KAGE_Graphics_Shader_vftable;
 
@@ -58,7 +58,7 @@ struct KAGE_Graphics_ShaderBase {
     "558bec6aff68????????64a1000000005083ec1c535657a1????????33c5508d45f464a300000000894de88b5d10":
     bool LoadFromFiles(const char* name, const KAGE_Graphics_VertexAttributeDescriptor* descriptor, const char* vertexPath, const char* fragmentPath);
 
-    // PORT 1.9.7.20: probable .20 0xa2e7c0 (new): stores a uniform value in the shader's uniform state; batches keep the
+    // PORT 1.9.7.20: probable .20 0xa2e7c0 (new): stores a uniform value in the shader's uniform state; batches keep the ; .222 0xa36460
     // state they were created with, so uniforms work per draw like the .12 per-vertex attributes did. Type 8 float,
     // 9 vec2, 10 vec3, 11 vec4, 0x1c mat4. The 4th argument is unused (callers push ecx). The ColorOffset uniforms are set
     // this way by .20 0x689ec0 (Colorize 11, ColorOffset 10, TextureSize 9, PixelationAmount 8, ClipPlane 10).

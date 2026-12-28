@@ -7,7 +7,7 @@ struct Weapon_Laser : public Weapon { {{
 		skip; // Update
 
         override
-        // PORT 1.9.7.20: confirmed .12 0x9d6d20 -> .20 0xa1e510
+        // PORT 1.9.7.22: confirmed .12 0x9d6d20 -> .20 0xa1e510 -> .22 0xa26160
         "558bec83e4f883ec685657ff75":
         void Fire(const Vector& pos, bool IsShooting, bool IsInterpolated);
 

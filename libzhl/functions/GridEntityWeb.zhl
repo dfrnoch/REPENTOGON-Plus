@@ -4,7 +4,7 @@ struct GridEntity_Web : public GridEntity {
 		skip; // PostInit
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x71bce0 -> .20 0x728c30
+		// PORT 1.9.7.22: confirmed .12 0x71bce0 -> .20 0x728c30 -> .22 0x72e400
 		"558bec83e4f883ec388379??00":
         void Update();
 		
@@ -12,13 +12,13 @@ struct GridEntity_Web : public GridEntity {
 		skip; // Hurt
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x71bf70 -> .20 0x728ec0
+		// PORT 1.9.7.22: confirmed .12 0x71bf70 -> .20 0x728ec0 -> .22 0x72e690
 		"8379??0075??568d71":
 		bool Destroy(bool Immediate, EntityRef* Source);
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x70f120 -> .20 0x71bb60
-		"558bec8b45??c70026000000":
+		// PORT 1.9.7.22: confirmed .12 0x70f120 -> .20 0x71bb60 -> .22 0x72dc10
+		"558beca1????????0f57c0":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects

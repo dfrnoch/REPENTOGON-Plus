@@ -123,8 +123,8 @@ bool __stdcall MegaSatanCallbackTrampoline() {
 }
 
 void ASMPatchMegaSatanEnding() {
-	// 1.9.7.20: first cmp is now the 4-byte disp8 form (cmp byte [ebp-0x74],0); offsets re-derived below
-	SigScan scanner("807d??000f84????????807d??000f84????????a1????????8d8d"); // 1.9.7.12: 80bd????????000f84????????807d??000f84????????a1????????8d8d
+	// 1.9.7.22: cmp byte [ebp-0x6c],0 ; je +0x45 ; cmp byte [ebp-0x61],0 ; je +0x3f (both je are short now, 0xC bytes in total)
+	SigScan scanner("807d??0074??807d??0074??a1????????8d8d????????c680"); // 1.9.7.12: 80bd????????000f84????????807d??000f84????????a1????????8d8d
 	if (!scanner.Scan()) {
 		ZHL::Log("[ERROR] Unable to find signature for MC_PRE_MEGA_SATAN_ENDING patch\n");
 		return;
@@ -143,10 +143,10 @@ void ASMPatchMegaSatanEnding() {
 		.AddInternalCall(MegaSatanCallbackTrampoline)
 		.AddBytes("\x84\xC0")  // test al, al
 		.RestoreRegisters(reg)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0x14)  // Callback returned true, suppress the ending. // 1.9.7.12: +0x17
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNZ, (char*)addr + 0xC)  // Callback returned true, suppress the ending. // 1.9.7.20: +0x14
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 0x4))  // Callback did not return true. Restore a boolean check that was overidden. // 1.9.7.12: 0x7 bytes
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, (char*)addr + 0x9C)  // Overidden jump to potentially trigger the ending. // 1.9.7.12: +0x9F
-		.AddRelativeJump((char*)addr + 0xA);  // Continue as normal. // 1.9.7.12: +0xD
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JZ, (char*)addr + 0x4B)  // Overidden jump to potentially trigger the ending. // 1.9.7.20: +0x9C
+		.AddRelativeJump((char*)addr + 0x6);  // Continue as normal. // 1.9.7.20: +0xA
 	sASMPatcher.PatchAt(addr, &patch);
 }
 

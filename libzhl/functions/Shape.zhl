@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed .12 0x42b3e0 -> .20 0x432fe0
+// PORT 1.9.7.22: confirmed .12 0x42b3e0 -> .20 0x432fe0 -> .22 0x4353e0
 "558bec83e4f883ec0c53568bf1578b7d":
 __thiscall void Shape::Capsula(Capsule* Thing);
 
-// PORT 1.9.7.20: confirmed .12 0x42b2d0 -> .20 0x432ec0
+// PORT 1.9.7.22: confirmed .12 0x42b2d0 -> .20 0x432ec0 -> .22 0x4352c0
 "558bec83e4f883ec0c53568bf10f28c2":
 __thiscall void Shape::Circle(Vector * Position, float Scale<xmm2>);
 

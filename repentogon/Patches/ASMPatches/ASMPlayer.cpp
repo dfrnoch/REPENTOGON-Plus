@@ -21,7 +21,7 @@ void __stdcall CheckFamiliar_Internal(Entity_Familiar* familiar) {
 }
 
 void ASMPatchCheckFamiliar() {
-	SigScan scanner("8b06ff50??8b75"); // this is immediately before the call to Update()
+	SigScan scanner("8b06ff50??8b75??433b5d"); // this is immediately before the call to Update()
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 

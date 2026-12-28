@@ -7,7 +7,7 @@ struct Weapon_UrnOfSouls : public Weapon { {{
 		skip; // Update
 
         override
-        // PORT 1.9.7.20: confirmed .12 0x9dff60 -> .20 0xa27f40
+        // PORT 1.9.7.22: confirmed .12 0x9dff60 -> .20 0xa27f40 -> .22 0xa2fba0
         "558bec83e4f081ec????????a1????????33c4898424????????8b45??5657ff75":
         void Fire(const Vector& pos, bool IsShooting, bool IsInterpolated);
 

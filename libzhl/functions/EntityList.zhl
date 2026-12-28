@@ -1,28 +1,28 @@
-// PORT 1.9.7.20: probable .12 0x4154d0 -> .20 0x41afe0
+// PORT 1.9.7.22: probable .12 0x4154d0 -> .20 0x41afe0 -> .22 0x41b040
 "558bec81ec????????a1????????33c58945??53568bd98b75":
 __thiscall void EntityList::RenderShadows(Vector *offset);
 
-// PORT 1.9.7.20: confirmed .12 0x413a30 -> .20 0x419700
+// PORT 1.9.7.22: confirmed .12 0x413a30 -> .20 0x419700 -> .22 0x419760
 "558bec83e4f851538bd933c0":
 __thiscall void EntityList::Reset();
 
-// PORT 1.9.7.20: confirmed .12 0x416f90 -> .20 0x41cc30
+// PORT 1.9.7.22: confirmed .12 0x416f90 -> .20 0x41cc30 -> .22 0x41cca0
 "558bec51538b5d??57":
 __thiscall int EntityList::CountEntities(Entity* spawner, int type, int variant, int subtype);
 
-// PORT 1.9.7.20: confirmed .12 0x416820 -> .20 0x41c3f0
+// PORT 1.9.7.22: confirmed .12 0x416820 -> .20 0x41c3f0 -> .22 0x41c460
 "558bec6aff68????????64a1????????5083ec3c535657a1????????33c5508d45??64a3????????8bf1837d??03":
 __thiscall EntityList_EL* EntityList::QueryType(EntityList_EL* result, int Type, int Variant, int Subtype, bool Cache, bool IgnoreFriendly);
 
-// PORT 1.9.7.20: probable .12 0x416180 -> .20 0x41bc20
+// PORT 1.9.7.22: probable .12 0x416180 -> .20 0x41bc20 -> .22 0x41bc90
 "558bec6aff68????????64a1????????5083ec30535657a1????????33c5508d45??64a3????????f30f115d":
 __thiscall EntityList_EL EntityList::QueryRadius(Vector* Position, float Radius<xmm3>, unsigned int Partitions);
 
-// PORT 1.9.7.20: probable .12 0x416440 -> .20 0x41bfe0
+// PORT 1.9.7.22: probable .12 0x416440 -> .20 0x41bfe0 -> .22 0x41c050
 "558bec6aff68????????64a1????????5083ec48535657a1????????33c5508d45??64a3????????894d??c745":
 __thiscall EntityList_EL* EntityList::QueryCapsule(EntityList_EL* result, Capsule* Capsule, unsigned int Partitions);
 
-// PORT 1.9.7.20: confirmed .12 0x4150c0 -> .20 0x41abe0
+// PORT 1.9.7.22: confirmed .12 0x4150c0 -> .20 0x41abe0 -> .22 0x41ac40
 "558bec83ec14833d????????005356578bd9":
 __thiscall void EntityList::render_sort();
 

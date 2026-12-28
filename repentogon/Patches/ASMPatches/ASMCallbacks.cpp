@@ -870,7 +870,7 @@ void ASMPatchPrePickupVoided() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS, true);
 	ASMPatch patch;
 
-	SigScan scanner("e8????????8bcf46e8????????3bf072??8bbd????????8b"); // 1.9.7.12: E8????????8BCF46E8????????3BF072??8BBD????????33
+	SigScan scanner("e8????????8bcf46e8????????3bf00f82????????8bbd????????8b"); // 1.9.7.12: E8????????8BCF46E8????????3BF072??8BBD????????33
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -1654,7 +1654,7 @@ void ASMPatchPrePlayerPocketItemSwap() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS, true);
 	ASMPatch patch;
 
-	SigScan scanner_transition("8d9f????????833b00");
+	SigScan scanner_transition("8d9f????????0f1f80????????833b00");
 	scanner_transition.Scan();
 	void* addr = scanner_transition.GetAddress();
 	ZHL::Log("[REPENTOGON] Patching Entity_Player::control_drop_pocket_items at %p\n", addr);
@@ -1664,7 +1664,7 @@ void ASMPatchPrePlayerPocketItemSwap() {
 		.AddInternalCall(RunPrePlayerPocketItemSwapCallback)
 		.AddBytes("\x84\xC0") // test al, al
 		.RestoreRegisters(savedRegisters)
-		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0xC0) // Skipping pocket item swap (1.9.7.20: was +0xC5; target = the `jne` before the sig / `cmp [edi+0x13c4],0x15`)
+		.AddConditionalRelativeJump(ASMPatcher::CondJumps::JNE, (char*)addr + 0xC7) // Skipping pocket item swap (1.9.7.22: a 7 byte nop follows the lea; 1.9.7.20: +0xC0, 1.9.7.12: +0xC5; target = the `jne` before the sig / `cmp [edi+0x13c4],0x15`)
 		.AddBytes(ByteBuffer().AddAny((char*)addr, 6))  // Restore the commands we overwrote
 		.AddRelativeJump((char*)addr + 6);
 	sASMPatcher.PatchAt(addr, &patch);
@@ -2058,8 +2058,8 @@ void __stdcall RunPreModUnloadCallbacks() {
 }
 void ASMPatchPreModUnloadCallbackDuringShutdown() {
 	// 1.9.7.20: the `mov ecx, imm32; call` that followed the save no longer sits there; the first thing after
-	// the (optional) save is now `mov edi, [global]; test edi, edi; je` deleting the 0xF938-sized object, then Game/Manager.
-	SigScan scanner("8b3d????????85ff74??8bcfe8????????6838f90000"); // 1.9.7.12: b9????????e8????????8b35????????85f674??8bcee8
+	// the (optional) save is now `mov edi, [global]; test edi, edi; je` deleting the MenuManager (0xFA50 bytes in 1.9.7.22), then Game/Manager.
+	SigScan scanner("8b3d????????85ff74??8bcfe8????????6850fa0000"); // 1.9.7.12: b9????????e8????????8b35????????85f674??8bcee8
 	scanner.Scan();
 	void* addr = scanner.GetAddress();
 
@@ -2424,8 +2424,8 @@ void PatchGFXPath() {
 	ASMPatch::SavedRegisters savedRegisters(ASMPatch::SavedRegisters::Registers::GP_REGISTERS_STACKLESS & ~ASMPatch::SavedRegisters::Registers::EAX, true);
 	ASMPatch patch;
 	patch.PreserveRegisters(savedRegisters)
-		.Push(ASMPatch::Registers::EBP, -0x1428) //push activeSlot idx (1.9.7.20: was -0x1024)
-		.Push(ASMPatch::Registers::EBP, -0x1430) //push PlayerHUD (1.9.7.20: was -0x1028)
+		.Push(ASMPatch::Registers::EBP, -0x142c) //push activeSlot idx (1.9.7.20: -0x1428)
+		.Push(ASMPatch::Registers::EBP, -0x1428) //push PlayerHUD (1.9.7.20: -0x1430)
 		.Push(ASMPatch::Registers::EAX) //push original filepath to Active item sprite
 		.AddInternalCall(ReplaceGFXPath)
 		.RestoreRegisters(savedRegisters)

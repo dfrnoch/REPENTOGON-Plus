@@ -415,12 +415,12 @@ void SaveStateManager::detail::BindLuaCallbacks(lua_State *L, int tbl)
 
 #pragma region Hooks
 
-HOOK_METHOD(Game, SaveState, (GameState* state) -> void)
+HOOK_METHOD(Game, SaveState, (GameState* state, int unused) -> void)
 {
 	auto slot = get_game_state_slot(state);
 	if (slot == GameStateSlot::NULL_SLOT)
 	{
-		super(state);
+		super(state, unused);
 		zero_skipped_room_configs(this, state);
 		ZHL::Log("[INFO] [GameStateManagement] could not determine Game State slot, skipping save.\n");
 		return;
@@ -434,7 +434,7 @@ HOOK_METHOD(Game, SaveState, (GameState* state) -> void)
 		CustomCallbacks::PRE_GLOWING_HOURGLASS_SAVE(slot - GameStateSlot::GLOWING_HOURGLASS_1);
 	}
 
-	super(state);
+	super(state, unused);
 	zero_skipped_room_configs(this, state);
 	save_game_state(slot);
 

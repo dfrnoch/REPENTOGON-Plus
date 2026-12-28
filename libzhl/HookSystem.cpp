@@ -207,7 +207,7 @@ namespace PortCompat {
 		const bool ok = Definition::IsResolved(name);
 		if (!ok && !logged) {
 			logged = true;
-			ZHL::Log("[WARN] 1.9.7.20: %s is not available in this game version; %s is disabled\n", name, feature);
+			ZHL::Log("[WARN] 1.9.7.22: %s is not available in this game version; %s is disabled\n", name, feature);
 		}
 		return ok;
 	}
@@ -709,7 +709,7 @@ int FunctionHook_private::Install()
 	if (!def->CanHook())
 		return 1;
 
-	// 1.9.7.20 port: the function was not found in this game version; the hook is skipped.
+	// the function was not found in this game version; the hook is skipped.
 	if (!def->GetAddress()) {
 		ZHL::Log("[WARN] Skipping hook on unresolved function %s\n", _name);
 		return 1;
@@ -1208,7 +1208,7 @@ int FunctionHookCustom_private::Install() {
 	if (!def->CanHook())
 		return 1;
 
-	// 1.9.7.20 port: the function was not found in this game version; the hook is skipped.
+	// the function was not found in this game version; the hook is skipped.
 	if (!def->GetAddress()) {
 		ZHL::Log("[WARN] Skipping hook on unresolved function %s\n", _name);
 		return 1;

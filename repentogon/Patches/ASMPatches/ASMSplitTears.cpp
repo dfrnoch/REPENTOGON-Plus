@@ -233,9 +233,9 @@ void PatchSporeSplitTears() {
 	patch.PreserveRegisters(savedRegisters)
 		.Push(SPLIT_SPORE)
 		.Push(0x1)
-		// 1.9.7.20: the original tear is no longer kept in ESI here; it is reloaded from [ebp-0x87c]
-		// (see `mov eax, [ebp-0x87c]; push [eax+0x3bc]` just before the site). 1.9.7.12: Push(ESI)
-		.Push(ASMPatch::Registers::EBP, -0x87c)  // Original Tear
+		// 1.9.7.20: the original tear is no longer kept in ESI here; it is reloaded from [ebp-0x874]
+		// (see `mov eax, [ebp-0x874]; push [eax+0x3bc]` just before the site). 1.9.7.12: Push(ESI)
+		.Push(ASMPatch::Registers::EBP, -0x874)  // Original Tear (1.9.7.20: -0x87c)
 		.Push(ASMPatch::Registers::EDI)  // New Tear
 		.AddInternalCall(PostFireSplitTearCallbackTrampoline)
 		.RestoreRegisters(savedRegisters)

@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed .12 0x40f5c0 -> .20 0x414ee0
+// PORT 1.9.7.22: confirmed .12 0x40f5c0 -> .20 0x414ee0 -> .22 0x414f30
 "558bec568b75??85f674??803e00538bde74??43803b0075??8b5118":
 __thiscall xml_node<char>* xmlnode_rep::first_node(char* name,int size,bool casesensitive);
 
-// PORT 1.9.7.20: confirmed .12 0x410e30 -> .20 0x416840
+// PORT 1.9.7.22: confirmed .12 0x410e30 -> .20 0x416840 -> .22 0x416890
 "558bec83ec14568bf18b46":
 __thiscall void xmldocument_rep::parse(char *xmldata);
 

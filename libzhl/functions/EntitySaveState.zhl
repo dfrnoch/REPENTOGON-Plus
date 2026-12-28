@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed .12 0x4ccda0 -> .20 0x4d98d0
+// PORT 1.9.7.22: confirmed .12 0x4ccda0 -> .20 0x4d98d0 -> .22 0x4dc2d0
 "33c0c701????????8941":
 __thiscall void EntitySaveState::constructor();
 
-// PORT 1.9.7.20: confirmed .12 0x4d0aa0 -> .20 0x4dd780
+// PORT 1.9.7.22: confirmed .12 0x4d0aa0 -> .20 0x4dd780 -> .22 0x4e0150
 "558bec6aff68????????64a1????????505657a1????????33c5508d45??64a3????????8bf98d776c":
 __thiscall void EntitySaveState::destructor();
 

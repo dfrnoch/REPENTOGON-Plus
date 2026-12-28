@@ -1,40 +1,40 @@
-// PORT 1.9.7.20: confirmed .12 0x716030 -> .20 0x722870
+// PORT 1.9.7.22: confirmed .12 0x716030 -> .20 0x722870 -> .22 0x727fd0
 "538bdc83ec0883e4f083c404558b6b??896c24??8bec81ec????????a1????????33c58945??56578995":
 static cleanup void GridEntity_Rock::SpawnDrops(const Vector& pos<ecx>, int GridEntityType<edx>, int GridEntityVariant, unsigned int Seed, bool Unk, int BackdropType );
 
-// PORT 1.9.7.20: confirmed .12 0x7149e0 -> .20 0x721210
+// PORT 1.9.7.22: confirmed .12 0x7149e0 -> .20 0x721210 -> .22 0x726980
 "558bec83e4f881ec????????53568bf1":
 __thiscall void GridEntity_Rock::RenderTop(const Vector& pos);
 
-// PORT 1.9.7.20: confirmed .12 0x715b70 -> .20 0x7223a0
+// PORT 1.9.7.22: confirmed .12 0x715b70 -> .20 0x7223a0 -> .22 0x727b10
 "558bec83ec1c5356578bf9f30f7e05":
 __thiscall void GridEntity_Rock::TrySpawnWorms();
 
-// PORT 1.9.7.20: confirmed .12 0x715de0 -> .20 0x722600
+// PORT 1.9.7.22: confirmed .12 0x715de0 -> .20 0x722600 -> .22 0x727d70
 "558bec6aff68????????64a1????????5083ec0c535657a1????????33c5508d45??64a3????????8bc18945??8378??03":
 __thiscall bool GridEntity_Rock::TrySpawnLadder();
 
-// PORT 1.9.7.20: confirmed .12 0x715700 -> .20 0x721f30
+// PORT 1.9.7.22: confirmed .12 0x715700 -> .20 0x721f30 -> .22 0x7276a0
 "558bec83e4f883ec248bd1":
 __thiscall void GridEntity_Rock::UpdateNeighbors();
 
-// PORT 1.9.7.20: confirmed .12 0x715d10 -> .20 0x722540
+// PORT 1.9.7.22: confirmed .12 0x715d10 -> .20 0x722540 -> .22 0x727cb0
 "558bec51568b35????????85d2":
 static cleanup void GridEntity_Rock::PlayBreakSound(int GridEntityType<ecx>, int BackdropType<edx>);
 
-// PORT 1.9.7.20: confirmed .12 0x713b30 -> .20 0x720320
+// PORT 1.9.7.22: confirmed .12 0x713b30 -> .20 0x720320 -> .22 0x725a90
 "85c975??a1????????8b80":
 static cleanup int GridEntity_Rock::GetAltRockType(int BackdropType<ecx>);
 
-// PORT 1.9.7.20: confirmed .12 0x715b20 -> .20 0x722350
+// PORT 1.9.7.22: confirmed .12 0x715b20 -> .20 0x722350 -> .22 0x727ac0
 "568bf183fe03":
 static cleanup void GridEntity_Rock::RegisterRockDestroyed(int GridEntityType<ecx>);
 
-// PORT 1.9.7.20: confirmed .12 0x713bd0 -> .20 0x7203c0
+// PORT 1.9.7.22: confirmed .12 0x713bd0 -> .20 0x7203c0 -> .22 0x725b30
 "8bd18b42??83f801":
 __thiscall void GridEntity_Rock::update_collision();
 
-// PORT 1.9.7.20: confirmed .12 0x715550 -> .20 0x721d80
+// PORT 1.9.7.22: confirmed .12 0x715550 -> .20 0x721d80 -> .22 0x7274f0
 "558bec83ec18538b5d??56578bf9":
 __thiscall void GridEntity_Rock::SetBigRockFrame(int frame);
 
@@ -47,30 +47,30 @@ struct GridEntity_Rock depends (Vector) : public GridEntity {
 		skip; // Free
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x715370 -> .20 0x721ba0
+		// PORT 1.9.7.22: confirmed .12 0x715370 -> .20 0x721ba0 -> .22 0x727310
 		"558bec83ec34a1????????33c58945??f30f7e05":
 		void PostInit();
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x713c30 -> .20 0x720420
+		// PORT 1.9.7.22: confirmed .12 0x713c30 -> .20 0x720420 -> .22 0x725b90
 		"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??5657508d45??64a3????????8bf9897d??8b47":
 		void Update();
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x7146e0 -> .20 0x720f10
+		// PORT 1.9.7.22: confirmed .12 0x7146e0 -> .20 0x720f10 -> .22 0x726680
 		"558bec83e4f881ec????????5356578d4424":
 		void Render(Vector& offset);
 	
 		skip; // Hurt
 		
 		override
-        // PORT 1.9.7.20: confirmed .12 0x7143e0 -> .20 0x720c10
+        // PORT 1.9.7.22: confirmed .12 0x7143e0 -> .20 0x720c10 -> .22 0x726380
         "558bec83ec44a1????????33c58945??8b45":
 		bool Destroy(bool Immediate, EntityRef* Source); 
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x718650 -> .20 0x725310
-		"558bec83ec088379??02":
+		// PORT 1.9.7.22: confirmed .12 0x718650 -> .20 0x725310 -> .22 0x72aa70
+		"558bec83ec080f57c083":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
 		skip; // CanTakeDamageFromTearEffects

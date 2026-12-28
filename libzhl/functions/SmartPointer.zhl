@@ -1,9 +1,9 @@
-// PORT 1.9.7.20: probable .12 0x408110 -> .20 0x7100a0
-"558bec6aff68????????64a1000000005083ec0c5657a1????????33c5508d45f464a3000000008bf9ff75088d4de8e8????????8b4f048bf08b5604894e048b078957048b0e8906890fc745fc000000008b4dec85c974??8b018b400cffd084c074??a1????????85c074??8d4de851ffd083c4048bc78b4df464890d00000000595f5e8be55dc20400cccccccccccc558bec6aff68????????64a10000000050515657a1????????33c5508d45f464a3000000008bf16a18e8":
+// PORT 1.9.7.22: probable .12 0x408110 -> .20 0x7100a0 -> .22 0x7156e0
+"558bec6aff68????????64a1????????5083ec0c5657a1????????33c5508d45??64a3????????8bf9ff75??8d4d??e8bc85":
 KAGE_SmartPointer_ImageBase& KAGE_SmartPointer_ImageBase::swap(KAGE_SmartPointer_ImageBase const& other);
 
 // This is actually the destructor, but it ultimately only decreases the reference count and frees memory if this was the last reference
-// PORT 1.9.7.20: confirmed .12 0x4081a0 -> .20 0x40d6b0
+// PORT 1.9.7.22: confirmed .12 0x4081a0 -> .20 0x40d6b0 -> .22 0x40d6f0
 "558bec6aff68????????64a1000000005056a1????????33c5508d45f464a3000000008bf18b4e0485c974??8b018b400cffd084c074??a1????????85c074??56ffd083c4048b4df464890d00000000595e8be55dc3cccccccccccccccccccc558bec6aff68????????64a1000000005083ec0853":
 void KAGE_SmartPointer_ImageBase::DecrRef();
 
@@ -83,7 +83,7 @@ public:
     }}
 } : 0x8;
 
-// PORT 1.9.7.20: confirmed .12 0x6eb360 -> .20 0x6f57c0
+// PORT 1.9.7.22: confirmed .12 0x6eb360 -> .20 0x6f57c0 -> .22 0x6fa880
 "558bec6aff68????????64a1000000005083ec08535657a1????????33c5508d45f464a3000000008bf96a18e8????????8bf083c4048975f08b5d08c745fc0000000085f674??8bcee8????????c706????????895e14eb??33f6c745fcffffffff8b4f0485c974??8b018b400cffd084c074??a1????????85c074??57ffd083c4048977048bc7891f8b4df464890d00000000595f5e5b8be55dc20400cccc568bf1576aff8b46088d4e08ff500c0fb746046685c074??48668946046685c075??8b46088d4e08ff50108b7e14":
 KAGE_SmartPointer_EntitySaveState& KAGE_SmartPointer_EntitySaveState::SetP(EntitySaveState* other);
 

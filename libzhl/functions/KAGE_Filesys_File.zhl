@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: confirmed global .12 0xb396ac -> .20 0xbc3274 (site 0xa6d008)
+// PORT 1.9.7.20: confirmed global .12 0xb396ac -> .20 0xbc3274 (site 0xa6d008) ; .222 0xa74df8
 "c706(????????)85c074??50ff15":
 reference void* KAGE_Filesys_File_vftable;
 

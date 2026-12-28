@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: confirmed .12 0x814e30 -> .20 0x828530
+// PORT 1.9.7.22: confirmed .12 0x814e30 -> .20 0x828530 -> .22 0x82e5b0
 "558bec83ec2ca1????????53":
 __thiscall XY * LRoomTileDesc::GetRandomTile(XY * ret, unsigned int seed);
 

@@ -29,7 +29,7 @@
 #include <string>
 
 #ifndef REPENTOGON_GAME_VERSION
-#define REPENTOGON_GAME_VERSION "v1.9.7.20.J514"
+#define REPENTOGON_GAME_VERSION "v1.9.7.22.J527"
 #endif
 
 typedef int(__cdecl* _PIFV)(void);
@@ -91,7 +91,7 @@ static bool EnvSet(const char* name) {
 	return n > 0 && n < sizeof(buf) && strcmp(buf, "0") != 0;
 }
 
-/* Version string as compiled into the game, e.g. "v1.9.7.20.J514". Empty if not found. */
+/* Version string as compiled into the game, e.g. "v1.9.7.22.J527". Empty if not found. */
 static std::string GameVersion() {
 	HMODULE exe = GetModuleHandleW(nullptr);
 	auto dos = (PIMAGE_DOS_HEADER)exe;

@@ -108,7 +108,7 @@ add_custom_command(TARGET Lua5.3.3r PRE_BUILD COMMAND buildvm -m folddef -o "${L
 # Drop-in autoloader: REPENTOGON's Lua5.3.3r.dll replaces the game's, and isaac-ng.exe imports it
 # statically, so it doubles as the entry point that loads zhlLoader.dll into the stock Steam exe.
 option(REPENTOGON_AUTOLOAD "Make Lua5.3.3r.dll load REPENTOGON by itself (no launcher needed)" ON)
-set(REPENTOGON_GAME_VERSION "v1.9.7.20.J514" CACHE STRING "Game version (as in 'Binding of Isaac: Repentance+ vX') this build targets")
+set(REPENTOGON_GAME_VERSION "v1.9.7.22.J527" CACHE STRING "Game version (as in 'Binding of Isaac: Repentance+ vX') this build targets")
 if (REPENTOGON_AUTOLOAD)
     target_sources(Lua5.3.3r PRIVATE ${CMAKE_SOURCE_DIR}/autoload/autoload.cpp)
     target_compile_definitions(Lua5.3.3r PRIVATE REPENTOGON_GAME_VERSION="${REPENTOGON_GAME_VERSION}")

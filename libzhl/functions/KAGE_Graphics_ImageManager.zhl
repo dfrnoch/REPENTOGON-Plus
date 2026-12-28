@@ -27,7 +27,7 @@ struct KAGE_Graphics_ImageManager depends (KAGE_SmartPointer_ImageBase, KColor, 
 __thiscall void KAGE_Graphics_ImageManager::apply_frame_images();
 
 //  Libzhl doesn't push the implicit_output on it's own. The function assumes the smart pointer is not initialized so the helper is created to avoid potential problems.
-// PORT 1.9.7.20: probable .12 0x9ef4f0 -> .20 0xa2b8b0
+// PORT 1.9.7.22: probable .12 0x9ef4f0 -> .20 0xa2b8b0 -> .22 0xa33520
 "558bec6aff68????????64a1????????5083ec18535657a1????????33c5508d45??64a3????????c745??????????68":
 static KAGE_SmartPointer_ImageBase* KAGE_Graphics_ImageManager::CreateProceduralImage_Internal(KAGE_SmartPointer_ImageBase* implicit_output, uint32_t width, uint32_t height, const char* name, KColor* color); // PORT 1.9.7.20: signature changed: (out, w, h, unused, name, unused, unused, KColor by value) -> (out, w, h, name, KColor*), ret 0x30 -> 0x14
 

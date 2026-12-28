@@ -28,6 +28,6 @@ namespace PortCompat {
 // For Lua bindings: raise a Lua error instead of calling a missing function.
 #define ZHL_REQUIRE_LUA(L, name) do { \
 	if (!ZHL_RESOLVED(name, "a Lua API function")) { \
-		return luaL_error(L, "%s is not available on Repentance+ v1.9.7.20 (REPENTOGON port)", name); \
+		return luaL_error(L, "%s is not available on Repentance+ v1.9.7.22 (REPENTOGON port)", name); \
 	} \
 } while (0)

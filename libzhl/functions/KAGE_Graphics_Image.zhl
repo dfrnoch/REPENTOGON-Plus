@@ -113,7 +113,7 @@ struct KAGE_Graphics_ImagePCX : public KAGE_Graphics_ImageBase {
 
 };
 
-// PORT 1.9.7.20: probable global .12 0xba47b0 -> .20 0xc37ad0 (site 0xa32aec)
+// PORT 1.9.7.20: probable global .12 0xba47b0 -> .20 0xc37ad0 (site 0xa32aec) ; .222 0xa3a78c
 "68(????????)68????????c745d425010000":
 reference KAGE_Graphics_ImageBase_VertexAttributeDescriptor g_VertexAttributeDescriptor_Position;
 

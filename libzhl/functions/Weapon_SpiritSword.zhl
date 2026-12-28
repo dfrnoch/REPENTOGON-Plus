@@ -7,7 +7,7 @@ struct Weapon_SpiritSword : public Weapon { {{
 		skip; // Update
 
         override
-        // PORT 1.9.7.20: confirmed .12 0x9db350 -> .20 0xa22bd0
+        // PORT 1.9.7.22: confirmed .12 0x9db350 -> .20 0xa22bd0 -> .22 0xa2a830
         "558bec6aff68????????64a1????????5083ec7856":
         void Fire(const Vector& pos, bool IsShooting, bool IsInterpolated);
 

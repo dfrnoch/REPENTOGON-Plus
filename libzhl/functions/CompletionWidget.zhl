@@ -1,9 +1,9 @@
 
-// PORT 1.9.7.20: confirmed .12 0x420c30 -> .20 0x426190
+// PORT 1.9.7.22: confirmed .12 0x420c30 -> .20 0x426190 -> .22 0x427fd0
 "558bec518b55??5356578b028981????????8b42":
 __thiscall void CompletionWidget::Render(Vector* pos,Vector* scale);
 
-// PORT 1.9.7.20: confirmed .12 0x420a70 -> .20 0x425fd0
+// PORT 1.9.7.22: confirmed .12 0x420a70 -> .20 0x425fd0 -> .22 0x427e10
 "558bec83ec74a1????????33c58945??0f280d":
 __thiscall void CompletionWidget::Update();
 

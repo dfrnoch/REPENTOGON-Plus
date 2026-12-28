@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: confirmed .12 0x9e8b40 -> .20 0xa340b0
+// PORT 1.9.7.22: confirmed .12 0x9e8b40 -> .20 0xa340b0 -> .22 0xa3bd40
 "c74118000000008bc1":
 __thiscall void FontSettings::constructor();
 

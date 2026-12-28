@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: confirmed .12 0x9a4f00 -> .20 0x9e7340
+// PORT 1.9.7.22: confirmed .12 0x9a4f00 -> .20 0x9e7340 -> .22 0x9eef30
 "558bec83e4f083ec3833c0":
 __thiscall void GameStatePlayer::Init();
 

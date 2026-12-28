@@ -1,49 +1,49 @@
-// PORT 1.9.7.20: confirmed .12 0x99de10 -> .20 0x9dfb80
+// PORT 1.9.7.22: confirmed .12 0x99de10 -> .20 0x9dfb80 -> .22 0x9e76f0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????b8":
 __thiscall void GameState::Clear();
 
-// PORT 1.9.7.20: confirmed .12 0x99f7a0 -> .20 0x9e15c0
+// PORT 1.9.7.22: confirmed .12 0x99f7a0 -> .20 0x9e15c0 -> .22 0x9e9150
 "558bec6aff68????????64a1????????5081ec????????a1????????33c58945??535657508d45??64a3????????8bf189b5????????8b5d??8d45":
 __thiscall bool GameState::write(GameStateIO** gameStateIO);
 
-// PORT 1.9.7.20: confirmed .12 0x9ad750 -> .20 0x9f06d0
+// PORT 1.9.7.22: confirmed .12 0x9ad750 -> .20 0x9f06d0 -> .22 0x9f8350
 "558bec6aff68????????64a1????????5083ec48a1????????33c58945??535657508d45??64a3????????8bd98b7d":
 __thiscall bool GameState::write_rerun(GameStateIO** gameStateIO);
 
-// PORT 1.9.7.20: probable .12 0x9a2240 -> .20 0x9e4280
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????8b8f":
+// PORT 1.9.7.22: probable .12 0x9a2240 -> .20 0x9e4280 -> .22 0x9ebe40
+"538bdc83ec0883e4f883c404558b6b04896c24??8bec6aff68????????64a1????????505381ecd806":
 __thiscall bool GameState::read(GameStateIO** gameStateIO, bool isLocalRun); // isLocalRun is set to false when loading the GameState upon joining an existing online match
 
-// PORT 1.9.7.20: confirmed .12 0x9ad320 -> .20 0x9f0280
+// PORT 1.9.7.22: confirmed .12 0x9ad320 -> .20 0x9f0280 -> .22 0x9f7f00
 "558bec83ec70a1????????33c58945??53":
 __thiscall bool GameState::read_rerun(GameStateIO** gameStateIO);
 
-// PORT 1.9.7.20: confirmed .12 0x99e7b0 -> .20 0x9e0540
+// PORT 1.9.7.22: confirmed .12 0x99e7b0 -> .20 0x9e0540 -> .22 0x9e80d0
 "538b1d????????56578b3d????????8bf168????????ffd3":
 __thiscall void GameState::Delete();
 
-// PORT 1.9.7.20: confirmed .12 0x99e870 -> .20 0x9e0600
+// PORT 1.9.7.22: confirmed .12 0x99e870 -> .20 0x9e0600 -> .22 0x9e8190
 "538b1d????????56578b3d????????8bf168????????ffd7":
 __thiscall void GameState::DeleteRerun();
 
 struct GameState depends (RoomDescriptor, GameStateRoomConfig, GameStatePlayer, GameStateItemPool, GameStateBossPool, Seeds, BackwardsStageDesc) {
-    uint32_t _roomCount : 0x19c; // PORT 1.9.7.20: confirmed 0x19c -> 0x19c (Level::RestoreGameState reads the same displacement in both builds)
-    RoomDescriptor _rooms[527] : 0x1a0; // PORT 1.9.7.20: confirmed 0x1a0 -> 0x1a0 (Level::RestoreGameState reads the same displacement in both builds)
-    GameStateRoomConfig _roomConfigs[527] : 0x17c68; // PORT 1.9.7.20: confirmed 0x17c68 -> 0x17c68 (Level::RestoreGameState reads the same displacement in both builds)
-    int _roomIdx : 0x19d1c; // PORT 1.9.7.20: confirmed 0x19d1c -> 0x19d1c (Level::RestoreGameState reads the same displacement in both builds)
-    int _lastRoomIdx : 0x19d20; // PORT 1.9.7.20: confirmed 0x19d20 -> 0x19d20 (Level::RestoreGameState reads the same displacement in both builds)
-    uint32_t _playerCount : 0x19d78; // PORT 1.9.7.20: confirmed 0x19d70 -> 0x19d78 (PlayerManager player loops: imul [GameState+0x19d70 -> +0x19d78], stride; base +0x19d74 -> +0x19d7c)
-    GameStatePlayer _players[8] : 0x19d7c; // PORT 1.9.7.20: confirmed 0x19d74 -> 0x19d7c (PlayerManager player loops: imul [GameState+0x19d70 -> +0x19d78], stride; base +0x19d74 -> +0x19d7c)
-    GameStatePlayer _esauJrStates[4] : 0x1cd1c; // PORT 1.9.7.20: probable 0x1cb54 -> 0x1cd1c (_players + 8 * 0x5f4)
-    GameStateItemPool _itemPool : 0x1e4ec; // PORT 1.9.7.20: probable 0x1e244 -> 0x1e4ec (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    GameStateBossPool _bossPool : 0x1e7a0; // PORT 1.9.7.20: probable 0x1e4f8 -> 0x1e7a0 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    Seeds _seeds : 0x1e844; // PORT 1.9.7.20: probable 0x1e59c -> 0x1e844 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    BackwardsStageDesc _backwardsStages[7] : 0x1e8d4; // PORT 1.9.7.20: probable 0x1e62c -> 0x1e8d4 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    uint32_t _checksum : 0x1fec4; // PORT 1.9.7.20: probable 0x1fc1c -> 0x1fec4 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    uint32_t _rerunChecksum : 0x1fec8; // PORT 1.9.7.20: probable 0x1fc20 -> 0x1fec8 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    std_string _localGameStatePath : 0x1fecc; // PORT 1.9.7.20: probable 0x1fc24 -> 0x1fecc (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    std_string _localRerunStatePath : 0x1fee4; // PORT 1.9.7.20: probable 0x1fc3c -> 0x1fee4 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds))
-    std_string _cloudGameStatePath : 0x1ff1c; // PORT 1.9.7.20: confirmed 0x1fc6c -> 0x1ff1c
-    std_string _cloudRerunStatePath : 0x1ff34; // PORT 1.9.7.20: probable 0x1fc84 -> 0x1ff34
-    GameStateIO* _saveFile : 0x1ff4c; // PORT 1.9.7.20: probable 0x1fc9c -> 0x1ff4c
-} : 0x1ff50; // PORT 1.9.7.20: size 0x1fca0 -> 0x1ff50 (tail shift: the last field _saveFile moved +688)
+    uint32_t _roomCount : 0x1a0; // PORT 1.9.7.20: confirmed 0x19c -> 0x19c (Level::RestoreGameState reads the same displacement in both builds); 1.9.7.22: 0x19c -> 0x1a0 (5 aligned accesses)
+    RoomDescriptor _rooms[527] : 0x1a4; // PORT 1.9.7.20: confirmed 0x1a0 -> 0x1a0 (Level::RestoreGameState reads the same displacement in both builds); 1.9.7.22: 0x1a0 -> 0x1a4 (2 aligned accesses)
+    GameStateRoomConfig _roomConfigs[527] : 0x17c6c; // PORT 1.9.7.20: confirmed 0x17c68 -> 0x17c68 (Level::RestoreGameState reads the same displacement in both builds); 1.9.7.22: 0x17c68 -> 0x17c6c (1 aligned accesses)
+    int _roomIdx : 0x19d20; // PORT 1.9.7.20: confirmed 0x19d1c -> 0x19d1c (Level::RestoreGameState reads the same displacement in both builds); 1.9.7.22: 0x19d1c -> 0x19d20 (1 aligned accesses)
+    int _lastRoomIdx : 0x19d24; // PORT 1.9.7.20: confirmed 0x19d20 -> 0x19d20 (Level::RestoreGameState reads the same displacement in both builds); 1.9.7.22: 0x19d20 -> 0x19d24 (1 aligned accesses)
+    uint32_t _playerCount : 0x19d7c; // PORT 1.9.7.20: confirmed 0x19d70 -> 0x19d78 (PlayerManager player loops: imul [GameState+0x19d70 -> +0x19d78], stride; base +0x19d74 -> +0x19d7c); 1.9.7.22: 0x19d78 -> 0x19d7c (6 aligned accesses)
+    GameStatePlayer _players[8] : 0x19d80; // PORT 1.9.7.20: confirmed 0x19d74 -> 0x19d7c (PlayerManager player loops: imul [GameState+0x19d70 -> +0x19d78], stride; base +0x19d74 -> +0x19d7c); 1.9.7.22: 0x19d7c -> 0x19d80 (3 aligned accesses)
+    GameStatePlayer _esauJrStates[4] : 0x1cd20; // PORT 1.9.7.20: probable 0x1cb54 -> 0x1cd1c (_players + 8 * 0x5f4); 1.9.7.22: 0x1cd1c -> 0x1cd20 (2 aligned accesses)
+    GameStateItemPool _itemPool : 0x1e4f0; // PORT 1.9.7.20: probable 0x1e244 -> 0x1e4ec (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1e4ec -> 0x1e4f0 (2 aligned accesses)
+    GameStateBossPool _bossPool : 0x1e7a4; // PORT 1.9.7.20: probable 0x1e4f8 -> 0x1e7a0 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1e7a0 -> 0x1e7a4 (2 aligned accesses)
+    Seeds _seeds : 0x1e848; // PORT 1.9.7.20: probable 0x1e59c -> 0x1e844 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1e844 -> 0x1e848 (1 aligned accesses)
+    BackwardsStageDesc _backwardsStages[7] : 0x1e8d8; // PORT 1.9.7.20: probable 0x1e62c -> 0x1e8d4 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1e8d4 -> 0x1e8d8 (1 aligned accesses)
+    uint32_t _checksum : 0x1fec8; // PORT 1.9.7.20: probable 0x1fc1c -> 0x1fec4 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1fec4 -> 0x1fec8 (5 aligned accesses)
+    uint32_t _rerunChecksum : 0x1fecc; // PORT 1.9.7.20: probable 0x1fc20 -> 0x1fec8 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1fec8 -> 0x1fecc (between 0x1fec4 and 0x1fecc, same shift)
+    std_string _localGameStatePath : 0x1fed0; // PORT 1.9.7.20: probable 0x1fc24 -> 0x1fecc (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1fecc -> 0x1fed0 (4 aligned accesses)
+    std_string _localRerunStatePath : 0x1fee8; // PORT 1.9.7.20: probable 0x1fc3c -> 0x1fee4 (displacement shift: uses of every field from _itemPool to _localRerunStatePath moved +0x2a8 (same counts in both builds)); 1.9.7.22: 0x1fee4 -> 0x1fee8 (2 aligned accesses)
+    std_string _cloudGameStatePath : 0x1ff24; // PORT 1.9.7.20: confirmed 0x1fc6c -> 0x1ff1c; 1.9.7.22: 0x1ff1c -> 0x1ff24 (4 aligned accesses)
+    std_string _cloudRerunStatePath : 0x1ff3c; // PORT 1.9.7.20: probable 0x1fc84 -> 0x1ff34; 1.9.7.22: 0x1ff34 -> 0x1ff3c (6 aligned accesses)
+    GameStateIO* _saveFile : 0x1ff54; // PORT 1.9.7.20: probable 0x1fc9c -> 0x1ff4c; 1.9.7.22: 0x1ff4c -> 0x1ff54 (39 aligned accesses)
+} : 0x1ff58; // PORT 1.9.7.20: size 0x1fca0 -> 0x1ff50 (tail shift: the last field _saveFile moved +688) ; 1.9.7.22: size 0x1ff50 -> 0x1ff58

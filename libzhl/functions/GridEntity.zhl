@@ -1,36 +1,36 @@
-// PORT 1.9.7.20: confirmed .12 0x706100 -> .20 0x712400
+// PORT 1.9.7.22: confirmed .12 0x706100 -> .20 0x712400 -> .22 0x717a50
 "558bec6aff68????????64a1????????5051535657a1????????33c5508d45??64a3????????8bda8bf983ff1c":
 __fastcall GridEntity* CreateGridEntity(GridEntityType type, unsigned int seed);
 
-// PORT 1.9.7.20: confirmed .12 0x705070 -> .20 0x710ee0
+// PORT 1.9.7.22: confirmed .12 0x705070 -> .20 0x710ee0 -> .22 0x716530
 "558bec8b45??568bf18946":
 __thiscall void GridEntity::Init(unsigned int Seed);
 
-// PORT 1.9.7.20: confirmed .12 0x705270 -> .20 0x7110e0
+// PORT 1.9.7.22: confirmed .12 0x705270 -> .20 0x7110e0 -> .22 0x716730
 "558bec6aff68????????64a1????????5083ec58535657a1????????33c5508d45??64a3????????f30f1155":
 __thiscall void GridEntity::hurt_func(Entity* ent, float DamageAmount<xmm2>, int PlayerDamage, uint64_t DamageFlags, bool IgnoreGridCollisionClass);
 
-// PORT 1.9.7.20: confirmed .12 0x705f70 -> .20 0x712290
+// PORT 1.9.7.22: confirmed .12 0x705f70 -> .20 0x712290 -> .22 0x7178e0
 "558bec83ec148bd1f30f115d":
 __thiscall void GridEntity::hurt_surroundings(float Distance<xmm1>, float PlayerDistance<xmm2>, float DamageAmount<xmm3>, int PlayerDamage, uint64_t DamageFlags, bool IgnoreGridCollisionClass);
 
-// PORT 1.9.7.20: confirmed .12 0x705110 -> .20 0x710f80
+// PORT 1.9.7.22: confirmed .12 0x705110 -> .20 0x710f80 -> .22 0x7165d0
 "558bec83ec088b41??8b0d":
 __thiscall Vector* GridEntity::GetRenderPosition(Vector* buffer);
 
-// PORT 1.9.7.20: confirmed .12 0x7060c0 -> .20 0x7123c0
+// PORT 1.9.7.22: confirmed .12 0x7060c0 -> .20 0x7123c0 -> .22 0x717a10
 "8b41??83f80274??83f80374":
 __thiscall bool GridEntity::IsBreakableRock();
 
-// PORT 1.9.7.20: confirmed .12 0x7050b0 -> .20 0x710f20
+// PORT 1.9.7.22: confirmed .12 0x7050b0 -> .20 0x710f20 -> .22 0x716570
 "558bec8b41??8b0d":
 __thiscall Vector* GridEntity::GetPosition(Vector* buffer);
 
-// PORT 1.9.7.20: confirmed .12 0x706900 -> .20 0x712fe0
+// PORT 1.9.7.22: confirmed .12 0x706900 -> .20 0x712fe0 -> .22 0x718630
 "8b51??81fa????????77??a1????????8b80????????83bc90????????00":
 __thiscall bool GridEntity::IsEasyCrushableOrWalkable();
 
-// PORT 1.9.7.20: confirmed .12 0x706950 -> .20 0x713030
+// PORT 1.9.7.22: confirmed .12 0x706950 -> .20 0x713030 -> .22 0x718680
 "8b51??81fa????????77??a1????????8b80????????81bc90":
 __thiscall bool GridEntity::IsDangerousCrushableOrWalkable();
 
@@ -51,19 +51,19 @@ struct GridEntity depends (GridEntityDesc, RNG, ANM2) {
 		pure void PostInit();
 		pure void Update();
 
-        // PORT 1.9.7.20: confirmed .12 0x719270 -> .20 0x726210
+        // PORT 1.9.7.22: confirmed .12 0x719270 -> .20 0x726210 -> .22 0x72b990
         "558bec83e4f8a1????????8d5424??83ec3c8b80????????53568bf10f1080????????8b88????????0f1088????????57f30f7e90????????8d86????????3bc274??660fd650??0f11008948??0f1148??8d4424":
         void Render(Vector& Offset);
 		
-		// PORT 1.9.7.20: confirmed .12 0x6a3770 -> .20 0x6aed80
+		// PORT 1.9.7.22: confirmed .12 0x6a3770 -> .20 0x6aed80 -> .22 0x6b3990
 		"32c0c20800cccccccccccc":
 		bool Hurt(int damage, EntityRef* source);
 		
-		// PORT 1.9.7.20: confirmed .12 0x704f80 -> .20 0x710d40
+		// PORT 1.9.7.22: confirmed .12 0x704f80 -> .20 0x710d40 -> .22 0x716390
 		"558bec8b018b40":
 		bool Destroy(bool Immediate, EntityRef* Source);
 		
-		// PORT 1.9.7.20: confirmed .12 0x705250 -> .20 0x7110c0
+		// PORT 1.9.7.22: confirmed .12 0x705250 -> .20 0x7110c0 -> .22 0x716710
 		"558bec8b45??c70039000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		

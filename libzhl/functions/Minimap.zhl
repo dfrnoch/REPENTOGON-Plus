@@ -1,20 +1,20 @@
-// PORT 1.9.7.20: confirmed .12 0x965db0 -> .20 0x9a5250
+// PORT 1.9.7.22: confirmed .12 0x965db0 -> .20 0x9a5250 -> .22 0x9ace70
 "558bec6aff68????????64a1????????5083ec18535657a1????????33c5508d45??64a3????????8bf9897d":
 __thiscall void Minimap::Update();
 
-// PORT 1.9.7.20: probable .12 0x966680 -> .20 0x9a6700
+// PORT 1.9.7.22: probable .12 0x966680 -> .20 0x9a6700 -> .22 0x9ae320
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????f30f118d????????894d":
 __thiscall void Minimap::Render();
 
-// PORT 1.9.7.20: confirmed .12 0x963540 -> .20 0x9a2c60
+// PORT 1.9.7.22: confirmed .12 0x963540 -> .20 0x9a2c60 -> .22 0x9aa7c0
 "558bec568b75??578bf98b0d":
 __thiscall Vector* Minimap::GetDisplayedSize(Vector &buffer);
 
-// PORT 1.9.7.20: confirmed .12 0x966300 -> .20 0x9a5830
+// PORT 1.9.7.22: confirmed .12 0x966300 -> .20 0x9a5830 -> .22 0x9ad450
 "558bec83ec70a1????????33c58945??8b45":
 __thiscall void Minimap::RenderIcons(Vector* Position, float Alpha<xmm2>);
 
-// PORT 1.9.7.20: confirmed .12 0x965d60 -> .20 0x9a5200
+// PORT 1.9.7.22: confirmed .12 0x965d60 -> .20 0x9a5200 -> .22 0x9ace20
 "558bec83e4f851568bf18d4e":
 __thiscall void Minimap::Refresh();
 

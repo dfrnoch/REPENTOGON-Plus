@@ -1,25 +1,25 @@
-// PORT 1.9.7.20: confirmed .12 0x95e960 -> .20 0x99ddc0
+// PORT 1.9.7.22: confirmed .12 0x95e960 -> .20 0x99ddc0 -> .22 0x9a5840
 "538bdc83ec0883e4f083c404558b6b??896c24??8bec6aff68????????64a1????????505383ec38":
 __thiscall void MenuManager::constructor();
 
-// PORT 1.9.7.20: confirmed global .12 0xbe5998 -> .20 0xc9b9a4 (site 0x96ff3d)
+// PORT 1.9.7.20: confirmed global .12 0xbe5998 -> .20 0xc9b9a4 (site 0x96ff3d) ; .222 0x97719d
 "c745??????????8bc8a3(????????)e8????????8b0d":
 reference MenuManager *g_MenuManager;
 
 // controller currently controlling the menu navigation
-// PORT 1.9.7.20: confirmed global .12 0xb88a14 -> .20 0xc21444 (site 0x9a13e7)
+// PORT 1.9.7.20: confirmed global .12 0xb88a14 -> .20 0xc21444 (site 0x9a13e7) ; .222 0x9a8f47
 "ff35(????????)b9????????e8????????84c0":
 reference int g_MenuControllerIndex;
 
-// PORT 1.9.7.20: confirmed .12 0x95f930 -> .20 0x99ee10
+// PORT 1.9.7.22: confirmed .12 0x95f930 -> .20 0x99ee10 -> .22 0x9a68a0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8b3d????????68":
 __thiscall void MenuManager::Init();
 
-// PORT 1.9.7.20: probable .12 0x9623c0 -> .20 0x9a1930
+// PORT 1.9.7.22: probable .12 0x9623c0 -> .20 0x9a1930 -> .22 0x9a9490
 "558bec83e4f881ec????????a1????????33c4898424????????a1????????568b35":
 __thiscall void MenuManager::Render();
 
-// PORT 1.9.7.20: confirmed .12 0x961cb0 -> .20 0x9a10c0
+// PORT 1.9.7.22: confirmed .12 0x961cb0 -> .20 0x9a10c0 -> .22 0x9a8c20
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????5657a1????????33c5508d45??64a3????????8b3d":
 __thiscall void MenuManager::Update();
 
@@ -82,25 +82,25 @@ struct MenuManager depends (KColor, ColorModState, ANM2, Seeds, Vector, Menu_Gam
     Menu_Title _menuTitle : 0x1d4;
     Menu_Save _menuSave : 0x2f4; // PORT 1.9.7.20: confirmed 0x2f8 -> 0x2f4
     Menu_Game _menuGame : 0xb90;
-    Menu_DailyChallenge _menuDailyChallenge : 0xdd4; // PORT 1.9.7.20: confirmed 0xdd0 -> 0xdd4
-    Menu_Character _menuCharacter : 0x1534; // PORT 1.9.7.20: confirmed 0x1530 -> 0x1534
-    Menu_SpecialSeeds _menuSpecialSeeds : 0x251c; // PORT 1.9.7.20: confirmed 0x2518 -> 0x251c
-    Menu_Challenge _menuChallenge : 0x2688; // PORT 1.9.7.20: confirmed 0x2684 -> 0x2688
-    Menu_Collection _menuCollection : 0x27b8; // PORT 1.9.7.20: confirmed 0x27b4 -> 0x27b8
-    Menu_Stats _menuStats : 0x2a18; // PORT 1.9.7.20: confirmed 0x2a14 -> 0x2a18
-    Menu_Options _menuOptions : 0xcecc; // PORT 1.9.7.20: confirmed 0xce8c -> 0xcecc
-    Menu_ControllerSelect _menuControllerSelect : 0xd154; // PORT 1.9.7.20: confirmed 0xd114 -> 0xd154
-    Menu_KeyConfig _menuKeyConfig : 0xd284; // PORT 1.9.7.20: confirmed 0xd244 -> 0xd284
-    Menu_Cutscenes _menuCutscenes : 0xd3ac; // PORT 1.9.7.20: confirmed 0xd36c -> 0xd3ac
-    Menu_Bestiary _menuBestiary : 0xd4d0; // PORT 1.9.7.20: confirmed 0xd490 -> 0xd4d0
-    Menu_CustomChallenge _menuCustomChallenge : 0xd848; // PORT 1.9.7.20: confirmed 0xd808 -> 0xd848
-    Menu_Mods _menuMods : 0xd96c; // PORT 1.9.7.20: confirmed 0xd92c -> 0xd96c
-	Vector _viewPositionSet[23] : 0xf70c;
-	bool _shouldLerpColorModState : 0xf7c4;
-	ColorModState _currentColorModState : 0xf7c8;
-	ColorModState _targetColorModState : 0xf7e0;
-	ColorModState _lerpColorModState : 0xf7f8; // PORT 1.9.7.20: confirmed 0xf7f8 -> 0xf7f8 (MenuManager::constructor .12 0x95e960 / .20 0x99ddc0 and MenuManager::Update use the same offsets)
-	float _scrollinterpolationX : 0xf810;
-	float _scrollinterpolationY : 0xf814; // PORT 1.9.7.20: confirmed 0xf814 -> 0xf814 (MenuManager::Update .12 0x961cb0 / .20 0x9a10c0 and MenuManager::Render)
-	ANM2 _flySprite : 0xf820;
-} : 0xf938;
+    Menu_DailyChallenge _menuDailyChallenge : 0xee8; // PORT 1.9.7.20: confirmed 0xdd0 -> 0xdd4; 1.9.7.22: 0xdd4 -> 0xee8 (8 aligned accesses)
+    Menu_Character _menuCharacter : 0x1648; // PORT 1.9.7.20: confirmed 0x1530 -> 0x1534; 1.9.7.22: 0x1534 -> 0x1648 (14 aligned accesses)
+    Menu_SpecialSeeds _menuSpecialSeeds : 0x2630; // PORT 1.9.7.20: confirmed 0x2518 -> 0x251c; 1.9.7.22: 0x251c -> 0x2630 (8 aligned accesses)
+    Menu_Challenge _menuChallenge : 0x279c; // PORT 1.9.7.20: confirmed 0x2684 -> 0x2688; 1.9.7.22: 0x2688 -> 0x279c (7 aligned accesses)
+    Menu_Collection _menuCollection : 0x28cc; // PORT 1.9.7.20: confirmed 0x27b4 -> 0x27b8; 1.9.7.22: 0x27b8 -> 0x28cc (6 aligned accesses)
+    Menu_Stats _menuStats : 0x2b2c; // PORT 1.9.7.20: confirmed 0x2a14 -> 0x2a18; 1.9.7.22: 0x2a18 -> 0x2b2c (6 aligned accesses)
+    Menu_Options _menuOptions : 0xcfe0; // PORT 1.9.7.20: confirmed 0xce8c -> 0xcecc; 1.9.7.22: 0xcecc -> 0xcfe0 (12 aligned accesses)
+    Menu_ControllerSelect _menuControllerSelect : 0xd268; // PORT 1.9.7.20: confirmed 0xd114 -> 0xd154; 1.9.7.22: 0xd154 -> 0xd268 (4 aligned accesses)
+    Menu_KeyConfig _menuKeyConfig : 0xd398; // PORT 1.9.7.20: confirmed 0xd244 -> 0xd284; 1.9.7.22: 0xd284 -> 0xd398 (5 aligned accesses)
+    Menu_Cutscenes _menuCutscenes : 0xd4c0; // PORT 1.9.7.20: confirmed 0xd36c -> 0xd3ac; 1.9.7.22: 0xd3ac -> 0xd4c0 (4 aligned accesses)
+    Menu_Bestiary _menuBestiary : 0xd5e4; // PORT 1.9.7.20: confirmed 0xd490 -> 0xd4d0; 1.9.7.22: 0xd4d0 -> 0xd5e4 (7 aligned accesses)
+    Menu_CustomChallenge _menuCustomChallenge : 0xd95c; // PORT 1.9.7.20: confirmed 0xd808 -> 0xd848; 1.9.7.22: 0xd848 -> 0xd95c (6 aligned accesses)
+    Menu_Mods _menuMods : 0xda80; // PORT 1.9.7.20: confirmed 0xd92c -> 0xd96c; 1.9.7.22: 0xd96c -> 0xda80 (6 aligned accesses)
+	Vector _viewPositionSet[23] : 0xf824; // PORT 1.9.7.22: 0xf70c -> 0xf824 (5 aligned accesses)
+	bool _shouldLerpColorModState : 0xf8dc; // PORT 1.9.7.22: 0xf7c4 -> 0xf8dc (4 aligned accesses)
+	ColorModState _currentColorModState : 0xf8e0; // PORT 1.9.7.22: 0xf7c8 -> 0xf8e0 (4 aligned accesses)
+	ColorModState _targetColorModState : 0xf8f8; // PORT 1.9.7.22: 0xf7e0 -> 0xf8f8 (4 aligned accesses)
+	ColorModState _lerpColorModState : 0xf910; // PORT 1.9.7.20: confirmed 0xf7f8 -> 0xf7f8 (MenuManager::constructor .12 0x95e960 / .20 0x99ddc0 and MenuManager::Update use the same offsets); 1.9.7.22: 0xf7f8 -> 0xf910 (3 aligned accesses)
+	float _scrollinterpolationX : 0xf928; // PORT 1.9.7.22: 0xf810 -> 0xf928 (3 aligned accesses)
+	float _scrollinterpolationY : 0xf92c; // PORT 1.9.7.20: confirmed 0xf814 -> 0xf814 (MenuManager::Update .12 0x961cb0 / .20 0x9a10c0 and MenuManager::Render); 1.9.7.22: 0xf814 -> 0xf92c (2 aligned accesses)
+	ANM2 _flySprite : 0xf938; // PORT 1.9.7.22: 0xf820 -> 0xf938 (7 aligned accesses)
+} : 0xfa50; // PORT 1.9.7.22: size 0xf938 -> 0xfa50

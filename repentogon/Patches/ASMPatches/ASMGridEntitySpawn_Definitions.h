@@ -17,4 +17,4 @@ struct GridEntitySpawnPatchInfo {
 	std::optional<int> jumpCondOffset;
 };
 
-const std::array<GridEntitySpawnPatchInfo, 23>& GetGridEntitySpawnPatches();
+const std::array<GridEntitySpawnPatchInfo, 20>& GetGridEntitySpawnPatches();

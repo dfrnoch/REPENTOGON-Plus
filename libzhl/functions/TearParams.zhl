@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: confirmed .12 0x5ccc40 -> .20 0x5d3950
+// PORT 1.9.7.22: confirmed .12 0x5ccc40 -> .20 0x5d3950 -> .22 0x5d78d0
 "c701000000008bc1c7410400000000c741080000803f":
 __thiscall void TearParams::constructor();
 

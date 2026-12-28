@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed .12 0x8da340 -> .20 0x908bd0
+// PORT 1.9.7.22: confirmed .12 0x8da340 -> .20 0x908bd0 -> .22 0x90f2a0
 "558bec8b45??8901c781":
 __thiscall void MTRNG::Init(uint32_t seed);
 
-// PORT 1.9.7.20: confirmed .12 0x8da390 -> .20 0x908c20
+// PORT 1.9.7.22: confirmed .12 0x8da390 -> .20 0x908c20 -> .22 0x90f2f0
 "568bf18b86????????3d":
 __thiscall uint32_t MTRNG::Next();
 

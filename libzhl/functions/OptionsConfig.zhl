@@ -1,20 +1,20 @@
-// PORT 1.9.7.20: confirmed .12 0x8fe470 -> .20 0x9396c0
+// PORT 1.9.7.22: confirmed .12 0x8fe470 -> .20 0x9396c0 -> .22 0x93fed0
 "558bec6aff68????????64a1????????5083ec70a1????????33c58945??5657508d45??64a3????????8bf18975":
 __thiscall void OptionsConfig::Load(const char* path);
 
-// PORT 1.9.7.20: confirmed .12 0x8fed00 -> .20 0x939fb0
+// PORT 1.9.7.22: confirmed .12 0x8fed00 -> .20 0x939fb0 -> .22 0x9407c0
 "558bec83e4c081ec????????a1????????33c4898424????????a1":
 __thiscall void OptionsConfig::Save();
 
-// PORT 1.9.7.20: probable .12 0x8ffb90 -> .20 0x93af10
+// PORT 1.9.7.22: probable .12 0x8ffb90 -> .20 0x93af10 -> .22 0x941720
 "558bec83e4f88b55??83ec0c568bf10fb646":
 __thiscall void OptionsConfig::SetFullScreen(bool value);
 
-// PORT 1.9.7.20: probable .12 0x8ffb30 -> .20 0x93aea0
+// PORT 1.9.7.22: probable .12 0x8ffb30 -> .20 0x93aea0 -> .22 0x9416b0
 "558becf30f104d??0f57c0":
 __thiscall void OptionsConfig::SetMusicVolume(float volume);
 
-// PORT 1.9.7.20: probable .12 0x8ffd30 -> .20 0x93af90
+// PORT 1.9.7.22: probable .12 0x8ffd30 -> .20 0x93af90 -> .22 0x9417a0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec8a53":
 __thiscall void OptionsConfig::SetVSync(bool value);
 

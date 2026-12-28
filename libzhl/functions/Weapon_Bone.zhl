@@ -7,7 +7,7 @@ struct Weapon_Bone : public Weapon { {{
 		skip; // Update
 
         override
-        // PORT 1.9.7.20: confirmed .12 0x9cc070 -> .20 0xa136a0
+        // PORT 1.9.7.22: confirmed .12 0x9cc070 -> .20 0xa136a0 -> .22 0xa1b270
         "558bec6aff68????????64a1????????5081ece8020000":
         void Fire(const Vector& pos, bool IsShooting, bool IsInterpolated);
 

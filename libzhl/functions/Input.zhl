@@ -12,11 +12,11 @@
 // GetActionValue still exists out of line in 1.9.7.20 (.20 0xa3ac50, same (action, controllerid, unk) -> float
 // interface; dispatcher with predicate 0xa3ac80, device slot 0x38 = .12 slot 0x28), so it keeps a signature.
 
-// PORT 1.9.7.20: confirmed (integration) .20 0xa3b180 (vtable 0xbc3350 slot 29), new in 1.9.7.20. ret 0x14.
+// PORT 1.9.7.20: confirmed (integration) .20 0xa3b180 (vtable 0xbc3350 slot 29), new in 1.9.7.20. ret 0x14. ; .222 0xa42f70
 "558bec6aff68????????64a1????????5083ec10535657a1????????33c5508d45??64a3????????8bd98b4d0883f9ff0f85":
 __thiscall bool InputManager::QueryDevices(int controllerId, void* predicate, void* arg, void* arg2, int* outDeviceId);
 
-// PORT 1.9.7.20: confirmed (integration) .12 0x9ee2e0 -> .20 0xa3ac50 (wrapper around QueryDevices with the action value
+// PORT 1.9.7.20: confirmed (integration) .12 0x9ee2e0 -> .20 0xa3ac50 (wrapper around QueryDevices with the action value ; .222 0xa42a40
 // predicate 0xa3ac80; the pattern runs into that predicate to tell it from the button value wrapper 0xa3aa30)
 "558bec51ff75108b018d55fc528d5508c745fc000000005268????????ff750cff5074d945fc8be55dc20c00cccccccc558bec6aff68????????64a1????????505153a1????????33c5508d45??64a3????????c745fc000000008b4d088b018b4038":
 __thiscall float InputManager::GetActionValue(int action, int controllerid, int unk);
@@ -35,7 +35,7 @@ __thiscall float InputManager::GetActionValue(int action, int controllerid, int 
 //    0x7c/0x80) to a std::vector<int[4]> at device+0x10/+0x14 (.20 action pressed 0xa386a0 and action triggered
 //    0xa38740 walk the four entries, -1 = unbound).
 
-// PORT 1.9.7.20: confirmed .12 0x934130 -> .20 0x971860
+// PORT 1.9.7.22: confirmed .12 0x934130 -> .20 0x971860 -> .22 0x978ac0
 "558bec8b45??83f811":
 static int InputManager::GetControllerButtonFrame(int button);
 
@@ -55,7 +55,7 @@ struct InputManager { {{
 }}
 };
 
-// PORT 1.9.7.20: confirmed global .12 0xbce438 -> .20 0xc80068 (site 0x691e08)
+// PORT 1.9.7.20: confirmed global .12 0xbce438 -> .20 0xc80068 (site 0x691e08) ; .222 0x696a18
 "b9(????????)5068????????6afeffd2":
 reference InputManager g_InputManagerBase;
 

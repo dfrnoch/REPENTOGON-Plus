@@ -394,7 +394,7 @@ void FirstPatchTriggerCollectibleRemoved() {
 	// EDX is overwritten by the patch, but it is dead here in 1.9.7.20 (reloaded from [esp+0x10] before use).
 	patch.CopyRegister(ASMPatch::Registers::EDX, ASMPatch::Registers::ESP)
 		.PreserveRegisters(savedRegisters)
-		.AddBytes("\xFF\x72\x14")  // push dword ptr [EDX + 0x14] (slot)  // 1.9.7.12: [EDX + 0x18]
+		.AddBytes("\xFF\x72\x18")  // push dword ptr [EDX + 0x18] (slot)  // 1.9.7.20: [EDX + 0x14]  // 1.9.7.12: [EDX + 0x18]
 		.Push(ASMPatch::Registers::EBX)  // Entity_Player*
 		.Push(ASMPatch::Registers::EAX)  // Entity_Pickup*
 		.AddInternalCall(TriggerCollectibleRemovedCatchSpawnedPickup)
@@ -420,7 +420,7 @@ void __stdcall TriggerCollectibleRemovedTrampoline(Entity_Player* player) {
 }
 
 void SecondPatchTriggerCollectibleRemoved() {
-	SigScan signature("c783????????00000000c783????????0100000089542410");  // 1.9.7.12: c783????????00000000c783????????01000000897424
+	SigScan signature("c783????????00000000c783????????0100000089542414");  // 1.9.7.12: c783????????00000000c783????????01000000897424
 	signature.Scan();
 	void* addr = signature.GetAddress();
 

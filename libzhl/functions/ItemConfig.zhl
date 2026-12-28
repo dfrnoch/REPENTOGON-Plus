@@ -1,65 +1,65 @@
-// PORT 1.9.7.20: confirmed .12 0x71f2f0 -> .20 0x72c3c0
+// PORT 1.9.7.22: confirmed .12 0x71f2f0 -> .20 0x72c3c0 -> .22 0x731b00
 "558bec83e4f883ec0c53565768":
 __thiscall void ItemConfig::Init();
 
-// PORT 1.9.7.20: confirmed .12 0x71f600 -> .20 0x72c790
+// PORT 1.9.7.22: confirmed .12 0x71f600 -> .20 0x72c790 -> .22 0x731ed0
 "558bec5153568bf133db578b46??8b0e":
 __thiscall void ItemConfig::Unload();
 
-// PORT 1.9.7.20: confirmed .12 0x72a400 -> .20 0x737810
-"558beca1????????8b55??85c0":
+// PORT 1.9.7.22: confirmed .12 0x72a400 -> .20 0x737810 -> .22 0x73cf00
+"558bec8b55??8bc1":
 __thiscall ItemConfig_Item* ItemConfig::GetCollectible(int id);
 
-// PORT 1.9.7.20: confirmed .12 0x72a4f0 -> .20 0x737900
+// PORT 1.9.7.22: confirmed .12 0x72a4f0 -> .20 0x737900 -> .22 0x73d000
 "558bec8b45??85c078??8b5124":
 __thiscall ItemConfig_Card* ItemConfig::GetCard(int id);
 
-// PORT 1.9.7.20: confirmed .12 0x721a90 -> .20 0x72eb10
+// PORT 1.9.7.22: confirmed .12 0x721a90 -> .20 0x72eb10 -> .22 0x734250
 "538bdc83ec0883e4f883c404558b6b04896c24??8bec6aff68????????64a1????????50515351b8f4000100":
 __thiscall void ItemConfig::LoadCostumes(char *xmlpath, ModEntry* modentry);
 
-// PORT 1.9.7.20: confirmed .12 0x722ee0 -> .20 0x72ff10
+// PORT 1.9.7.22: confirmed .12 0x722ee0 -> .20 0x72ff10 -> .22 0x735650
 "558bec6aff68????????64a1????????5051b8????????e8????????a1????????33c58945??535657508d45??64a3????????8965??8bf9":
 __thiscall void ItemConfig::LoadMetadata(char *xmlpath, ModEntry* modentry);
  
-// PORT 1.9.7.20: confirmed .12 0x7247f0 -> .20 0x7319b0
+// PORT 1.9.7.22: confirmed .12 0x7247f0 -> .20 0x7319b0 -> .22 0x7370f0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b8????????e8????????a1????????33c58945??5657508d45??64a3????????8965??898d????????8b7b??898d":
 __thiscall void ItemConfig::LoadWispConfig(char *xmlpath, ModEntry* modentry);
 
-// PORT 1.9.7.20: confirmed .12 0x726000 -> .20 0x733310
+// PORT 1.9.7.22: confirmed .12 0x726000 -> .20 0x733310 -> .22 0x738a40
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b8????????e8????????a1????????33c58945??5657508d45??64a3????????8965??8bf189b5????????8b4b??33c0":
 __thiscall void ItemConfig::LoadLocustConfig(char *xmlpath, ModEntry* modentry);
 
-// PORT 1.9.7.20: confirmed .12 0x727080 -> .20 0x734390
+// PORT 1.9.7.22: confirmed .12 0x727080 -> .20 0x734390 -> .22 0x739a80
 "558bec6aff68????????64a1????????5051b8b8000100":
 __thiscall void ItemConfig::LoadCraftingRecipes(char *xmlpath, ModEntry* modentry);
 
-// PORT 1.9.7.20: confirmed .12 0x729540 -> .20 0x736760
+// PORT 1.9.7.22: confirmed .12 0x729540 -> .20 0x736760 -> .22 0x73be50
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b8????????e8????????a1????????33c58945??5657508d45??64a3????????8965??898d????????8b43??33d2898d":
 __thiscall void ItemConfig::LoadBombConfigRules(char *xmlpath, bool ismod);
 
-// PORT 1.9.7.20: confirmed .12 0x727670 -> .20 0x7349b0
+// PORT 1.9.7.22: confirmed .12 0x727670 -> .20 0x7349b0 -> .22 0x73a0a0
 "558bec6aff68????????64a1????????5051b818010100":
 __thiscall void ItemConfig::LoadPocketItems(char *xmlpath, ModEntry* modentry);
 
-// PORT 1.9.7.20: confirmed .12 0x71f8d0 -> .20 0x72ca60
+// PORT 1.9.7.22: confirmed .12 0x71f8d0 -> .20 0x72ca60 -> .22 0x7321a0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b8????????e8????????a1????????33c58945??5657508d45??64a3????????8965??8bd1":
 __thiscall void ItemConfig::Load(char *xmlpath, ModEntry* modentry);
 
-// PORT 1.9.7.20: confirmed .12 0x72a460 -> .20 0x737870
+// PORT 1.9.7.22: confirmed .12 0x72a460 -> .20 0x737870 -> .22 0x73cf70
 "558bec8b51??8b49":
 __thiscall ItemConfig_Item* ItemConfig::GetTrinket(unsigned int TrinketType);
 
-// PORT 1.9.7.20: confirmed .12 0x72b140 -> .20 0x7386d0
+// PORT 1.9.7.22: confirmed .12 0x72b140 -> .20 0x7386d0 -> .22 0x73de70
 "558bec83e4f864a1????????83ec0c8b10a1????????53568bd9":
 __thiscall vector_ItemPtr& ItemConfig::GetTaggedItems(unsigned long long tags);
 
-// PORT 1.9.7.20: confirmed .12 0x6d8520 -> .20 0x6e2620
+// PORT 1.9.7.22: confirmed .12 0x6d8520 -> .20 0x6e2620 -> .22 0x6e7520
 "558bec83e4f8518b0d????????8d89????????e8????????85c074??8b80":
 static cleanup bool ItemConfig::IsQuestItem(int id<ecx>);
 
-// PORT 1.9.7.20: confirmed .12 0x72a520 -> .20 0x737930
-"558bec8b55??85d274??8b0d":
+// PORT 1.9.7.22: confirmed .12 0x72a520 -> .20 0x737930 -> .22 0x73d030
+"558bec518b55??85":
 static cleanup bool ItemConfig::IsValidCollectible(int CollectibleType);
 
 struct ItemConfig depends (ItemConfig_Item, ItemConfig_Card, ItemConfig_Pill, ItemConfig_PlayerForm)

@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed .12 0x8c3970 -> .20 0x8eed80
+// PORT 1.9.7.22: confirmed .12 0x8c3970 -> .20 0x8eed80 -> .22 0x8f56c0
 "558bec83ec1056578bf98b0d":
 __thiscall void Menu_Online::Update();
 
-// PORT 1.9.7.20: confirmed .12 0x8c3c40 -> .20 0x8ef050
+// PORT 1.9.7.22: confirmed .12 0x8c3c40 -> .20 0x8ef050 -> .22 0x8f5990
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec50a1????????33c58945??5657508d45??64a3????????8bf1833d????????fe":
 __thiscall void Menu_Online::Render();
 

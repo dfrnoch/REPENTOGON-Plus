@@ -1,97 +1,97 @@
-// PORT 1.9.7.20: confirmed .12 0x6dff30 -> .20 0x6e93c0
+// PORT 1.9.7.22: confirmed .12 0x6dff30 -> .20 0x6e93c0 -> .22 0x6ee3e0
 "558bec6aff68????????64a1????????5081ec????????535657a1????????33c5508d45??64a3????????8bf9807d??00": 
 __thiscall void Entity_Pickup::Morph(int EntityType,int Variant,int SubType,bool KeepPrice,bool KeepSeed,bool IgnoreModifiers);
 
-// PORT 1.9.7.20: confirmed .12 0x6e5110 -> .20 0x6eeb50
+// PORT 1.9.7.22: confirmed .12 0x6e5110 -> .20 0x6eeb50 -> .22 0x6f3bf0
 "558bec6aff68????????64a1????????5083ec5c535657a1????????33c5508d45??64a3????????894d??8b5d":
 __thiscall void Entity_Pickup::TriggerShopPurchase(Entity_Player* player, int spentMoney);
 
-// PORT 1.9.7.20: confirmed .12 0x6ded90 -> .20 0x6e7d20
+// PORT 1.9.7.22: confirmed .12 0x6ded90 -> .20 0x6e7d20 -> .22 0x6ecc40
 "558bec83e4f883ec145356578bf9837f??640f85????????8b5d":
 __thiscall void Entity_Pickup::SetAlternatePedestal(int pedestalType);
 
-// PORT 1.9.7.20: confirmed .12 0x6e9960 -> .20 0x6f3ef0
+// PORT 1.9.7.22: confirmed .12 0x6e9960 -> .20 0x6f3ef0 -> .22 0x6f8fb0
 "558bec83e4f8568bf1578b46":
 __thiscall bool Entity_Pickup::TryRemoveCollectible();
 
-// PORT 1.9.7.20: confirmed .12 0x6df170 -> .20 0x6e8120
+// PORT 1.9.7.22: confirmed .12 0x6df170 -> .20 0x6e8120 -> .22 0x6ed040
 "558bec518379??64":
 __thiscall void Entity_Pickup::SetForceBlind(bool setBlind);
 
-// PORT 1.9.7.20: confirmed .12 0x6eb2d0 -> .20 0x6f56f0
+// PORT 1.9.7.22: confirmed .12 0x6eb2d0 -> .20 0x6f56f0 -> .22 0x6fa7b0
 "558bec6aff68????????64a1????????5083ec10535657a1????????33c5508d45??64a3????????8bf9a1":
 __thiscall int Entity_Pickup::SetNewOptionsPickupIndex();
 
-// PORT 1.9.7.20: confirmed .12 0x6dec30 -> .20 0x6e7bb0
+// PORT 1.9.7.22: confirmed .12 0x6dec30 -> .20 0x6e7bb0 -> .22 0x6ecad0
 "558bec83ec1856578bf9837f??64":
 __thiscall bool Entity_Pickup::TryInitOptionCycle(int numCycle);
 
-// PORT 1.9.7.20: confirmed .12 0x6ea710 -> .20 0x6f4910
+// PORT 1.9.7.22: confirmed .12 0x6ea710 -> .20 0x6f4910 -> .22 0x6f99d0
 "558bec83e4f083ec38a1????????33c4894424??568bf1":
 __thiscall void Entity_Pickup::UpdateCollectibleCycle(bool unk_v20); // PORT 1.9.7.20: signature changed: new bool argument (.20 callers pass 0, one passes 1); hooked in repentogon/Patches/MiscFixes.cpp
 
-// PORT 1.9.7.20: confirmed .12 0x6e4fd0 -> .20 0x6ee9f0
+// PORT 1.9.7.22: confirmed .12 0x6e4fd0 -> .20 0x6ee9f0 -> .22 0x6f3a90
 "8379??1475??8b41??8d48":
 __thiscall int Entity_Pickup::GetCoinValue();
 
-// PORT 1.9.7.20: confirmed .12 0x6ea930 -> .20 0x6f4bd0
+// PORT 1.9.7.22: confirmed .12 0x6ea930 -> .20 0x6f4bd0 -> .22 0x6f9c90
 "80b9????????00565775":
 __thiscall bool Entity_Pickup::CanReroll();
 
-// PORT 1.9.7.20: confirmed .12 0x6eab20 -> .20 0x6f4de0
+// PORT 1.9.7.22: confirmed .12 0x6eab20 -> .20 0x6f4de0 -> .22 0x6f9ea0
 "568bf15780be????????0075??8b7e":
 __thiscall bool Entity_Pickup::CanJeraDuplicate();
 
-// PORT 1.9.7.20: confirmed .12 0x6ea970 -> .20 0x6f4c10
+// PORT 1.9.7.22: confirmed .12 0x6ea970 -> .20 0x6f4c10 -> .22 0x6f9cd0
 "5356578bf98bda81ff":
 static cleanup bool Entity_Pickup::CanRerollVariant(int variant<ecx>, int subtype<edx>);
 
-// PORT 1.9.7.20: confirmed .12 0x6eaff0 -> .20 0x6f53f0
+// PORT 1.9.7.22: confirmed .12 0x6eaff0 -> .20 0x6f53f0 -> .22 0x6fa4b0
 "558bec83e4f851568bf183be????????0075??8b55":
 __thiscall void Entity_Pickup::MakeShopItem(int shopId);
 
-// PORT 1.9.7.20: confirmed .12 0x6de980 -> .20 0x6e78e0
+// PORT 1.9.7.22: confirmed .12 0x6de980 -> .20 0x6e78e0 -> .22 0x6ec800
 "558bec6aff68????????64a1????????5083ec7c56":
 __thiscall bool Entity_Pickup::TryFlip(Entity_Player * unusedPlayer, unsigned int unusedSeed);
 
-// PORT 1.9.7.20: confirmed .12 0x5b3720 -> .20 0x5b7b30
+// PORT 1.9.7.22: confirmed .12 0x5b3720 -> .20 0x5b7b30 -> .22 0x5bb7b0
 "558bec56ff75??8bf1ff75??e8":
 static cleanup Vector * Entity_Pickup::GetRandomPickupVelocity(const Vector& buffer<ecx>, Vector * position<edx>, RNG * rng, unsigned int ePickupVelType);
 
-// PORT 1.9.7.20: confirmed .12 0x6dd550 -> .20 0x6e6290
+// PORT 1.9.7.22: confirmed .12 0x6dd550 -> .20 0x6e6290 -> .22 0x6eb190
 "558bec6aff68????????64a1????????505156a1????????33c5508d45??64a3????????8bf18975??e8????????c745??????????8d8e????????c706????????e8":
 __thiscall void Entity_Pickup::Constructor();
 
-// PORT 1.9.7.20: confirmed .12 0x6df080 -> .20 0x6e8010
+// PORT 1.9.7.22: confirmed .12 0x6df080 -> .20 0x6e8010 -> .22 0x6ecf30
 "558bec83e4f883ec24a1????????33c4894424??538bd9":
 __thiscall int Entity_Pickup::GetAlternatePedestal();
 
-// PORT 1.9.7.20: probable .12 0x6d8700 -> .20 0x6e2810
+// PORT 1.9.7.22: probable .12 0x6d8700 -> .20 0x6e2810 -> .22 0x6e7700
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????898d????????8b43??8db1":
 __thiscall LootList Entity_Pickup::GetLootList(bool ShouldAdvance, Entity_Player* player);
 
-// PORT 1.9.7.20: confirmed .12 0x6deb00 -> .20 0x6e7a60
+// PORT 1.9.7.22: confirmed .12 0x6deb00 -> .20 0x6e7a60 -> .22 0x6ec980
 "558bec6aff68????????64a1????????5083ec1c535657a1????????33c5508d45??64a3????????8bf98b0d":
 __thiscall void Entity_Pickup::UpdatePickupGhosts();
 
-// PORT 1.9.7.20: confirmed .12 0x6ead70 -> .20 0x6f5140
+// PORT 1.9.7.22: confirmed .12 0x6ead70 -> .20 0x6f5140 -> .22 0x6fa200
 "558bec6aff68????????64a1????????5083ec24535657a1????????33c5508d45??64a3????????8bd98b83":
 __thiscall void Entity_Pickup::TriggerTheresOptionsPickup();
 
-// PORT 1.9.7.20: confirmed .12 0x6e3a40 -> .20 0x6ed470
+// PORT 1.9.7.22: confirmed .12 0x6e3a40 -> .20 0x6ed470 -> .22 0x6f2510
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf9897d??8b43??8945":
 __thiscall bool Entity_Pickup::TryOpenChest(Entity_Player* player);
 
-// PORT 1.9.7.20: confirmed .12 0x6eaa70 -> .20 0x6f4d20
+// PORT 1.9.7.22: confirmed .12 0x6eaa70 -> .20 0x6f4d20 -> .22 0x6f9de0
 "83f93274??83f93c":
 static cleanup bool Entity_Pickup::IsChest(uint32_t variant<ecx>);
 
 // Note: This is only used for melee & boomerang pickups.
-// PORT 1.9.7.20: confirmed .12 0x6eaac0 -> .20 0x6f4d70
+// PORT 1.9.7.22: confirmed .12 0x6eaac0 -> .20 0x6f4d70 -> .22 0x6f9e30
 "558bec8b41??83f80a":
 __thiscall bool Entity_Pickup::CanBePickedUp(bool ignorePrice);
 
-// PORT 1.9.7.20: confirmed .12 0x6e4ff0 -> .20 0x6eea10
+// PORT 1.9.7.22: confirmed .12 0x6e4ff0 -> .20 0x6eea10 -> .22 0x6f3ab0
 "558bec83e4f883ec2c53568b75??57":
 __thiscall bool Entity_Pickup::CanPickupShopItem(Entity_Player* player, bool unk_v20); // PORT 1.9.7.20: signature changed: new bool argument, when set and a Game mode flag is on the pickup is refused (.20 callers pass 0 twice, 1 once)
 
@@ -99,31 +99,31 @@ __thiscall bool Entity_Pickup::CanPickupShopItem(Entity_Player* player, bool unk
 __thiscall void Entity_Pickup::InitFlipState();
 */
 
-// PORT 1.9.7.20: confirmed .12 0x6df1a0 -> .20 0x6e8150
+// PORT 1.9.7.22: confirmed .12 0x6df1a0 -> .20 0x6e8150 -> .22 0x6ed070
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec48a1????????33c58945??5657508d45??64a3????????8bf2":
 static cleanup void Entity_Pickup::SetupCollectibleGraphics(ANM2 * pedestalSprite<ecx>, int layer<edx>, CollectibleType id, uint32_t seed, bool blind);
 
-// PORT 1.9.7.20: confirmed .12 0x6df520 -> .20 0x6e84b0
-"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec20a1????????33c58945??5657508d45??64a3????????8bf98b4f":
+// PORT 1.9.7.22: confirmed .12 0x6df520 -> .20 0x6e84b0 -> .22 0x6ed3e0
+"538bdc83ec0883e4f883c404558b6b04896c24??8bec6aff68????????64a1????????505383ec20a1????????33c58945??5657508d45??64a3????????8bf98b77":
 __thiscall void Entity_Pickup::ReloadGraphics(bool ignoreBlind);
 
-// PORT 1.9.7.20: confirmed global .12 0xbe49f0 -> .20 0xc9a5f4 (site 0x7f831c)
+// PORT 1.9.7.20: confirmed global .12 0xbe49f0 -> .20 0xc9a5f4 (site 0x7f831c) ; .222 0x7fea0c
 "8b0d(????????)565741895c24":
 reference uint32_t s_EntityPickup_IgnoreModifiers;
 
-// PORT 1.9.7.20: confirmed .12 0x6df890 -> .20 0x6e8890
+// PORT 1.9.7.22: confirmed .12 0x6df890 -> .20 0x6e8890 -> .22 0x6ed8b0
 "558bec6aff68????????64a1????????5083ec10535657a1????????33c5508d45??64a3????????8bf18b0d":
 __thiscall void Entity_Pickup::SetPrice(int price);
 
-// PORT 1.9.7.20: confirmed .12 0x6e4840 -> .20 0x6ee210
+// PORT 1.9.7.22: confirmed .12 0x6e4840 -> .20 0x6ee210 -> .22 0x6f32b0
 "558bec518bd1":
 __thiscall void Entity_Pickup::PlayDropSound();
 
-// PORT 1.9.7.20: confirmed .12 0x6e4a10 -> .20 0x6ee3f0
+// PORT 1.9.7.22: confirmed .12 0x6e4a10 -> .20 0x6ee3f0 -> .22 0x6f3490
 "558bec83ec145356578bf98b47":
 __thiscall void Entity_Pickup::PlayPickupSound();
 
-// PORT 1.9.7.20: confirmed .12 0x6dfea0 -> .20 0x6e9340
+// PORT 1.9.7.22: confirmed .12 0x6dfea0 -> .20 0x6e9340 -> .22 0x6ee360
 "8379??145675??8379??01":
 __thiscall void Entity_Pickup::AppearFast();
 
@@ -141,26 +141,26 @@ struct Entity_Pickup depends (ANM2, KAGE_SmartPointer_EntitySaveState) : public 
 
 	__vtable {
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6dd670 -> .20 0x6e63b0
+		// PORT 1.9.7.22: confirmed .12 0x6dd670 -> .20 0x6e63b0 -> .22 0x6eb2b0
 		"558bec568bf1e8????????f645??0174??68f0060000":
 		void Free(unsigned int flags);
 
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6dd7c0 -> .20 0x6e6590
+		// PORT 1.9.7.22: confirmed .12 0x6dd7c0 -> .20 0x6e6590 -> .22 0x6eb490
 		"558bec6aff68????????64a1????????5083ec70a1????????33c58945??5657508d45??64a3????????8bf9":
 		void Init(unsigned int Type, unsigned int Variant, unsigned int Subtype, unsigned int Seed);
 
 		skip; // PreUpdate
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6e0650 -> .20 0x6e9c70
+		// PORT 1.9.7.22: confirmed .12 0x6e0650 -> .20 0x6e9c70 -> .22 0x6eece0
 		"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????8b87????????85c07e":
 		void Update();
 		
 		skip; // Interpolate
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6e35d0 -> .20 0x6ecfe0
+		// PORT 1.9.7.22: confirmed .12 0x6e35d0 -> .20 0x6ecfe0 -> .22 0x6f2080
 		"558bec6aff68????????64a1????????5083ec14535657a1????????33c5508d45??64a3????????8bf180be????????00":
 		void Render(Vector* offset);
 		
@@ -168,14 +168,14 @@ struct Entity_Pickup depends (ANM2, KAGE_SmartPointer_EntitySaveState) : public 
 		skip; // PostRender
 		
 		override
-		// PORT 1.9.7.20: probable .12 0x6ea0a0 -> .20 0x6f4710
+		// PORT 1.9.7.22: probable .12 0x6ea0a0 -> .20 0x6f4710 -> .22 0x6f97d0
 		"558bec83e4f851f30f104d":
 		bool TakeDamage(float Damage, unsigned long long DamageFlags, EntityRef *Source, int DamageCountdown);
 		
 		skip; // Kill
 		
         override
-        // PORT 1.9.7.20: confirmed .12 0x6ea840 -> .20 0x6f4a70
+        // PORT 1.9.7.22: confirmed .12 0x6ea840 -> .20 0x6f4a70 -> .22 0x6f9b30
         "568bf18b8e????????85c9":
         void Remove();
 		
@@ -187,7 +187,7 @@ struct Entity_Pickup depends (ANM2, KAGE_SmartPointer_EntitySaveState) : public 
 		skip; // SetCollisionDamage
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6ea860 -> .20 0x6f4a90
+		// PORT 1.9.7.22: confirmed .12 0x6ea860 -> .20 0x6f4a90 -> .22 0x6f9b50
 		"558bec515356578bf98b8f????????8db7????????85c974??8b01":
 		void ClearReferences();
 		
@@ -196,14 +196,14 @@ struct Entity_Pickup depends (ANM2, KAGE_SmartPointer_EntitySaveState) : public 
 		skip; // IsValidTarget
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6e0510 -> .20 0x6e9b30
+		// PORT 1.9.7.22: confirmed .12 0x6e0510 -> .20 0x6e9b30 -> .22 0x6eeb90
 		"558bec83e4f88bd1":
 		bool TryThrow(const EntityRef& Source, Vector* dir, float force);
 		
 		skip; // GetForwardVector
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6e5690 -> .20 0x6ef2a0
+		// PORT 1.9.7.22: confirmed .12 0x6e5690 -> .20 0x6ef2a0 -> .22 0x6f4350
 		"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??5657508d45??64a3????????8bf189b5????????837e??64":
 		bool HandleCollision(Entity* Collider, bool Low);
 		
@@ -227,6 +227,6 @@ struct Entity_Pickup depends (ANM2, KAGE_SmartPointer_EntitySaveState) : public 
 
 } : 0x6f0;
 
-// PORT 1.9.7.20: confirmed global .12 0xbd146c -> .20 0xc864c8 (site 0x7f5e8d)
+// PORT 1.9.7.20: confirmed global .12 0xbd146c -> .20 0xc864c8 (site 0x7f5e8d) ; .222 0x7fc4fd
 "68(????????)68????????6a0050e8????????8bf883c41485ff0f84????????837f??05":
 reference void* EntityPickupRTTI;

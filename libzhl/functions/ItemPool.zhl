@@ -1,120 +1,120 @@
-// PORT 1.9.7.20: confirmed .12 0x72f4e0 -> .20 0x73cad0
+// PORT 1.9.7.22: confirmed .12 0x72f4e0 -> .20 0x73cad0 -> .22 0x742070
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????8b53":
 __thiscall void ItemPool::Init(unsigned int seed,char *filename);
 
-// PORT 1.9.7.20: confirmed .12 0x5b3230 -> .20 0x5b7620
-"558bec8b81????????568b75??8bd6":
+// PORT 1.9.7.22: confirmed .12 0x5b3230 -> .20 0x5b7620 -> .22 0x5bb2b0
+"558bec8b81????????568b75??8bd6c1ea0583e61f8d":
 __thiscall void ItemPool::AddRoomBlacklist(int item);
 
-// PORT 1.9.7.20: probable .12 0x72e260 -> .20 0x73b830
+// PORT 1.9.7.22: probable .12 0x72e260 -> .20 0x73b830 -> .22 0x740de0
 "558bec83ec40a1????????33c58945??53568bf1":
 __thiscall uint32_t ItemPool::GetTrinket(bool DontAdvanceRNG);
 
-// PORT 1.9.7.20: confirmed .12 0x72e740 -> .20 0x73bd20
+// PORT 1.9.7.22: confirmed .12 0x72e740 -> .20 0x73bd20 -> .22 0x7412c0
 "558bec83ec28a1????????33c58945??64a1":
 static __stdcall int ItemPool::GetCardEx(int Seed, int SpecialChance, int RuneChance, int SuitChance, bool AllowNonCards);
 
-// PORT 1.9.7.20: confirmed .12 0x730110 -> .20 0x73d5a0
+// PORT 1.9.7.22: confirmed .12 0x730110 -> .20 0x73d5a0 -> .22 0x742b40
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b8????????e8????????a1????????33c58945??5657508d45??64a3????????8965??898d????????807b??00":
 __thiscall void ItemPool::load_pools(char *xmlpath, bool ismod);
 
-// PORT 1.9.7.20: confirmed .12 0x730000 -> .20 0x73d490
+// PORT 1.9.7.22: confirmed .12 0x730000 -> .20 0x73d490 -> .22 0x742a30
 "558bec83e4f881ec????????a1????????33c4898424????????568bf1c78424":
 __thiscall void ItemPool::shuffle_pools();
 
-// PORT 1.9.7.20: confirmed .12 0x730f10 -> .20 0x73e3d0
+// PORT 1.9.7.22: confirmed .12 0x730f10 -> .20 0x73e3d0 -> .22 0x743990
 "558bec83e4f883ec1c538bd9c74424":
 __thiscall void ItemPool::StoreGameState(GameStateItemPool* itemPoolState);
 
-// PORT 1.9.7.20: confirmed .12 0x730c70 -> .20 0x73e130
+// PORT 1.9.7.22: confirmed .12 0x730c70 -> .20 0x73e130 -> .22 0x7436f0
 "558bec83e4f883ec148b45??5356578bf8":
 __thiscall void ItemPool::RestoreGameState(GameStateItemPool* itemPoolState);
 
-// PORT 1.9.7.20: confirmed .12 0x72dbf0 -> .20 0x73b170
-"558bec81ec????????a1????????33c58945??538b5d??57":
+// PORT 1.9.7.22: confirmed .12 0x72dbf0 -> .20 0x73b170 -> .22 0x740680
+"558bec81ecac000000a1":
 __thiscall int ItemPool::GetCollectible(int itemPoolType, uint32_t seed, uint32_t flags, int defaultItem, int unk_v20); // PORT 1.9.7.20: signature changed: 5th argument (ret 0x14); every .20 caller seen passes 0
 
-// PORT 1.9.7.20: confirmed .12 0x7317c0 -> .20 0x73ec10
+// PORT 1.9.7.22: confirmed .12 0x7317c0 -> .20 0x73ec10 -> .22 0x7441e0
 "558bec6aff68????????64a1????????5083ec0c535657a1????????33c5508d45??64a3????????8bd9a1":
 __thiscall int ItemPool::get_chaos_pool(RNG * rng);
 
-// PORT 1.9.7.20: confirmed .12 0x72d610 -> .20 0x73ab00
+// PORT 1.9.7.22: confirmed .12 0x72d610 -> .20 0x73ab00 -> .22 0x7400c0
 "558bec83e4f883ec2c538b5d??0f57c0":
 __thiscall PoolItem* ItemPool::pick_collectible(float targetWeight<xmm1>, ItemPool_Item* pool, uint32_t flags);
 
-// PORT 1.9.7.20: confirmed .12 0x731b30 -> .20 0x73eea0
+// PORT 1.9.7.22: confirmed .12 0x731b30 -> .20 0x73eea0 -> .22 0x744460
 "558bec83ec1c64a1":
 __thiscall int ItemPool::GetCollectibleFromList(const int* list, unsigned int length, unsigned int seed, unsigned int defaultItem, bool addToBlacklist, bool excludeLockedItems);
 
-// PORT 1.9.7.20: confirmed .12 0x72d9c0 -> .20 0x73af50
+// PORT 1.9.7.22: confirmed .12 0x72d9c0 -> .20 0x73af50 -> .22 0x740460
 "558bec83ec1c568bf18b0d":
 static __stdcall bool ItemPool::TryReplaceWithMagicSkin(uint32_t seed<ecx>);
 
-// PORT 1.9.7.20: confirmed .12 0x731780 -> .20 0x73ebd0
+// PORT 1.9.7.22: confirmed .12 0x731780 -> .20 0x73ebd0 -> .22 0x7441a0
 "558bec8b45??33d285c0":
 __thiscall void ItemPool::AddBibleUpgrade(int Add, int PoolType);
 
-// PORT 1.9.7.20: confirmed .12 0x72e670 -> .20 0x73bc40
+// PORT 1.9.7.22: confirmed .12 0x72e670 -> .20 0x73bc40 -> .22 0x7411f0
 "558bec83e4f8515356578b7d??8bd985ff":
 __thiscall void ItemPool::ResetCollectible(int Collectible);
 
-// PORT 1.9.7.20: confirmed .12 0x72d2e0 -> .20 0x73a7d0
+// PORT 1.9.7.22: confirmed .12 0x72d2e0 -> .20 0x73a7d0 -> .22 0x73fd90
 "558bec6b45??34":
 __thiscall ItemPool_Item* ItemPool::GetPool(int itemPoolType);
 
-// PORT 1.9.7.20: confirmed .12 0x72d430 -> .20 0x73a920
+// PORT 1.9.7.22: confirmed .12 0x72d430 -> .20 0x73a920 -> .22 0x73fee0
 "558bec83ec1453568b75??578bf985f6":
 __thiscall int ItemPool::GetPoolForRoom(uint32_t RoomType, uint32_t Seed);
 
-// PORT 1.9.7.20: confirmed .12 0x731340 -> .20 0x73e7a0
+// PORT 1.9.7.22: confirmed .12 0x731340 -> .20 0x73e7a0 -> .22 0x743d60
 "558bec51568bf1b8":
 __thiscall int ItemPool::ForceAddPillEffect(int32_t ID);
 
-// PORT 1.9.7.20: confirmed .12 0x72d560 -> .20 0x73aa50
+// PORT 1.9.7.22: confirmed .12 0x72d560 -> .20 0x73aa50 -> .22 0x740010
 "558bec6aff68????????64a1????????5083ec1056a1????????33c5508d45??64a3????????c745":
 __thiscall int ItemPool::GetFirstItemPoolForCollectible(int collectible);
 
-// PORT 1.9.7.20: confirmed .12 0x72d500 -> .20 0x73a9f0
+// PORT 1.9.7.22: confirmed .12 0x72d500 -> .20 0x73a9f0 -> .22 0x73ffb0
 "558bec51538b5d??565733f6":
 __thiscall void ItemPool::GetItemPoolsForCollectible(int collectible, std_vector_uint* result);
 
-// PORT 1.9.7.20: confirmed .12 0x7e25a0 -> .20 0x7f43c0
+// PORT 1.9.7.22: confirmed .12 0x7e25a0 -> .20 0x7f43c0 -> .22 0x7faa30
 "558bec83e4f853568ada":
 static cleanup int ItemPool::GetSeededCollectible(uint32_t seed<ecx>, bool noDecrease<edx>, RoomDescriptor* roomDesc);
 
-// PORT 1.9.7.20: probable .12 0x72f030 -> .20 0x73c620
+// PORT 1.9.7.22: probable .12 0x72f030 -> .20 0x73c620 -> .22 0x741bc0
 "558bec83e4f851a1????????53568b75":
 __thiscall int ItemPool::GetPillEffect(unsigned int pillColor, Entity_Player* player);
 
-// PORT 1.9.7.20: confirmed .12 0x713af0 -> .20 0x7202e0
+// PORT 1.9.7.22: confirmed .12 0x713af0 -> .20 0x7202e0 -> .22 0x725a50
 "558bec8b45??33d225????????3bd01bd223d0b8????????3bd00f42c2c68408????????01":
 __thiscall void ItemPool::IdentifyPill(uint32_t pillColor);
 
-// PORT 1.9.7.20: confirmed .12 0x832630 -> .20 0x844d70
+// PORT 1.9.7.22: confirmed .12 0x832630 -> .20 0x844d70 -> .22 0x84b2b0
 "558bec8b45??33d225????????3bd01bd223d0b8????????3bd00f42c28a8408":
 __thiscall bool ItemPool::IsPillIdentified(uint32_t pillColor);
 
-// PORT 1.9.7.20: confirmed .12 0x72e5b0 -> .20 0x73bb80
+// PORT 1.9.7.22: confirmed .12 0x72e5b0 -> .20 0x73bb80 -> .22 0x741130
 "558bec83e4f85153568b75??578bf985f679":
 __thiscall bool ItemPool::RemoveCollectible(int collectible, bool param2, bool param3);
 
-// PORT 1.9.7.20: confirmed .12 0x72e6f0 -> .20 0x73bcc0
+// PORT 1.9.7.22: confirmed .12 0x72e6f0 -> .20 0x73bcc0 -> .22 0x741270
 "558bec8b55??5685d27e":
 __thiscall bool ItemPool::RemoveTrinket(int trinket);
 
-// PORT 1.9.7.20: confirmed .12 0x7311e0 -> .20 0x73e690
+// PORT 1.9.7.22: confirmed .12 0x7311e0 -> .20 0x73e690 -> .22 0x743c50
 "51568bf15733ff":
 __thiscall void ItemPool::ResetTrinkets();
 
-// PORT 1.9.7.20: confirmed .12 0x72ee20 -> .20 0x73c410
+// PORT 1.9.7.22: confirmed .12 0x72ee20 -> .20 0x73c410 -> .22 0x7419b0
 "558bec83ec18a1????????33c58945??33c9":
 __thiscall int ItemPool::GetCard(unsigned int seed, bool includePlayingCards, bool includeRunes, bool onlyRunes);
 
-// PORT 1.9.7.20: probable .12 0x72eeb0 -> .20 0x73c4a0
+// PORT 1.9.7.22: probable .12 0x72eeb0 -> .20 0x73c4a0 -> .22 0x741a40
 "558bec83ec18f30f7e05????????53":
 __thiscall int ItemPool::GetPill(unsigned int seed);
 
-// PORT 1.9.7.20: confirmed .12 0x731740 -> .20 0x73eb90
+// PORT 1.9.7.22: confirmed .12 0x731740 -> .20 0x73eb90 -> .22 0x744160
 "558bec83e4f856578bf933c0":
 __thiscall void ItemPool::ResetRoomBlacklist();
 

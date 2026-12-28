@@ -1,144 +1,144 @@
-// PORT 1.9.7.20: confirmed .12 0x6bd0c0 -> .20 0x6c8680
+// PORT 1.9.7.22: confirmed .12 0x6bd0c0 -> .20 0x6c8680 -> .22 0x6cd340
 "558bec83e4f883ec34a1????????33c4894424??8b55??538b5d": 
 __thiscall void Entity_NPC::Morph(int EntityType,int Variant,int SubType,int Championid);
 
-// PORT 1.9.7.20: confirmed .12 0x6bc640 -> .20 0x6c7c00
+// PORT 1.9.7.22: confirmed .12 0x6bc640 -> .20 0x6c7c00 -> .22 0x6cc8c0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf18975??33c08945??8945??3843":
 __thiscall void Entity_NPC::UpdateDirtColor(bool immediate);
 
-// PORT 1.9.7.20: confirmed .12 0x6bc970 -> .20 0x6c7f30
+// PORT 1.9.7.22: confirmed .12 0x6bc970 -> .20 0x6c7f30 -> .22 0x6ccbf0
 "558beca1????????83ec148078??00":
 static cleanup bool Entity_NPC::Redirect(int* EntityType<ecx>,int* Variant<edx>);
 
-// PORT 1.9.7.20: confirmed .12 0x6b5890 -> .20 0x6c0920
+// PORT 1.9.7.22: confirmed .12 0x6b5890 -> .20 0x6c0920 -> .22 0x6c55d0
 "558bec83e4f851538bd9565783bb????????007c":
 __thiscall bool Entity_NPC::TryForceTarget(Entity* Target, int Duration);
 
-// PORT 1.9.7.20: confirmed .12 0x6c74b0 -> .20 0x6d2bb0
+// PORT 1.9.7.22: confirmed .12 0x6c74b0 -> .20 0x6d2bb0 -> .22 0x6d7b10
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec485657a1????????33c5508d45??64a3????????894d??33f6":
 __thiscall void Entity_NPC::FireProjectiles(Vector* position, Vector* velocity, uint32_t mode, ProjectileParams* params);
 
-// PORT 1.9.7.20: confirmed .12 0x6b4520 -> .20 0x6bf5c0
+// PORT 1.9.7.22: confirmed .12 0x6b4520 -> .20 0x6bf5c0 -> .22 0x6c4220
 "558bec6aff68????????64a1????????50515657a1????????33c5508d45??64a3????????8bf9897d??e8????????c745??????????8d8f????????57":
 __thiscall void Entity_NPC::Constructor();
 
-// PORT 1.9.7.20: confirmed .12 0x6c8ed0 -> .20 0x6d46a0
+// PORT 1.9.7.22: confirmed .12 0x6c8ed0 -> .20 0x6d46a0 -> .22 0x6d9600
 "558bec83e4f883ec54f30f1005":
 __thiscall Entity_Projectile* Entity_NPC::FireBossProjectiles(int32_t numProjectiles, Vector const& targetPos, float trajectoryModifier, ProjectileParams const& params);
 
-// PORT 1.9.7.20: confirmed .12 0x6d6e10 -> .20 0x6e0f10
+// PORT 1.9.7.22: confirmed .12 0x6d6e10 -> .20 0x6e0f10 -> .22 0x6e5e10
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????5657a1????????33c5508d45??64a3????????894d??8b7b":
 __thiscall Entity_Projectile* Entity_NPC::FireGridEntity(ANM2 * anm2, GridEntityDesc * desc, Vector * velocity, unsigned int backdrop);
 
-// PORT 1.9.7.20: confirmed .12 0x6d3f30 -> .20 0x6de590
+// PORT 1.9.7.22: confirmed .12 0x6d3f30 -> .20 0x6de590 -> .22 0x6e3490
 "558bec8b81????????f30f1045":
 __thiscall void Entity_NPC::PlaySound(int id, float volume, int framedelay, bool loop, float pitch);
 
-// PORT 1.9.7.20: confirmed .12 0x6ba580 -> .20 0x6c5f90
+// PORT 1.9.7.22: confirmed .12 0x6ba580 -> .20 0x6c5f90 -> .22 0x6cac00
 "558bec6aff68????????64a1????????5083ec6453":
 __thiscall Entity* Entity_NPC::GetPlayerTarget();
 
-// PORT 1.9.7.20: confirmed .12 0x6b5730 -> .20 0x6c0760
+// PORT 1.9.7.22: confirmed .12 0x6b5730 -> .20 0x6c0760 -> .22 0x6c5410
 "558bec6aff68????????64a1????????5083ec20535657a1????????33c5508d45??64a3????????0f28ca":
 __thiscall bool Entity_NPC::CheckPlayerProximity(Vector * pos, float margin<xmm2>);
 
-// PORT 1.9.7.20: confirmed .12 0x59f330 -> .20 0x5a49a0
+// PORT 1.9.7.22: confirmed .12 0x59f330 -> .20 0x5a49a0 -> .22 0x5a8660
 "558bec83ec24568bf1":
 __thiscall void Entity_NPC::CreateBling();
 
-// PORT 1.9.7.20: confirmed .12 0x59f460 -> .20 0x5a4ad0
+// PORT 1.9.7.22: confirmed .12 0x59f460 -> .20 0x5a4ad0 -> .22 0x5a8790
 "558bec83ec60a1????????33c58945??5356":
 __thiscall void Entity_NPC::CreateGoldParticles(unsigned int count);
 
-// PORT 1.9.7.20: confirmed .12 0x6b2450 -> .20 0x6bd6d0
+// PORT 1.9.7.22: confirmed .12 0x6b2450 -> .20 0x6bd6d0 -> .22 0x6c22f0
 "558bec5156f30f1155":
 __thiscall Entity_Effect* Entity_NPC::MakeBloodCloud(Vector* pos, ColorMod * color);
 
-// PORT 1.9.7.20: confirmed .12 0x6d0c10 -> .20 0x6dc820. Both .12 call sites (0x4f5e7b, 0x6c3cd3) map to calls of
+// PORT 1.9.7.22: confirmed .12 0x6d0c10 -> .20 0x6dc820 -> .22 0x6e1740. Both .12 call sites (0x4f5e7b, 0x6c3cd3) map to calls of
 // 0x6dc820 (.20 0x501174, 0x6cfd1f); same body: if (blood count > 0) splat on the +0x33c sprite, else the
 // [+0x7c] / type 0x38d variant checks, thiscall without arguments.
 "558bec83e4f883ec145356578bf9e8????????85c07e1af30f100d????????8d8f3c030000e8":
 __thiscall void Entity_NPC::MakeBloodSplash();
 
-// PORT 1.9.7.20: confirmed .12 0x6d3040 -> .20 0x6de000
+// PORT 1.9.7.22: confirmed .12 0x6d3040 -> .20 0x6de000 -> .22 0x6e2f00
 "558becf30f104d??f30f1189":
 __thiscall void Entity_NPC::SetScale(float scale);
 
-// PORT 1.9.7.20: probable .12 0x4d2980 -> .20 0x4df3f0
+// PORT 1.9.7.22: probable .12 0x4d2980 -> .20 0x4df3f0 -> .22 0x4e1dc0
 "558bec83ec14a1????????5356578bb8????????8bf1f30f1155":
 static cleanup Entity_NPC* Entity_NPC::ThrowMaggot(Vector * origin<ecx>, float yOffset<xmm2>, Vector* velocity, float fallingSpeed);
 
-// PORT 1.9.7.20: confirmed .12 0x4d22b0 -> .20 0x4df1b0. .12 call sites 0x4d890f, 0x584f54, 0x651bae map to calls of
+// PORT 1.9.7.22: confirmed .12 0x4d22b0 -> .20 0x4df1b0 -> .22 0x4e1b80. .12 call sites 0x4d890f, 0x584f54, 0x651bae map to calls of
 // 0x4df1b0 (.20 0x4e51fe, 0x58bf44, 0x65be88); same interface (pos in ecx, target on the stack popped by the caller,
 // yOffset in xmm2, returns the spawned entity), spawns type 0x355 (ENTITY_SMALL_MAGGOT) like the .12 function.
 "558bec83ec20a1????????5356578bb0008301008bf9f30f1155f0897df4e8":
 static cleanup Entity_NPC* Entity_NPC::ThrowMaggotAtPos(Vector * pos<ecx>, Vector* targetPos, float yOffset<xmm2>);
 
-// PORT 1.9.7.20: confirmed .12 0x4d2fc0 -> .20 0x4df5b0
+// PORT 1.9.7.22: confirmed .12 0x4d2fc0 -> .20 0x4df5b0 -> .22 0x4e1f80
 "558bec83ec1ca1????????535657":
 static cleanup Entity_NPC* Entity_NPC::ShootMaggotProjectile(Vector* pos<ecx>, float yOffset<xmm2>, Vector* dir, float fallingSpeed);
 
-// PORT 1.9.7.20: confirmed .12 0x55bb80 -> .20 0x5636e0
+// PORT 1.9.7.22: confirmed .12 0x55bb80 -> .20 0x5636e0 -> .22 0x5672a0
 "558bec83e4f856578bf2":
 static cleanup Entity_NPC* Entity_NPC::ThrowStrider(Vector* pos<ecx>,  Entity* spanwer<edx>, Vector* targetPos);
 
-// PORT 1.9.7.20: confirmed .12 0x4f4e40 -> .20 0x500140
+// PORT 1.9.7.22: confirmed .12 0x4f4e40 -> .20 0x500140 -> .22 0x502b80
 "558bec83e4f883ec348b45??f30f115c24":
 static cleanup Entity_NPC* Entity_NPC::ThrowRockSpider(Vector* pos<ecx>, Vector* targetPos<edx>, Entity* spanwer, int variant, float yPosOffset<xmm3>);
 
-// PORT 1.9.7.20: confirmed .12 0x55b150 -> .20 0x562cb0
+// PORT 1.9.7.22: confirmed .12 0x55b150 -> .20 0x562cb0 -> .22 0x566870
 "558bec83e4f883ec0ca1????????5356578b98":
 static cleanup Entity_NPC* Entity_NPC::ThrowLeech(Vector* pos<ecx>, Entity* spanwer<edx>, float yPosOffset<xmm2>, Vector* targetPos, bool big);
 
-// PORT 1.9.7.20: confirmed .12 0x6be910 -> .20 0x6ca000
+// PORT 1.9.7.22: confirmed .12 0x6be910 -> .20 0x6ca000 -> .22 0x6cecd0
 "558bec83e4f8f30f105d":
 static cleanup Entity_Projectile* Entity_NPC::ThrowSpider(Vector* position, Entity* spawner, Vector targetPos, bool big, float yOffset);
 
-// PORT 1.9.7.20: confirmed .12 0x6bdc70 -> .20 0x6c9250
+// PORT 1.9.7.22: confirmed .12 0x6bdc70 -> .20 0x6c9250 -> .22 0x6cdf10
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec38a1????????33c58945??5657508d45??64a3????????8bf18975??8b7b":
 __thiscall LootList Entity_NPC::shopkeeper_get_loot(bool ShouldAdvance);
 
-// PORT 1.9.7.20: confirmed .12 0x6cd630 -> .20 0x6d8cb0
+// PORT 1.9.7.22: confirmed .12 0x6cd630 -> .20 0x6d8cb0 -> .22 0x6ddbd0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec40a1????????33c58945??5657508d45??64a3????????8bf18b7b":
 __thiscall LootList Entity_NPC::fireplace_get_loot(bool ShouldAdvance);
 
-// PORT 1.9.7.20: confirmed .12 0x546130 -> .20 0x54f710
+// PORT 1.9.7.22: confirmed .12 0x546130 -> .20 0x54f710 -> .22 0x5522c0
 "558bec83ec208b0d":
 static int Entity_NPC::FindTargetPit(Vector* Pos1, Vector* Pos2, unsigned int PitIndex);
 
-// PORT 1.9.7.20: confirmed .12 0x6d7030 -> .20 0x6e11a0
+// PORT 1.9.7.22: confirmed .12 0x6d7030 -> .20 0x6e11a0 -> .22 0x6e60a0
 "558bec6aff68????????64a1????????5081ec????????535657a1????????33c5508d45??64a3????????0f28c1":
 __thiscall bool Entity_NPC::TrySplit(float defaultDamage<xmm1>, EntityRef * source, bool doScreenEffects);
 
-// PORT 1.9.7.20: confirmed .12 0x6b6ef0 -> .20 0x6c1f20
+// PORT 1.9.7.22: confirmed .12 0x6b6ef0 -> .20 0x6c1f20 -> .22 0x6c6bd0
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????33f6":
 __thiscall void Entity_NPC::load_graphics(bool param_1);
 
-// PORT 1.9.7.20: confirmed .12 0x6b6800 -> .20 0x6c1850
+// PORT 1.9.7.22: confirmed .12 0x6b6800 -> .20 0x6c1850 -> .22 0x6c6500
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec40a1????????33c58945??5657508d45??64a3????????8bf98b43":
 __thiscall void Entity_NPC::translate_gfx_path(std_string& returnString, std_string& input);
 
-// PORT 1.9.7.20: confirmed .12 0x4b28a0 -> .20 0x4bd220
+// PORT 1.9.7.22: confirmed .12 0x4b28a0 -> .20 0x4bd220 -> .22 0x4bfc90
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????a1????????0f57db":
 __thiscall void Entity_NPC::Hornfel_UpdateAI();
 
-// PORT 1.9.7.20: confirmed .12 0x4b4540 -> .20 0x4bf010
+// PORT 1.9.7.22: confirmed .12 0x4b4540 -> .20 0x4bf010 -> .22 0x4c1a80
 "558bec83e4f85153568bf15783be????????0a":
 __thiscall void Entity_NPC::Hornfel_UpdateFrame();
 
-// PORT 1.9.7.20: confirmed .12 0x4d0200 -> .20 0x4dcd90
+// PORT 1.9.7.22: confirmed .12 0x4d0200 -> .20 0x4dcd90 -> .22 0x4df760
 "558bec6aff68????????64a1????????5081ec????????535657a1????????33c5508d45??64a3????????8b0d":
 static __cdecl void Entity_NPC::moms_heart_mausoleum_death();
 
-// PORT 1.9.7.20: confirmed .12 0x6ba970 -> .20 0x6c6390
+// PORT 1.9.7.22: confirmed .12 0x6ba970 -> .20 0x6c6390 -> .22 0x6cb050
 "558bec83e4f883ec1c538bd956578b83????????8b8b":
 __thiscall Vector* Entity_NPC::CalcTargetPosition(Vector* buffer, float distanceLimit);
 
-// PORT 1.9.7.20: confirmed .12 0x6d0810 -> .20 0x6dc420
+// PORT 1.9.7.22: confirmed .12 0x6d0810 -> .20 0x6dc420 -> .22 0x6e1340
 "558bec6aff68????????64a1????????5083ec2ca1????????33c58945??535657508d45??64a3????????8bf98b47??83f829":
 __thiscall bool Entity_NPC::CanBeDamagedFromVelocity(Vector* Velocity);
 
-// PORT 1.9.7.20: confirmed .12 0x6d7ce0 -> .20 0x6e1ee0
+// PORT 1.9.7.22: confirmed .12 0x6d7ce0 -> .20 0x6e1ee0 -> .22 0x6e6de0
 "558bec6aff68????????64a1????????5083ec2c535657a1????????33c5508d45??64a3????????8bf18b0d":
 __thiscall void Entity_NPC::UpdatePickupGhosts();
 
@@ -154,51 +154,51 @@ __thiscall void Entity_NPC::MinecartBreak();
 __thiscall void Entity_NPC::SetMinecartPosVel(Vector * pos, Vector * vel);
 */
 
-// PORT 1.9.7.20: confirmed .12 0x4318d0 -> .20 0x43a380
+// PORT 1.9.7.22: confirmed .12 0x4318d0 -> .20 0x43a380 -> .22 0x43c740
 "558bec83e4f8807d??00":
 __thiscall void Entity_NPC::SetCanShutDoors(bool canShutDoors);
 
-// PORT 1.9.7.20: confirmed .12 0x49ec80 -> .20 0x4aa030
+// PORT 1.9.7.22: confirmed .12 0x49ec80 -> .20 0x4aa030 -> .22 0x4acb30
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec40a1????????33c58945??5657508d45??64a3????????8955":
 static cleanup void Entity_NPC::DeliriumReplaceGraphics(ANM2* anm2<ecx>, unsigned int type<edx>, unsigned int variant, bool reload);
 
-// PORT 1.9.7.20: confirmed .12 0x6ba4a0 -> .20 0x6c5eb0
+// PORT 1.9.7.22: confirmed .12 0x6ba4a0 -> .20 0x6c5eb0 -> .22 0x6cab20
 "558bec83ec2cf30f100d????????f30f1005":
 __thiscall void Entity_NPC::KillUnique();
 
-// PORT 1.9.7.20: confirmed .12 0x6a38f0 -> .20 0x6aeea0
+// PORT 1.9.7.22: confirmed .12 0x6a38f0 -> .20 0x6aeea0 -> .22 0x6b3ab0
 "f30f1005????????f30f1181????????f30f1005????????f30f1181????????f30f1005????????f30f1181????????f30f1005????????f30f1181????????c3":
 __thiscall void Entity_NPC::ResetPathFinderTarget();
 
-// PORT 1.9.7.20: confirmed .12 0x6d0bc0 -> .20 0x6dc7d0
+// PORT 1.9.7.22: confirmed .12 0x6d0bc0 -> .20 0x6dc7d0 -> .22 0x6e16f0
 "568bf18b86????????8b80":
 __thiscall bool Entity_NPC::CanReroll();
 
-// PORT 1.9.7.20: confirmed .12 0x6cc3e0 -> .20 0x6d7b10
+// PORT 1.9.7.22: confirmed .12 0x6cc3e0 -> .20 0x6d7b10 -> .22 0x6dca70
 "558bec83ec48a1????????33c58945??5356578bf9":
 __thiscall void Entity_NPC::MakeChampion(unsigned int seed, int championColorIdx, bool init);
 
-// PORT 1.9.7.20: confirmed .12 0x6b20f0 -> .20 0x6bd370
+// PORT 1.9.7.22: confirmed .12 0x6b20f0 -> .20 0x6bd370 -> .22 0x6c1f90
 "558bec83e4f851568bf1e8????????8b0d":
 __thiscall Entity_Effect* Entity_NPC::MakeSplat(float scale);
 
-// PORT 1.9.7.20: confirmed .12 0x6d3fb0 -> .20 0x6de610
+// PORT 1.9.7.22: confirmed .12 0x6d3fb0 -> .20 0x6de610 -> .22 0x6e3510
 "558bec83e4f88b81":
 __thiscall int Entity_NPC::GetAliveEnemyCount();
 
-// PORT 1.9.7.20: confirmed .12 0x6bd4c0 -> .20 0x6c8ac0
+// PORT 1.9.7.22: confirmed .12 0x6bd4c0 -> .20 0x6c8ac0 -> .22 0x6cd780
 "558bec83e4f883ec0856578bf980bf????????0074":
 __thiscall void Entity_NPC::AnimWalkFrame(std_string& horizontalAnim, std_string& verticalAnim, float threshold);
 
-// PORT 1.9.7.20: confirmed .12 0x6ccc60 -> .20 0x6d8390
+// PORT 1.9.7.22: confirmed .12 0x6ccc60 -> .20 0x6d8390 -> .22 0x6dd320
 "558bec518b0d????????6a00":
 __thiscall EntityList_EL* Entity_NPC::QueryNPCsType(EntityList_EL* result, int type, int variant);
 
-// PORT 1.9.7.20: confirmed .12 0x6ccca0 -> .20 0x6d83d0
-"558bec518b15????????535657":
+// PORT 1.9.7.22: confirmed .12 0x6ccca0 -> .20 0x6d83d0 -> .22 0x6dd360
+"558bec518b0d????????535633":
 __thiscall EntityList_EL* Entity_NPC::QueryNPCsSpawnerType(EntityList_EL* result, int type, int variant, bool onlyEnemies);
 
-// PORT 1.9.7.20: confirmed .12 0x6cce20 -> .20 0x6d8500
+// PORT 1.9.7.22: confirmed .12 0x6cce20 -> .20 0x6d8500 -> .22 0x6dd420
 "558bec518b0d????????5356578bb1":
 __thiscall EntityList_EL* Entity_NPC::QueryNPCsGroup(EntityList_EL* result, int groupIdx);
 
@@ -249,48 +249,48 @@ struct Entity_NPC depends (Vector, NPCAI_Pathfinder, ColorMod, Entity_Projectile
 	
     __vtable {
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6b4870 -> .20 0x6bf910
+		// PORT 1.9.7.22: confirmed .12 0x6b4870 -> .20 0x6bf910 -> .22 0x6c4570
 		"558bec568bf1e8????????f645??0174??68600f0000":
 		void Free(unsigned int flags);
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6b4a50 -> .20 0x6bfb50
+		// PORT 1.9.7.22: confirmed .12 0x6b4a50 -> .20 0x6bfb50 -> .22 0x6c47b0
 		"558bec83ec3033c0":
 		void Init(unsigned int type, unsigned int variant, unsigned int subtype, unsigned int initSeed);
 		
 		skip; // PreUpdate
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6c03b0 -> .20 0x6cc3e0
+		// PORT 1.9.7.22: confirmed .12 0x6c03b0 -> .20 0x6cc3e0 -> .22 0x6d10c0
 		"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505381ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????33c9":
 		void Update();
 		
 		skip; // Interpolate
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6cec90 -> .20 0x6da590
+		// PORT 1.9.7.22: confirmed .12 0x6cec90 -> .20 0x6da590 -> .22 0x6df4b0
 		"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????8b45":
 		void Render(Vector* offset);
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6d0650 -> .20 0x6dc260
+		// PORT 1.9.7.22: confirmed .12 0x6d0650 -> .20 0x6dc260 -> .22 0x6e1180
 		"558bec83e4f8568bf1578b7d":
 		bool RenderShadowLayer(Vector* offset);
 		
 		skip; // PostRender
 		
 		override
-		// PORT 1.9.7.20: probable .12 0x6d2610 -> .20 0x6dda70
-		"558bec83e4f883ec1cf30f1045":
+		// PORT 1.9.7.22: probable .12 0x6d2610 -> .20 0x6dda70 -> .22 0x6e2990
+		"558bec83e4f883ec1c5356578bf9837f28":
 		bool TakeDamage(float Damage, unsigned long long DamageFlags, EntityRef *Source, int DamageCountdown);
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6ba430 -> .20 0x6c5e40
+		// PORT 1.9.7.22: confirmed .12 0x6ba430 -> .20 0x6c5e40 -> .22 0x6caab0
 		"558bec568bf18b86????????8d96":
 		void Kill(EntityRef* Source);
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6b4e30 -> .20 0x6bff30
+		// PORT 1.9.7.22: confirmed .12 0x6b4e30 -> .20 0x6bff30 -> .22 0x6c4b90
 		"568bf1817e??????????75??837e??00":
 		void Remove();
 		
@@ -302,36 +302,36 @@ struct Entity_NPC depends (Vector, NPCAI_Pathfinder, ColorMod, Entity_Projectile
 		skip; // SetCollisionDamage
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6b4e60 -> .20 0x6bff60
+		// PORT 1.9.7.22: confirmed .12 0x6b4e60 -> .20 0x6bff60 -> .22 0x6c4bc0
 		"558bec6aff68????????64a1????????5083ec1c535657a1????????33c5508d45??64a3????????8bf18b46":
 		void ClearReferences();
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6b43e0 -> .20 0x6bf480
+		// PORT 1.9.7.22: confirmed .12 0x6b43e0 -> .20 0x6bf480 -> .22 0x6c40e0
 		"80b9????????0074??8b81????????25":
 		bool CanShutDoors();
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6b4400 -> .20 0x6bf4a0
+		// PORT 1.9.7.22: confirmed .12 0x6b4400 -> .20 0x6bf4a0 -> .22 0x6c4100
 		"8a813d0c0000":
 		bool IsBoss();
 		
 		skip; // IsValidTarget
 
         override
-        // PORT 1.9.7.20: confirmed .12 0x6d6d00 -> .20 0x6e0e00
+        // PORT 1.9.7.22: confirmed .12 0x6d6d00 -> .20 0x6e0e00 -> .22 0x6e5c80
         "558bec83e4f8518bd156":
         bool TryThrow(const EntityRef& Source, Vector* pos, float unk);
 
 		skip; // GetForwardVector
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6c9510 -> .20 0x6d4ce0
+		// PORT 1.9.7.22: confirmed .12 0x6c9510 -> .20 0x6d4ce0 -> .22 0x6d9c40
 		"558bec6aff68????????64a1????????5081ec????????a1????????33c58945??5657508d45??64a3????????8bf989bd????????ff75??8b75":
 		bool HandleCollision(Entity* Collider, bool Low);
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x6bd290 -> .20 0x6c8880
+		// PORT 1.9.7.22: confirmed .12 0x6bd290 -> .20 0x6c8880 -> .22 0x6cd540
 		"558bec81ec????????a1????????33c58945??53568bf15780be????????00":
 		void ResetColor();
 		
@@ -342,6 +342,6 @@ struct Entity_NPC depends (Vector, NPCAI_Pathfinder, ColorMod, Entity_Projectile
 
 
 
-// PORT 1.9.7.20: confirmed global .12 0xbd1344 -> .20 0xc863a0 (site 0x47869c)
+// PORT 1.9.7.20: confirmed global .12 0xbd1344 -> .20 0xc863a0 (site 0x47869c) ; .222 0x47b20c
 "68(????????)68????????6a0084c9":
 reference void* EntityNPCRTTI;

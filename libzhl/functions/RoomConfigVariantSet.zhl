@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: probable .12 0x81e050 -> .20 0x831c60
+// PORT 1.9.7.22: probable .12 0x81e050 -> .20 0x831c60 -> .22 0x837ec0
 "558bec83e4f883ec0c538bd95657895c24??8b33":
 __thiscall bool RoomConfig_VariantSet::Add(uint32_t variant);
 

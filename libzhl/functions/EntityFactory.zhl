@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: probable .12 0x6ec540 -> .20 0x6f69e0
+// PORT 1.9.7.22: probable .12 0x6ec540 -> .20 0x6f69e0 -> .22 0x6fbaa0
 "558bec518b45??538bd956573d":
 __thiscall Entity* EntityFactory::Create(unsigned int type, bool force);
 

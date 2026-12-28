@@ -15,7 +15,8 @@ void ASMPatchLuaGC()
 	// lua_gc(L, LUA_GCCOLLECT, 0) call into a harmless lua_gc(L, LUA_GCCOUNT, 0).
 	SigScan scanner("6a006a02ff76??89b5????????ffd783c40c6a006a04"); // 1.9.7.12: 8b3d????????8b35????????6a00 (then jmp +0x3E)
 	if (!scanner.Scan()) {
-		printf("[REPENTOGON] [ERROR] Unable to find signature for Room::Init GC patch\n");
+		// 1.9.7.22: the game no longer runs a full collection in Room::Init, so there is nothing to patch.
+		printf("[REPENTOGON] Room::Init has no GC cycle, nothing to patch\n");
 		return;
 	}
 

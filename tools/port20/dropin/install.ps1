@@ -28,9 +28,9 @@ $text = [System.Text.Encoding]::ASCII.GetString($exe)
 $m = [regex]::Match($text, 'Binding of Isaac: Repentance\+ (v[0-9A-Za-z.]+)')
 $ver = if ($m.Success) { $m.Groups[1].Value } else { '<unknown>' }
 Write-Host "Game version: $ver"
-if ($ver -ne 'v1.9.7.20.J514') {
-    if ($Yes) { Write-Warning "This package targets v1.9.7.20.J514; installing anyway (-Yes)." ; $a = 'y' }
-    else { $a = Read-Host "This package targets v1.9.7.20.J514. Install anyway? (y/N)" }
+if ($ver -ne 'v1.9.7.22.J527') {
+    if ($Yes) { Write-Warning "This package targets v1.9.7.22.J527; installing anyway (-Yes)." ; $a = 'y' }
+    else { $a = Read-Host "This package targets v1.9.7.22.J527. Install anyway? (y/N)" }
     if ($a -ne 'y') { exit 1 }
 }
 

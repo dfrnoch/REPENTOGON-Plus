@@ -1,20 +1,20 @@
-// PORT 1.9.7.20: confirmed .12 0x936030 -> .20 0x9738d0
+// PORT 1.9.7.22: confirmed .12 0x936030 -> .20 0x9738d0 -> .22 0x97ab30
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????50515351b8????????e8????????a1????????33c58945??5657508d45??64a3????????8965??8bc18985????????8b73":
 __thiscall void Cutscene::Init(char *xmlresourcespath);
 
-// PORT 1.9.7.20: probable .12 0x937bb0 -> .20 0x9754b0
+// PORT 1.9.7.22: probable .12 0x937bb0 -> .20 0x9754b0 -> .22 0x97c710
 "538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec305657a1????????33c5508d45??64a3????????8bf9897d??8b53":
 __thiscall void Cutscene::Show(int cutsceneid);
 
-// PORT 1.9.7.20: confirmed .12 0x939770 -> .20 0x9776e0
+// PORT 1.9.7.22: confirmed .12 0x939770 -> .20 0x9776e0 -> .22 0x97e950
 "568bf168????????8d4e":
 __thiscall CutsceneEntry* CutsceneEntry::Constructor();
 
-// PORT 1.9.7.20: confirmed .12 0x9397d0 -> .20 0x977740
+// PORT 1.9.7.22: confirmed .12 0x9397d0 -> .20 0x977740 -> .22 0x97e9b0
 "56578bf933f68b47??8b57??2bc2c1f802":
 __thiscall void CutsceneEntry::Destructor();
 
-// PORT 1.9.7.20: confirmed .12 0x939860 -> .20 0x9777d0
+// PORT 1.9.7.22: confirmed .12 0x939860 -> .20 0x9777d0 -> .22 0x97ea40
 "568bf15733ffc746":
 __thiscall void CutsceneEntry::Unload();
 

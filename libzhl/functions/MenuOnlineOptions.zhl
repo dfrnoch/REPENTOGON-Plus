@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: probable .12 0x8bc8c0 -> .20 0x8e6d30
+// PORT 1.9.7.22: probable .12 0x8bc8c0 -> .20 0x8e6d30 -> .22 0x8ed680
 "558bec83ec3c5356578bf98b0d????????897d":
 __thiscall void Menu_OnlineOptions::Update();
 

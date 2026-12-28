@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: probable .12 0x98dda0 -> .20 0x9ceca0
+// PORT 1.9.7.22: probable .12 0x98dda0 -> .20 0x9ceca0 -> .22 0x9d6850
 "558bec83e4f883ec145356578b3d????????8bf183bf????????00":
 __thiscall void PauseScreen::Render();
 
-// PORT 1.9.7.20: confirmed .12 0x98ed80 -> .20 0x9cf190
+// PORT 1.9.7.22: confirmed .12 0x98ed80 -> .20 0x9cf190 -> .22 0x9d6d40
 "558bec83e4f883ec0c5356578bf9c74424":
 __thiscall void PauseScreen::Show();
 

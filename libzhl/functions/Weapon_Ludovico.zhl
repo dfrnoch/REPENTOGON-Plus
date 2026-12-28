@@ -7,7 +7,7 @@ struct Weapon_Ludovico : public Weapon { {{
 		skip; // Update
 
         override
-        // PORT 1.9.7.20: confirmed .12 0x9d8480 -> .20 0xa1fc90
+        // PORT 1.9.7.22: confirmed .12 0x9d8480 -> .20 0xa1fc90 -> .22 0xa278e0
         "558bec6aff68????????64a1????????5081eca4010000":
         void Fire(const Vector& pos, bool IsShooting, bool IsInterpolated);
 

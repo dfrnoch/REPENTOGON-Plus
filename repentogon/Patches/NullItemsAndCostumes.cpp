@@ -197,9 +197,9 @@ HOOK_METHOD(Entity_Player, AddCostume, (ItemConfig_Item* item, bool itemStateOnl
 void ASMPatchAddCostumeNullptrs() {
 	// 1.9.7.20: The bail-out target used to be hardcoded (addr + 0x569 / addr + 0x519), which in 1.9.7.12 pointed past the
 	// end of AddCostume into the middle of the next function (the real return label was addr + 0x4E1 / + 0x491 there).
-	// Instead, use AddCostume's own early-return label: the target of `test edi, edi; je rel32` (null Item*) near its start,
+	// Instead, use AddCostume's own early-return label: the target of `test ebx, ebx; je rel32` (null Item*) near its start,
 	// which restores the SEH frame, pops the saved registers and returns (`ret 8`).
-	SigScan bailScanner("85ff0f84????????80bb????????000f85????????833f01");
+	SigScan bailScanner("85db0f84????????80bf????????000f85????????833b01");
 	if (!bailScanner.Scan()) {
 		ZHL::Log("[ERROR] Unable to find AddCostume's early return to patch AddCostume nullptr crashes!\n");
 		return;

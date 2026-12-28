@@ -1,8 +1,8 @@
-// PORT 1.9.7.20: confirmed .12 0x72a770 -> .20 0x737bd0
+// PORT 1.9.7.22: confirmed .12 0x72a770 -> .20 0x737bd0 -> .22 0x73d2d0
 "558bec83ec20a1????????33c58945??53":
 __thiscall bool ItemConfig_Item::IsAvailableEx(unsigned int flags);
 
-// PORT 1.9.7.20: confirmed .12 0x6eb950 -> .20 0x6f5d00
+// PORT 1.9.7.22: confirmed .12 0x6eb950 -> .20 0x6f5d00 -> .22 0x6fadc0
 "558bec510fb645":
 __thiscall bool ItemConfig_Item::IsAvailable(unsigned int flags);
 

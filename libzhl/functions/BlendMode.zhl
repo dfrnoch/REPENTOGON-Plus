@@ -1,4 +1,4 @@
-// PORT 1.9.7.20: probable .12 0x9e17b0 -> .20 0xa2ae30
+// PORT 1.9.7.22: probable .12 0x9e17b0 -> .20 0xa2ae30 -> .22 0xa32a90
 "558bec8b45??8bd183e8000f84????????83e80174??83e8010f85????????8b0d":
 __thiscall void BlendMode::GetMode(unsigned int mode, void* unk); // creates a new blend mode object based on the mode configuration and the Graphics manager _usesPremultipliedAlpha field
 

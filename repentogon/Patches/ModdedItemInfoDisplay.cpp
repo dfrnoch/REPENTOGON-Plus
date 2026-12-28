@@ -53,7 +53,7 @@
 #include "Log.h"
 
 namespace {
-	constexpr size_t kInfoTableOffset = 0x2a800;   // Manager+0x2a800 (.20 0x969450, 0x8feca8, 0x9f7df3)
+	constexpr size_t kInfoTableOffset = 0x2a808;   // Manager+0x2a808 (1.9.7.20: 0x2a800)
 	constexpr size_t kCollectibleMapOffset = 0x0;  // std::map<int, ItemInfo> {head, size}
 	constexpr size_t kTrinketMapOffset = 0x8;
 	constexpr size_t kPillMapOffset = 0x10;        // .20 0x858b70 (head at +0x10), 0x85c5f0

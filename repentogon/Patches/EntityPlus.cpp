@@ -236,7 +236,7 @@ void PatchPlayerForceCamo() {
 	ASMPatch patch;
 
 	void* addr = sASMDefinitionHolder->GetDefinition(&AsmDefinitions::EntityPlus_PlayerForceCamo);
-	const int jumpOffset = 0x15 + *(int*)((char*)addr + 0x11);
+	const int jumpOffset = 0x11 + *(int8_t*)((char*)addr + 0x10); // 1.9.7.22: short jne at +0xF (was a near jne)
 
 	printf("[REPENTOGON] Patching Player::UpdateEffect for camo override at %p\n", addr);
 
@@ -314,8 +314,8 @@ static void Patch_InitTear_PlaySound()
 
 void ASMPatchesForEntityPlus() {
 	PatchRecalculateLaserSamples("f30f108f????????0f2e8f", 8);  // update_laser
-	// 1.9.7.20: update_circle_laser now keeps the laser in ESI (mov edx,[esi+0x3bc]; lea ecx,[esi+0x33c]; movss xmm2,...; lea edi,[esi+0x464])
-	PatchRecalculateLaserSamples("8b96????????8d8e????????f30f1055??8dbe", 6, ASMPatch::Registers::ESI);  // update_circle_laser // 1.9.7.12: 8b97????????8d8f????????52
+	// update_circle_laser keeps the laser in ESI (1.9.7.22: mov eax,[esi+0x3bc]; lea edi,[esi+0x464]; movss xmm2,...; push eax; push ecx)
+	PatchRecalculateLaserSamples("8b86????????8dbe????????f30f1055??5051", 6, ASMPatch::Registers::ESI);  // update_circle_laser // 1.9.7.12: 8b97????????8d8f????????52
 	PatchPlayerForceCamo(); // update_effects
 	Patch_InitTear_PlaySound();
 }

@@ -4,12 +4,12 @@ struct GridEntity_Decoration : public GridEntity {
 		skip; // PostInit
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x972eb0 -> .20 0x9b2090
+		// PORT 1.9.7.22: confirmed .12 0x972eb0 -> .20 0x9b2090 -> .22 0x9b9c80
 		"538bdc83ec0883e4f883c404558b6b??896c24??8bec6aff68????????64a1????????505383ec60a1????????33c58945??5657508d45??64a3????????8bf9897d??817f":
         void Update();
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x973190 -> .20 0x9b23b0
+		// PORT 1.9.7.22: confirmed .12 0x973190 -> .20 0x9b23b0 -> .22 0x9b9fa0
 		"558bec83e4f883ec3c56":
         void Render(Vector& Offset);
 		
@@ -17,7 +17,7 @@ struct GridEntity_Decoration : public GridEntity {
 		skip; // Destroy
 		
 		override
-		// PORT 1.9.7.20: confirmed .12 0x70f120 -> .20 0x71bb60
+		// PORT 1.9.7.22: confirmed .12 0x70f120 -> .20 0x71bb60 -> .22 0x7211e0
 		"558bec8b45??c70026000000":
 		WaterClipInfo* GetWaterClipInfo(WaterClipInfo* out);
 		
