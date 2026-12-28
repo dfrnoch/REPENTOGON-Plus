@@ -1,23 +1,23 @@
 # REPENTOGON+
 
-**REPENTOGON, running natively on the current Steam version of _The Binding of Isaac: Repentance+_ (v1.9.7.20.J514), with fixes and speed-ups on top.**
+**REPENTOGON, running natively on the current Steam version of _The Binding of Isaac: Repentance+_ (v1.9.7.22.J527), with fixes and speed-ups on top.**
 No launcher, no downgrade: install it once and start the game from Steam as usual.
 
 ![Title screen with REPENTOGON+ loaded](assets/port/title-plus.png)
 
-Upstream [REPENTOGON](https://github.com/TeamREPENTOGON/REPENTOGON) is built for game version v1.9.7.12. To use it on a newer Steam copy, its launcher converts the game back to v1.9.7.12, so you play an older game build. This fork moves REPENTOGON itself forward to v1.9.7.20 instead:
+Upstream [REPENTOGON](https://github.com/TeamREPENTOGON/REPENTOGON) is built for game version v1.9.7.12. To use it on a newer Steam copy, its launcher converts the game back to v1.9.7.12, so you play an older game build. This fork moves REPENTOGON itself forward to v1.9.7.22 instead:
 
-- **Runs on the real 1.9.7.20 game.** Every game function, struct and code patch REPENTOGON relies on was re-located and checked against the 1.9.7.20 executable.
+- **Runs on the real 1.9.7.22 game.** Every game function, struct and code patch REPENTOGON relies on was re-located and checked against the 1.9.7.22 executable.
 - **Drop-in install.** Copy it into the game folder, start from Steam. No launcher, no separate game copy.
 - **Borderless fullscreen**, the same option as the original, so alt-tab is instant.
 - **Modded items in the pause menu.** The "MY STUFF!" page shows modded collectibles, trinkets, cards, runes and pill effects with their real icons, names and descriptions instead of "Unknown".
 - **Faster with big mod packs.** With Fiend Folio, StageAPI, EID and friends loaded, frames take about 0.9 ms less than with 2.0 (idle −46%, busy rooms −17 to −34%).
-- **The full Lua API.** Rendering (`Renderer`, images, shapes, custom shaders), the mod loading screen, `Input`, and the new vanilla v1.9.7.20 arguments all work.
+- **The full Lua API.** Rendering (`Renderer`, images, shapes, custom shaders), the mod loading screen, `Input`, and the new vanilla Repentance+ arguments all work.
 - **Separate saves.** It keeps its own save files, created from your current save on first start, so your normal saves are never touched.
 
 ## Install
 
-1. Download **`REPENTOGON-Plus-1.9.7.20-dropin.zip`** from the [latest release](../../releases/latest).
+1. Download **`REPENTOGON-Plus-1.9.7.22-dropin.zip`** from the [latest release](../../releases/latest).
 2. Close the game and extract the zip anywhere.
 3. Double-click **`install.bat`**. It finds your Steam copy of the game, checks the version and backs up every file it replaces.
 4. Start *The Binding of Isaac: Repentance+* from Steam.
@@ -48,6 +48,13 @@ You can tell it's running when the title screen says **REPENTOGON+** and the **`
 
 ![REPENTOGON console running Lua in a run](assets/port/console.png)
 
+## What's new in 2.2.0
+
+- **Works on v1.9.7.22.J527**, the December 2026 game update. Release 2.1.x is for v1.9.7.20 only.
+- **Existing saves carry over**, including a run in progress saved on v1.9.7.20.
+- **Fixed a crash when using Tear Detonator.**
+- **Fixed the Meat Cleaver angel key piece patch**, which resumed the game's code one byte off.
+
 ## What's new in 2.1.0
 
 - **Fixed save & continue.** After *Save & Exit*, *Continue* was greyed out because the save-file functions were mapped in the old game's order.
@@ -65,15 +72,15 @@ You can tell it's running when the title screen says **REPENTOGON+** and the **`
 
 Mods written for REPENTOGON work as they do upstream. Fiend Folio, StageAPI, EID and Mod Config Menu were tested. Remaining differences from upstream:
 
-- In v1.9.7.20 the keyboard is controller id **-2** (`Input.GetKeyboardDeviceId()`), as in vanilla. `ItemPool:GetCollectible` without a backup pool falls back like vanilla v1.9.7.20 does.
-- The Mesa (Linux/Proton) gold-shader fix is still off: the v1.9.7.20 shader needs a rewrite.
-- A few internals have no v1.9.7.20 counterpart and are not used by the Lua API (`Menu_Title::Update` is inlined into its caller; the image cache release hook).
+- Since v1.9.7.20 the keyboard is controller id **-2** (`Input.GetKeyboardDeviceId()`), as in vanilla. `ItemPool:GetCollectible` without a backup pool falls back like vanilla does.
+- The Mesa (Linux/Proton) gold-shader fix is still off: the current shader needs a rewrite.
+- A few internals have no v1.9.7.22 counterpart and are not used by the Lua API (`Menu_Title::Update` is inlined into its caller; the image cache release hook).
 
 Please report problems in [Issues](../../issues) and attach `repentogon.log`.
 
 ## How the port was done
 
-- [`tools/port/`](tools/port): the re-located function signatures for v1.9.7.20 and a verify script that checks every one is unique and in place (`python tools/port/verify_1.9.7.20.py --exe <unpacked isaac-ng.exe>`).
+- [`tools/port/`](tools/port): the re-located function signatures for v1.9.7.22 and a verify script that checks every one is unique and in place (`python tools/port/verify_1.9.7.22.py --exe <unpacked isaac-ng.exe>`).
 - [`port/`](port): the patch-site inventory. `port/patch-table.tsv` lists all 745 hand-written patches and their v1.9.7.20 status.
 - [`tools/port20/`](tools/port20): Ghidra and analysis helpers, and the drop-in packaging.
 - [`autoload/`](autoload): the drop-in loader. It lives in REPENTOGON's own `Lua5.3.3r.dll`, which the game loads by itself, and starts REPENTOGON before the game initialises.

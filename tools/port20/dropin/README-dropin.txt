@@ -1,4 +1,4 @@
-REPENTOGON+ (REPENTOGON for The Binding of Isaac: Repentance+ v1.9.7.20.J514) - drop-in install
+REPENTOGON+ (REPENTOGON for The Binding of Isaac: Repentance+ v1.9.7.22.J527) - drop-in install
 ================================================================================
 
 No launcher, no downgrade: the stock Steam isaac-ng.exe loads REPENTOGON by itself.
@@ -13,7 +13,7 @@ Install
   1. Close the game.
   2. Double-click install.bat (it finds the Steam game folder by itself), or run:
            powershell -ExecutionPolicy Bypass -File install.ps1 [-GameDir <folder>] [-Yes]
-     (-Yes: don't ask for confirmation when the game version is not 1.9.7.20.J514; only warn)
+     (-Yes: don't ask for confirmation when the game version is not 1.9.7.22.J527; only warn)
      (or copy every file and folder of this package, except the .ps1/.txt files, into
       ...\steamapps\common\The Binding of Isaac Rebirth\  - keep a copy of the original Lua5.3.3r.dll)
   3. Start the game from Steam.
@@ -45,7 +45,7 @@ Saves: REPENTOGON keeps its own save files next to the vanilla ones and syncs th
   plus savesyncstatus_v20.json / rgon_v20_savesyncstatus.json and inputconfigs_rgon_v20.dat.
   These names differ from the 1.9.7.12 launcher build (rgon_persistentgamedata<N>.dat), so that build's
   641-achievement saves are never overwritten with 642-achievement ones. On first start a missing
-  rgon_v20 save is created from the vanilla 1.9.7.20 save. gamestate<N>.dat (run-in-progress) is shared
+  rgon_v20 save is created from the vanilla save. gamestate<N>.dat (run-in-progress) is shared
   with vanilla, as upstream does.
 
 Uninstall
